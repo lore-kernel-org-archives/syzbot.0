@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916114;
-	b=izRetc51/m4k2YIOp0FNR1rRgSwGm2ipzlh7z4/sUU/YLsPtbe0drVrFrd+CoR7i8EAb
-	 EG6gvl1VzDlEIyp4XLavhBEL5wGJHFfQ77h2kGfJbra8631EG5YucR//HBA5okWamjpAg
-	 c9z62wEtUJajCGz5VtRMVoAhLbWjIctN9ixJB+S6mF3/FY4qGINv3Ayz/R72p2UqRs3eD
-	 LcFc3ckLRcWglUGAgBjrsfRbqPu034bFOAxrWc/AAFiTw9m6PU0O+T3fJbgBc6IM7Y5UV
-	 rTeZIPSSoDsaW7kDAFs5NwHE5QB56FCV12aRefAG4hM/EhXCHGBS1C5uLlLQHKD6Raw==
+	t=1795916894;
+	b=s1V3GAxCkup9jr5aRvpU8tvM1WZUKk4XBBbHe10Tld2xRwBHO0GQ1N0gtkF7VzZePWfY
+	 52YTHHTi4g4rBZi8HYaL2xNvbKeZ3Q9MWqfw4zj9R+86Tb1TRPEwQl+WvYJXUAK4Q38Ku
+	 Fo/MI5i+6/zDzFOHohHhQDCo5+jW+bEHw75S3ZldWI0uQhFlZ2/ppQEt3S7CIsp7Msykn
+	 KzM5acUJI2hnKBNlbGS61zM/M5wCcRpw4aeq2iJGigErAMqhtelIuQY5wN6xzCGzL47Tn
+	 VCd91frP7fNFoi7pLtfCTsSQmUNLtybUGEpT6lpG7DCY2NP2tnCvCMwCcx0fegFPDSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=DyN58SuynybrCqw/xBG+tHNJHnvH4ik6GxZsBb0GqB8=;
-	b=MhFlOJQfkKRM9i7yhW7Gj3hKlgq060JZd9hQBC6xTUKMRlGu2Mrwuu5IIl4zFTN8rSKO
-	 mWgEQyLhkRks7mfK05eWe9iNN1ZWdOJakENe4dAutZlDJ0UPNEhXd3NUX6kbQ5JGtFAxh
-	 TLx75AOx/IdZdxyEXPBCcCmLeP1US7Gfaf1LI3yO3varlf6wr5OD9oqQzTCzHvkQf+01m
-	 sanV2auI+K5+1+ciOUQJnacdv2Tv4ztX4fUyhug0qHMYYLtuor+OBYJEXFdi4i7e+0+om
-	 KF6zdy9eA2tkmwKHNpCWLDoPHzry+t7HHQXGJF6WbqGdlbEEyEDBUGfIPitr+DJ5jTA==
+	bh=q7iPn4uYeseedXRIn/6hl2QLFedUNg3u+JXFa1GumbU=;
+	b=jPG2oxwNREXnm7bB4l2XdpcpjemH2A4PmYvlTLmQ7zLPX5dOmikhX86zV/Wh8h9qlQ8O
+	 jTh/ok+zUwfp+aH5vFdkeKekAcuRhqLKygtFey8q3hIjxkoNLBmVdDnV17iFIPM/JytlT
+	 DhMFqQfF0H0PNhDyisFpR6davqHGpI63zlCu+SecHmFH6mNndjJHL7nXfvxUlmAd63gdc
+	 QGglfc1bQ9dFpOXCD/0TO/B2x9x5F+X4kHxUuuA5Zj7j/HBcVOinr4uwylIgKYrVZ8fEA
+	 YrXjK1TRwNapQHkXORyabm6PztBoOfUM+YCANgZ738mFjyn06W46lyUAjZsXfL5tR/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNK4iGDG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Et7cnzKN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8836A606A31C
-	for <syzbot@lists.linux.dev>; Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5A0C8606A339
+	for <syzbot@lists.linux.dev>; Sun, 29 Nov 2026 01:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNK4iGDG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0F5A51F000C1;
-	Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Et7cnzKN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D83A51F000C1;
+	Sun, 29 Nov 2026 01:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795916114;
-	bh=DyN58SuynybrCqw/xBG+tHNJHnvH4ik6GxZsBb0GqB8=;
+	s=k20260515; t=1795916894;
+	bh=q7iPn4uYeseedXRIn/6hl2QLFedUNg3u+JXFa1GumbU=;
 	h=From:To:Cc:Subject:Date;
-	b=NNK4iGDGTJ0iOShNC8f4dT/U4lRfaS3ZSartpblya85o6VzQatA/DWBs6IIZ/ILoN
-	 U037HXsfC+7xnnhl/POz9gKI0sVMANfyAASRhoQ9g++YgMBceAiEIKSurROOSwjn/S
-	 IvpGgS1G2wu2k8TlD7JPqbtzAOtyPXHySQW408WUGO89cZaAz681qeelLhTLeziW65
-	 H4BOvW29eP5JynKWtjaEQUxvlq91ho25MEmsT/Jnq2RGMW8Shw5WAlW7sDO7hCqeKd
-	 5mK+sF//tCkuAXJfQfGQiRjb2zPhWN2Y5qCjhKagUPoFHX6KOXgDPpaJja8T1m/a94
-	 UHbXGw+v2kPSg==
+	b=Et7cnzKNhb+DYQyH8NO4MhDt6H1tQ36LiI55eSHmP5YfVl7DFFFMC1z9h1wAZZ9lQ
+	 H7T+IVeLsnUNre99ZifDnTtqWYnttSuOxxuny3G2hlbbzI6POlg9vRisVFxdf1ztRS
+	 VCwVMQ6efiw03foAyCrig6QlZSrLnrL9qEiLJNqnHipXo3rrBWgAoILWkCFWz88BLo
+	 jBCL+mdUtKRj1eiXsCVrmDJvhJExqwiCO+RBkqC1IKchDE//S/tkh3nJ3aoITwYZ1d
+	 taTHg2yrUvr7PhjRW0D7N8H1ClJMWs9prn2xCxLm4pX00jXs/rCRcUnSQSpWWfynDH
+	 IEnoIx2MIa5TA==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] ima: use per-fs-type lockdep keys for iint mutex
-Message-ID: <1b2e48ee-5bce-437e-8f63-7e2a95764092@mail.kernel.org>
+Subject: [PATCH RFC] bpf: Reject rhtab delete and insert in NMI context
+Message-ID: <68c1799b-9c2c-4566-94d3-1adbeb27a73c@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,169 +55,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
+Date: Sun, 29 Nov 2026 01:48:13 +0000 (UTC)
 
-Lockdep reports a possible circular locking dependency when a network
-filesystem (such as 9p using netfs/cachefiles) writes dirty pages to a
-local backing cache filesystem while truncating a file:
+BPF_MAP_TYPE_RHASH operations that remove or insert elements
+(rhtab_delete_elem() and the new-element insertion path in
+rhtab_map_update_elem()) acquire rhashtable bucket bit-spinlocks via
+rht_lock() / rht_lock_nested(). Those functions disable local IRQs and take
+an unconditional spinning lock (trylock = 0). Currently,
+rhtab_delete_elem() and rhtab_map_update_elem() only wrap
+rhashtable_remove_fast() and rhashtable_lookup_get_insert_fast() with
+bpf_disable_instrumentation() / bpf_enable_instrumentation(). While that
+suppresses perf, kprobe, and tracepoint BPF programs during the critical
+section, it does not prevent a BPF program from running in NMI context when
+bpf_prog_active is zero and calling into these mutation paths.
 
-  WARNING: possible circular locking dependency detected
-  trying to acquire lock:
-  ffff88811ab82478 (sb_writers#5){.+.+}-{0:0}, at: kiocb_start_write
-  include/linux/fs.h:2799 [inline]
-  ffff88811ab82478 (sb_writers#5){.+.+}-{0:0}, at:
-  vfs_iocb_iter_write+0x1cb/0x5e0 fs/read_write.c:929
+When a BPF_MAP_TYPE_RHASH bucket lock ("rhashtable_bucket") is first
+acquired in normal task context (for instance via bpf(BPF_MAP_UPDATE_ELEM)
+-> rhtab_map_update_elem() -> rhashtable_lookup_get_insert_fast()) and
+later acquired in NMI context (for instance when a hardware breakpoint perf
+event raises #DB during a syscall and invokes bpf_overflow_handler() ->
+rhtab_map_delete_elem() -> rhtab_delete_elem() ->
+rhashtable_remove_fast()), lockdep reports an inconsistent {INITIAL USE} ->
+{IN-NMI} lock usage:
 
-  but task is already holding lock:
-  ffff888123fd3c00 (&sb->s_type->i_mutex_key#25){++++}-{4:4}, at:
-  inode_lock_killable include/linux/fs.h:1032 [inline]
-  ffff888123fd3c00 (&sb->s_type->i_mutex_key#25){++++}-{4:4}, at:
-  do_truncate+0x18f/0x250 fs/open.c:63
+  WARNING: inconsistent lock state
+  inconsistent {INITIAL USE} -> {IN-NMI} usage.
+  ... takes:
+  ffff88801fe8b838 (rhashtable_bucket#14){....}-{0:0}, at:
+  rht_lock+0x8b/0x180
+  {INITIAL USE} state was registered at:
+    lock_acquire+0x115/0x350
+    rht_lock+0xa3/0x180
+    rhashtable_lookup_get_insert_fast
+    rhtab_map_update_elem+0x9e4/0x1e70
+  ...
+  Call Trace:
+   <#DB>
+   print_usage_bug+0x28c/0x2e0
+   lock_acquire+0x1dd/0x350
+   rht_lock+0xa3/0x180
+   rhashtable_remove_fast
+   rhtab_delete_elem+0x407/0x1b00
+   rhtab_map_delete_elem+0xe2/0x190
+   bpf_overflow_handler
+   perf_bp_event+0x318/0x430
+   exc_debug_kernel+0xb1/0x140
 
-  Chain exists of:
-    sb_writers#5 --> &ima_iint_mutex_key[depth] -->
-    &sb->s_type->i_mutex_key#25
+This is a real deadlock and safety hazard rather than a lockdep false
+positive. Generic rhashtable maintenance such as rht_deferred_worker()
+acquires rht_lock() without calling bpf_disable_instrumentation(), so an
+NMI interrupting that worker on the same CPU can spin forever in
+bit_spin_lock() if the NMI BPF program accesses the same bucket; NMI
+tracing programs also ignore bpf_prog_active. In addition,
+rhashtable_lookup_get_insert_fast() can allocate nested or resized bucket
+tables with GFP_ATOMIC (nested_table_alloc() and bucket_table_alloc()),
+which is not safe in NMI context.
 
-  -> #2 (&sb->s_type->i_mutex_key#25){++++}-{4:4}:
-         down_read_interruptible+0x4b/0x3b0 kernel/locking/rwsem.c:1584
-         netfs_start_io_read+0x25/0x180 fs/netfs/locking.c:67
-         netfs_buffered_read_iter+0xd6/0x160 fs/netfs/buffered_read.c:940
-         __kernel_read+0x4ca/0x960 fs/read_write.c:512
-         integrity_kernel_read+0x89/0xd0 security/integrity/iint.c:28
-         ima_calc_file_hash+0x451/0x890
-         security/integrity/ima/ima_crypto.c:280
-         ima_collect_measurement+0x51b/0xa00
-         security/integrity/ima/ima_api.c:300
-         process_measurement+0x1272/0x1c10
-         security/integrity/ima/ima_main.c:425
-         ima_file_check+0xcc/0x110 security/integrity/ima/ima_main.c:686
-         security_file_post_open+0xb3/0x260 security/security.c:2777
-         do_open fs/namei.c:4853 [inline]
+Reject NMI callers with -EOPNOTSUPP in rhtab_delete_elem() before calling
+bpf_disable_instrumentation() / rhashtable_remove_fast(), and in
+rhtab_map_update_elem() after the lockless existing-element update path and
+BPF_EXIST check but before allocating or inserting a new element. Lockless
+RCU lookups, iteration, and in-place updates of existing keys via
+rhtab_map_update_existing() do not acquire rht_lock() or allocate bucket
+tables and remain permitted in NMI context. Also update the comments above
+bpf_disable_instrumentation() in both functions to clarify that it guards
+against same-CPU instrumentation re-entrancy for non-NMI callers rather
+than making NMI execution safe.
 
-  -> #1 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
-         __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-         process_measurement+0x7d0/0x1c10
-         security/integrity/ima/ima_main.c:319
-         ima_file_check+0xcc/0x110 security/integrity/ima/ima_main.c:686
-         security_file_post_open+0xb3/0x260 security/security.c:2777
-         do_open fs/namei.c:4853 [inline]
+Fixes: 16b4d3e2fb24 ("bpf: Implement resizable hashmap basic functions")
 
-  -> #0 (sb_writers#5){.+.+}-{0:0}:
-         sb_start_write+0x48/0x1c0 include/linux/fs/super.h:125
-         kiocb_start_write include/linux/fs.h:2799 [inline]
-         vfs_iocb_iter_write+0x1cb/0x5e0 fs/read_write.c:929
-         __cachefiles_write+0x6c9/0xbd0 fs/cachefiles/io.c:355
-         netfs_issue_write fs/netfs/write_issue.c:290 [inline]
-         netfs_advance_write+0x328/0x4b0 fs/netfs/write_issue.c:331
-         netfs_writepages+0x12d3/0x22b0 fs/netfs/write_issue.c:600
-         do_writepages+0x338/0x560 mm/page-writeback.c:2562
-         filemap_fdatawrite+0x1e9/0x2f0 mm/filemap.c:417
-         v9fs_vfs_setattr_dotl+0x4dc/0xab0 fs/9p/vfs_inode_dotl.c:585
-         notify_change+0xbba/0xea0 fs/attr.c:556
-         do_truncate+0x1c2/0x250 fs/open.c:68
-         handle_truncate fs/namei.c:4306 [inline]
-         do_open fs/namei.c:4855 [inline]
-
-This is a false positive caused by ima_iint_lockdep_annotate() assigning
-iint->mutex a lockdep class from a single global ima_iint_mutex_key[] array
-indexed only by inode->i_sb->s_stack_depth. While VFS per-superblock and
-per-inode locks (such as sb_writers and i_rwsem) use per-file_system_type
-lockdep keys, both the upper network filesystem (9p) and the local backing
-cache filesystem have s_stack_depth == 0 and therefore share
-&ima_iint_mutex_key[0].
-
-As a result, lockdep merges two independent filesystem lock hierarchies
-through &ima_iint_mutex_key[0]: opening a file with O_TRUNC on the backing
-filesystem acquires sb_writers#5 before process_measurement() locks
-iint->mutex, opening a 9p file acquires iint->mutex before
-ima_collect_measurement() reads the file under 9p's inode->i_rwsem
-(&sb->s_type->i_mutex_key#25), and truncating a 9p file with dirty cached
-pages holds 9p's inode->i_rwsem while flushing via cachefiles to the
-backing filesystem and acquiring sb_writers#5. At runtime, the two
-iint->mutex instances belong to distinct inodes on distinct filesystems and
-cannot deadlock.
-
-Fix this by adding a per-file_system_type lockdep key array
-i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
-struct file_system_type and updating ima_iint_lockdep_annotate() to use
-&sb->s_type->i_ima_iint_key[depth] instead of a global key array. This
-gives each filesystem type and stacking depth its own lockdep class for
-iint->mutex, matching the rest of the VFS lock hierarchy.
-
-Fixes: e044374a8a0a ("ima: annotate iint mutex to avoid lockdep false positive warnings")
+Fixes: 16b4d3e2fb24 ("bpf: Implement resizable hashmap basic functions")
 Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+b8ae5f37f5baa84cb085@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=b8ae5f37f5baa84cb085
-Link: https://syzkaller.appspot.com/ai_job?id=a3b01a54-85f8-477a-8590-02aa5c0529b4
-To: "Christian Brauner" <brauner@kernel.org>
-To: "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>
-To: "James Morris" <jmorris@namei.org>
-To: <linux-fsdevel@vger.kernel.org>
-To: <linux-integrity@vger.kernel.org>
-To: <linux-security-module@vger.kernel.org>
-To: "Paul Moore" <paul@paul-moore.com>
-To: "Roberto Sassu" <roberto.sassu@huawei.com>
-To: "Serge E. Hallyn" <serge@hallyn.com>
-To: "Alexander Viro" <viro@zeniv.linux.org.uk>
-To: "Mimi Zohar" <zohar@linux.ibm.com>
-To: "Amir Goldstein" <amir73il@gmail.com>
-Cc: "Eric Snowberg" <eric.snowberg@oracle.com>
-Cc: "Jan Kara" <jack@suse.cz>
+Reported-by: syzbot+2fb31ade2d0e920fea9a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2fb31ade2d0e920fea9a
+Link: https://syzkaller.appspot.com/ai_job?id=9dd3a058-bbe2-4008-9614-1906bedd8a73
+To: "Andrii Nakryiko" <andrii@kernel.org>
+To: "Alexei Starovoitov" <ast@kernel.org>
+To: <bpf@vger.kernel.org>
+To: "Daniel Borkmann" <daniel@iogearbox.net>
+To: "Eduard Zingerman" <eddyz87@gmail.com>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+To: "Mykyta Yatsenko" <yatsenko@meta.com>
+Cc: "Emil Tsalapatis" <emil@etsalapatis.com>
+Cc: "Ihor Solodrai" <ihor.solodrai@linux.dev>
+Cc: "Jiri Olsa" <jolsa@kernel.org>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>
+Cc: "Song Liu" <song@kernel.org>
+Cc: "Yonghong Song" <yonghong.song@linux.dev>
 
 ---
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5b3a100ab..8fd02c303 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -2323,6 +2323,9 @@ struct file_system_type {
- 	struct lock_class_key i_mutex_key;
- 	struct lock_class_key invalidate_lock_key;
- 	struct lock_class_key i_mutex_dir_key;
-+#ifdef CONFIG_IMA
-+	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
-+#endif
- 
- 	struct lock_class_key d_lookup_key;
- };
-diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
-index 00b249101..c71fce8f9 100644
---- a/security/integrity/ima/ima_iint.c
-+++ b/security/integrity/ima/ima_iint.c
-@@ -32,26 +32,24 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
- 	return ima_inode_get_iint(inode);
- }
- 
--#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
--
- /*
-- * It is not clear that IMA should be nested at all, but as long is it measures
-- * files both on overlayfs and on underlying fs, we need to annotate the iint
-- * mutex to avoid lockdep false positives related to IMA + overlayfs.
-+ * Give each filesystem type (and stacking depth) its own lockdep class for
-+ * iint->mutex, matching VFS per-filesystem-type locks such as i_rwsem and
-+ * s_writers, to avoid lockdep false positives across stacked or backing
-+ * filesystems (e.g. overlayfs, cachefiles).
-  * See ovl_lockdep_annotate_inode_mutex_key() for more details.
-  */
- static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
- 					     struct inode *inode)
+diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
+index 6e2115477..a330f0ee1 100644
+--- a/kernel/bpf/hashtab.c
++++ b/kernel/bpf/hashtab.c
+@@ -3143,11 +3143,15 @@ static int rhtab_delete_elem(struct bpf_rhtab *rhtab, struct rhtab_elem *elem, v
  {
- #ifdef CONFIG_LOCKDEP
--	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
--
--	int depth = inode->i_sb->s_stack_depth;
-+	struct super_block *sb = inode->i_sb;
-+	int depth = sb->s_stack_depth;
+ 	int err;
  
--	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
-+	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
- 		depth = 0;
++	if (in_nmi())
++		return -EOPNOTSUPP;
++
+ 	/*
+-	 * disable_instrumentation() mitigates the deadlock for programs running in NMI context.
+-	 * rhashtable locks bucket with local_irq_save(). Only NMI programs may reenter
+-	 * rhashtable code, bpf_disable_instrumentation() disables programs running in NMI, except
+-	 * raw tracepoints, which we don't have in rhashtable.
++	 * rhashtable bucket bit-spinlocks are not NMI-safe (can deadlock with
++	 * rht_deferred_worker() or NMI tracing progs that ignore bpf_prog_active),
++	 * so NMI callers are rejected above. Disable instrumentation to prevent
++	 * same-CPU kprobe/tracepoint/perf BPF re-entrancy while holding the
++	 * bucket lock.
+ 	 */
+ 	bpf_disable_instrumentation();
  
--	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
-+	lockdep_set_class(&iint->mutex, &sb->s_type->i_ima_iint_key[depth]);
- #endif
- }
+@@ -3249,6 +3253,15 @@ static long rhtab_map_update_elem(struct bpf_map *map, void *key, void *value, u
+ 	if (map_flags & BPF_EXIST)
+ 		return -ENOENT;
  
++	/*
++	 * Inserting a new element acquires rhashtable bucket bit-spinlocks and
++	 * may allocate bucket tables with GFP_ATOMIC, neither of which is safe
++	 * in NMI context. Updating an existing element above is lockless under
++	 * RCU and remains allowed in NMI.
++	 */
++	if (in_nmi())
++		return -EOPNOTSUPP;
++
+ 	/*
+ 	 * Reject new insertions while map_release_uref cleanup walks the
+ 	 * table. Without this, new elements could keep triggering rehash
+@@ -3268,7 +3281,7 @@ static long rhtab_map_update_elem(struct bpf_map *map, void *key, void *value, u
+ 	memcpy(elem->data, key, map->key_size);
+ 	copy_map_value(map, rhtab_elem_value(elem, map->key_size), value);
+ 
+-	/* Prevent deadlock for NMI programs attempting to take bucket lock */
++	/* Prevent instrumentation re-entrancy while holding bucket lock */
+ 	bpf_disable_instrumentation();
+ 
+ 	if (map->key_size == sizeof(long))
 
 
 base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
