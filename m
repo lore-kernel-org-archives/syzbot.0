@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795903288;
-	b=eGctX74oWI0kNbkfpZswUPIMAWh4p8FLmHJ58HCcDV82d6BQENW4iBVYlgkw5OkYQvBx
-	 JG0AuV0nzKxsyN6HqqhQm77R9jCO3CHjvHQrAX38js39/re067QicSXyhYvo+mCwq/6xA
-	 Mu37T+q41sjN6kg0505B3OZDCpzJf/E2rcxAJUlFOuzdkgAO7eGo0qIXgMH/Bxjg8zFk7
-	 gv65y8K/Ch1JrMbb14ElI3FYYMP4atiBZV+wwZz4FQF3mmcmvFR5lF6fB5VYc5FLD5M4q
-	 SO5Gg9fYEoWtejZE3zXhlEYvOy6x4qNDgR/H75L/93lFYvovrKlJqKMg0n7Gxk/bywA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903288;
-	h=Received:Delivered-To:Received:DMARC-Filter:DKIM-Signature:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=wX6tqAErPM4RaIjTMPbqE+6F2jXHq+6feDiEc1vIdNA=;
-	b=lCvim3zaFViv4r4FkXy8/qJ1a/FYXR98wQktr5VYIX39pTf9+LON106BJkFmFoepEKrE
-	 JegvMPlcnOHa+mtw9DtwzZIZxSSTl4hjUlD5fM338VTRrRtOXNhNYICAnnQUTjD544fXh
-	 y79k8n9NMIRoTetSBHsbEWVs1wI8wHiLIkk2QdicKvKhSipKN6BX9EnfextT9GVaN4j5M
-	 zRUTHFXuU/GWEgswVIBo4cTGtaHoHxYxigrHS5Q3pUXsd/LLw51QnFLZqykqID33+PcJJ
-	 uzHFapeIam/dx7VPvB/aXdiX1p01CF+G/lwKZpWnwrhcW+JBCOj0wyM4I5+uR8Oak+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="hteQ/DVV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795916114;
+	b=izRetc51/m4k2YIOp0FNR1rRgSwGm2ipzlh7z4/sUU/YLsPtbe0drVrFrd+CoR7i8EAb
+	 EG6gvl1VzDlEIyp4XLavhBEL5wGJHFfQ77h2kGfJbra8631EG5YucR//HBA5okWamjpAg
+	 c9z62wEtUJajCGz5VtRMVoAhLbWjIctN9ixJB+S6mF3/FY4qGINv3Ayz/R72p2UqRs3eD
+	 LcFc3ckLRcWglUGAgBjrsfRbqPu034bFOAxrWc/AAFiTw9m6PU0O+T3fJbgBc6IM7Y5UV
+	 rTeZIPSSoDsaW7kDAFs5NwHE5QB56FCV12aRefAG4hM/EhXCHGBS1C5uLlLQHKD6Raw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916114;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=DyN58SuynybrCqw/xBG+tHNJHnvH4ik6GxZsBb0GqB8=;
+	b=MhFlOJQfkKRM9i7yhW7Gj3hKlgq060JZd9hQBC6xTUKMRlGu2Mrwuu5IIl4zFTN8rSKO
+	 mWgEQyLhkRks7mfK05eWe9iNN1ZWdOJakENe4dAutZlDJ0UPNEhXd3NUX6kbQ5JGtFAxh
+	 TLx75AOx/IdZdxyEXPBCcCmLeP1US7Gfaf1LI3yO3varlf6wr5OD9oqQzTCzHvkQf+01m
+	 sanV2auI+K5+1+ciOUQJnacdv2Tv4ztX4fUyhug0qHMYYLtuor+OBYJEXFdi4i7e+0+om
+	 KF6zdy9eA2tkmwKHNpCWLDoPHzry+t7HHQXGJF6WbqGdlbEEyEDBUGfIPitr+DJ5jTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNK4iGDG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 54065606A321
-	for <syzbot@lists.linux.dev>; Sat, 28 Nov 2026 22:01:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=hteQ/DVV
-Received: by smtp.kernel.org (Postfix)
-	id 1A07B1F00899; Sat, 28 Nov 2026 22:01:28 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=217.70.190.124
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795903288;
-	b=dEwFwNDOwK5xH9d2/wCb/mCkNWnh0C3HLobO7I7fq7EJbwcHoEgA0BzijtM5JMeGSirZ
-	 /e117YgPAVVU/xrNNcceqdBcHGQVJrwYbXwRAt/y+dRQBcf4G5o8nUdGKq3hphyX5A9TF
-	 Saaa+KDUHLTOwwtqMV6TaoNPzaDPoXY3PSTEwXViv2iJUiD9IJe8LdWE8YnKPhq9msi1b
-	 +6qgtAUYRbh7IwCzObgXwGTmMMMjSogh4XUtHed5cVDwqebEFavuOzi9uBGP4FOSSnaoP
-	 1eBUp5ycOgKoz6rkG0iXPzoQGrtV+YrAW1ILcRGKDxkg9N+aIf74ZsM2ZedNHgzU34Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795903288;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=wX6tqAErPM4RaIjTMPbqE+6F2jXHq+6feDiEc1vIdNA=;
-	b=BgULT5C9ldI41GL0ksa+9zuaIroWKnmho3O9aJWPgaA4TWUeZDrnSLCEs7i8wxnbUEFK
-	 5bAo4hJ9EZRVqvfpN/hPIIiV6wLrawrGBzJx0HXg4HzXrnTPbY6jgHTdxICCCSfPCDLbf
-	 xtQyVJ1qo7EwFWFYTwviTEcBkII4iMvMddXTUOiDOwExXikuGuo/Lsgx1EkU11jgjjEWu
-	 hxPl2k1oqN+1U9r7R5dCl+EGArnT6h3gtdokhQ2tfcByVmNX9RgtBXc7cpPwcYjKyUMeV
-	 Iz8eqCVUUfLysJsocTashMYEqMKLJWBldnb0oWOicwh8xt3c2eu5HE3z2Wo7378jucw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="hteQ/DVV";
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with UTF8SMTPS id 5DFC91F00893;
-	Sat, 28 Nov 2026 22:01:27 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=hteQ/DVV
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 5DFC91F00893
-Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=netfilter.org
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795903285;
-	bh=wX6tqAErPM4RaIjTMPbqE+6F2jXHq+6feDiEc1vIdNA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hteQ/DVVe0TQvXwTkEfkCuENdYpEvqqd8b6POGeMgiXYGK6DN0f1nl489QojoZJks
-	 9afsa0oxMej7apaYStc3Qf+w+xqS671AG6/HC6fHnpoP1QW/pA4ma0FZM6VxZ9tYup
-	 +H2IULKSMDI85JxAAzrQ045PrN2CRPbhr/7AWMGH1o4OgpMDID61OrE2V1XytqJQOx
-	 KXZvyiuHPN1RyxOaEag083C2s80TPKex6haaUI9oTSFEsh61U20hs4a++ICkiyvi/T
-	 uWCemptoECYG360kfi3jXX4LNwLfaSS6Am2DyQ7f6afCDcK7PoDxFHM7mtfz2e2dVI
-	 zEf5WKIsM5AyA==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 4CEC36007E;
-	Sat, 28 Nov 2026 23:01:25 +0100 (CET)
-Date: Sat, 28 Nov 2026 23:01:22 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: syzbot <syzbot@kernel.org>
-Cc: syzkaller-bugs@googlegroups.com,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>,
-	coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Florian Westphal <fw@strlen.de>,
-	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>,
-	Fernando Fernandez Mancera <ffmancera@riseup.net>, horms@kernel.org,
-	phil@nwl.cc, syzbot@lists.linux.dev
-Subject: Re: [PATCH] netfilter: nft_synproxy: only handle a plain SYN or a
- plain ACK
-Message-ID: <awtPMiZD8FDDwuC1@chamomile>
-References: <4feea54c-bd91-4ff1-aae5-9ba4bb835449@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8836A606A31C
+	for <syzbot@lists.linux.dev>; Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNK4iGDG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0F5A51F000C1;
+	Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795916114;
+	bh=DyN58SuynybrCqw/xBG+tHNJHnvH4ik6GxZsBb0GqB8=;
+	h=From:To:Cc:Subject:Date;
+	b=NNK4iGDGTJ0iOShNC8f4dT/U4lRfaS3ZSartpblya85o6VzQatA/DWBs6IIZ/ILoN
+	 U037HXsfC+7xnnhl/POz9gKI0sVMANfyAASRhoQ9g++YgMBceAiEIKSurROOSwjn/S
+	 IvpGgS1G2wu2k8TlD7JPqbtzAOtyPXHySQW408WUGO89cZaAz681qeelLhTLeziW65
+	 H4BOvW29eP5JynKWtjaEQUxvlq91ho25MEmsT/Jnq2RGMW8Shw5WAlW7sDO7hCqeKd
+	 5mK+sF//tCkuAXJfQfGQiRjb2zPhWN2Y5qCjhKagUPoFHX6KOXgDPpaJja8T1m/a94
+	 UHbXGw+v2kPSg==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] ima: use per-fs-type lockdep keys for iint mutex
+Message-ID: <1b2e48ee-5bce-437e-8f63-7e2a95764092@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -104,68 +53,181 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4feea54c-bd91-4ff1-aae5-9ba4bb835449@mail.kernel.org>
+Date: Sun, 29 Nov 2026 01:35:14 +0000 (UTC)
 
-On Fri, Nov 27, 2026 at 10:50:14AM +0000, syzbot wrote:
-> From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> nft_synproxy_eval_v4() and nft_synproxy_eval_v6() check tcp->syn and
-> tcp->ack without excluding other TCP control flags, unlike the xtables
-> SYNPROXY targets. As a result, a SYN+ACK (or SYN+FIN / SYN+RST) packet
-> reaching nft_synproxy is misidentified as an initial client SYN and
-> triggers another SYN+ACK reply, while FIN+ACK and RST+ACK packets enter the
-> client ACK branch and can be dropped with NF_DROP instead of continuing
-> through the ruleset.
-> 
-> On loopback, when an nftables input rule evaluates nft_synproxy, a local
-> SYN causes it to send a SYN+ACK back over loopback, which hits the same
-> rule again and matches tcp->syn. This creates an infinite SYN+ACK feedback
-> loop in softirq context that saturates the CPUs, starves tasks holding or
-> waiting on rtnl_mutex, and triggers hung task warnings (such as "INFO: task
-> kworker/R-ipv6_:60 blocked for more than 143 seconds" in
-> addrconf_dad_work).
-> 
-> Fix this in nft_synproxy_do_eval() by returning early when tcp->syn ==
-> tcp->ack || tcp->fin || tcp->rst before dispatching to
-> nft_synproxy_eval_v4() or nft_synproxy_eval_v6(). This ensures nft_synproxy
-> only handles a plain SYN or a plain ACK (without FIN or RST), while valid
-> TCP segments outside the client handshake such as SYN+ACK, FIN+ACK, and
-> RST+ACK—as well as other segments with FIN, RST, or neither SYN nor ACK
-> set—continue through the ruleset unchanged with regs->verdict.code left as
-> NFT_CONTINUE.
+Lockdep reports a possible circular locking dependency when a network
+filesystem (such as 9p using netfs/cachefiles) writes dirty pages to a
+local backing cache filesystem while truncating a file:
 
-This patch is a duplicate, there is a patch to address this in the ML.
+  WARNING: possible circular locking dependency detected
+  trying to acquire lock:
+  ffff88811ab82478 (sb_writers#5){.+.+}-{0:0}, at: kiocb_start_write
+  include/linux/fs.h:2799 [inline]
+  ffff88811ab82478 (sb_writers#5){.+.+}-{0:0}, at:
+  vfs_iocb_iter_write+0x1cb/0x5e0 fs/read_write.c:929
 
-> Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+55141a0ffa0d17f01c71@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=55141a0ffa0d17f01c71
-> Link: https://syzkaller.appspot.com/ai_job?id=19d80d6e-8025-483e-ac1b-da92f0b2dde3
-> Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-> 
-> ---
-> diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
-> index 554a96a00..aa8dea698 100644
-> --- a/net/netfilter/nft_synproxy.c
-> +++ b/net/netfilter/nft_synproxy.c
-> @@ -137,6 +137,9 @@ static void nft_synproxy_do_eval(const struct nft_synproxy *priv,
->  		return;
->  	}
->  
-> +	if (tcp->syn == tcp->ack || tcp->fin || tcp->rst)
-> +		return;
-> +
->  	switch (skb->protocol) {
->  	case htons(ETH_P_IP):
->  		nft_synproxy_eval_v4(priv, regs, pkt, tcp, &_tcph, &opts);
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-> The person who has signed off on the patch is responsible for
-> addressing comments.
-> syzbot engineers can be reached at syzkaller@googlegroups.com.
+  but task is already holding lock:
+  ffff888123fd3c00 (&sb->s_type->i_mutex_key#25){++++}-{4:4}, at:
+  inode_lock_killable include/linux/fs.h:1032 [inline]
+  ffff888123fd3c00 (&sb->s_type->i_mutex_key#25){++++}-{4:4}, at:
+  do_truncate+0x18f/0x250 fs/open.c:63
+
+  Chain exists of:
+    sb_writers#5 --> &ima_iint_mutex_key[depth] -->
+    &sb->s_type->i_mutex_key#25
+
+  -> #2 (&sb->s_type->i_mutex_key#25){++++}-{4:4}:
+         down_read_interruptible+0x4b/0x3b0 kernel/locking/rwsem.c:1584
+         netfs_start_io_read+0x25/0x180 fs/netfs/locking.c:67
+         netfs_buffered_read_iter+0xd6/0x160 fs/netfs/buffered_read.c:940
+         __kernel_read+0x4ca/0x960 fs/read_write.c:512
+         integrity_kernel_read+0x89/0xd0 security/integrity/iint.c:28
+         ima_calc_file_hash+0x451/0x890
+         security/integrity/ima/ima_crypto.c:280
+         ima_collect_measurement+0x51b/0xa00
+         security/integrity/ima/ima_api.c:300
+         process_measurement+0x1272/0x1c10
+         security/integrity/ima/ima_main.c:425
+         ima_file_check+0xcc/0x110 security/integrity/ima/ima_main.c:686
+         security_file_post_open+0xb3/0x260 security/security.c:2777
+         do_open fs/namei.c:4853 [inline]
+
+  -> #1 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
+         __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+         process_measurement+0x7d0/0x1c10
+         security/integrity/ima/ima_main.c:319
+         ima_file_check+0xcc/0x110 security/integrity/ima/ima_main.c:686
+         security_file_post_open+0xb3/0x260 security/security.c:2777
+         do_open fs/namei.c:4853 [inline]
+
+  -> #0 (sb_writers#5){.+.+}-{0:0}:
+         sb_start_write+0x48/0x1c0 include/linux/fs/super.h:125
+         kiocb_start_write include/linux/fs.h:2799 [inline]
+         vfs_iocb_iter_write+0x1cb/0x5e0 fs/read_write.c:929
+         __cachefiles_write+0x6c9/0xbd0 fs/cachefiles/io.c:355
+         netfs_issue_write fs/netfs/write_issue.c:290 [inline]
+         netfs_advance_write+0x328/0x4b0 fs/netfs/write_issue.c:331
+         netfs_writepages+0x12d3/0x22b0 fs/netfs/write_issue.c:600
+         do_writepages+0x338/0x560 mm/page-writeback.c:2562
+         filemap_fdatawrite+0x1e9/0x2f0 mm/filemap.c:417
+         v9fs_vfs_setattr_dotl+0x4dc/0xab0 fs/9p/vfs_inode_dotl.c:585
+         notify_change+0xbba/0xea0 fs/attr.c:556
+         do_truncate+0x1c2/0x250 fs/open.c:68
+         handle_truncate fs/namei.c:4306 [inline]
+         do_open fs/namei.c:4855 [inline]
+
+This is a false positive caused by ima_iint_lockdep_annotate() assigning
+iint->mutex a lockdep class from a single global ima_iint_mutex_key[] array
+indexed only by inode->i_sb->s_stack_depth. While VFS per-superblock and
+per-inode locks (such as sb_writers and i_rwsem) use per-file_system_type
+lockdep keys, both the upper network filesystem (9p) and the local backing
+cache filesystem have s_stack_depth == 0 and therefore share
+&ima_iint_mutex_key[0].
+
+As a result, lockdep merges two independent filesystem lock hierarchies
+through &ima_iint_mutex_key[0]: opening a file with O_TRUNC on the backing
+filesystem acquires sb_writers#5 before process_measurement() locks
+iint->mutex, opening a 9p file acquires iint->mutex before
+ima_collect_measurement() reads the file under 9p's inode->i_rwsem
+(&sb->s_type->i_mutex_key#25), and truncating a 9p file with dirty cached
+pages holds 9p's inode->i_rwsem while flushing via cachefiles to the
+backing filesystem and acquiring sb_writers#5. At runtime, the two
+iint->mutex instances belong to distinct inodes on distinct filesystems and
+cannot deadlock.
+
+Fix this by adding a per-file_system_type lockdep key array
+i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
+struct file_system_type and updating ima_iint_lockdep_annotate() to use
+&sb->s_type->i_ima_iint_key[depth] instead of a global key array. This
+gives each filesystem type and stacking depth its own lockdep class for
+iint->mutex, matching the rest of the VFS lock hierarchy.
+
+Fixes: e044374a8a0a ("ima: annotate iint mutex to avoid lockdep false positive warnings")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+b8ae5f37f5baa84cb085@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b8ae5f37f5baa84cb085
+Link: https://syzkaller.appspot.com/ai_job?id=a3b01a54-85f8-477a-8590-02aa5c0529b4
+To: "Christian Brauner" <brauner@kernel.org>
+To: "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>
+To: "James Morris" <jmorris@namei.org>
+To: <linux-fsdevel@vger.kernel.org>
+To: <linux-integrity@vger.kernel.org>
+To: <linux-security-module@vger.kernel.org>
+To: "Paul Moore" <paul@paul-moore.com>
+To: "Roberto Sassu" <roberto.sassu@huawei.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+To: "Alexander Viro" <viro@zeniv.linux.org.uk>
+To: "Mimi Zohar" <zohar@linux.ibm.com>
+To: "Amir Goldstein" <amir73il@gmail.com>
+Cc: "Eric Snowberg" <eric.snowberg@oracle.com>
+Cc: "Jan Kara" <jack@suse.cz>
+
+---
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100ab..8fd02c303 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -2323,6 +2323,9 @@ struct file_system_type {
+ 	struct lock_class_key i_mutex_key;
+ 	struct lock_class_key invalidate_lock_key;
+ 	struct lock_class_key i_mutex_dir_key;
++#ifdef CONFIG_IMA
++	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
++#endif
+ 
+ 	struct lock_class_key d_lookup_key;
+ };
+diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
+index 00b249101..c71fce8f9 100644
+--- a/security/integrity/ima/ima_iint.c
++++ b/security/integrity/ima/ima_iint.c
+@@ -32,26 +32,24 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
+ 	return ima_inode_get_iint(inode);
+ }
+ 
+-#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
+-
+ /*
+- * It is not clear that IMA should be nested at all, but as long is it measures
+- * files both on overlayfs and on underlying fs, we need to annotate the iint
+- * mutex to avoid lockdep false positives related to IMA + overlayfs.
++ * Give each filesystem type (and stacking depth) its own lockdep class for
++ * iint->mutex, matching VFS per-filesystem-type locks such as i_rwsem and
++ * s_writers, to avoid lockdep false positives across stacked or backing
++ * filesystems (e.g. overlayfs, cachefiles).
+  * See ovl_lockdep_annotate_inode_mutex_key() for more details.
+  */
+ static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
+ 					     struct inode *inode)
+ {
+ #ifdef CONFIG_LOCKDEP
+-	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
+-
+-	int depth = inode->i_sb->s_stack_depth;
++	struct super_block *sb = inode->i_sb;
++	int depth = sb->s_stack_depth;
+ 
+-	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
++	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
+ 		depth = 0;
+ 
+-	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
++	lockdep_set_class(&iint->mutex, &sb->s_type->i_ima_iint_key[depth]);
+ #endif
+ }
+ 
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
