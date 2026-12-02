@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219142;
-	b=pQ29mz7RoxoKn2nCAW1hHhzNeW9gWrgqg6jn62GOobdqMc5KM9+SvgpMyG3mrWyuTpNq
-	 6N/i92mbmxBIft08VXV9vsx+nLI5rvo+vfnjA32T5HDgYwU2kbBRNQ/SyzEbZlPaW0uiS
-	 WpvKghthGbNVJ9ZchkTuGctJlLQcVUKaiA6K5DJ61fQsLWkhPuhbNKaNLkcspoeNQR7B9
-	 neY9VUmyGrSUWO+406tMuuUbZkMV8a/3I2gp8T5PfgLM67r6bV5RM/1wscqUVoESofW9J
-	 uPyBJsm2F2msdk3Ju+HoXdC2X4yHgfyY3xj6YkJKv5FfS92rxRt6UKeeImBOAspd5Gw==
+	t=1796228750;
+	b=Kf+/HBDoJBwG6YervjHNv7NMgglLO9ZUrYI3VxxYvutf0Z+L9p5SCWzDwa0gzbxgb5li
+	 5WxnxqTsnOGzI+V3Ul5NEqFfoCKaURER/yEGWfbtlgbMvcACFmZ12zezSk5qbUv1VZRWe
+	 R8DOhqiSV2Yr28/cNaYsapXF4XPFX0LdIRMHULbeCVNUOB+R1yXz/CxY/caX/SwN7wcQN
+	 HjN7iqXBQ/KCxGI4HLwyNaMsTL5tUry0zdtSmKqkiryW2bt+PjBl1dzzPzMgfcXod28Me
+	 R6YJYigxXyRHUQBjFfSjwijVbRGVdOsL9Oc6WHFfcFT8PIZUEqRJutJW8D6Me6T8m1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228750;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
 	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=QQXLhDv8je6h8WqFYDjuKv5yd+UmYZz7V83cwSVWFm0=;
-	b=U7p6uFzkJPgcigqy91HXMwjfAS1PHrDJ9VdydBMIeXpK4ZlsNqtHI9a9lbpo6KctY5r/
-	 XQXEOa7NctOtH7uMNBgyeb1DVMdo+fyMri8tINKqK267UfbZwGjNhU+DNG2O0jR7zqUKE
-	 9DADNUXSm1DxEeo25dIar3CQy56ghtzzRJKG9yzMUdjgEdrK5O1/HailHn0Ui+fR1CpUo
-	 ntrcACqJgqc68JeIe1b5rAAE9jOSvS/ZneVrx2tuHTSgLjUDfHKIaT9XjMBraiIXo9VVw
-	 q2Kv3hOYjCtU2AbWF95Sp/ZNA25FICJRTxPfmg+O/rl0td2Jvtef3KsJ5BQImbv2OMQ==
+	bh=i/u0G3T6BR0R5PGZdETaxk8x8y0biSRAUTrzXY2f8AE=;
+	b=T/en8STNhUynQfYoUMaoHOy5uuC9KUXOV67vweZZpCjE+lMJPV4nMzZxjQVxadDc2IuN
+	 uryzpCrDdMaQU3AHP0cmvt4L73H7YmrZhiMy8ZcMfQ9igIm1yE1UbOLNHDKRPF4nthDG1
+	 Fd5OCcQvanbgiV//OTSUbFHoNsJL0w6bDQBR0ukZ+sT3JTJDd0iL/sAQCTV9ltJqcXavH
+	 EdllgbxZ7G9n+6ds58OcXis8eKchYZLzXxnzUEKAPEqMyblLBjht432TW/EWzTMsKzHmj
+	 BzM8ylAs9O3Zh0iNVoQ77tsrgV0N+Z68vH+ekTsEXwWfZd/qDVz0sE+WcN9XnVAQuEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4B1606A31A
-	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 13:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E4B1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCA4606A332
+	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 16:25:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CCA4606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862c4207de6so13784249a34.0
-        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 05:45:42 -0800 (PST)
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57ea02bd004so4113944b6e.0
+        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 08:25:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796219141; x=1796823941;
-        h=content-type:cc:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QQXLhDv8je6h8WqFYDjuKv5yd+UmYZz7V83cwSVWFm0=;
-        b=aD7UghzyIQEJZy15wNTuOoRUQnYAQyGyrLbXPUBE41tvKww39uQJVdre+2EQ6FLfwT
-         HKM5r23Y8a3inACiNEKg3c3kNIEhqkn3MY7xdoFqVnfzFjERsauQ56QuuyMqr8aXg08X
-         2zW+bzbmlt+lg/88i+sO6Hnib6XHBhHBJda9uftWMB7hddznOBxnuPT/DF7nD7eOKL8p
-         XVoAkPs0+NZLNtMsh8N9K8LAFBtGt+Buq7tQ3wYZ0iuGLvhxwTAVkFsH75fPQVc7DeKb
-         Ku+mp06XuBSX2kD88VMEAOeIpecTbfUqRWwx2goiFpaBj46T1F/LB/Ha2pFy68weXvKA
-         pzKA==
-X-Gm-Message-State: APuU4Z++Rol6xHmDdIXZF3Zw4MBSma6nfjGyG7NPMTIKM9YTGBuNecs7
-	8AozfqFU2+YK7qVtD2jG0DL1FYsah7pEX8oEuYtqFHtnCv1+8pIldYYOAKSpQbss1zmxxXw2bMz
-	HLDGGJAjyeY5g8xVcFzrcPA4f2VPj3+o+V1gxotsumNp6lSW+5JjB7gb8zYI=
+        d=1e100.net; s=20260707; t=1796228749; x=1796833549;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=i/u0G3T6BR0R5PGZdETaxk8x8y0biSRAUTrzXY2f8AE=;
+        b=VAzpMNDp4NkM4h18t9SflW6EolYKfyAOmtYawcENONCRAgIVlzwzkDvFgS/aL4Bdbr
+         5ZPwNm2fUiprpXl+tinDnRK6/eh6RlMg4SJhe/W8aQJ+mPRNX/7Vk3Przbs2SjUiKZi5
+         7gi+IHuCqZ/vsjv9g2WNEQq5SkWa1OeusJWxcJA8cIOQgcMx0EyoZVbWWxfFKoIgrA43
+         HADAc1xM2EeL4QXcfCIcyap2acwUX9cJfUO8/5XLdCLybT5PcJCe7LMESm2i6ETfvGbJ
+         RJT3PMi9JtcN+gfnzKGzO87/yYNbEHsLMktIAEDs9pvaP0Ve14KHxMY5I7aK0bsW95xM
+         lvkg==
+X-Gm-Message-State: APuU4Z9HTdVNFlQGdxefvoO2x1hCmzCMOHkuh+fk80m0Ez3sBO/81cFh
+	zVKHQWFWoBeORm8Qz6MIVAA5hDSr0b1cEiiK3fXv8am4zr0PQlU2psvgBolOR56nzBmPFNUMiYQ
+	Kc/WFLZCb1juHQQhUzaC4ifk2jrLtf4E+rqqjVPmU0DJEWbvMwNeQ5K9n7HM=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,46 +57,30 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1520:b0:54c:d3dc:b544 with SMTP id
- 5614622812f47-57a0b54a526mr41970292b6e.32.1796219141489; Wed, 02 Dec 2026
- 05:45:41 -0800 (PST)
-Date: Wed, 02 Dec 2026 05:45:41 -0800
+X-Received: by 2002:a05:6808:4fe1:b0:575:39f9:df7c with SMTP id
+ 5614622812f47-57a06504990mr45451318b6e.2.1796228749338; Wed, 02 Dec 2026
+ 08:25:49 -0800 (PST)
+Date: Wed, 02 Dec 2026 08:25:49 -0800
+In-Reply-To: <odmj36iktthfauso6sxragkluqy4sxgasldcjf2ybpwsvse6lf@gywfsr6pivyh>
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b102105.8e3793c5.1bab8b.136b.GAE@google.com>
-Subject: [moderation/CI] Re: exfat: add EXFAT_IOC_COMBINE to append a file's
- clusters to another
-From: syzbot ci <syzbot+cib9bbef3ce49fbe74@syzkaller.appspotmail.com>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
+Message-ID: <6b10468d.8e3793c5.1bab8b.136d.GAE@google.com>
+Subject: [syzbot ci] Re: jfs: reject inconsistent aggregate metadata
+From: syzbot ci <syzbot+ci19695500f51b1102@syzkaller.appspotmail.com>
+To: immersa.bartosz.chronowski@gmail.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
 syzbot ci has tested the following series
 
-[v8] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
-https://lore.kernel.org/all/20261126125216.927053-1-shaopei_1012@163.com
-* [PATCH v8] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
+[v2] jfs: reject inconsistent aggregate metadata
+https://lore.kernel.org/all/odmj36iktthfauso6sxragkluqy4sxgasldcjf2ybpwsvse6lf@gywfsr6pivyh
+* [PATCH v2] jfs: reject inconsistent aggregate metadata
 
-and found the following issue:
-kernel build error
+and found no issues.
 
 Full report is available here:
-https://ci.syzbot.org/series/d936be90-26a5-42a9-84b5-7fce42486695
-
-***
-
-kernel build error
-
-tree:      linux-next
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/next/linux-next
-base:      833f6b288993f9b8f8df7f45dbb001f2e12166ee
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/249ff35b-6526-4edb-a5bc-bd5129df7a62/config
-
-fs/exfat/file.c:837:8: error: call to undeclared function 'exfat_emergency_state'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-fs/exfat/file.c:1064:14: error: call to undeclared function 'exfat_emergency_state'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-fs/exfat/file.c:1224:8: error: call to undeclared function 'exfat_emergency_state'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+https://ci.syzbot.org/series/cd988fbf-2544-46c7-9d93-6b558f9122ca
 
 ***
 
@@ -107,13 +91,3 @@ separate fix, please add the following tag to your commit message:
 ---
 This report is generated by a bot. It may contain errors.
 syzbot ci engineers can be reached at syzkaller@googlegroups.com.
-
-The email will later be sent to:
-[exfat@lists.linux.dev linkinjeon@kernel.org linux-api@vger.kernel.org linux-doc@vger.kernel.org linux-fsdevel@vger.kernel.org linux-kernel@vger.kernel.org shaopei_1012@163.com sj1557.seo@samsung.com willy@infradead.org yuezhang.mo@sony.com]
-
-If the report looks fine to you, reply with:
-#syz upstream
-
-If the report is a false positive, reply with
-#syz invalid
-
