@@ -1,169 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.103.66.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796146269;
-	b=bYhfkeksbfqh/N9214Adt1FYJub2VUlWZg6no5zDpn5aD2lkHtiAZTvljs87RoQy3x5F
-	 +y6K2cXEHv9qlDBZCxwPPyiaskrHvNRHyAR1j95s+IDfGxXQOnUD+YxIPNcRsvvvUysDC
-	 qUFdDXlCK7LkZPOkc/DantN+I5OUDeY7U6WREfSsiyyKJz7TZ2CZj83twpbzYadkRXaWV
-	 AA5JFDLZTPtlRby1ibRIHXoL7ilf97ZT5iuicXxAIRgkIFfd2T42kbclMZ9kHwZhwVoPp
-	 n5pFn3W57jzCTkhA8frW54lA2BKqgdkIfw57fR0SM5Ls5ZoOnVLurxDr0nNDgVUP0cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146269;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
-	b=1sVCPGF837exJVjOktx6PrbFMhaASnQWxnyNZFzqmobPkcQNKm5UGL3QtDaTeB6qHd+v
-	 ZXZV89ydLAgsWjM3R0du886Be9LL+q92+BvDd6OJj/Z3NG47FtUfEWld6pfysrPg8ab7S
-	 xHisRsGVnSZuqXc7Zem0Wa9temOKl7vY2zQQxaI/JJRISMCog2TVV1M7meo4bB7Pykq7b
-	 r9vMTrssK4mJlCJ4rJ199GEWptZVXYdimiyDAUGCQ5j4tCoiiiNld5RkaGkUJmAeSDyLB
-	 lMkYIBNVIVBxHKwayur+ftfr6qTc3W5cVcYdv8PubZ5do/k7w7wJRrlBszUw+7eZs/w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.jp;
-	spf=pass smtp.mailfrom=outlook.jp;
-	dkim=pass header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=Y2HAZB7w;
-	arc=fail smtp.remote-ip=52.103.66.1
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010001.outbound.protection.outlook.com [52.103.66.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796174766;
+	b=gWH/ffWTEOy1MpnZ45lJdIyfTrZDKm4/Te21X0Xadyo2+9vTsHZBY82+Gb2HXJ3Rp7fG
+	 YhItxaxv3TH1hUXVSnyT2eTIxb9P4RUh6n+1dA5JhoI1kXKAlreAEh2nfEUEAfC6tBM3W
+	 5rFqaonATpWhn0uvJzAR0ahZGH2eBttUUeRoVqW5VCKwdd+W7xHJPjGZuY5HhVFWSRC4n
+	 iS/xT1813czztPaDUn3fGyxdsqs2z4r0xj4JO2vuCc6+TADP58fDR+ILnrGulnkw1fjNW
+	 hhQQX9y2lDAeoRbLUJ1s2ke5aa/Bs0Z5Xv6Myfk4bTCkn4hbz2HIsakDv7491wv58RQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174766;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=TljuKLlywIjgpSthpM/e1ryue2EaUrqQqMbE1gbKyqQ=;
+	b=kMSzDGqZimCsSMAw8M/K33EHyVaZlLzm4KDOhvHrJlZGePYaOq02qbZf43ardA194bZ2
+	 9eLjO4MSkK/SdQeaVHYkHXMYSK5XlVhOsLvnV/jnAVtUn09JJQOqMksqXat8Jf9Ni5UNN
+	 CS0T9dTxcrEQuQP/5v9kfOjshEvVZn1peLq99aAn0C5ukRrXqS/6TIgOtRN8dS5E4juqB
+	 w6B/zM14JWRujLhMh75mVPd+pHg2j/ZFu0mFtQZRNJpF0DNwq5g5G+D6P6fEqOJ5ABES/
+	 ssdvwDmBbBw4rt7BL+adjfhPzHuHcG6ioxuAYEkGLp2EUPgj5nPx7SefeGw5plFBmEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09184606A325
-	for <syzbot@lists.linux.dev>; Tue,  1 Dec 2026 17:31:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09184606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.jp
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.JP header.i=@OUTLOOK.JP header.a=rsa-sha256 header.s=selector1 header.b=Y2HAZB7w
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aMm77dluie7zjyY30/YWuM25fcrksQ7/tr68Gu03vsYdxHXGGuJdi0VqdJoEYJ4rgL3k2uhHusesWZYlF7ow63jSBc8jajXRWKtI28X/4YsJ5A7brvKNUXmtn1pfFxejh2hgBN+NEwyihvMLKo0p13nbdByBSqMUFIkPXPmxKI/q7tWJAAKwfRVL+rT1aT/11QrZ0pPcYwc2Zd+JJubNnAsGdyVuThmZ23KfZKfOXqJ4M9pBCldv6vwtjzApHfpM25SDWwhkSafQ7qLXszRld1RlKhX+QHbPoXzXbb/kYvaVZ4BewT+ACLRqHBtluw2fsk1F7yUzDd4VRm0CUtVgIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
- b=a2F86Cods6tvuZEHwRfGucYRG7g97PWwi7m8ATy88gnCkLsCFhkhDoi3Kb4YuhaSPUwSLrNSaz9gNghVVWBe4D5hFgcMq9ouqdYwVqfPt98gwaBuTiLYKfe1PljfuA8DBVV/cp+dXyQUwb7byqvEPInosH01cYZM1cspu+oNAT8GitvNEUdw1D9ZDiWrvB+yCGq6F+s+cT/nro5AsJuzFzvAEd/PSjXR3oranoZZQeIcpoOlVEjMzkWauE7l1+oPvMJsiC8K8evpGIw2666I03dXeU8dsgO93x/7EM8TO+sYrvH6GCWmhzC2qTftDLk96HAVDZLC7Q+PsLfPtIi0rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.JP;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=joDpulaKGNYw6LIypgEs5L9/7vGBEK6PtEM6cw8vomM=;
- b=Y2HAZB7w7iP31ARhSSOWm9H7hbr9jKZO2GdWmut9nGmux7XkkH1amcELyjpnzr5BDc0qUFz6opwoexzhXI+9b3LyxmSNwxf297ZG0I6zjRgUwmujZXQ9ttjZS4rk08xIoYUXYEXP/r2zSID+qpK5ssO1DfOh2hsUzMEDURIWCtfn9cNEwamVHSgv4NMwkOS7bro7f9luq/Ph5oUXo5pMtIIe4wGk4QpgDj8nv3KWV14cpOKY+EVsBIghQaIQCZrX4O4xX8F8NpSqmWOagvNRNzwaYkkejBvWgcSBXo2dzpHKtlV3916IauoT6WcnrjvBOniqQ0qlJYuLZtrw2I/6NQ==
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- (2603:1096:604:388::11) by TYYPR01MB7760.jpnprd01.prod.outlook.com
- (2603:1096:400:118::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:31:01 +0000
-Received: from OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b]) by OS7PR01MB14363.jpnprd01.prod.outlook.com
- ([fe80::eeff:dfdb:bd3b:591b%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 17:31:01 +0000
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-CC: syzbot <syzbot@kernel.org>, "syzkaller-bugs@googlegroups.com"
-	<syzkaller-bugs@googlegroups.com>, Aleksandr Nogikh <nogikh@google.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Michael Grzeschik
-	<mgr@kernel.org>, Neill Kapron <nkapron@google.com>, "Frank.Li@nxp.com"
-	<Frank.Li@nxp.com>, "hhhuuu@google.com" <hhhuuu@google.com>,
-	"kees@kernel.org" <kees@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "meatuni001@gmail.com"
-	<meatuni001@gmail.com>, "panjunzhong@linux.spacemit.com"
-	<panjunzhong@linux.spacemit.com>, "syzbot@lists.linux.dev"
-	<syzbot@lists.linux.dev>, "xu.yang_2@nxp.com" <xu.yang_2@nxp.com>
-Subject: Re: [PATCH] usb: gadget: uvc: check endpoint enabled state in
- uvcg_video_enable()
-Thread-Topic: [PATCH] usb: gadget: uvc: check endpoint enabled state in
- uvcg_video_enable()
-Thread-Index: AQHdgbm7fgim+DcMV0CcP1K7nhgBGQ==
-Date: Tue, 1 Dec 2026 17:31:01 +0000
-Message-ID: <20261201173031.51356-1-tkdkei@outlook.jp>
-References: <8fff0312-bd04-44e4-8df3-b60d3bc849bf@mail.kernel.org>
- <2026112056-smite-glowing-bed5@gregkh>
-In-Reply-To: <2026112056-smite-glowing-bed5@gregkh>
-Accept-Language: en-US, ja-JP
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: OS7PR01MB14363:EE_|TYYPR01MB7760:EE_
-x-ms-office365-filtering-correlation-id: 20db1f22-f598-4088-bfe9-08df4fd0de52
-x-microsoft-antispam:
- BCL:0;ARA:14566002|4140399003|25010399006|24021099003|19110799012|8060799015|8062599012|31061999003|38102599003|41001999006|25031999004|15080799012|12121999013|1602099012|10035399007|40105399003|52005399003|102099032|4302099013|3412199025|440099028|26104999009;
-x-microsoft-antispam-message-info:
- =?utf-8?B?NlVsYjNTZHZnbE1MTTVxL3Y0YVZhVURabU1ldWpsYWlGVTJpaUJVQW1NUEQr?=
- =?utf-8?B?UHRoZnNIb2JIRWVTa1lPK1grbGlBTTMwV2g1eTRpZnArTHJKMlZFUlg1a0cv?=
- =?utf-8?B?QXJqeHRtZmpXYlhwSG1XVi9wWkJvL1dQWDJSZzcyc2pXVzFrNVhrdEExOGlz?=
- =?utf-8?B?dUgxc1hhWkloQkZEaHplQ1Y3c3FqYXVXZ2ptVFlZekZGQk1IOWhQL2ZGd29q?=
- =?utf-8?B?S2p5N0NMMW5Ub1VabzhwQ2p6SXpvWU9kai8xaWgvaVRuS25iazdURFJHbVJv?=
- =?utf-8?B?N0JvVjRtSlVZb2g3cGZLeHVVc2p4TnRKNnpSVWpIbHNGb2w2Y0o5M2RNNUhk?=
- =?utf-8?B?WjFDUUFYckVoeE5PajdXcW5ENWIrWXIzTDh5VVk5TVpLVjBheVdNS015QTZz?=
- =?utf-8?B?SjFjdndIWHByenkzK0ZjZ3FrOHJLSm9HdUpTZFk0NFgzLy9xK20rdE43dDlB?=
- =?utf-8?B?czFXR1FzM0cxQVpSMTdXallzOGFYZG5SSDZzaUMrWlIxVlpTdVVvcEpDcDdp?=
- =?utf-8?B?NXdtZVBtd0JDTldPMVcrL2xWMnJ4b1Qra3RFbnJVa3BUT0tWWGN3aHdtZ3c0?=
- =?utf-8?B?S1lia0lYWFFpQm9tYzFnV1BQVkd3aW8xZUYzdFhCNzZGeGhPQUZsWWdkOW1k?=
- =?utf-8?B?TytZV0Y0eDRqTy8rSWV6ajd4T0UxSEpBUTJCQ0tucy9iU05Xc2JKNGI3cXE1?=
- =?utf-8?B?K296YTVlT25oVWVTYXNtTEExYTdDRHVDZ3RucGthNmYzS1Z6N0RwOWF1MVRL?=
- =?utf-8?B?d1QxcGo5cGFIYXorUWlvbjBSSkFIbEUxZFNicjZnZjlRK3dMR3gySlExUStF?=
- =?utf-8?B?VnVPVW5UNUF2U3BmcWJaSFlvMEpwQkh3Vjh6ZEQ0cDQyTXBvRUZ0am5ESkFn?=
- =?utf-8?B?ejVuNDJFc2tJa1FrOC96ZE10V21XeElwM1Q1cVdZWENZaGU5WXFURFR2YXRh?=
- =?utf-8?B?a1o3Nnd1NXZtYk1yUllCYVBBWVpSLzJWbEtVcXZ0emt3U2YyajZIUHhjNEQ5?=
- =?utf-8?B?UHJEQ1BKdnJ6bGF0OUtUZ2NhY2VYLzU0L0huVkRSMDJHZmRycTNxb1RHUzlN?=
- =?utf-8?B?S0pYWGdWYnlJSnErcFVSN1FCRnN6UlNjYXlaL3hlaVdXcjdnZ1UrMko4SE93?=
- =?utf-8?B?NUQ5aElIbGVJRkNvbGpsMGtSYWNPa1dHeU9XblJLTkozRmg0K2dmZG40UkdU?=
- =?utf-8?B?WS9oT2crVjNHMi9ZZWFYQnhlS3FnVlhyc0huMVBHZDR1SFJibm1wWlpROGh1?=
- =?utf-8?B?ck9YaDhzOTduTHdhVmtraHplb3pqVXA2eWQrTHV4V3J2YmRLZUZyZUF6NXh4?=
- =?utf-8?B?WnRBM1dIU1VKcUlDaEUxNGRFOVVFbUpCSFhYQmd2NHBtZmk3K29YTXZ1MVBa?=
- =?utf-8?B?MXpTc1paeGpXRTFqZ1V4NE1aU2oyZWdKTXV4YXYwUzd3MXAvTXpPZGFpbHll?=
- =?utf-8?B?RUVROTdZQ3dyd3BwV0RKS2dPWEhuNmhUcWdtMmF0ZzNCUWJhRU1wN21TMkNH?=
- =?utf-8?Q?BSR83E=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?WXFNK2RqRFE3SEE5TTZQVmwxdkNsc2hBSWVQdndTOXVDSHpHWE9FV1IyUE9I?=
- =?utf-8?B?aWNyT295bEIrbEFucFRHNHFoVS9jcU1LL0hVbmo3Q3lPMnAxcnNGLytxUWxj?=
- =?utf-8?B?LytNbXZoZUFEOFVlQlZhelNraGI0TjgwYlFmNmVFbmFrMmFRa1JPdURWRlhQ?=
- =?utf-8?B?bU1KVENaZGRRNlM2WGlUdkQrYVVEcGNQemtReTBWNjNyVHovRG5ZYWpMaTlG?=
- =?utf-8?B?bGVjQWZENTBXTDhYeFRkYStHL29nS1VpODNDMG9GcVZYOHNobHowek5kYVUw?=
- =?utf-8?B?QjhEQVVFV3VkYVMyZ0xXMW9lMUhQM04vWHQ1NmJhaUpKQ1Y0R0NadWpETTZW?=
- =?utf-8?B?dnhXU3dNckMvZ0lhSDNqeWZNS0dMSmI0T1BwOWFibTBRV1ArbWFhQml6MkN6?=
- =?utf-8?B?RzA2NEEzZDFFQXR3cU5yWXpLdktrSFlOZXlkcHVrcldrcWduMnZ5NzBRczJR?=
- =?utf-8?B?Mkg1Y1ZqRkZHUlZveGROOU85L1VSUzE5REtRazdaREdKbzYzTEZYdjVENW03?=
- =?utf-8?B?OFRnWm9ndk81TkRTMnlLQXhFK3Y1OXRRY0dmdWh3TTFoVTBjMkcxTHM2M3lW?=
- =?utf-8?B?ZkhTRWYwR1Qxbm1yUFhyU3VJblp0YUVUZnoyTjB3OHRGY2FPUXBXOUVBQ2JZ?=
- =?utf-8?B?a1lpTmY3SFB1M1VFeXlVUmNUdSsyNlBDOWs4STNIZ25XcDdpakVPbFZ0SjB2?=
- =?utf-8?B?QzgzZ0N3MmMrWk9NNllucGN4eFQvMTlqZjBweHFicERLTXR1UkxtVENCazlM?=
- =?utf-8?B?N2JuV3htQzJMeXBzbHlUMTRmUlJZb04rVEtJMUZmSTlkSTM1WmlLZlcwSFNj?=
- =?utf-8?B?MTFPbHBUYjBpYzlFWXhXdENFd2Q4MnRaSEk4RzF1aU5WbE44cjZKS1c4UDJS?=
- =?utf-8?B?UWpwQUVVcjkxRkpPdjEyUUVmNkNBaDdQN0k1NHc2YjNEeDFXaEFyRzF5Lytk?=
- =?utf-8?B?b2x1TGw3Y05TVXNEK0RWVnZ5NncvU0prZ0U5cVo0TEFENWpab1ZlSXMyZFZy?=
- =?utf-8?B?RWZodFZEY0tnL0txdlFrNDh0dDNPZ3YvelV2cEdzZkx3NUtSdURidUZocjlz?=
- =?utf-8?B?b0ZMMTU1RGJVeFJXa2d4L21iR1g4UkdwRVNlV1F3YXhQdWpPaWZ1MW8xTlJV?=
- =?utf-8?B?eTJTTFo0cCtZVEJvYVc0ZTl5VjRxeTdiUFdTamRabWJ2R3RJT3k2UXpIZy9L?=
- =?utf-8?B?bzdzbU1nRXoxcDFMVG1LYWxsZHVwYnZiNUsvdUhnb0NCUEx6cVNKeDcycVpY?=
- =?utf-8?B?N0RvMVFLTi9ENmtZWmNBWkozNVVGMjM1Y3B3LzZUZW5rZFBMalB3d3krbE1F?=
- =?utf-8?B?SUlrZDB0VzJRdFBscE5OQnJuNExYRWNhTjRDOVlBcWNyVGNLT1BuMGRHcXpG?=
- =?utf-8?B?OFBxOS93UnZrWkVYOVBSejNrTUJnVjJWaFJkQkhCSDZTeFZ0dlBQUVlhN0tF?=
- =?utf-8?B?eE90SnEwWVh4RGFDamY4YjBHMC8vQzI3dE1Fc2lidDRQZ1VTSTNNK3BYSXpL?=
- =?utf-8?B?WFRQV1NPVXpDYnhSZDUxSFc1eWVhNHUrTGhyWkFkTzZZa1NCeHM5YjlSZUhP?=
- =?utf-8?B?RmF0amMyKzM4Ty9lSlNhSm1DVUpKRzVDWkV5ZDFXbVI4eGZSRFBQZmtPZ2F4?=
- =?utf-8?B?RTJMRFRrNmdaTFFsekovN1BpY3RrWUtGYXg3YWVLNDFQeWtGY2tuWGpNV3A2?=
- =?utf-8?B?dFJqbTNZUmtBUVhiQVpJNGJrVjJJR00vWUp2bDgwenRnME8vT0NXTVJuU1cy?=
- =?utf-8?B?dGtERi9xZ215UEdxMHkya0F5cjRiWUtIMlpsblpyaWxDN0Nxc3BXdm9YbDdZ?=
- =?utf-8?Q?brQnRRu+b0HZo1ewWVsMq4PnBO1ea2o3wrGbs=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <34B24A4E9E00FF4FA8ECB2C658C2482E@jpnprd01.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F228C606A31A
+	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 01:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F228C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8615687aa4eso11377403a34.0
+        for <syzbot@lists.linux.dev>; Tue, 01 Dec 2026 17:26:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174765; x=1796779565;
+        h=content-type:cc:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TljuKLlywIjgpSthpM/e1ryue2EaUrqQqMbE1gbKyqQ=;
+        b=QfZsxtsX9zKecNhP7WVfbbw1I7mt6+WiyeK2ghojn45sGqwdu+4oGYMgnQeGAJYCZH
+         i4DTSzHCRZpHSv/VzqotilJKxWyxpY6lx4nLlKva3UmcsDuDD7cVqUSiwNP8n2IhuCaD
+         85Guv0MVGbYdHePhnjp2K6ZOmINmJPRrzMV2NMvYi2JS7Xf1YLSDFuefh4rpGBQ1MnXv
+         qp8HT7qaAi+WdJJMm+wvXena6vAI8RKtaUsSTNfDzuwu34JyKBpHY7pAKADNb/FZz/dG
+         ohJo2AJvBS5cS4B7tsSOPWOF2woCs2qZ68A5EW1inMdeawMqIixrhsjuUQmbkInJuc5J
+         z+0Q==
+X-Gm-Message-State: APuU4Z/3+EJSqL7372LCouliTh5ZJWI2v4qlZmGTFsZGA9YVE+OXY+l4
+	ydDMrscLvpp7rao9IwNB10eCgyawdsrWdQTcAzDZvH5HMZuSZ412EgDKJd3HMy2Lh69A2Lo7a9i
+	vYBcw5mS7WoFQFHL9g6jAUXYdX1yP2ONv1AI2rh1EB5gGeOZw7P+PPXw+pRE=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -173,50 +57,116 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: OS7PR01MB14363.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20db1f22-f598-4088-bfe9-08df4fd0de52
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 17:31:01.1373
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB7760
+X-Received: by 2002:a05:6808:4f0f:b0:4f5:dc0d:e013 with SMTP id
+ 5614622812f47-579789cf52cmr35429652b6e.4.1796174765074; Tue, 01 Dec 2026
+ 17:26:05 -0800 (PST)
+Date: Tue, 01 Dec 2026 17:26:05 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0f73ad.8e3793c5.1bab8b.1365.GAE@google.com>
+Subject: [moderation/CI] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot+ci1698f4d2209bc14c@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-T24gRnJpLCBOb3YgMjAsIDIwMjYgYXQgMDk6NDA6MTEgKzAxMDAsIEdyZWcgS3JvYWgtSGFydG1h
-biB3cm90ZToKPiA+ICsJaWYgKHV2Yy0+c3RhdGUgPT0gVVZDX1NUQVRFX1NUUkVBTUlORykKPiA+
-ICsJCXJldHVybiAwOwo+ID4gKwo+ID4gKwlpZiAodXZjLT5zdGF0ZSAhPSBVVkNfU1RBVEVfQ09O
-TkVDVEVEKQo+ID4gKwkJcmV0dXJuIC1FTk9ERVY7Cj4KPiBXaGF0IHByZXZlbnRzIHRoZSBzdGF0
-ZSBmcm9tIGNoYW5naW5nIHJpZ2h0IGFmdGVyIHlvdSBjaGVjayBpdD8KCkkgdGVzdGVkIG9uZSBz
-dWNoIGludGVybGVhdmluZyB3aXRoIHRoZSBjaGFuZ2VzIGluIHRoaXMgcGF0Y2ggb24gYQpSYXNw
-YmVycnkgUGkgQ000IChkd2MyLCA3LjAuMC0xMDI0LXJhc3BpKSBhbmQgYW4gQXZhb3RhIEExCiht
-dXNiLWhkcmMsIDcuMy4xLWVkZ2Utc3VueGk2NCkuIEVhY2ggdGVzdCBtb2R1bGUgaGFkIGEgdGVt
-cG9yYXJ5CjMwLXNlY29uZCBwYXVzZSBiZXR3ZWVuIHV2Y19mdW5jdGlvbl9zZXR1cF9jb250aW51
-ZSgpIGFuZCB0aGUgZmluYWwKdXZjLT5zdGF0ZSA9IFVWQ19TVEFURV9TVFJFQU1JTkcgaW4gdXZj
-X3Y0bDJfc3RyZWFtb24oKS4gQWZ0ZXIgdGhlIGhvc3QKc2VsZWN0ZWQgc3RyZWFtaW5nIGFsdCAx
-IGFuZCBTVFJFQU1PTiByZWFjaGVkIHRoZSBwYXVzZSwgYSBzZXBhcmF0ZQp1c2Vyc3BhY2UgdGFz
-ayB3cm90ZSAiZGlzY29ubmVjdCIgdG8gdGhlIGJvdW5kIFVEQydzIHNvZnRfY29ubmVjdAphdHRy
-aWJ1dGUuIEJvdGggYm9hcmRzIGxvZ2dlZCB0aGlzIG9yZGVyOgoKICBVVkNfUkFDRV9XSU5ET1df
-T1BFTiBzdGF0ZT0xIGVwX2VuYWJsZWQ9MQogIHV2Y19mdW5jdGlvbl9kaXNhYmxlKCkKICBVVkNf
-UkFDRV9XSU5ET1dfQkVGT1JFX0FTU0lHTiBzdGF0ZT0wIGVwX2VuYWJsZWQ9MAogIFVWQ19SQUNF
-X1dJTkRPV19BRlRFUl9BU1NJR04gc3RhdGU9MiBlcF9lbmFibGVkPTAKClN0YXRlIDAgaXMgRElT
-Q09OTkVDVEVEIGFuZCBzdGF0ZSAyIGlzIFNUUkVBTUlORy4gVGhlIGZpbmFsIGFzc2lnbm1lbnQK
-b3Zlcndyb3RlIHRoZSBkaXNjb25uZWN0IHN0YXRlIHdoaWxlIHRoZSBlbmRwb2ludCBzdGF5ZWQg
-ZGlzYWJsZWQuClRoYXQgYXNzaWdubWVudCBwcmVkYXRlcyB0aGlzIHBhdGNoLCBidXQgdGhlIG5l
-dyBlYXJseSBTVFJFQU1JTkcgcmV0dXJuCndvdWxkIHJlcG9ydCBzdWNjZXNzIG9uIGEgbGF0ZXIg
-VklESU9DX1NUUkVBTU9OIHdoaWxlIHRoZSBzdGFsZSBzdGF0ZQpwZXJzaXN0cy4gSSBoYXZlIG5v
-dCBtZWFzdXJlZCB0aGF0IGxhdGVyIGlvY3RsLgoKVGhlIGNvbXBvc2l0ZSBkaXNjb25uZWN0IHBh
-dGggY2FsbHMgdXZjX2Z1bmN0aW9uX2Rpc2FibGUoKSB1bmRlcgpjZGV2LT5sb2NrLCB3aGlsZSB0
-aGUgaW9jdGwgaG9sZHMgdmlkZW8tPm11dGV4LiBUaGUgbGF0dGVyIGRvZXMgbm90CnNlcmlhbGl6
-ZSB0aGUgc3RhdGUgY2hlY2sgYW5kIGZpbmFsIHRyYW5zaXRpb24gd2l0aCBkaXNjb25uZWN0LgoK
-VGhlIHBhdXNlIGZvcmNlZCB0aGlzIG9yZGVyaW5nIGFuZCBpcyBub3QgcGFydCBvZiB0aGUgcHJv
-cG9zZWQgY2hhbmdlLgpUaGUgc3RhdGUtdHJhbnNpdGlvbiB0cmlhbHMgZGlkIG5vdCBlbnRlciB0
-aGUgb3JpZ2luYWwgTlVMTCBlcC0+ZGVzYwpwYXRoIG9yIG1lYXN1cmUgdGhlIHJhY2UncyBuYXR1
-cmFsIGZyZXF1ZW5jeS4gVGhlIHRlc3QgbW9kdWxlcyBhbHNvCmNhcnJpZWQgYSBzZXBhcmF0ZSBp
-c29jaHJvbm91cyBwYXlsb2FkIGJvdW5kIGZpeCBmb3IgdGhlIDMyMHgxODAgWVVZVgpzdHJlYW07
-IGl0IGRvZXMgbm90IGNoYW5nZSB0aGlzIHN0YXRlIHRyYW5zaXRpb24uCgpKb3NlZiBCYWNpaydz
-IHNlcGFyYXRlIFtQQVRDSCAwOC8xOV0gYWxzbyBhZGRyZXNzZXMgdGhpcyBPb3BzOgpodHRwczov
-L2xvcmUua2VybmVsLm9yZy9yLzIwMjYxMDI3LWxsbS11c2ItdjEtOC1iOTc1MWRkYjljN2NAbGlu
-dXhmb3VuZGF0aW9uLm9yZwoKVGhhbmtzLApLZWlzdWtlCg==
+syzbot ci has tested the following series
+
+[v11] ntfs: trim the sizes after a short write
+https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
+* [PATCH v11] ntfs: trim the sizes after a short write
+
+and found the following issue:
+WARNING in iomap_iter
+
+Full report is available here:
+https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+
+***
+
+WARNING in iomap_iter
+
+tree:      torvalds
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
+syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
+
+------------[ cut here ]------------
+iter->iomap.offset + iter->iomap.length <= iter->pos
+WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
+WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
+Modules linked in:
+CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
+RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
+RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
+RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
+RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
+R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
+R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
+FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+ ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+ read_pages+0x193/0x5a0 mm/readahead.c:174
+ page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+ do_async_mmap_readahead mm/filemap.c:3507 [inline]
+ filemap_fault+0x606/0x12c0 mm/filemap.c:3606
+ __do_fault+0x138/0x2a0 mm/memory.c:5693
+ do_cow_fault mm/memory.c:6174 [inline]
+ do_fault mm/memory.c:6280 [inline]
+ do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+ handle_pte_fault mm/memory.c:6697 [inline]
+ __handle_mm_fault mm/memory.c:6849 [inline]
+ handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+ faultin_page mm/gup.c:1140 [inline]
+ __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+ populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+ __mm_populate+0x25f/0x390 mm/gup.c:1981
+ mm_populate include/linux/mm.h:4513 [inline]
+ vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+ ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8c107a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
+RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
+R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+
+The email will later be sent to:
+[ernest.borowski.git@proton.me hyc.lee@gmail.com linkinjeon@kernel.org linux-kernel@vger.kernel.org liubaolin12138@163.com ntfs@lists.linux.dev stable@vger.kernel.org zhanxusheng1024@gmail.com zhanxusheng@xiaomi.com]
+
+If the report looks fine to you, reply with:
+#syz upstream
+
+If the report is a false positive, reply with
+#syz invalid
+
