@@ -1,53 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207041;
-	b=qEToO+FanXFfckjE2D+3qODJvbCU2fglxZb7xzSncGXn9Jz79F14jzAomuaOJWdMQnlU
-	 /gm/ezZ0cJK/lWjeWw23A0P6okH2JbEcQZqiJ1x0RkTBPw2Z06zr1sHI3J80eRVmSVnTe
-	 lDzME8BGq7eEpx+BxpsRSLj+7j060Qwgro9Mk/XUkF4qQjDWLaCwBosNclj7cPHN8hEFg
-	 YCwnqQFiLVFPLAUb7ywslYu6oKLD5Yl2jA9thuZ/LG+32K3YxkaMXh2/sTsuQJHAU7GMI
-	 wZZSOkMMEgh2vMNHdSMjYO2A88g9+GP9QsodK3qZtSEvdX/o34g8WwJnG4xva/bAhjg==
+	t=1796208253;
+	b=KaE2PvhA5NbXZeaefur0SOLTIUnnMEgtnPMY+GdXkhtS5LA3BP2IcyN69Smf1H0NqCcr
+	 pog1uuRzaldCdLCmb6qC9D3wvUFSjFX8fCcUGxl7rjZfDfPP3nqlPQXM1RbT+14bd8AVS
+	 xavu10SOSAR/lSdOKMMbs87GCO7S69GuWl8JFjXRbc+9LYqs8fwDnIrpcJee6GcBcyfoy
+	 BV2P8US0LmbJrcI+CNgDUnel0LfUkGYJYB0SoDy4MKw3vH97Wu65bokJMizSP37Owyt30
+	 Y5Zh3pzkKCpZqF23ImcKdI+b6WjFCFeLtO6iqo8Jx+3lcY3HbJ5d82MwNs8hcErc6cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207041;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
-	b=M68NFaDjHl5vCJB7pvCd1Eqmqh9u2kwNAgmj79mONRykx0/WFCLj1cYUnfduXCZ1oeVG
-	 prjA3yhQgQAUzkWnR3lOg4BzOjG/M0dKoCkpNtkzFB83lvD/+KjVnoqHZtaTjTo/DiiU1
-	 PY5eJo0/OhSdlpFi/7x1WF+24BFSpXSruRJyVWd+7MuvmvPA1gtJbw350Z1B4pHcW954N
-	 zQN9pLi7LDilwhQOU1LlIS/m/2VmIyVmDEqplK1c2reW+8InFULEgs09vvC7lNgHdYM6t
-	 96+C611JCO4NVc7fe8a2edxFpf4dRq/rgHG0Q3MCKOIa1MQte1/BU7DoMTSbOseziOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208253;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=G0dxyV5bn8YtXk7/6VWkbUr0NVAFaLo7qKNS1O8Kt3o=;
+	b=o+9YMtW0Oi/VWsAskmUDVmWG2JUwb1Csl015pwiG/Xy/VVt1LbESfsvORrMxBHWJZpqb
+	 VNQljRRlc8587bsPDsTomCX4mxl5lVnOrCDb+RSS4trCmkaP3B3HaCAhP/BhFTbPxbx6R
+	 asWs02zkdPTZHR7Dhu5eVXDoz8pC0iBd0HkLL31k33QbuJwFMAHe1e2ntJCYKIhvCniNz
+	 4llUXN6KlOH9jiMrjXRfE8PvHgauaCl/x03q9JFtfBT5D4H03b3zUAZT4kyD5O2035qiM
+	 PrTpHhM+vlWe4+/2A5B7rp2lTR6nKlYu6uJ29xkxKppU6cf34ZT8iY6HzaoaNivyyXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQleAxhJ;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74639606A323
-	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74639606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ab4f652f9bso8446647b6e.0
-        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 02:24:01 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C37606A6B1
+	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 10:44:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C37606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VQleAxhJ
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so19434380a12.1
+        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 02:44:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796208248; x=1796813048; darn=lists.linux.dev;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G0dxyV5bn8YtXk7/6VWkbUr0NVAFaLo7qKNS1O8Kt3o=;
+        b=VQleAxhJxz9GnO5YirZQnkHIbAm8PrpEOVqvt2yU7iXxkElEbcAsHaXLMxPkOppj49
+         FMepWLiXPAqO69Z7Qgy6Aer+p+wpNWe9SQ6r0IJQD6KywXXhYeNZndKp6CBNBj0P8iG8
+         uSb5+JIgjpAFEpfkgYDcnglWGL3qjPtIv9AKyJn2G5u09ZxlBCHgy1+S2+oVXyUl0GWq
+         ndZ7g5OiPl1v2kKBt2bHb/LfFLgwMJ0goRWaGsxKrkoza97Ac5IqOhNpCrWom/wcFsrh
+         f64wwM03b/GcnsSOmhWD0/uG6iU73rPtJ+Gj10kc6P95NYMzZJqfnp6VnYKRh0pEYkqp
+         Inzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207040; x=1796811840;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
-        b=RNc8YLOBLi2KJyFvGRpe7p91CwfRedzspPQGPAzVal1ogjCJ5dgVa5QaKK0/CGMhfA
-         wbAqjnL22V1+4O68+EjotOp8kltON9joZ5Ce5PtAt9/1S8BKuveOHyHqiaSb/erBCMf/
-         ar1ywWYJicrE8Q2JAeghDJj/1n0BMloedvquydegW0ZtS6jQzQmoFpa1wpSG0FMkkUo1
-         22ilQZAhf1uwrM9cmS5KDIQnvl0dx6LEFRRyc6AfjxeqHB74m6iyFj1rGDwo8ti5PMBW
-         IVRHtxv1sg3b43zdh1VBZjZN5Fq5GNcQbq+tr9BZW0vBW/nqFkCywJiGc5LTSJTZtBcK
-         eueQ==
-X-Gm-Message-State: APuU4Z9C4mdg7QGAb2yKS1qio369WTIPUZlgX+lkjLZ3tmniDi5mDBVO
-	QVkwb3RKC75Doj479uG9Ib9y9/JAqXmiKX5RjN1nSKEtNYv8hfdsGamioYb14k1VdzKAGrayxk4
-	1f9G8gAQjmtt1uW7vYGjhBc1m02dzw1KFXa5mgzrIcc/oVgEhvCPdVkH5+Hk=
+        d=1e100.net; s=20260707; t=1796208248; x=1796813048;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G0dxyV5bn8YtXk7/6VWkbUr0NVAFaLo7qKNS1O8Kt3o=;
+        b=sqSwaMOPRiRF442ruI/th3tjzZWMx0zwbCy6G7ADTuID8HT8kTnOABpz1cJrUVCVgB
+         sdVoY6l97muwGsT1tbtyRJKvTRkVjKQVWMSPI+KOkfh4MEB1WXfd/67feLvehlHp2L7j
+         LrR0RE03/MZCCW0WZiuG/V0Epg0JFk2gHSyy54iUIR2SH6eyphrhgmfSsYLwdck2uggT
+         BXSbTlI6qpReGO4ZLVLcTbPdrPPKWugai5S2xCzsVNaVHE6VctUtj29mxpx06pdkuXIm
+         8BZ8s5mpRaD72NtvjMMSf9ARUNshEkqKCW6IIZjOkzBnK/tY2+cbGgiw235XTy6BMm9o
+         3RbA==
+X-Forwarded-Encrypted: i=1; AL+hErH3shTm7TOYG60pQRevyIhr4ZaTAuS1st1N8MEl2wPDS5oCFhY1MeCUOryPtC2dNxfzMpa6oZA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+fK/42Fv1Dlu/f5JvfaJZCXXnCKNrrRYvU6VhCVvBGlEu+cegP
+	Zj66ZGKCPA6ON6yHvPzLHwED9PskasTqB0zd4ug0HUjcjf/AGgMWkxgp
+X-Gm-Gg: AZFdTZdMRJqmXid483q/u+OTk3NWpGZqCjLIsnFN9mIdNHWgNyW6XrN3euN88hunx0p
+	9qIhzhtKzvff03EF43wIcsSkERpQ162jcxHn7ViIKGJmF7UMBRgwDwcGWboM6drgXn1dnEXMSEE
+	P8Q8I1TTcmosa0UW/F2KDFyR8qYA1ZiXEapzKyGDSkoBvc29BoiYER/O9VPjb8lxC+lAfyUApRJ
+	iCSHGNWqAvShVJSi5b9uLz4hFFkcfK520XWWnWdSW6sFcjnpF9sPN434GngqhaThtR708VY4eIZ
+	kZ9n3R0YUF8h+sOtTBWHWS9kYpZrSI5TmS2EpzaV+b2vIdER3XJhRAUMYtZPXquIaddhiEFngB0
+	5WFYCV4bG/g/nDOGlz6norwdtO73N0yxu/aa7J3oaaaPAfqKlSIdQiCxiBdqu4HWSkQkN4l2pQK
+	ZU2P2mZ3qkmhm5cA+b5xu3Z3i8OPAyG9WrCPC57sdnv11fBya8QO7qpkNH1sFInTc2tKeMpiH9e
+	9fzBMIVFEBlTOMZMli2kWW2Ke4rXquYrR2Mnz69KE5CKpdV4jFPVPDZT1fnWgTweg5fbSFj0YKy
+	HrE3Rh8VuWnU9b0p6fIRsYRAiTgPgzPaMLwHiZu4zf5m/Qcz
+X-Received: by 2002:aa7:d58b:0:b0:6aa:e44a:ae9e with SMTP id 4fb4d7f45d1cf-6ba1f76f20bmr22403535a12.1.1796208247382;
+        Wed, 02 Dec 2026 02:44:07 -0800 (PST)
+Received: from localhost ([188.146.172.182])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba37109b55sm15664857a12.32.2026.12.02.02.44.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:44:07 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:44:01 +0100
+From: Bartosz Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: Dave Kleikamp <shaggy@kernel.org>, 
+	jfs-discussion@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org, kees@kernel.org, yun.zhou@windriver.com, 
+	syzkaller-bugs@googlegroups.com, syzbot@lists.linux.dev
+Subject: [PATCH v2] jfs: reject inconsistent aggregate metadata
+Message-ID: <odmj36iktthfauso6sxragkluqy4sxgasldcjf2ybpwsvse6lf@gywfsr6pivyh>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,109 +95,130 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c211:b0:573:6ee8:23b0 with SMTP id
- 5614622812f47-57a0ac32adbmr38884820b6e.34.1796207040577; Wed, 02 Dec 2026
- 02:24:00 -0800 (PST)
-Date: Wed, 02 Dec 2026 02:24:00 -0800
-In-Reply-To: <20261126015731.3254689-1-zhanxusheng1024@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ff1c0.8744ccba.1c9cf9.004e.GAE@google.com>
-Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
-From: syzbot ci <syzbot+ci479ec1d02aa4b42b@syzkaller.appspotmail.com>
-To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
-	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-syzbot ci has tested the following series
+Mounting a crafted JFS image can trigger a kernel BUG in txLock(),
+causing a denial of service. Two images for this report contain
+different inconsistent aggregate metadata that passes existing checks.
 
-[v11] ntfs: trim the sizes after a short write
-https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
-* [PATCH v11] ntfs: trim the sizes after a short write
+In one image, the first dmap page records dp->start as 1792 although
+its logical dmap boundary is 0. dbAllocNear() and dbAllocDmapLev()
+use dp->start to form block numbers from free dmap leaves. dbAllocBits()
+then sets a bit indexed by that block number. With the shifted start,
+the bit can differ from the free leaf used to select the block, and an
+already allocated block can be returned.
 
-and found the following issue:
-WARNING in iomap_iter
+In the other image, aggregate inode-table entries for BMAP_I and
+FILESYSTEM_I record filesets 2 and 16 instead of AGGREGATE_I.
+diReadSpecial() accepts those values. diWrite() later passes the
+fileset-map inode to txLock(), whose waitLock path invokes BUG() on a
+lock collision when that inode's fileset is not AGGREGATE_I.
 
-Full report is available here:
-https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+Check dp->start against the selected dmap boundary before allocation
+and return -EIO on a mismatch. Also reject an aggregate special inode
+whose fileset is not AGGREGATE_I before mount can use it. The dmap
+checks were adapted from syzbot AI patch v7.
 
-***
-
-WARNING in iomap_iter
-
-tree:      torvalds
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
-base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
-syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
-
-------------[ cut here ]------------
-iter->iomap.offset + iter->iomap.length <= iter->pos
-WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
-WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
-Modules linked in:
-CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
-RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
-Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
-RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
-RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
-RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
-RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
-R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
-R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
-FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
- ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
- read_pages+0x193/0x5a0 mm/readahead.c:174
- page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
- do_page_cache_ra mm/readahead.c:348 [inline]
- page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
- do_async_mmap_readahead mm/filemap.c:3507 [inline]
- filemap_fault+0x606/0x12c0 mm/filemap.c:3606
- __do_fault+0x138/0x2a0 mm/memory.c:5693
- do_cow_fault mm/memory.c:6174 [inline]
- do_fault mm/memory.c:6280 [inline]
- do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
- handle_pte_fault mm/memory.c:6697 [inline]
- __handle_mm_fault mm/memory.c:6849 [inline]
- handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
- faultin_page mm/gup.c:1140 [inline]
- __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
- populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
- __mm_populate+0x25f/0x390 mm/gup.c:1981
- mm_populate include/linux/mm.h:4513 [inline]
- vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
- ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f8c107a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
-RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
-RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
-RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
-R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
- </TASK>
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
+Reported-by: syzbot+a843f6ae2130a987d63b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a843f6ae2130a987d63b
+Link: https://syzkaller.appspot.com/ai_job?id=922ceb61-4be2-4af9-b2fe-9977a2549134
+Signed-off-by: Bartosz Chronowski <immersa.bartosz.chronowski@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+Changes in v2:
+- Rebased onto mainline 9437ee8b6cf6.
+- Reject invalid fileset values in aggregate special inodes at mount;
+  the existing dmap start guard alone missed a second txLock path.
+- Clarify the two distinct malformed metadata paths.
+
+Testing:
+- On unpatched mainline, two syzbot C reproducers triggered the
+  txLock BUG in 4/4 and 1/4 VMs, respectively.
+- With this patch, neither triggered the target BUG in 4/4 VMs;
+  each syz-crush run had an effective 270-second C-repro cap.
+- Direct guest runs showed the aggregate inode image rejected at
+  mount with -EIO and the other image rejected by the dmap check.
+
+v1: https://lore.kernel.org/all/b63dd8ae-464b-40d7-bbb8-031cfdc90909@mail.kernel.org/
+ fs/jfs/jfs_dmap.c | 25 ++++++++++++++++++++++++-
+ fs/jfs/jfs_imap.c |  5 +++--
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
+index a841cf21da7d..9bdbc55d8f90 100644
+--- a/fs/jfs/jfs_dmap.c
++++ b/fs/jfs/jfs_dmap.c
+@@ -98,6 +98,9 @@ static int blkstol2(s64 nb);
+ static int cntlz(u32 value);
+ static int cnttz(u32 word);
+ 
++static bool db_validate_dmap(struct super_block *sb, const struct dmap *dp,
++			     s64 expected_start);
++
+ static int dbAllocDmapBU(struct bmap * bmp, struct dmap * dp, s64 blkno,
+ 			 int nblocks);
+ static int dbInitDmap(struct dmap * dp, s64 blkno, int nblocks);
+@@ -886,6 +889,12 @@ int dbAlloc(struct inode *ip, s64 hint, s64 nblocks, s64 * results)
+ 
+ 		dp = (struct dmap *) mp->data;
+ 
++		if (!db_validate_dmap(ip->i_sb, dp,
++				      blkno & ~(s64)(BPERDMAP - 1))) {
++			release_metapage(mp);
++			goto read_unlock;
++		}
++
+ 		/* first, try to satisfy the allocation request with the
+ 		 * blocks beginning at the hint.
+ 		 */
+@@ -1902,7 +1911,9 @@ dbAllocCtl(struct bmap * bmp, s64 nblocks, int l2nb, s64 blkno, s64 * results)
+ 			return -EIO;
+ 		dp = (struct dmap *) mp->data;
+ 
+-		if (dp->tree.budmin < 0) {
++		if (dp->tree.budmin < 0 ||
++		    !db_validate_dmap(bmp->db_ipbmap->i_sb, dp,
++				      blkno & ~(s64)(BPERDMAP - 1))) {
+ 			release_metapage(mp);
+ 			return -EIO;
+ 		}
+@@ -2134,6 +2145,18 @@ static int dbAllocDmap(struct bmap * bmp, struct dmap * dp, s64 blkno,
+ 	return (rc);
+ }
+ 
++static bool db_validate_dmap(struct super_block *sb, const struct dmap *dp,
++			     s64 expected_start)
++{
++	if (le64_to_cpu(dp->start) != expected_start) {
++		jfs_error(sb, "corrupt dmap page: start %lld expected %lld\n",
++			  (long long)le64_to_cpu(dp->start),
++			  (long long)expected_start);
++		return false;
++	}
++
++	return true;
++}
+ 
+ /*
+  * NAME:	dbFreeDmap()
+diff --git a/fs/jfs/jfs_imap.c b/fs/jfs/jfs_imap.c
+index b84ba4d7dfb4..033f3352a114 100644
+--- a/fs/jfs/jfs_imap.c
++++ b/fs/jfs/jfs_imap.c
+@@ -456,8 +456,9 @@ struct inode *diReadSpecial(struct super_block *sb, ino_t inum, int secondary)
+ 	dp += inum % 8;		/* 8 inodes per 4K page */
+ 
+ 	/* copy on-disk inode to in-memory inode */
+-	if ((copy_from_dinode(dp, ip) != 0) || (ip->i_nlink == 0)) {
+-		/* handle bad return by returning NULL for ip */
++	if ((copy_from_dinode(dp, ip) != 0) ||
++	    JFS_IP(ip)->fileset != AGGREGATE_I || (ip->i_nlink == 0)) {
++		/* reject an invalid special inode */
+ 		set_nlink(ip, 1);	/* Don't want iput() deleting it */
+ 		iput(ip);
+ 		/* release the page */
+
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+-- 
+2.43.0
+
