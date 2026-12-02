@@ -1,93 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209319;
-	b=4XDVbJ5Xw82amClGsLAbDJxzWOnTHPktYbIqPYr3FqAlR9qmqiZ4EuXFHKpB+sLkyLDq
-	 pnSCwFuLhNRDFmR4NfdbILJ3r/MvthLMtaX2KhMfOFbo+NWFAucu2IMToEZvOBQfQzxky
-	 1ptcDrNpswT8DGvPRKkJ0mNfrS7GA4gPTig937oo7+cjacr9+lauSu6d2cQBX/0KilLA9
-	 Br5GUHgj+Er+x7vYLMe6oV89oT7TFSk0umnBlSuXug5BulxiXx20KNfPbaaT2hLdGIMy0
-	 NSvSWRy/DgNdTQ1KQo81+5/haaS/EDQBtq4SR4tB2TgH0tPHIWm5wDBkOcUdsd10olQ==
+	t=1796215298;
+	b=tvM24EQXLvk5JJVC8chN+1jhJSJa+V4WjEIocYTaokl7GHbbaUNVlwy9DmhGpuFDOhnq
+	 T6QJzdYADwU6BPD9ibY6fGIbmXkdajuNBHZK1FV2EqS8suzVaP9Hzvw46NRqDti7VbYe7
+	 0Wb8oOTyK5V7Rrq3nAwmLSxYrsnMUfOwtR9leqUA+wm1hBNvKSnElY7rzJHrgitFlSZhB
+	 joeTKm6AiBst8q12ZWK100OuFfoIl0+83I+5BRmtfDPoNToMIuuTK10SVLDboGHEpKY0D
+	 Ppwp22/MU1Aainbk6wCHMWTIjWwUPk+xJhOoA6V4LWGAOlU9n1CRVJrdrcCHvQFcQmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VJeZmoVUussiRmHH9HgmTgfE5e/gUpqfPVo+1EWjpPY=;
-	b=sruZBcgK6UYljuA0BjMl4rm4Rfnq8GTjS8NYmrQefUCtd3fMLqG0h58APUFpZGrluW+Y
-	 ag+5Xs02aIvu2LlF5rQv77FwvHUkhx9zIDRfGhv4ddm8Ua+3N6pmwXAFL0xj25cZwrjST
-	 if+x+KQPz4/7W+s+6n4FjgKZhcm5/ZRXLN1+07mDc66/TzL9SG0ZFTjIIpDZB8+izXOeq
-	 a3X5CYMy8pzlMPYaItLaRZ/4Pg0oFKaXL1FhoRJBckGri+gvu3g4WibRl23jT/8Sak65d
-	 wwU0eLhlBZ7F0hitwXsgZ3W/paYYtH3ZDqxGZBGH8L6hNAZxdJ5SGA+b+03wDy4Qw4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215298;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=q9ngZifoW8LFBGAiUcFq/qQ7Vu5TUyYF4ERmN0r0290=;
+	b=UgTrEic9VthS4VfhwT7B2meSU6U0K2q5WB47MyrEItUof4xd2qgykbyXYss2pl5cMCQO
+	 5eYa+uOYi1NDDT1WMmjW+cgARB9sfHm4IEe6MnlLorDvntpp2GRP2kt16E5j8YBR5d0U2
+	 V8tFRwgTLAcsm11M2aoW6OrYhbXlS88cMgV3UphGShzJhR3xd8cQK929kXqnhak8brL9j
+	 KyB/xOpGJXqoPTK2beAb/bLuDh6+8S9exp5J5kInbbnvrgohyVqzH6tq8388UqgdojGDo
+	 W2iBou+/WF1+EBNonbyxRLBl5U9Y2f8QlTIObxC5Ycn2hwBGpIfIfLENPQSIpWi9Ovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzGu7OiS;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0230606A322
-	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 11:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0230606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzGu7OiS
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso3909103a12.3
-        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 03:01:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796209317; x=1796814117; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VJeZmoVUussiRmHH9HgmTgfE5e/gUpqfPVo+1EWjpPY=;
-        b=gzGu7OiSPEsjueLELTS1dy6pZWTDhnseDuHBdtGw3mPwd9LjkY+k1sRZOit91l5ESy
-         y489JuhxUNKLX+4K3tGQCYKgVhrek1C7fVWQi0CACpI5RbMeZRTHVpKJujmoL+Q+GsWM
-         TTmTVCHLV6y9sk7WgmJAZDo5z6K0hvaiheQtLwkNzkX2u49+5SQDTGPy99hbIDma0Lga
-         yweWJfodP3FiQrf1IcxgDhl7TZfXjTxo+S8Dfz+XV8Gr8Q2L6fNZ+lbt3lVFHps4ArY4
-         k3mdszHvdJdVLjoGn6ZWJ72Spny4gNfmTmX17qSeXuvGccS/2oYht0ozWCkdZjUjv79Q
-         BSeA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83153606A31A
+	for <syzbot@lists.linux.dev>; Wed,  2 Dec 2026 12:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83153606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86320da67fdso14817712a34.1
+        for <syzbot@lists.linux.dev>; Wed, 02 Dec 2026 04:41:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209317; x=1796814117;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796215297; x=1796820097;
+        h=content-type:cc:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VJeZmoVUussiRmHH9HgmTgfE5e/gUpqfPVo+1EWjpPY=;
-        b=Qj1U1yS8lp9Mlh3BtYH0jRQ3BV6thpa3lSTvdt7nn8Nt/lyJsulvDMqHl56NvftB2n
-         sBBW4xsDWPZ4ziydjwpprZa18PsmLpl8QZnyTT8PiNTINbRKkrBGb6Sl7fx7O6PnrQ/w
-         Z7OptHTMGC04yEz+MZq8zHkp1iwwfUh26EqWC+yHUAQg6nf5QOhhos6YkcRE4Neh+zaL
-         sZURzfT0Ogvcb1i7wvc2VxXBwlC2zakn40fiVSOJ6zFwOaDL5wjXaBrIJABoYzYJb07B
-         8McSNN+IfSCp6O8RcA56Nj8caXz8AU8Tu6HmeYVznNUJ26xH0kJo4H0P/JWV51tLqXfY
-         ZISg==
-X-Forwarded-Encrypted: i=1; AL+hErEjhnEs8/7u5ZqzWEfEfYFge7VH9SMsxVrbaHfM4X1bTQ54o5xHI9meJGAoE5GWXtj7wKJ9jxg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+hRBOLqKsK8p/6C0UJ+6SAWGH1tarNywOMGkH2nryLSaHy4p2D
-	Ox9LFnlGWFe3qNt5EWou0Jhda+sdJVW9NnNaW3M3qKvWMddGetRsxEht
-X-Gm-Gg: AZFdTZez3v7o49C+YWpKyXtqYJhA1IWkA75s/1D46RhrL+p7g2iRoHUPUrbNxyifa0P
-	k9o4pdMtwu5cuXs/FY6U0isMMHRas9nngSS3orGOvnSicf/F07l4So2GQA9HOkNy773hvjsqnxp
-	UIx18ic2BHPQThzWJ5PTygUZ6wU1YwOiRBQ+f36bE2pRrRVnc+szk+eValen6BG+FTIvEMtSm6w
-	V/6ihCRjRJNcpIRh+rbAiXNxToDN4ejhW5Iv/ZT0bYuqlYbIlv3/BYkHADUIE9x9yqaqE83OIH1
-	saXUOPYJuyhWX3R19jRhScWIUCaaPifjiS8LW+5xlVYmtXxIXMKSKGtNY1a+dCGVD2pHIem2/u3
-	7KEICDYYpqk0ozAS1Tx1dqnFSs97VU4rrH22rzfFbpWvqCtImaSRhDV3KjR3GoilUefxtmWAXt2
-	Y32hDURy9wczxG9+iOQXABaQQgEwW1E4vyT4JXX8qfMuiMAgzuD8zAsx09RFk+CY7VhreIq+Gj4
-	iamrBRbrbDLZSlWz70GtgStYVM1H0ckIORTUOGnvOIcQ82Wvtiuoel5j7SeDuRlAkW3aELi/XAU
-	vnjEtbdxBbpyP3Z6QV86Ay2vNs16dvrwySVKZnmcU6Dl59/5
-X-Received: by 2002:a05:6402:1941:b0:6ba:7b46:7885 with SMTP id 4fb4d7f45d1cf-6ba7b468283mr23852342a12.11.1796209317073;
-        Wed, 02 Dec 2026 03:01:57 -0800 (PST)
-Received: from localhost ([188.146.172.182])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba37108c8esm16490184a12.31.2026.12.02.03.01.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:01:56 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:01:55 +0100
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
-To: Dave Kleikamp <shaggy@kernel.org>, 
-	jfs-discussion@lists.sourceforge.net
-Cc: linux-kernel@vger.kernel.org, kees@kernel.org, yun.zhou@windriver.com, 
-	syzkaller-bugs@googlegroups.com, syzbot@lists.linux.dev
-Subject: Re: [PATCH v2] jfs: reject inconsistent aggregate metadata
-Message-ID: <drq5tv3maqdjly55hqvplvog4ig4l3o3j4q5krvatpilwbh4dy@geao3tgkmvcb>
-References: <odmj36iktthfauso6sxragkluqy4sxgasldcjf2ybpwsvse6lf@gywfsr6pivyh>
+        bh=q9ngZifoW8LFBGAiUcFq/qQ7Vu5TUyYF4ERmN0r0290=;
+        b=hkAscPqPcvnk62hCInfNX+v777AyeqTOaE0Kdt2sAviKwnv9xO07gv/TUZxRsBHMEK
+         azl087GUllXO75Vws57FI5i9Fg4JLUK3LaBJ60L7qKNsR+FyxBN1RqueQrsuzh/8jx16
+         UBjDw/qdzUP7p6aF27zXOwQCJfHw/7pVeIjeGEgJkGs5G361ZZCRS8qvweiu8qxcxXgf
+         w7/w0+DZEdbJWlVKlNtNfuu7ngm7a4riGYmwoPgdkj6H3dnyG69kByCIxhYNCLHJhOB6
+         WBl461l8HaEJG22aRKNE3U2zudEYL/Yt4Pdt5ufsNpifS0mOyyk1w/ll/BbY5nf8AxSk
+         qcWQ==
+X-Gm-Message-State: APuU4Z82Zkc3z7d3iM5NrhnMPkh/1pXb8BlEnbu4hsv2d2xooLvazpqk
+	OPwkrUmHRiLv/hmF1hgN87lsObLX0L8hRRKNzGjKVZFyIYOo0yoI5zUZ3HSMe/pwWWtZROdhOch
+	l4PIiI/6WgFp0oByuGnDaCguDQ9rDPQVp19j00CmKv0yr4AoS+KT9YItDhKA=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -97,19 +57,63 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <odmj36iktthfauso6sxragkluqy4sxgasldcjf2ybpwsvse6lf@gywfsr6pivyh>
+X-Received: by 2002:a05:6808:5147:b0:539:ad19:d0af with SMTP id
+ 5614622812f47-57a09c11044mr41890975b6e.11.1796215297614; Wed, 02 Dec 2026
+ 04:41:37 -0800 (PST)
+Date: Wed, 02 Dec 2026 04:41:37 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b101201.3ba11d86.1c9c77.0034.GAE@google.com>
+Subject: [moderation/CI] Re: ext4: protect quota acquisition against
+ filesystem freezing
+From: syzbot ci <syzbot+cib317b1cb0cb2142f@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Dave,
+syzbot ci has tested the following series
 
-I am following up on the JFS txLock fix. 
-The issue is easily reproducible on the latest mainline.
-With [PATCH v2] its not.
-Details in Testing section in PATCH v2 diff description.
+[v3] ext4: protect quota acquisition against filesystem freezing
+https://lore.kernel.org/all/20261126123611.2517017-1-yebin@huaweicloud.com
+* [PATCH v3 1/2] quota: Forbid Q_XGETQUOTA and Q_XGETNEXTQUOTA for frozen filesystem
+* [PATCH v3 2/2] ext4: protect ext4_acquire_dquot against freezing
 
-[PATCH v2] is rebased onto current mainline and tested after it got really old (31 days).
-Could you please take a look?
+and found the following issue:
+kernel build error
 
-Kind Regards,
-BART CHRONOWSKI
+Full report is available here:
+https://ci.syzbot.org/series/85328c83-8ffd-4b2b-9c9e-a6c06ed3376c
+
+***
+
+kernel build error
+
+tree:      vfs
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/vfs/vfs.git
+base:      84fb6f8a1ba91eee3ffe6aa519686fce851a0e42
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/849afac6-710d-44f5-8d8e-f11d541aece3/config
+
+fs/ext4/super.c:7214:6: error: use of undeclared identifier 'freeze_protected'; did you mean 'freeze_processes'?
+fs/ext4/super.c:7215:19: error: use of undeclared identifier 'dquot'
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+
+The email will later be sent to:
+[adilger.kernel@dilger.ca jack@suse.cz linux-ext4@vger.kernel.org linux-fsdevel@vger.kernel.org tytso@mit.edu yebin@huaweicloud.com]
+
+If the report looks fine to you, reply with:
+#syz upstream
+
+If the report is a false positive, reply with
+#syz invalid
+
