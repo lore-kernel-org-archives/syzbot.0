@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334878;
-	b=JKGPGpH9TwA8aLybYzOhgr+AMuh+OdQscKxQHpPpwtBV/tR6sg4fe3dSJLqCGSo6m/1w
-	 zelWFVnkJumZz7rpJYdpcSd+hgVOhMfh/JGEx5bgaX6z+r2mrVz1qpdUpLwHqgCWXniF1
-	 9JEZj5R3SX3ZhDwvDfuQxkMQ6YGO8r6QqIk+kUXKFA+HujbBRhlhMzpxvv4GN/JHoSjYH
-	 +adQ1YQPcqe7njcsmOZy3KnfwayWkH2hRmvS5mMicbEmOrWcnB57OBTb7ilnny70mzN79
-	 JzaRqaxzwuFhBZherPcI8LVJkZZp0IwXcpMu2zAfEuyn43TtFM3Gii99tPeBIWBPlyA==
+	t=1796334958;
+	b=nOtAewj3CQ/1Jj41r5dw1zcOgvHvxXDuE9eT+bpsxAyl5/62mN0+LSmphqK+u7sO3ziL
+	 pAK0tMPjmFH/14feu+ZkcJgbQb54JH6duxuwv9CI6ge1fvTwoyqXxzP8k+8YeZsntCirN
+	 WbMBP2v1nVC5spg8DA0AYnf+o43/WPAxgm0bOqyxsnuon/5+7BnNIc4IcZhpYd0gX80i2
+	 OMtX4h0Pm/aokfEGeprJJ99wh1gujbuRtmwbRMae6o8Xlq4w2IZSdBC//QssGvL2Cn5i0
+	 ep/mYfsNaFph4bSAwYMgSotapFCQ93xEwMJxDMsd9ZdJgZ9G0hCSVqHjLdJuOTTgCtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334878;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=7RKfEgmVCAhcJm0h/lx/MzLr3wvucMsYBvXf2lIP2rA=;
-	b=WMbbiz0GJNCcMkvCf6Nwi9d+ka4uE1GBUVj9JqQIIXCEPKBUnEMnwPSG/Fj/3WLO/prh
-	 5IJC6qlivCk0lI1QHV8J9rn9+GHmLKxzFLqyJcYnk2rnYLybABNvS6TKi3EQCNKH+f7+4
-	 S34zkVYV22dbjDN4J4R4ghcP/A9vPsd9AzaSEQldkociqqvBXdjL/+eqt/E+NYqgfbmhS
-	 YFvTYefKZRG0WSCfy2oV01eUDPFcSpE+2+XLjA1UGVCft7qplcfecj7a9cFLVJqMy+ZuX
-	 F9RGYw5JmEhOgkEmBMRsfDQGvGVo7H8zIulHhhlC/7yjAvZyIpP0E5XH1ypoOeu+uyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334958;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=HFeHaqZBpQWXfvjbRTSTJQLYMkQntfOQwgZ9nEesw6A=;
+	b=hjaUAwbSezw6xGs4NRU/V0SbzqAuEb6EceBy48ivpejxII+Cd4V+9wrrPT4CSmfEkivZ
+	 e3UnZ8dhkQr+qTKw2YrIbz8Pu9/ft2uP99scskR27z2+nfneyXhl8ua23APIx4qujmE92
+	 eQMEn6JfPTpc+hkAuJOdtBef0QXWfQv0hJel+60w6Vj/g0OXk0MgLFy+N9bG20eVtKxxX
+	 Vff/tY3VbOlQNvlAp9ewgxwryo9pmjBuF3z86J/mpSaSTHbRDOlVIvQaSiCru/9Jg2ika
+	 oJ0j3z4t36LMrZh9O/O79AZfbMkhof0Nro2x3j08Y8A+/35pWuuINJQht5P7sIXr1QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEgXURd7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AEB606A333
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 21:54:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dEgXURd7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573691F00931
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 21:54:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334878;
-	bh=7RKfEgmVCAhcJm0h/lx/MzLr3wvucMsYBvXf2lIP2rA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dEgXURd7lhgsHpa8JGkGrFg4g5uVMREULDtqPuF9bd/zZJkJk406oO4ZozewOlnLi
-	 BLCpDuLFia5f8OMZgn34lykyAxC/V3d8JJtNwk90hXqpo6213zJtIl2pKjFYGVlIF/
-	 Dsd3Q7/wZw/yZACDzXeWVjEUXN+jrgVbsWAephbQMU8sdDW4hVc/9v7OoiYBnxVe13
-	 rJZJ+BG9/0BdCLItIVRgc37Zyx/Z4lddsFeQ3UzMZsCo797XqWcgpx3YCdkWhcOHQI
-	 2fCv9V7iQSu+YTeYG+TEIHqCs/Uy1si8spYDsiO0fkobAHeuoXbohEpjX6oJeOC7hX
-	 unoGJ+Z9lAEbg==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c513a854320so1214466b.0
-        for <syzbot@lists.linux.dev>; Thu, 03 Dec 2026 13:54:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE4zp4X1nv0tjb+dz6Jyiskse7DfQcipXEWrFKXye+PvNweTaHt1/N1bezASNgTavAINDPSML4=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/hvKCK9gcP0K/qOOdD00VOr0rMduuRtHFju1tuhYyXQgwXCo8s
-	Ae3J8JIDOMDB7drO/KrJqaUBN6IckVZ4sGyo13xtsuEKFGMDAU9FJX1hoQwhuiw11zhmVDr0/T6
-	7/Q8GFzWf6j2HqjNvws2V6h/h7cJ7oo4=
-X-Received: by 2002:a17:906:115a:b0:c1f:983f:d8a with SMTP id
- a640c23a62f3a-c513a89ec1emr2754941466b.24.1796334877048; Thu, 03 Dec 2026
- 13:54:37 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 920A0606A32C
+	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 21:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920A0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71bbae270c0so274636eaf.2
+        for <syzbot@lists.linux.dev>; Thu, 03 Dec 2026 13:55:57 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796334956; x=1796939756;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HFeHaqZBpQWXfvjbRTSTJQLYMkQntfOQwgZ9nEesw6A=;
+        b=cu0zvH4wtqwAzL9VtuPYlEYgd3UXSoMfL3hzXN2T5lKVq9SqgV9BzTCGkz5zShwgmI
+         BB3i/dn95hRjWFSxtjJF3/DrbIBqChtWq43dvzJ4RWu9U7kAPHoU+rts5k7hhrtn0z3m
+         Rmp2lIuqWYkk2KllNqQFYGeG9ljq6TQyMmln9bjEgLMZLgwhmHL/ln27zcWrsu9TYkZu
+         I/aGhsGhsvVZjfDqD123/42IA1cnSVmpp2aMQVar/JUqDNviL45s0k6EfrZ5TCKyj35b
+         hfo+KGSy5Ay5R20/TY7JkY2jwLu8cNjWL09AeJw28znvjuJnmcXnN21fRXRH5exi99i4
+         fIFA==
+X-Forwarded-Encrypted: i=1; AL+hErGaG0R0H/CKsUOrb2ybJ4YXXLM6DPG+tJ7YNiUg/6xGSf7XzY4PeGbANbLsurOiLVnVlDhpSxw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+80worV2zGnDrDqbCo5x4H+o14paxqfTKBBL7xHm9I9BxUZxf/
+	1iA9qazDqbhBtZ7fM+mlJTqW9SJ9jUphaQwpdf150vLh5clNwhKK4z1N9xOrwuzx1QSY+MbRq+l
+	Rznvvz9zsAXpgXfjdcjan6pUytuN1Gy3RlM9KjrXwfTtUelzVjIvZ0J15QMo=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -59,20 +58,27 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127031053.3695758-1-zhanxusheng1024@gmail.com> <6b11712d.3ba11d86.1c9c77.004c.GAE@google.com>
-In-Reply-To: <6b11712d.3ba11d86.1c9c77.004c.GAE@google.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 4 Dec 2026 06:54:24 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_L_Zgg+5KpSm+zkHjaqu7sydMUNDUr-bej=+KgB5obsw@mail.gmail.com>
-X-Gm-Features: Aa3M54pWaABbIcru-CJsSIltA7dIu6-EanUuWTzQNj2Iftft0EyLPEuU_bO23-Y
-Message-ID: <CAKYAXd_L_Zgg+5KpSm+zkHjaqu7sydMUNDUr-bej=+KgB5obsw@mail.gmail.com>
-Subject: Re: [syzbot ci] Re: ntfs: trim the sizes after a short write
-To: syzbot ci <syzbot+ci21b2d842c5457359@syzkaller.appspotmail.com>
-Cc: ernest.borowski.git@proton.me, hyc.lee@gmail.com, 
+X-Received: by 2002:a05:6820:2384:b0:6dc:99b3:2edc with SMTP id
+ 006d021491bc7-71b3959c820mr33930355eaf.84.1796334956682; Thu, 03 Dec 2026
+ 13:55:56 -0800 (PST)
+Date: Thu, 03 Dec 2026 13:55:56 -0800
+In-Reply-To: <CAKYAXd_L_Zgg+5KpSm+zkHjaqu7sydMUNDUr-bej=+KgB5obsw@mail.gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b11e56c.d903dc2f.c40c6.0001.GAE@google.com>
+Subject: Re: Re: [syzbot ci] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot@syzkaller.appspotmail.com>
+To: linkinjeon@kernel.org
+Cc: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
 	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
-	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com, 
-	syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+	stable@vger.kernel.org, syzbot@lists.linux.dev, 
+	syzkaller-bugs@googlegroups.com, zhanxusheng1024@gmail.com, 
+	zhanxusheng@xiaomi.com
 Content-Type: text/plain; charset="UTF-8"
 
-#syz test: https://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
-ntfs-next
+> #syz test: https://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
+
+Patch testing via #syz test is temporarily disabled.
+Sorry for the inconvenience.
+
+> ntfs-next
