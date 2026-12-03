@@ -1,123 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300090;
-	b=dqsbpa/sT4hE7AwVgVd4WSu8n66+7SWBfrGr3iC3b3pfDDvdS+8lUydxF7Q2a5QFF32R
-	 0SfPTVd9jnBldD6n8rYByPk1flf/2TAIEUStkcf9tjTLLFxHXxnvjcc2/jvqcmx8Tmz4u
-	 HRMyFt02VWrQ/8Th4L6+x5s7I7dKicILnk0R8cN8SdPHlCY6nus7Hi6sPcguQlvAzJKNH
-	 XhKqw//FhFZWSsJWQpV9T9fP3phSxKgR3gJb7oQ0vgR0cwo1B/NXj+bwj/WXbA7lKB6S2
-	 1yqafN8FdG3YhpA+TrUPgN0e20Qb9YfYsYDzlrkgKF/n8wXTvx/GTtjnTR0QCo6d5jQ==
+	t=1796300259;
+	b=TVW2Kvg0eSqPTaH5FAsguZGIJgU2Zf53HcS+sHHvx9+CqqkAVj302ve0rQpxlu143bEY
+	 7y0yhY4xvVlZQ+49iC6P+Gfdi/s7Nx9QLpHRdL5h0SmHRZdB7KoWCUwWXshrCc6Ft7GnV
+	 vrI5Vo2nPSGfXUMUn7QBrJxNBBjoe1hG3LKI/jJZKe4UoJOXHOfZyByCiicL70MRxF6pI
+	 VXmZ9KiRQfRPjLRhx5+Svb6I//AfZH607fvGPHvsFOdNb1vnq7DmSIkr1PRP4cAWYgMbX
+	 i2lGlZHZ/5JcV4p7CVvnxdilx4R/pyx3odLEv7nmvtOTeLOhahBNHGci8xrvPRJOv/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300259;
 	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YWthGV+J5X61BiV8hOtFFnhMT3DKOlpjPVl5B6J+WoA=;
-	b=Mf5/Hnb/1lSCjxwRzLDUsm9frT2N1YhXgn7uS1NG4EgRMFTY3mJcluM+rl+hBKwghCDB
-	 vy8+S4M39WQUFfTBhsHPg/myav4KIh3VzOVGAA9pYxKB46Eav5FYriG4I5ubQ+DMS8u7Z
-	 5FlRe+2zWAYo1RczkhhscEy9YQk3qMIa3e7Kdk6+nwokjft4SUjZE0GxznAScWd9xXvYu
-	 iezmyG7b7EDr/4dewLWKT+gGpOwfjYFi8bDlwWfqN3xckKFeBcvm/+UPi8G6ys01yC1DW
-	 Ui4nw2patO3/lWG8C9+jx9uXIM0u+7fuQgN2gwu88aR+vs8cZ4bsh/HDoO0DpS2+M9g==
+	bh=1U+FIuLsN6f/YyL6nWlfJwDpfTKtWC7TrYtALO2tOKU=;
+	b=v6kZz+0GPlQWUYqbpbgfL9vw26Z+36uMgm8r81DeVv8GMZ6ZdyrOWKFZfcasdtTFEgC3
+	 pNAocIC5yAhpHvC0lepcLCZ6j+R/1P2ghQ1hVoWZn2p6Isy/m47TC2YtNRdDiMwQ6OB8M
+	 vbmgP3eYv5QEJoHTrvjuK0bEbKlNa1Pc0MwvZPrSXhydw+kYlISdCu9rmcNR+75RoEw9O
+	 +aX97MvoYGAPrni+mSgr64n5DhWkXApG3ORiybW7yu/cAIp9Tx8cPkUAg/CSLvosTt3Q/
+	 18LrCtIaalIzHa2xdz5CQUpXsxlqihaRVHGos8i0XEl9apswGuQfgARKts0bt3XEnwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHr985K1;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dx0P/nsK";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A1C606A690
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8A6606A686
+	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 12:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHr985K1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dx0P/nsK
 Received: by smtp.kernel.org (Postfix)
-	id 79CF41F00925; Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+	id 3FEBD1F00896; Thu,  3 Dec 2026 12:17:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796300090;
-	b=vJa5SlUw+pqe8nkfJPx5/qm0IjrsSI4S6Iz9SzY8/r+FHpc2LMXClSH2P2b0Hn+WnKT0
-	 PjOJFcLyGGdHSrpo5c0SA+PqiU824UuUpSAaGhhxoI0T0eSm0OJ+sYHtBaVsKMQoLHker
-	 uK7Iq1iVl+TR1/ykh/HSCHWkgBh4kJuUUodNTtnc3it6dtVLhW/Zkdzzw7G9EI2bfv88n
-	 QqG/rXw6MgwZsm5hiLOMdrNIDYZq87eX6cWu6/7rxznokbjWp94MjyJpafxfYdj1NhcsZ
-	 UrP4HzwUWRQ3gbIpoQb2gWByea+Gb07k08VeHpv4dGllULWqANlRdFrOLYanBuDPJyw==
+	t=1796300259;
+	b=IowCymNFwm83k2wNAy3wluU9f/2d3euhCpnxSp7X3oAZu1DcNLo5eyvb4ChGxnxUU2Vm
+	 3URaSMDwSzKjDnF/Qj3/tYaTyeUhcSed/yfOuIyDg9Z+R8TNj06Bi8IqcdCFB15/zMMMi
+	 lA9epqrtXiFR8ndjn617gaieuGlAm3yJuX4GLIe62tUW6Zz96GGeBPXLvXUJ5s56aF518
+	 Oj1mZ5Pe8j7nuX4GEwTkPifZHuL/witPQGFyRdCvvveAg1+7QQTPKz5nOUrbiQxaiMKL/
+	 MAKK6i8d+OJFNG+ulsCI1atYNhzcPykT14s6rEyW9/v1G+D97Hn13khPQCE1EQrOj3g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796300090;
+	c=relaxed/relaxed; t=1796300259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YWthGV+J5X61BiV8hOtFFnhMT3DKOlpjPVl5B6J+WoA=;
-	b=GYK/gy5JaAcvxmGqthsV8Fh7FYnY5ab0rghEwO1izqrHvG4e9ij6kSXqKfRtfP5rtEAZ
-	 znsHcywzEvtw82TUBUCsWmc9JUMG8Ewgg3R13sCv3JS4yKLCGZFU7h7cdRug1zTfGlobB
-	 E+ya9Vr3yI/qldb8xY/0HPDTtf/GU8AZU94vmoVCuuIF8pziOBL97IAnlaxLMPGccKoAz
-	 fm0EL0/P8VkR0031JSKF51E94R2+onjaDCY7W6Q+DPX01swY9sKjGuAG6YjHO5i1+9veI
-	 Wj4BNtSUfGFjX/KvD0f6l2p2eLleQ/ykYIBFFMk1TJP1/3C5DZ3a0jr99r71sIGxpgQ==
+	bh=1U+FIuLsN6f/YyL6nWlfJwDpfTKtWC7TrYtALO2tOKU=;
+	b=tqQw6oF4o/0zGxOQiSDRSgBSYzWkvfOKjvezazN1NwFvuQrJkZI4cAcWvxbreApDsqar
+	 5t3o3k7/VgnNdWnCyTY+Vac1XPobsP63SfMkAoAz6xy5h5Y/RCHIi95exOnwpFAfTNy9f
+	 YLAMvgvDMlhdF0bKriztZvmamsRbwCdY1Nucj3JO1vp9sPJ9D1RIWdDYHejkTGkpoL+aU
+	 /jUUGnSBGNM7lW9C2lR38nmrDgDRlB2pfPt2nFQzTeKyJpmOCZgKh/zde5SbQfBGvphAe
+	 m6AC//gSd50LH6lpmxlhU5hK/CQfrJxpRzKADzxsdFwvVHdbt5Tn0zM2uC92MYXQ++g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHr985K1;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dx0P/nsK";
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B59531F00893
-	for <syzbot@kernel.org>; Thu,  3 Dec 2026 12:14:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A5B11F00893
+	for <syzbot@kernel.org>; Thu,  3 Dec 2026 12:17:38 +0000 (UTC)
 Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHr985K1
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org B59531F00893
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dx0P/nsK
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 8A5B11F00893
 Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so15714943a12.2
-        for <syzbot@kernel.org>; Thu, 03 Dec 2026 04:14:49 -0800 (PST)
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5127c7abd5so2188550166b.3
+        for <syzbot@kernel.org>; Thu, 03 Dec 2026 04:17:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300088; x=1796904888; darn=kernel.org;
+        d=gmail.com; s=20260707; t=1796300257; x=1796905057; darn=kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YWthGV+J5X61BiV8hOtFFnhMT3DKOlpjPVl5B6J+WoA=;
-        b=iHr985K1aQc58XwKji0M1plBYJPT6QJh2kjRWh6k1TGe0hSNT7meyf8feXOzOrkfVL
-         I2ykSG1WGd3NAbSI6Wzo/ZHWfj3IsIvsaYNGc1ZlkJPLlOz3FfpTGRquLqM4VzfSBa8v
-         TFHJy8ek/RQzoPmv2KD39QD4IR9ywSmD+bQuQgq50+bukZnSXiB2k3IfxKUwvdBR+4H6
-         RwBXxQCy0NiNCsv3GWRD53Ts0fQdR1zY3eyJlRijDhEEliXXWqcx4m56tdCoCiDgDX/+
-         w48pT0rzHZsRRVZuO+nA6PKHDhzi5Y/3tRD0WHgxhpT1wU7kk2VAumNJCxhB79WZOLwB
-         t0oQ==
+        bh=1U+FIuLsN6f/YyL6nWlfJwDpfTKtWC7TrYtALO2tOKU=;
+        b=dx0P/nsKebZ39hQprd8BY8JQgMluqFf/GNDnbs9a2cNsavctQVJaFMkmz1Q18tfClk
+         wV//lY61jz33niDXaJVKq8s/SQEwEZXdDCumZX/fDtLxNqI4tVvtdGJJDeM9mqNQ+zQb
+         g33iO6pd0nwCdHiLaRoUDHPfiPFLj/0x6bvmT4BICdlicYne4S6iLXh9hvuE42A9koPr
+         5wPqBQKosR6Dkoi+BRsbMnxhi37PBlIm2KkKMh+NZnFF6NBOZQhLYgglglwldlilgTh/
+         Db15Mud/MtzhCz7eamIOMFFJ4YaWSXqEGo2K4erMcI9TMMGZlKqphtkw8hnAxZhsQvt9
+         I7zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300088; x=1796904888;
+        d=1e100.net; s=20260707; t=1796300257; x=1796905057;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YWthGV+J5X61BiV8hOtFFnhMT3DKOlpjPVl5B6J+WoA=;
-        b=H3VdEC70AcwufqhKxOzrKmx4TuUVc4979ZvKSMDXvjyP2mWyrkRXoccKJzcLOugulH
-         NCrySJ5tbrzXgBbRFsgQWX5ZDsTgLQgMBjwndZz2KBo8uGRxMrvvdByBo+JMNAYy0XAb
-         FXHcdN/dR66ClbiH/md/uG0lTXMU9n3bAly/jlVBGKYWNr27rUYiUvsw7JqI1VNkd5ce
-         0YKweaI3XaQnUE5LUODJztWnnCNO9UWPRYxGF2u+rY8HuyeqlMJLRBd3Vg4EN18h6nFF
-         LTEH6AQnCPjq+rHa+mQ5kEj3aXh27MmP2d8omn7ldcZoGcHnou//0rBJI+FXW6+LEq6q
-         J6ug==
-X-Gm-Message-State: APuU4Z+SIEQmCp7tJMXTGE0wwZATQRmd0I27Rr3sFZh4RAYqpDNaGCz7
-	mbcrUim30FKWg6thWHpN3oG3y35i6oDwdd0eUyS9ogRSL7Esl7h1AXvOfB4bKrL1D4Q=
-X-Gm-Gg: AZFdTZfPV5beEtmo8v4T7QdKozTqmVEa1M2SiiPWI6bV6wYHoE1H2R9YI1FAXVz11V0
-	6irxnAF5xYhcxQlrXAGFyt98Erh5cMQ/5MmAYrUY6B1MCdw7j945NJX3DHO4hbbc49j/BB11WrW
-	vEZPuTErtGb90F6jWudLrLM8C74fkig1zkC6oXvMG9e2B0LzoqRZ3mdk++Rmn5E+dl5xRmhlOYy
-	6AVRqpZhIPJVmHahJTqaH6Bpa/IZ7hXaZiZblFK83zigX3XLfA0rG2ziVh2JpGDowddD6MTuNuZ
-	oBwa3Tbp2WbKg2G0hpk4m/OraMLdHa+a7ufgUz6/0QutNagkBQPTmpP0n9D1bS4NRyKLXplL1y6
-	S4T3PVKLcnMqQDo5Y/+ThFEwIgYfc7mdpfqOH7YknGjKTfyQn4vhQTit2Q9cxsecnDgf2+eQE5O
-	qkbdjghBq1gvnOdqVteLqko4IiBEgqmCC3npDD8FCs1sNa0srlXTpZXisBYO0srLp1zu5khIPms
-	0BdPmPY25ddKNAvhos2Ui/JAz0Dju/Bh42EbIXSBOfwuFr6RiMdUnBG2SAfNjBzw81wgW6+sp6e
-	N67yjgtDmA2+HECRxG+L1Pi5yGAZ7gaOjH4KxC10OZHqOnzFMGm6dpBnK77w0kaVTqUdu3xy/0w
-	kCpDxRQdDU4uUc1zUHGk2c7nVawpssRanWNdEhz+Cz26BHckej24PK//udwRMtjLVzuwMoRb7GC
-	aWG9T8NIUevhrjtWyP6IJRTPy9U9ieldONy2CmfkJ0EGXe1gSa61OrTWki64SOlLv1gxJLiWltT
-	/xOUMH6ND0=
-X-Received: by 2002:a05:6402:d09:b0:6bb:6df:1fc1 with SMTP id 4fb4d7f45d1cf-6bb06df246emr20741694a12.24.1796300087845;
-        Thu, 03 Dec 2026 04:14:47 -0800 (PST)
+        bh=1U+FIuLsN6f/YyL6nWlfJwDpfTKtWC7TrYtALO2tOKU=;
+        b=Nod9v1yQYs60/508BR5pWlYu6injttJojjd6HPNwRHxVcBe83G4ga6yBHBYzzvNd8K
+         EYdsjWpvIK7j0VEpJbIPl1uxc3/GlhzOihR1BpIB2DyzEybJo5eObtktnPu5O6i7Jb5Q
+         qgx/ZKM7JBHVL5MFesWGP4wp/T6eX7O2LZ2sa5Skv4Bjy/2k+LxW3xArA02vDRXy+8lv
+         GM8t/3t893oG/Es4UryZHwAqfgbeKHSMHQErlZcEGQ9HX/woctzQWLO/Wf6mFtVllSxr
+         dYFfkhLaTWbFaX+kfInrGnwI0ISVSuQxKWWCkd+ouHPDa9Wp0IZrvaTj0r+ZYYNQRRco
+         v6zQ==
+X-Gm-Message-State: APuU4Z/1UD8lIlopUVjWFyxLBf1TzK+uTbEODDSTehfhpGC2s4V/cmNa
+	LdmIdrBnpgo0IOhK3JOebpP92isKLt8bQLyINP80oegZ2m8EmnORZLjf2s2vQf4t0aE=
+X-Gm-Gg: AZFdTZepjM6vtSoxG6OkEbTXQZOk26oKbmYyc0gbJsQ+FXEWCPF/Xu3+wTXJSnA30Gj
+	PnuyBIhuIU/9wSo9MMF4Gf0D97p1xggJXno8u3Fko1NC86K2QxD8O83P8nNcij3n+CJLtOxrhiX
+	fZIS4XS1hpt1SNxDLU0GoMKhLPv8L8DqAmPbK/QZyetM5jZpGCPrAhjmWPvTH9f3AFc/D7wjpZm
+	iljBN7PZPTAgbGf5D5scGqoqzQ8AA2u70tfyZWd1lXtTLyRc/ShBehRUIWsgyDhxpceR+Mnp/Qw
+	/J4LaqRqT4rU3ctgrJASuY3RUIEy/mtLaPrqFjRm28kUB2/DLuz03iULG31iiR9+i+oHbXf+BGY
+	Xf80hcoCdPlUpAu7KCWDE4PWghzeyTmS74LaWfjf5IcdphcKKQVZOzf9yLuLadoCcCIE+DdGKoD
+	gOPlIw3SMn8KhSbBzflv/gK6YrVMYpuvObB4tcv4YB+kRjYrHiHUpKIYVKP9orciY4dv76OVVWL
+	M5GaFDXlEU7Re+ArLFythPtoEk+WkDWvCF/gosbG+6a0Q2WkJ/Gfe501RWGbIYyyT4GiV51g0Lt
+	681j7KPPYv7chqwhYv9VKpUUy5urOTeFj+1w9PbMoOriwtzGHzi/VF17pnW+hOZHnbWGsZS4dub
+	+1NHM0IhQ5fgoRfZR10xLEss5cdvINpdYIVKfX/fWuStfONhFz47s06zxxubsNeACx7UOk0ca4A
+	ySvEuZwEbecWPyZEPz3eWjgtN9fLSDptYh9BpBIID+QRIYlDmoEBSd5Xk8tKJ2budKWV+diSPwe
+	73p17mrUz0=
+X-Received: by 2002:a17:907:9584:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c513a88223amr3343862566b.28.1796300256801;
+        Thu, 03 Dec 2026 04:17:36 -0800 (PST)
 Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e35641sm17340105a12.1.2026.12.03.04.14.47
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc679bsm1466406466b.63.2026.12.03.04.17.36
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:14:47 -0800 (PST)
-Message-ID: <83a7d83a-0115-4007-b920-697cc1a3ad88@gmail.com>
-Date: Thu, 3 Dec 2026 13:14:47 +0100
+        Thu, 03 Dec 2026 04:17:36 -0800 (PST)
+Message-ID: <9984ce79-c49b-4119-8890-89d8988bdfd0@gmail.com>
+Date: Thu, 3 Dec 2026 13:17:35 +0100
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -128,168 +128,128 @@ List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] net/sched: taprio: fix RCU stall due to small
- schedule intervals
+Subject: Re: [PATCH RFC v2] ima: annotate iint->mutex per filesystem type and
+ stacking depth
 To: syzbot <syzbot@kernel.org>, syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-References: <3e71ab96-4043-41af-856e-0c4c7373fb95@mail.kernel.org>
+References: <c9ac2764-cb73-4ae0-a70d-109d40ba5b9d@mail.kernel.org>
 Content-Language: en-US
 From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <3e71ab96-4043-41af-856e-0c4c7373fb95@mail.kernel.org>
+In-Reply-To: <c9ac2764-cb73-4ae0-a70d-109d40ba5b9d@mail.kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 5/22/26 09:30, syzbot wrote:
-> The taprio qdisc allows configuring schedule intervals that are
-> physically valid for high-speed links but are far too small for the
-> software hrtimer subsystem to handle. For example, at 10 Gbps, the
-> minimum duration for a 60-byte frame is 48 nanoseconds. If a user
-> configures an interval of 255 nanoseconds, it passes the physical
-> validation check.
+On 11/26/26 17:41, syzbot wrote:
+> ima_iint_lockdep_annotate() currently assigns a global lockdep class
+> ima_iint_mutex_key[depth] indexed solely by inode->i_sb->s_stack_depth.
+> Consequently, all non-stacked filesystems (s_stack_depth == 0) share the
+> same lockdep class for iint->mutex, allowing lockdep to falsely bridge lock
+> dependencies across unrelated filesystems.
 > 
-> However, the execution overhead of the hrtimer interrupt itself is
-> typically much larger than 255 nanoseconds. When the hrtimer fires,
-> advance_sched() calculates the next end_time by adding the interval to
-> the previous end_time. Because this advancement is smaller than the
-> interrupt overhead, the newly calculated end_time is still in the past.
-> When advance_sched() returns HRTIMER_RESTART, the hrtimer subsystem sees
-> the timer is already expired and executes it again immediately. The
-> timer never catches up to the current time, trapping the CPU in an
-> infinite hrtimer interrupt loop and causing an RCU stall.
+> With a custom IMA FILE_CHECK policy measuring files across filesystems,
+> lockdep observes a false circular dependency cycle between overlayfs, ext4,
+> and sysfs: overlayfs directory creation links ovl_i_mutex_dir_key to ext4
+> sb_writers, opening an ext4 file with O_TRUNC links sb_writers to
+> ima_iint_mutex_key[0] in process_measurement(), opening /sys/power/resume
+> with O_RDWR links the same ima_iint_mutex_key[0] to kernfs of->mutex via
+> integrity_kernel_read(), and writing an overlayfs path to /sys/power/resume
+> acquires ovl_i_mutex_dir_key while holding of->mutex in resume_store().
 > 
-> Fix this by introducing a two-fold solution. First, in advance_sched(),
-> introduce a loop to advance the schedule until the calculated end_time
-> is strictly in the future. This ensures that if the hrtimer fires late,
-> it will skip over schedule entries that are already in the past instead
-> of blindly advancing by a single entry. Second, in fill_sched_entry(),
-> enforce a minimum interval of 1 microsecond (NSEC_PER_USEC) when
-> software scheduling is used. This prevents users from configuring
-> schedules that the software cannot physically keep up with, avoiding
-> excessive CPU time spent in the interrupt handler.
+> Fix this by adding per-filesystem-type lockdep keys
+> i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1] (guarded by CONFIG_IMA) to
+> struct file_system_type and updating ima_iint_lockdep_annotate() to set the
+> class of iint->mutex to &sb->s_type->i_ima_iint_key[depth]. This isolates
+> iint->mutex across unrelated filesystems, breaks the false cycle between
+> ext4 and sysfs, and preserves distinct lockdep classes for each stacking
+> layer (including nested overlayfs and pseudo-filesystems with s_stack_depth
+> == FILESYSTEM_MAX_STACK_DEPTH).
 > 
-> Fixes: 5a781ccbd19e ("tc: Add support for configuring the taprio scheduler")
-> Assisted-by: Gemini:gemini-3.1-pro-preview Gemini:gemini-3-flash-preview syzbot
-> Reported-by: syzbot+2e90866706ad999df132@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=2e90866706ad999df132
-> Link: https://syzkaller.appspot.com/ai_job?id=a76df798-c9cc-4943-937d-81102e228a11
-> To: "David S. Miller" <davem@davemloft.net>
-> To: "Eric Dumazet" <edumazet@google.com>
-> To: "Jamal Hadi Salim" <jhs@mojatatu.com>
-> To: "Jiri Pirko" <jiri@resnulli.us>
-> To: "Jakub Kicinski" <kuba@kernel.org>
-> To: <netdev@vger.kernel.org>
-> To: "Paolo Abeni" <pabeni@redhat.com>
-> To: "Vinicius Costa Gomes" <vinicius.gomes@intel.com>
-> Cc: "Simon Horman" <horms@kernel.org>
-> Cc: <linux-kernel@vger.kernel.org>
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+da1d15f707a556f6e48c@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=da1d15f707a556f6e48c
+> Link: https://syzkaller.appspot.com/ai_job?id=f0feaef1-2d84-47cc-908f-143543aa7da9
+> To: "Christian Brauner" <brauner@kernel.org>
+> To: "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>
+> To: "James Morris" <jmorris@namei.org>
+> To: <linux-fsdevel@vger.kernel.org>
+> To: <linux-integrity@vger.kernel.org>
+> To: <linux-security-module@vger.kernel.org>
+> To: "Paul Moore" <paul@paul-moore.com>
+> To: "Roberto Sassu" <roberto.sassu@huawei.com>
+> To: "Serge E. Hallyn" <serge@hallyn.com>
+> To: "Alexander Viro" <viro@zeniv.linux.org.uk>
+> To: "Mimi Zohar" <zohar@linux.ibm.com>
+> Cc: "Eric Snowberg" <eric.snowberg@oracle.com>
+> Cc: "Jan Kara" <jack@suse.cz>
 > 
 > ---
-> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
-> index 45245157e..9e298b0cf 100644
-> --- a/net/sched/sch_taprio.c
-> +++ b/net/sched/sch_taprio.c
-> @@ -925,6 +925,7 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
->  	struct sched_entry *entry, *next;
->  	struct Qdisc *sch = q->root;
->  	ktime_t end_time;
-> +	ktime_t now;
->  	int tc;
+> v2:
+> - Shortened the commit message by removing the quoted lockdep report and detailed lock chain walkthrough.
+> - Removed Markdown backticks from the commit message.
+> 
+> v1:
+> https://lore.kernel.org/all/3579fbbf-56d8-4607-b372-3ef99fd7b51a@mail.kernel.org/T/
+> ---
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 5b3a100ab..8fd02c303 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -2323,6 +2323,9 @@ struct file_system_type {
+>  	struct lock_class_key i_mutex_key;
+>  	struct lock_class_key invalidate_lock_key;
+>  	struct lock_class_key i_mutex_dir_key;
+> +#ifdef CONFIG_IMA
+> +	struct lock_class_key i_ima_iint_key[FILESYSTEM_MAX_STACK_DEPTH + 1];
+> +#endif
 >  
->  	spin_lock(&q->current_entry_lock);
-> @@ -951,36 +952,44 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
->  		goto first_run;
->  	}
+>  	struct lock_class_key d_lookup_key;
+>  };
+> diff --git a/security/integrity/ima/ima_iint.c b/security/integrity/ima/ima_iint.c
+> index 00b249101..9372a2eec 100644
+> --- a/security/integrity/ima/ima_iint.c
+> +++ b/security/integrity/ima/ima_iint.c
+> @@ -32,26 +32,26 @@ struct ima_iint_cache *ima_iint_find(struct inode *inode)
+>  	return ima_inode_get_iint(inode);
+>  }
 >  
-> -	if (should_restart_cycle(oper, entry)) {
-> -		next = list_first_entry(&oper->entries, struct sched_entry,
-> -					list);
-> -		oper->cycle_end_time = ktime_add_ns(oper->cycle_end_time,
-> -						    oper->cycle_time);
-> -	} else {
-> -		next = list_next_entry(entry, list);
-> -	}
-> +	now = taprio_get_time(q);
+> -#define IMA_MAX_NESTING (FILESYSTEM_MAX_STACK_DEPTH + 1)
+> -
+>  /*
+> - * It is not clear that IMA should be nested at all, but as long is it measures
+> - * files both on overlayfs and on underlying fs, we need to annotate the iint
+> - * mutex to avoid lockdep false positives related to IMA + overlayfs.
+> - * See ovl_lockdep_annotate_inode_mutex_key() for more details.
+> + * Annotate the iint mutex per filesystem type and stacking depth to avoid
+> + * lockdep false positives across unrelated filesystems as well as between
+> + * stacked filesystems (e.g. overlayfs, including nested overlayfs) and their
+> + * underlying filesystems.
+> + * See lockdep_annotate_inode_mutex_key() and
+> + * ovl_lockdep_annotate_inode_mutex_key() for more details.
+>   */
+>  static inline void ima_iint_lockdep_annotate(struct ima_iint_cache *iint,
+>  					     struct inode *inode)
+>  {
+>  #ifdef CONFIG_LOCKDEP
+> -	static struct lock_class_key ima_iint_mutex_key[IMA_MAX_NESTING];
+> -
+> -	int depth = inode->i_sb->s_stack_depth;
+> +	struct super_block *sb = inode->i_sb;
+> +	struct file_system_type *type = sb->s_type;
+> +	int depth = sb->s_stack_depth;
 >  
-> -	end_time = ktime_add_ns(entry->end_time, next->interval);
-> -	end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
-> +	do {
-> +		if (should_restart_cycle(oper, entry)) {
-> +			next = list_first_entry(&oper->entries,
-> +						struct sched_entry, list);
-> +			oper->cycle_end_time = ktime_add_ns(
-> +				oper->cycle_end_time, oper->cycle_time);
-> +		} else {
-> +			next = list_next_entry(entry, list);
-> +		}
+> -	if (WARN_ON_ONCE(depth < 0 || depth >= IMA_MAX_NESTING))
+> +	if (WARN_ON_ONCE(depth < 0 || depth > FILESYSTEM_MAX_STACK_DEPTH))
+>  		depth = 0;
 >  
-> -	for (tc = 0; tc < num_tc; tc++) {
-> -		if (next->gate_duration[tc] == oper->cycle_time)
-> -			next->gate_close_time[tc] = KTIME_MAX;
-> -		else
-> -			next->gate_close_time[tc] = ktime_add_ns(entry->end_time,
-> -								 next->gate_duration[tc]);
-> -	}
-> +		end_time = ktime_add_ns(entry->end_time, next->interval);
-> +		end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
+> -	lockdep_set_class(&iint->mutex, &ima_iint_mutex_key[depth]);
+> +	lockdep_set_class(&iint->mutex, &type->i_ima_iint_key[depth]);
+>  #endif
+>  }
 >  
-> -	if (should_change_schedules(admin, oper, end_time)) {
-> -		switch_schedules(q, &admin, &oper);
-> -		/* After changing schedules, the next entry is the first one
-> -		 * in the new schedule, with a pre-calculated end_time.
-> -		 */
-> -		next = list_first_entry(&oper->entries, struct sched_entry, list);
-> -		end_time = next->end_time;
-> -	}
-> +		for (tc = 0; tc < num_tc; tc++) {
-> +			if (next->gate_duration[tc] == oper->cycle_time)
-> +				next->gate_close_time[tc] = KTIME_MAX;
-> +			else
-> +				next->gate_close_time[tc] =
-> +					ktime_add_ns(entry->end_time,
-> +						     next->gate_duration[tc]);
-> +		}
-> +
-> +		if (should_change_schedules(admin, oper, end_time)) {
-> +			switch_schedules(q, &admin, &oper);
-> +			/* After changing schedules, the next entry is the first one
-> +			 * in the new schedule, with a pre-calculated end_time.
-> +			 */
-> +			next = list_first_entry(&oper->entries,
-> +						struct sched_entry, list);
-> +			end_time = next->end_time;
-> +		}
-> +
-> +		next->end_time = end_time;
-> +		entry = next;
-> +	} while (unlikely(ktime_compare(end_time, now) <= 0));
->  
-> -	next->end_time = end_time;
->  	taprio_set_budgets(q, oper, next);
->  
->  first_run:
-> @@ -1061,6 +1070,13 @@ static int fill_sched_entry(struct taprio_sched *q, struct nlattr **tb,
->  		return -EINVAL;
->  	}
->  
-> +	/* hrtimers cannot keep up with very small intervals */
-> +	if (!FULL_OFFLOAD_IS_ENABLED(q->flags) && interval < NSEC_PER_USEC) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "Invalid interval for software schedule entry");
-> +		return -EINVAL;
-> +	}
-> +
->  	entry->interval = interval;
->  
->  	return 0;
 > 
 > 
-> base-commit: 5200f5f493f79f14bbdc349e402a40dfb32f23c8
-The C reproducer from this report reproduced the RCU stall on
-241dec6f9ab7. With 7a48731e43e3 it completed a 240 second run without
-an RCU stall or another kernel report. The fix is present in
-netdev/net-next.
-
-#syz fix: net/sched: taprio: do not replay missed entries in advance_sched()
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+#syz upstream
 
 -- 
 Krystian Kaniewski
