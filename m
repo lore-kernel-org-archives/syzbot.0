@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322808;
-	b=tMTswQ+OvqpAz75Q9BKVnIM03PCkJ36frHMEgwowFByYybuxCNwwQOF2PpPNQr/MgrTZ
-	 BnJYBmVi5HaUHu5hipRHFaPP9sljvjf4hvPp3mZLATgv3AxEI/iWVVktbo9qO9QnhQTwB
-	 +8nltgfiTJ3ai918QSCD1vAEEC1Q2nHSmVbqAFGFfOUcJYlPJKtnp5Cs28psbRm/dYG8B
-	 4DlPApEpIbWX6E6eG/i84FQcgK6KIELJtpF3qcp/EmkkfqLqx0InLuZomMR1TJBohiwaN
-	 s3X4lJ2/DHSXHAQCiTgKR24FWk+QNSwqgDWgoWE7SQKChPq97YsPzl9PBgc0Lmz0wnA==
+	t=1796331568;
+	b=SlGm86ZL8SwsbSfRbNiXLcuyWaOG7hCwmS/YpFVZMCkthhTDR3b4xkCAxGLZUmWJpKcX
+	 UHEKeo2KbjlNzs0JjiO+pgs+n8itzGiKkJEmBj9cIkSZl8PD1IbxBj1HguSbRqIUVX9pu
+	 brpQM8dmpLqVWzvPwYp1C+8AYiDJQOYy9xyK995AvTAXdSzHvtmJP0Yp/W9lJwDi6fus2
+	 fAWWDjwZLXSxdzEc1LJJXEPzPVg5cHaTHWQr07HEyU1c+hSTpC56g5xdp1G9XLvO6wIQa
+	 f7DdKn1J3sbZ0TCGDsPlkzW42PGRpy+QOK5oq+nhqMmkq3EW9wLPxIamYlvYixaHYTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=dqlCKlFBHvQDQxYCa/XAHpnh0BVZavN8nVnJxyfgd1o=;
-	b=k67EaEcTfoQCKcd83Ajzqss1VijtOBaOiJFQPoVvWNs0xD3Vr8+u/Bhz3rPp15b5/zq4
-	 dEFhIceh6k6jR7hI+IqpBDdG9IQzjxHM5EUdq/t+pSAsSDl51YzeeEMrFl53ADQDAZdKy
-	 hqLT74iat3j3CPF9gQcyaojgue5n6WYeWhrATGMMTomsc4V+xdYK852YqX6dKYdPI4M9O
-	 QEnSJdNhbbaiL4j5Qk/h7+6Y/gnIJsponLOLYViFQW6RdGrugbPN7czn+jeSEx3knYCRZ
-	 bpRvBE1YTpyDS2+PsrUpkaYVBlRJBiYv1M5Ojt0Lxez7QImkJaL4XGYD8QVf1mGGz3g==
+	bh=8ZG5/ExmbKWJX7aPVV2mAkZMYm2VVNkrDfB57gviuNg=;
+	b=2DWaN3VcMAtOgoN1Cc7/TIqi53FvCt5Jhfaz91zBB1+vQB1uJKfQw9bgUIfK/qLvNEsR
+	 71e6oLIbODARvE7bdr6QbPSKGF++S42PLf+iRnnxm+CyTId7NDONWucxrdUgqh0CSjzFu
+	 x6jO3KFZUKxYRT8zuFJAZ0utjjTiBthtDufXaT2waPufKrW/AZ6fMcx97aPnvj81b7Urv
+	 Ui44/zQicEZ20CJipOwRFoOK4LCl0avf1uZcCVu6PZlBrG28ZbnbWsGUh9FJs7gGcGIJ9
+	 S0PrkcsOe76HwtPGxZdz2GYYZCuhQbGAljwg7fhJlDutMfR3nDVywY1sqmpUEdj1NAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSY8OEP2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUiJN2Qy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ADA09606A322
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 18:33:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 97069606A322
+	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSY8OEP2
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 375831F00898;
-	Thu,  3 Dec 2026 18:33:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUiJN2Qy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 63EF91F000C2;
+	Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796322808;
-	bh=dqlCKlFBHvQDQxYCa/XAHpnh0BVZavN8nVnJxyfgd1o=;
+	s=k20260515; t=1796331568;
+	bh=8ZG5/ExmbKWJX7aPVV2mAkZMYm2VVNkrDfB57gviuNg=;
 	h=From:To:Cc:Subject:Date;
-	b=MSY8OEP2ak7hfeFV3ootC8FK5ykUvIdqwdJAVeOY4Z4BEyPzVKfOml7aXQlTtPhJv
-	 VokCYicSGgBkKY8W3RsdufWgZFXwajVFvZyhuKTON7O+Ww9xxO3SrRmk0WMSNRKUtP
-	 RXgRu2NngGAQm88J1IAUx2nox5vBZwjrFaVCSiMLOXMgkFQ5+fSweCW1iCF+yYZslG
-	 kPb6CQc380N7aTH3gj/8bz57xjwaGjB0dr+Tj0kHq7xj6Apu9MRNb3Oe1aKfv1cV6H
-	 GgZyUrs+inS/IisJNo+mO61lkmpCK77CdNjudmsWqmEvw+aip8Qo/J/qjqPv6LePUJ
-	 4gadj61xxSFWg==
+	b=XUiJN2QyjhaejSohqKUdNoqdIbYdTOCRSC1p/UNK7K/1+ni3MxjdkqnAGH/bLEzMP
+	 BqIdhnvzdFI+VKwFUNkdRHgBS+roHLW6SxAsqwuqqnWKjh3VVCfobczZPm/oARskyn
+	 TUlOWfa72lxckRgUooLyXietQ+qwTFD4aAgvkl6bRcW+ZY+If2YZgIz8/Fqw8I+81W
+	 xIVxIN/GRhCA+KezgKQ1avBQE7qp3t4c4meGgPdgmMKayQ/3w897o/ssX6f6JX0neT
+	 jv2nsIu7VxuH/FYz4GZP6kIke8t4xNdomWYGxtOuZW9WzwxqVfiVIdEHJ4y6dpi3wl
+	 Fr56OKDC6G4Hg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] drm/atomic: Fix use-after-free in drm_atomic_helper_wait_for_vblanks()
-Message-ID: <6bf3549e-f500-4bc6-ada0-656182b4ca47@mail.kernel.org>
+Subject: [PATCH RFC] media: em28xx: clear dev->v4l2 under lock to fix use-after-free
+Message-ID: <5156f0a1-16b8-44fe-ac5e-3ff801068216@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,108 +55,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu,  3 Dec 2026 18:33:28 +0000 (UTC)
+Date: Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
 
-In the atomic commit pipeline, drm_atomic_helper_wait_for_vblanks() is
-called after drm_atomic_helper_commit_hw_done() has signaled completion of
-the hardware commit. Once drm_atomic_helper_swap_state() installs
-new_crtc_state into crtc->state and hw_done is signaled, the commit no
-longer owns new_crtc_state. A subsequent commit only waits on hw_done and
-flip_done before swapping out and freeing the previous crtc->state via
-drm_atomic_commit_default_clear(). If a nonblocking commit's commit_work
-worker is preempted between drm_atomic_helper_commit_hw_done() and
-drm_atomic_helper_wait_for_vblanks(), a concurrent synchronous commit can
-free new_crtc_state, causing a slab-use-after-free read when
-drm_atomic_helper_wait_for_vblanks() checks new_crtc_state->active.
+In em28xx, dev->v4l2 was cleared asynchronously inside the v4l2_device
+release callback em28xx_free_v4l2() without holding dev->lock, and
+em28xx_v4l2_fini() read dev->v4l2 before acquiring dev->lock. If
+em28xx_v4l2_init() failed after registering a video_device while a
+concurrent open() held a reference on vdev->dev, dropping the initial
+v4l2_device reference in the unregister_dev error path did not trigger
+em28xx_free_v4l2(), leaving dev->v4l2 set. The blocked em28xx_v4l2_open()
+then succeeded on the unregistered device, and a subsequent
+em28xx_v4l2_fini() on disconnect called v4l2_device_put() a second time,
+freeing struct em28xx_v4l2 prematurely while vdev and its media entity were
+still alive and triggering a KASAN slab-use-after-free in
+media_device_unregister() or em28xx_v4l2_fini() as well as a refcount_t
+underflow.
 
-Add a bool active field to struct __drm_crtcs_state, reset it in
-drm_atomic_commit_default_clear(), and cache new_crtc_state->active into
-state->crtcs[i].active during drm_atomic_helper_swap_state() before hw_done
-can be signaled. Update drm_atomic_helper_wait_for_vblanks() to iterate
-with for_each_old_crtc_in_state() and check state->crtcs[i].active instead
-of dereferencing new_crtc_state. This keeps the flag within the lifetime of
-struct drm_atomic_commit without delaying hw_done until after vblank waits.
+Clear dev->v4l2 synchronously under dev->lock after unregistering the video
+devices in both em28xx_v4l2_fini() and the unregister_dev error path of
+em28xx_v4l2_init(), and remove the unlocked assignment from
+em28xx_free_v4l2(). Also move the read and NULL check of dev->v4l2 in
+em28xx_v4l2_fini() inside dev->lock so teardown cannot run twice or race
+with asynchronous release.
 
-Fixes: 9f2a7950e77a ("drm/atomic-helper: nonblocking commit support")
+Since dev->v4l2 can now become NULL before open file handles are closed,
+update em28xx_v4l2_open() to fail with -ENODEV when
+!video_is_registered(vdev), and update em28xx_v4l2_close(), queue_setup(),
+and vbi_queue_setup() to obtain struct em28xx_v4l2 via container_of()
+rather than dev->v4l2 while checking video_is_registered() where needed. In
+em28xx_v4l2_close(), also guard _vb2_fop_release() on vdev->queue (falling
+back to v4l2_fh_release() for devices without a queue such as radio) and
+skip tuner standby and usb_set_interface() when the device is disconnected
+or unregistered.
+
+Fixes: 288254383674 ("media: em28xx: use v4l2_device release callback")
 Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0f999d26a4fd79c3a23b
-Link: https://syzkaller.appspot.com/ai_job?id=a0c63f30-6a0c-4071-bd8a-8aeba5423908
-To: "David Airlie" <airlied@gmail.com>
-To: <dri-devel@lists.freedesktop.org>
-To: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>
-To: "Maxime Ripard" <mripard@kernel.org>
-To: "Simona Vetter" <simona@ffwll.ch>
-To: "Thomas Zimmermann" <tzimmermann@suse.de>
-To: "Daniel Vetter" <daniel.vetter@ffwll.ch>
+Reported-by: syzbot+16062f26c6480975e5ed@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=16062f26c6480975e5ed
+Link: https://syzkaller.appspot.com/ai_job?id=355b977e-d642-4224-921d-692a78f75fa1
+To: <linux-media@vger.kernel.org>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+To: "Hans Verkuil" <hverkuil+cisco@kernel.org>
 
 ---
-diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-index 9bb761eda..25414f803 100644
---- a/drivers/gpu/drm/drm_atomic.c
-+++ b/drivers/gpu/drm/drm_atomic.c
-@@ -318,6 +318,7 @@ void drm_atomic_commit_default_clear(struct drm_atomic_commit *state)
- 		state->crtcs[i].state_to_destroy = NULL;
- 		state->crtcs[i].old_state = NULL;
- 		state->crtcs[i].new_state = NULL;
-+		state->crtcs[i].active = false;
- 
- 		if (state->crtcs[i].commit) {
- 			drm_crtc_commit_put(state->crtcs[i].commit);
-diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index ccfe3840d..24c50f89b 100644
---- a/drivers/gpu/drm/drm_atomic_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1890,7 +1890,7 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
- 				   struct drm_atomic_commit *state)
+diff --git a/drivers/media/usb/em28xx/em28xx-vbi.c b/drivers/media/usb/em28xx/em28xx-vbi.c
+index 8c5d95181..03a5ab7c9 100644
+--- a/drivers/media/usb/em28xx/em28xx-vbi.c
++++ b/drivers/media/usb/em28xx/em28xx-vbi.c
+@@ -22,9 +22,14 @@ static int vbi_queue_setup(struct vb2_queue *vq,
+ 			   unsigned int *nbuffers, unsigned int *nplanes,
+ 			   unsigned int sizes[], struct device *alloc_devs[])
  {
- 	struct drm_crtc *crtc;
--	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
-+	struct drm_crtc_state *old_crtc_state;
- 	int i, ret;
- 	unsigned int crtc_mask = 0;
- 
-@@ -1901,8 +1901,8 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
- 	if (state->legacy_cursor_update)
- 		return;
- 
--	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
--		if (!new_crtc_state->active)
-+	for_each_old_crtc_in_state(state, crtc, old_crtc_state, i) {
-+		if (!state->crtcs[i].active)
- 			continue;
- 
- 		ret = drm_crtc_vblank_get(crtc);
-@@ -3333,6 +3333,7 @@ int drm_atomic_helper_swap_state(struct drm_atomic_commit *state,
- 		new_crtc_state->state = NULL;
- 
- 		state->crtcs[i].state_to_destroy = old_crtc_state;
-+		state->crtcs[i].active = new_crtc_state->active;
- 		crtc->state = new_crtc_state;
- 
- 		if (new_crtc_state->commit) {
-diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
-index 3ae35b09c..5224e1a98 100644
---- a/include/drm/drm_atomic.h
-+++ b/include/drm/drm_atomic.h
-@@ -231,6 +231,17 @@ struct __drm_crtcs_state {
- 
- 	s32 __user *out_fence_ptr;
- 	u64 last_vblank_count;
+-	struct em28xx *dev = vb2_get_drv_priv(vq);
+-	struct em28xx_v4l2 *v4l2 = dev->v4l2;
+-	unsigned long size = v4l2->vbi_width * v4l2->vbi_height * 2;
++	struct em28xx_v4l2 *v4l2 =
++		container_of(vq, struct em28xx_v4l2, vb_vbiq);
++	unsigned long size;
 +
-+	/**
-+	 * @active:
-+	 *
-+	 * Cached value of &drm_crtc_state.active from @new_state, saved in
-+	 * drm_atomic_helper_swap_state() for use by
-+	 * drm_atomic_helper_wait_for_vblanks() after
-+	 * drm_atomic_helper_commit_hw_done() is called, when @new_state may
-+	 * already have been freed by a concurrent commit.
-+	 */
-+	bool active;
- };
++	if (!video_is_registered(&v4l2->vbi_dev))
++		return -ENODEV;
++
++	size = v4l2->vbi_width * v4l2->vbi_height * 2;
  
- struct __drm_connnectors_state {
+ 	if (*nbuffers < 2)
+ 		*nbuffers = 2;
+diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
+index 84424284d..f777df53a 100644
+--- a/drivers/media/usb/em28xx/em28xx-video.c
++++ b/drivers/media/usb/em28xx/em28xx-video.c
+@@ -1195,9 +1195,14 @@ static int queue_setup(struct vb2_queue *vq,
+ 		       unsigned int sizes[], struct device *alloc_devs[])
+ {
+ 	struct em28xx *dev = vb2_get_drv_priv(vq);
+-	struct em28xx_v4l2 *v4l2 = dev->v4l2;
+-	unsigned long size =
+-		    (v4l2->width * v4l2->height * v4l2->format->depth + 7) >> 3;
++	struct em28xx_v4l2 *v4l2 =
++		container_of(vq, struct em28xx_v4l2, vb_vidq);
++	unsigned long size;
++
++	if (!video_is_registered(&v4l2->vdev))
++		return -ENODEV;
++
++	size = (v4l2->width * v4l2->height * v4l2->format->depth + 7) >> 3;
+ 
+ 	if (*nplanes)
+ 		return sizes[0] < size ? -EINVAL : 0;
+@@ -2333,7 +2338,6 @@ static void em28xx_free_v4l2(struct v4l2_device *v4l2_dev)
+ 
+ 	v4l2_ctrl_handler_free(&v4l2->ctrl_handler);
+ 	v4l2_device_unregister(v4l2_dev);
+-	dev->v4l2 = NULL;
+ 	kfree(v4l2);
+ 	kref_put(&dev->ref, em28xx_free_device);
+ }
+@@ -2367,7 +2371,7 @@ static int em28xx_v4l2_open(struct file *filp)
+ 		return -ERESTARTSYS;
+ 
+ 	v4l2 = dev->v4l2;
+-	if (!v4l2) {
++	if (!v4l2 || !video_is_registered(vdev)) {
+ 		mutex_unlock(&dev->lock);
+ 		return -ENODEV;
+ 	}
+@@ -2414,7 +2418,7 @@ static int em28xx_v4l2_open(struct file *filp)
+  */
+ static int em28xx_v4l2_fini(struct em28xx *dev)
+ {
+-	struct em28xx_v4l2 *v4l2 = dev->v4l2;
++	struct em28xx_v4l2 *v4l2;
+ 
+ 	if (dev->is_audio_only) {
+ 		/* Shouldn't initialize IR for this interface */
+@@ -2426,13 +2430,16 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
+ 		return 0;
+ 	}
+ 
+-	if (!v4l2)
++	mutex_lock(&dev->lock);
++
++	v4l2 = dev->v4l2;
++	if (!v4l2) {
++		mutex_unlock(&dev->lock);
+ 		return 0;
++	}
+ 
+ 	dev_info(&dev->intf->dev, "Closing video extension\n");
+ 
+-	mutex_lock(&dev->lock);
+-
+ 	v4l2_device_disconnect(&v4l2->v4l2_dev);
+ 
+ 	em28xx_uninit_usb_xfer(dev, EM28XX_ANALOG_MODE);
+@@ -2455,6 +2462,8 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
+ 		vb2_video_unregister_device(&v4l2->vdev);
+ 	}
+ 
++	dev->v4l2 = NULL;
++
+ 	mutex_unlock(&dev->lock);
+ 
+ 	/*
+@@ -2502,20 +2511,27 @@ static int em28xx_v4l2_close(struct file *filp)
+ {
+ 	struct video_device   *vdev = video_devdata(filp);
+ 	struct em28xx         *dev  = video_drvdata(filp);
+-	struct em28xx_v4l2    *v4l2 = dev->v4l2;
+-	struct usb_device *udev = interface_to_usbdev(dev->intf);
++	struct em28xx_v4l2    *v4l2 =
++		container_of(vdev->v4l2_dev, struct em28xx_v4l2, v4l2_dev);
+ 	int              err;
+ 	bool last_user;
+ 
+ 	mutex_lock(&dev->lock);
+ 	last_user = v4l2_fh_is_singular_file(filp);
+-	_vb2_fop_release(filp, vdev->queue->lock);
++	if (vdev->queue)
++		_vb2_fop_release(filp, vdev->queue->lock);
++	else
++		v4l2_fh_release(filp);
+ 
+ 	if (last_user) {
++		struct usb_device *udev;
++
+ 		/* No sense to try to write to the device */
+-		if (dev->disconnected)
++		if (dev->disconnected || !video_is_registered(vdev))
+ 			goto exit;
+ 
++		udev = interface_to_usbdev(dev->intf);
++
+ 		/* Save some power by putting tuner to sleep */
+ 		v4l2_device_call_all(&v4l2->v4l2_dev, 0, tuner, standby);
+ 
+@@ -3129,6 +3145,8 @@ static int em28xx_v4l2_init(struct em28xx *dev)
+ 		vb2_video_unregister_device(&v4l2->vdev);
+ 	}
+ 
++	dev->v4l2 = NULL;
++
+ 	mutex_unlock(&dev->lock);
+ 
+ 	/*
 
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
