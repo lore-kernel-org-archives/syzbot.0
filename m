@@ -1,122 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300675;
-	b=OwpuZryjPUEv6yspnR3E3FiIIBLcCaM3Ajkg5bhMHmWL+rVa2io8g8MY/YlM+CCNHJ/Q
-	 JFaiPhVysmLDSa3gfDw5qubtDZvkXfbzYhYBzn4csG6/Bib/QoAcPcJP7FkxlBmbMtYaF
-	 3/qP7BBuOs9jUwJ9C0QvjKmDp8K0LauMUf5NgV3d+jgfK5R2PPy+xBK+WHXeLVlyujdnQ
-	 FY9U2GKy+7hmWBH8nIpLjCbhWx3GL+K0i/cZHZOu3vwsgvolIeDVgWRbsY3YFdHRfy9NL
-	 NZ90WBHw8lqV6K5bqRY1lVSHLqKNqpCWvQPZlY/CdZuOuyxsUf/l09rELLcfx6nLRpA==
+	t=1796305072;
+	b=fIbF0v7tvzmfr8UClCQDydQlUy9MlOBXioDG835R/3oN51auGi8k5OhfO/8Hc8Va22tX
+	 1dpZ36UHBSiPASCUayEGYzaqnZ6YOtjl47lo2NPoOuvgoJMqtRk6I1tqowVvhYBsOqJEc
+	 Uw1yO833m6YYsoA5mluZAI3sMZA2qQdZveqroygvbcilhHNLYpf13oM9XrxJNf+IYR57/
+	 MuCkXBjdwMd61GEBa96Oyve+AqLvvEvzUZh6eom4NgeZCSJ6irUTfBGNivi3NT+un1qZq
+	 p52l2Qid5uRbQCcXPdfIrTeL1Y8CQkkqa86bxAWmwESTRuj2elATIn63BAoAPFpNQLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300675;
-	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H54/8KV5L0ivMSE5O90rTFLx5kkk1nwXFUb+0wUYJvs=;
-	b=3Baj4jYFhiz3FhUg670w2qEnhlplxIiUQYV/AQZXH+lAlnrSEQW2DWyvDa/lm4RejVQA
-	 7OuoNyqP03vahWHqAwrJBbVBK2FGS16PFmO2vMrAN4UjormOjnMg/UTDA/foyrmTDLxP0
-	 mnbf3Prt8dWiciKObEOd5XqcmdkxJIIlFTlQkJ+A84tKNsPArdW1N5rxG70kmkOYkbFTy
-	 Ftl9iZuUqJJ+kfUVJETxbqsR5a7vAffAulbcnk1Zut22hh1RPGjzrAOVQ1XEP7HxdNGAn
-	 Dw3PhyiHpDwPmZMg+C6cWk8OiSelRB0PdmqPlg0ulEw2DXzLn2I/5AwgjeCdA2ZkQUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S2wDTZh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372D5606A33D
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 12:24:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S2wDTZh
-Received: by smtp.kernel.org (Postfix)
-	id F3D8F1F00898; Thu,  3 Dec 2026 12:24:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.208.48
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796300674;
-	b=t3hLEdwxtbx12m20sBO/gvnRDEvM7Q4yT3mbZtFgyW2hlra5e1begmmLw6ZxTvawh2LS
-	 5y7fvcWvPK+1+dWYn9vGY2NkOeWHEPhug7yQv2D7XcLptmwvR8vCSH5z+xC48CjTB/KU6
-	 JOmiyd+eVzRYWlM4qR3T13yhlYuilLEabHcSRYjbtkDmFd7sH7SzlZ04UpDTFWGaPFujE
-	 VMlK4th8NElJKEKWRS1KIZsuDG5m8AtshjUYTzlDYhD9LcZ1NW49OTdityzUJBDdjDu9f
-	 qf8MrJdc9fjOLRLtutKyrl+M8htoc0ODazjfBQ0tWq8Gftnoj41QSO/L0ptQn90aeHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796300674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305072;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=H54/8KV5L0ivMSE5O90rTFLx5kkk1nwXFUb+0wUYJvs=;
-	b=r73sTuJVNGfidT+GkLUP7Pw5aIP7heHHm2ai5g+ZpapbzplCjSyRrplzc9NJcpADbWXK
-	 oeE6pM8s9ZgtGlKpZ9O5wKCmbhFjfbmbipv2nv4VWBD7gdcmAenoUtAZYTSORjeaD5uLk
-	 XLRJGcdJz4GHM36X686MlW4w9WI2wbBdEQgWVdPBO35YwYlFwQqVZMpiClWsAgsxbOqdC
-	 qh4sr/ufofuS/DMfalOt9++/wsVqhalqT/9fmmVgHK/cGZB+OWloyj7XjbJve/FEQjwvK
-	 IlXqWw6Ih47q3N44mbzPyAHpx6y1+osnZncoVEcGdxxRU4uA79rLZPHOVEPNlDZtW9Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S2wDTZh;
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=voyMZIvFmSXdhEUlbvBC1/GUPHKAZ6dCN7pMevYqF6M=;
+	b=ubqHaGzUnk3JTslgIYDUBv3QhgTDkEisLJTPU4ll/dbGjN9Iw3nMaYY+Qvj93SRyIl7+
+	 K+etevrt8glTmikCDHbh375q3/SRjH6JpzTPndpwwOO2Hii1b4D7ltqAaMXNHZMELrrAg
+	 8Xg0xfoEXAi9lWLF281G5GAQ9kXM97o75dG3xWNzOFQnSmISAy604hP/zc0/Fi4h8lnMe
+	 ySmCFt1+thqQ1VGv/N37CQ7GTaD7BkEVmm9WRS/ryfL/0sRHZNmBrfbLaOml/kmZlfunR
+	 2sOwGdzof+tkOIAz7zt27zxYLgeLnE6MsCYB/l03Rff0sI85GHK7S4uB37rnJvMQRNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W6bzQScm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F9851F00896
-	for <syzbot@kernel.org>; Thu,  3 Dec 2026 12:24:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0S2wDTZh
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 5F9851F00896
-Authentication-Results: smtp.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so17920867a12.2
-        for <syzbot@kernel.org>; Thu, 03 Dec 2026 04:24:34 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C533606A322
+	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 13:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C533606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W6bzQScm
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-85a5455bd3cso7762742a34.3
+        for <syzbot@lists.linux.dev>; Thu, 03 Dec 2026 05:37:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796305071; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oLQSKaNyMdI7mwgzr1XUyU0TWRiWsAaPbfh+r914999m1Z/gWVpXqyViuEPNy70iet
+         1u1kn27ul6Q2Nqm8tFtAeIj9iUzCBp4MgSdUX+rKAyAlVm/UttHDuNf8uR+yDPqk3a3x
+         zOmD+34WZfz93L/jByAT00OgTpZ5h/DUsmrAx4EyLkQfbDdAxUDBAEfXh5K+ywnE0UO4
+         h1y45j/7O6/zOVUtIKL+pKSpLTD+JD37qib+Kqg9LsDCgjSUs8G69iHp49LLC6vcaiSs
+         6HpH0WtzOJ3rhVfN4KnJsZscDoQtt/jfXD+4CI5gTpGEV60jdWvWKgm89RaUVwDVyLH9
+         7Jdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=voyMZIvFmSXdhEUlbvBC1/GUPHKAZ6dCN7pMevYqF6M=;
+        fh=b4Uj7f2ZzyY+x8YSYkovMImZlg4euPLu5IQ+il0Gv7A=;
+        b=E0dWKNJv3ch28CvM7427zK+FE/DjAH6Y3XBhL8zTC7p5weAdoKIdxTKmUOatME71PE
+         S1Rz2fqHYDOCOextA+DiViG7nEAJ330gz/3Ogk/Es2g8oPx7N2btx2qZl11AVD9K+Bab
+         W8jAj7jZo7ii/hslbEw/tYW9/ndE0J1L4hevmIkTXOMxR9evzxSsy1obXhHExFssnn2M
+         ZTO+EyS93J6FVwClAFetehOhMTx5xjCL2BlGYWPKmNpfRLl985tC5w7ea/aopvJqBFTS
+         gOkTQ7CcEnWAQo2ugH2ZYgqykKZbSlMVsU1x2Lobxjwn4jTKeQFVlWMjmu9KcLyqNJDa
+         p9yg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300673; x=1796905473; darn=kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H54/8KV5L0ivMSE5O90rTFLx5kkk1nwXFUb+0wUYJvs=;
-        b=0S2wDTZhaf+qGX9evqX1hkvY/pXWHdWc/0rwq/turXcr+VTrczi4AbC7B6WK1PVyjY
-         Tn1vw8y/xf9AY24M15eb3SgFb6ZeRrHyj1gGGP+ErD1hgUusg3H/dn9QoYlILs2wF3DC
-         V3F81jrClZEsht7SryhuxVWaascicP+zb8VB6nyuZ8gvAd1RU/ybAvyoZmpVhXSWOqV/
-         xb7qxX3RdVOJ2NTF1xuIGib3LhYYapvQ5P21DRCcprVg6XdOBREgOg69biCpWkvbNgxm
-         NGl4c16WZ5GImN55h/9lc7TOTU4aJjsCypTNCJPZTNksOc8Er5HzcL+PtrNYSgbX09F/
-         MVow==
+        d=google.com; s=20260707; t=1796305071; x=1796909871; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=voyMZIvFmSXdhEUlbvBC1/GUPHKAZ6dCN7pMevYqF6M=;
+        b=W6bzQScmv7c+8oqU2uRY1LJJE8X3iq0QWraWHIEOzlRnf6VvAzCLUDdrkb/aQUlzjB
+         TDq6A8uEYlky0JkI4J9w6NS9sq6VUaZ661ZnqV0+l9JEVcuIOJjo/uubWnbhrHxR+p3P
+         eccmGnNzuzOzhNtEns1bWCc1bY4dEZkVLxhnGUh6q95Nh+3xRoaDdxA7/75FDvEdZ9CN
+         +U/4DSygHKW1HP03T0CvVmiROcKRU2JwxRpZqV1J3S2JoZZW9+Lksj1mwbX37+r56OW/
+         X64VBShoZfNMfNk4O3D6IomxPGSx2iT4AycjUj/s5hlG83eQ0L8CB8JtAZkvyW1E6Fqi
+         8SQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300673; x=1796905473;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H54/8KV5L0ivMSE5O90rTFLx5kkk1nwXFUb+0wUYJvs=;
-        b=rNQb0ZOkC9YXHkB19k60M5OosVPuimuNJwuX1cAxL5C3Lhm6zLckCydgHwa3qyenwy
-         Bb2Wu/SA8RgvxW2fl4oekmmFbgmNEmKkCCtIr2cGWdw/56xxV3O1vkllgcw05ItrTzMC
-         6Hfqlm5+42nW5PSUPMT+3IpYEWam98c0qHRnnBwhfa3R4nO/4mzv8Yu8HfsIxnHc9x4b
-         PqWP959Lgt2DDN/cMKVZt9bXnMtNOROeN7bS7D4YxziQJmvPgJAL0S/C/MwMuGVJarXe
-         tciVWcPvaqZeQO7aMIy3TEtbs+Oayac2UG7hxxeyveiv5FzcAWZukqfysOw+EQD/qmS1
-         Kmdw==
-X-Gm-Message-State: APuU4Z8yrYMXVeMQ1c4d/KRGgpKCcXSDFWcRPhZSkXSwDcfuIaaFzbdQ
-	/+Ih6qiMjhS88CORlqdnhw2UUJAGQf1XEanyIASDlHnPE4myWeuBqY5cQ42+qlHmZRM=
-X-Gm-Gg: AZFdTZd1W8Hbp/gSVinhMHygbnxjf5kbfRX8vRa0zb42aDJ7X8a6cho7wQ0mbwgoFLT
-	QV0SuifY62VjbNV/Y77Ou8s/H129tG5R8MLVurwhZ+XOHDfu+Ikvc9KqQB+Fgp37pRzwJuNiBJr
-	Uhg+osRmednhqVYHzFzUdUBgkYegCt/mDEiv08s6sDHVXqhh3tk22xcAfjTuiH/FJlvTwZXKCxR
-	vRvC+vOer8FMsRuN6vlOy6m7srXXDFrsKobGK5kR+E6zp50H7xrWN8+AJYZgNuRyYsbEfgCxrzg
-	xj48V8MF6IGKO+iiZqF/xty9TjNYUyzrGL997d4YHWtRzcTVcKWS8HTvzef5NicPbLkhQf/1GFW
-	zh3fEmwIgxwaAT5hTnL5RAlEgwVjfllKv3vRyBBFKqKX6Hde7b1MIJ+20luNCD5PhP73ofYPm0r
-	y2wrktz/w62Y1hDfGxD/tCQMkIgjGwpBL2WQKIBwqHiQAvGEtptTKIC5qmDxzUgeYCGQbFwKE+y
-	rtC6hmhav/4bGshibZ9ALrSy/5sZOxDykkaa8BYgS4pNiVQEi3frB4p9bQfOG4UgYAarVnLJlf8
-	bxZSG1hvUJPprtE2Zf/P/FOJCIRntR+eGVpm5TWGfuKETMQJiPT1WNy5xUkPPchpthTb/rRWu2U
-	P5h5rmXJhhhvSsoLV/6BMJOrtmeZXGu58kr0HhUgjUqXL+Eb9p53E4JWl1o5pzHkDwnyRTYhjmY
-	ErTiXay+fMFufI9UAZ77VttzVPQbEoYkAEzLEH/TpoolkMA/K0Fez6s6IUQDG30nI=
-X-Received: by 2002:a05:6402:2422:b0:6bc:6bba:1e5b with SMTP id 4fb4d7f45d1cf-6bc6bba2344mr3501213a12.17.1796300672486;
-        Thu, 03 Dec 2026 04:24:32 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcab248dd5sm304117a12.8.2026.12.03.04.24.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 04:24:32 -0800 (PST)
-Message-ID: <efea3e5c-b5aa-401c-bf7f-7fc2185ddcf0@gmail.com>
-Date: Thu, 3 Dec 2026 13:24:31 +0100
+        d=1e100.net; s=20260707; t=1796305071; x=1796909871;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=voyMZIvFmSXdhEUlbvBC1/GUPHKAZ6dCN7pMevYqF6M=;
+        b=vFxG2RwqFpDvh8Qy6dmeqSw8e2JBpbJ0tMf4wn6p5GFL0+uDLrdZjNY1r9sdu64rIq
+         8hYOJhRf4+JmsFD120DdL4CbYLGEAeVbip29hLIpMn9UYvyrXEri8wpcUq+ba4kJx6TI
+         owl5Q+LRvahd88zt/hX/rEctbq+XIj4YAVRiQsXwe1mrOhafAZPgh5/8sye6uBnCNk2f
+         xcIOvIcHGhWJh0Jyc9J3f2pv7lNmYrBgRF9i7ywjQqkHZx9Dyadzo+4o6mmasfrFSjJW
+         fwpywsg+egMhDYh+CqZbphr7YIoxLM+WZDSS2dzeR+G9vj8MeB5CElh3BWtBOfN5o5e1
+         Nhvw==
+X-Forwarded-Encrypted: i=1; AL+hErH5NLjuqzp4C7+f92nYLsljQ/dSW4i0JnxJMuu2Oyh7zUytlz+kNfBNhPDu77T9/hnNvrElOv0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+wBz9lb1OvmVibOMRCQL0UZhkg3LpxhjhhhfGG2H+Fjo8dCq7q
+	o4TbKCMwK9lLkXMNFynYpG16hz8mRXvWMIhAUWdsWhsY+xJUQzAXDHfSAZg41nMSSmOne1/aBDX
+	sdTvtSwE/EiujqPHmNASm/2TGEgDB70y2Zgw2Oakw
+X-Gm-Gg: AZFdTZfORMh6wDbTvRSIEaW51kE/BeVH6l5sXSG8ep8nUsG1jLCvk44qIfNyJmUxaie
+	3Xplvll3OkGv4cQjGyr71zRry662kmzETsJNotbkRaw3LYJH5SApzyUhO3kl7WqcYcmmREvY86E
+	jsiHdxP15VFiWntC56hUI6xVi+sjyssMlkFsoRMuiAkSxTlZkOeTWL0U5o/0waM67GX21PnnbI+
+	SDdAk723UrR7CDaxVKMZr5iVSXyywwD7TtO6t+DjN30zfQ0Z2Adrev+NUKuBkSAIgDIFgZHcHTo
+	HYym6aiDdwxRU1ASrHRDQ6o93h3ONODV3OwQqS/utahjTLpA5IPq4+Rd7t7TGUEi84BJmWIQQS2
+	KQubgqbtdufmboZibwU3u+FiDLfJHsEJu5+4oDVl7mJzTAGdZYlwMvY1KZF9lf1N+33Nmn71YC3
+	XOhiWDj3JfrXUUWdzFOhj7DJeDIiLhEpAP2DB1MtM1m8xxRL46a/yaAIih6aExXjt5doT9bscOO
+	khxwrH4
+X-Received: by 2002:a05:6830:2642:b0:862:b1cf:cdd5 with SMTP id
+ 46e09a7af769-863159c721cmr46403462a34.22.1796305070665; Thu, 03 Dec 2026
+ 05:37:50 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -126,134 +106,142 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC] media: dvb-core: fix double dvb_device_put() in
- __dvb_frontend_open()
-To: syzbot <syzbot@kernel.org>, syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-References: <1e0e7f47-1fbd-48d4-8f9e-171d19660d37@mail.kernel.org>
-Content-Language: en-US
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-In-Reply-To: <1e0e7f47-1fbd-48d4-8f9e-171d19660d37@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <6b1115ad.3ba11d86.1c9c77.0049.GAE@google.com>
+In-Reply-To: <6b1115ad.3ba11d86.1c9c77.0049.GAE@google.com>
+From: Aleksandr Nogikh <nogikh@google.com>
+Date: Thu, 3 Dec 2026 14:37:38 +0100
+X-Gm-Features: Aa3M54rMR4w_xrGvyu6y04HUhyhYQCbVjPkhU_3ofl9d57DaJFvQ1vP9GKOquSQ
+Message-ID: <CANp29Y4V5hbY3S9DXc7jwR=P5+3DJuWUcgHXFrU6W+OeMDZWyg@mail.gmail.com>
+Subject: Re: [moderation/CI] Re: ntfs: trim the sizes after a short write
+To: syzbot ci <syzbot+ci89acd5f2ef43978f@syzkaller.appspotmail.com>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/29/26 03:17, syzbot wrote:
-> Opening a DVB frontend device in write or read-write mode can trigger a
-> reference count underflow and slab-use-after-free on struct dvb_device when
-> __dvb_frontend_open() fails after dvb_generic_open() has succeeded.
-> 
-> BUG: KASAN: slab-use-after-free in dvb_device_open+0xc4/0x340
-> drivers/media/dvb-core/dvbdev.c:99
-> Read of size 8 at addr ffff88802d61c618 by task syz.0.20/6514
+#syz upstream
+
+On Thu, Dec 3, 2026 at 8:09=E2=80=AFAM syzbot ci
+<syzbot+ci89acd5f2ef43978f@syzkaller.appspotmail.com> wrote:
+>
+> syzbot ci has tested the following series
+>
+> [v12] ntfs: trim the sizes after a short write
+> https://lore.kernel.org/all/20261127031053.3695758-1-zhanxusheng1024@gmai=
+l.com
+> * [PATCH v12] ntfs: trim the sizes after a short write
+>
+> and found the following issue:
+> WARNING in iomap_iter
+>
+> Full report is available here:
+> https://ci.syzbot.org/series/e9a896ef-5d0c-4800-ab40-719f4503c10a
+>
+> ***
+>
+> WARNING in iomap_iter
+>
+> tree:      torvalds
+> URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torva=
+lds/linux
+> base:      0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+> arch:      amd64
+> compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> config:    https://ci.syzbot.org/builds/a1ab6509-642b-4ccb-aaa7-76aab177b=
+ec7/config
+> syz repro: https://ci.syzbot.org/findings/87f90618-fd87-4cea-9211-3e100f9=
+6a1bd/syz_repro
+>
+> ------------[ cut here ]------------
+> iter->iomap.offset + iter->iomap.length <=3D iter->pos
+> WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline=
+], CPU#1: syz.0.20/6344
+> WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125=
+, CPU#1: syz.0.20/6344
+> Modules linked in:
+> CPU: 1 UID: 0 PID: 6344 Comm: syz.0.20 Not tainted syzkaller #0 PREEMPT(f=
+ull)
+> Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.=
+16.2-1 04/01/2014
+> RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+> RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+> Code: 0f 0b 90 e9 3b fb ff ff e8 2c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e=
+8 1e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 10 2c 4f ff 90 <0f> 0b 90 e9 c9=
+ fc ff ff e8 02 2c 4f ff 90 0f 0b 90 e9 fb fc ff ff
+> RSP: 0018:ffffc9000380eeb8 EFLAGS: 00010293
+> RAX: ffffffff827a33a0 RBX: ffffc9000380efa8 RCX: ffff888171c50000
+> RDX: 0000000000000000 RSI: 0000000000150000 RDI: 000000000013e000
+> RBP: 000000000013e000 R08: ffff88811d6f788f R09: 1ffff11023adef11
+> R10: dffffc0000000000 R11: ffffed1023adef12 R12: 1ffff92000701dfb
+> R13: 1ffff92000701df5 R14: ffffc9000380efa0 R15: 0000000000150000
+> FS:  00007fd630c3f6c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000=
+000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: 00007fbdec814440 CR3: 000000011f964000 CR4: 00000000000006f0
 > Call Trace:
 >  <TASK>
->  dvb_device_open+0xc4/0x340 drivers/media/dvb-core/dvbdev.c:99
->  chrdev_open+0x4d9/0x600 fs/char_dev.c:413
->  do_dentry_open+0x80e/0x1360 fs/open.c:1000
+>  iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+>  ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+>  read_pages+0x193/0x5a0 mm/readahead.c:174
+>  page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+>  do_page_cache_ra mm/readahead.c:348 [inline]
+>  page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+>  do_sync_mmap_readahead+0x74b/0x960 mm/filemap.c:3466
+>  filemap_fault+0x73d/0x12c0 mm/filemap.c:3620
+>  __do_fault+0x138/0x2a0 mm/memory.c:5693
+>  do_cow_fault mm/memory.c:6174 [inline]
+>  do_fault mm/memory.c:6280 [inline]
+>  do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+>  handle_pte_fault mm/memory.c:6697 [inline]
+>  __handle_mm_fault mm/memory.c:6849 [inline]
+>  handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+>  faultin_page mm/gup.c:1140 [inline]
+>  __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+>  populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+>  __mm_populate+0x25f/0x390 mm/gup.c:1981
+>  mm_populate include/linux/mm.h:4513 [inline]
+>  vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+>  ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+>  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>  do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x7fd62fda9b59
+> Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f=
+7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff=
+ ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+> RSP: 002b:00007fd630c3f028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+> RAX: ffffffffffffffda RBX: 00007fd630035fa0 RCX: 00007fd62fda9b59
+> RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+> RBP: 00007fd62fe3a18b R08: 0000000000000005 R09: 0000000000000000
+> R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+> R13: 00007fd630036038 R14: 00007fd630035fa0 R15: 00007ffd16543888
 >  </TASK>
-> 
-> Freed by task 6512:
->  kfree+0x1c7/0x650 mm/slub.c:6930
->  dvb_free_device drivers/media/dvb-core/dvbdev.c:616 [inline]
->  kref_put include/linux/kref.h:65 [inline]
->  dvb_device_put drivers/media/dvb-core/dvbdev.c:629 [inline]
->  dvb_device_open+0x2b8/0x340 drivers/media/dvb-core/dvbdev.c:113
->  chrdev_open+0x4d9/0x600 fs/char_dev.c:413
-> 
-> In dvb_device_open(), a reference to dvbdev is acquired via
-> dvb_device_get(dvbdev) before invoking file->f_op->open(), and that
-> reference is dropped via dvb_device_put(dvbdev) if file->f_op->open()
-> returns an error. Inside __dvb_frontend_open(), dvb_generic_open() only
-> decrements the open-user counters (dvbdev->readers or dvbdev->writers and
-> dvbdev->users) without taking an extra reference. When a later step in
-> __dvb_frontend_open() fails, such as mdev->enable_source() jumping to err2
-> or dvb_frontend_start() returning an error (for instance -EINTR due to a
-> pending signal) and jumping to err3, the unwind path called
-> dvb_generic_release(). Because dvb_generic_release() also calls
-> dvb_device_put(dvbdev) in addition to restoring the user counters,
-> dvb_device_open() then dropped the reference a second time on the error
-> return. Since a registered struct dvb_device starts with a reference count
-> of 2 (held by fepriv->dvbdev and dvb_minors[minor]), two such failed open()
-> calls drop the refcount to zero and free dvbdev while dvb_minors[minor]
-> still points to it, causing a use-after-free when the next open() reads
-> dvbdev->fops in dvb_device_open().
-> 
-> Fix this by replacing the dvb_generic_release() call on the err2 error path
-> in __dvb_frontend_open() with direct restoration of dvbdev->readers or
-> dvbdev->writers and dvbdev->users, leaving the reference drop to
-> dvb_device_open(). Also update the kernel-doc comment for
-> dvb_generic_release() in include/media/dvbdev.h to clarify that it drops
-> the dvb_device reference and must only be called from a release() callback
-> rather than to unwind dvb_generic_open() on an open() error path.
-> 
-> Fixes: a2dd235df435 ("media: dvbdev: drop refcount on error path in dvb_device_open()")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+1eb177ecc3943b883f0a@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=1eb177ecc3943b883f0a
-> Link: https://syzkaller.appspot.com/ai_job?id=2d06106e-d292-4b44-989b-bb8a968787d4
-> To: <linux-media@vger.kernel.org>
-> To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-> To: "Dan Carpenter" <dan.carpenter@linaro.org>
-> Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
-> Cc: "Ricardo Ribalda" <ribalda@chromium.org>
-> 
+>
+>
+> ***
+>
+> If these findings have caused you to resend the series or submit a
+> separate fix, please add the following tag to your commit message:
+>   Tested-by: syzbot@syzkaller.appspotmail.com
+>
 > ---
-> diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
-> index 0286da57f..99414a90f 100644
-> --- a/drivers/media/dvb-core/dvb_frontend.c
-> +++ b/drivers/media/dvb-core/dvb_frontend.c
-> @@ -2834,7 +2834,11 @@ static int __dvb_frontend_open(struct inode *inode, struct file *file)
->  	mutex_unlock(&fe->dvb->mdev_lock);
->  err2:
->  #endif
-> -	dvb_generic_release(inode, file);
-> +	if ((file->f_flags & O_ACCMODE) == O_RDONLY)
-> +		dvbdev->readers++;
-> +	else
-> +		dvbdev->writers++;
-> +	dvbdev->users++;
->  err1:
->  	if (dvbdev->users == -1 && fe->ops.ts_bus_ctrl)
->  		fe->ops.ts_bus_ctrl(fe, 0);
-> diff --git a/include/media/dvbdev.h b/include/media/dvbdev.h
-> index e5a00d126..2bffe9672 100644
-> --- a/include/media/dvbdev.h
-> +++ b/include/media/dvbdev.h
-> @@ -349,8 +349,10 @@ int dvb_generic_open(struct inode *inode, struct file *file);
->   * @inode: pointer to &struct inode.
->   * @file: pointer to &struct file.
->   *
-> - * Checks if a DVB devnode is still valid, and if the permissions are
-> - * OK and decrement negative use count.
-> + * Checks if a DVB devnode is still valid, restores the open use counts,
-> + * and drops the &struct dvb_device reference acquired by dvb_device_open().
-> + * Must only be called from a release() callback, not to unwind
-> + * dvb_generic_open() on an open() error path.
->   */
->  int dvb_generic_release(struct inode *inode, struct file *file);
->  
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-This patch duplicates the pending fix from Yousef Alhouseen:
-
-https://lore.kernel.org/linux-media/20260628091844.37577-1-alhouseenyousef@gmail.com/
-
-Both patches fix the same failed-open double put at the same enforcement
-point by restoring the open counters without calling
-dvb_generic_release().
-
-The existing patch has now been tested with the older syzbot C and syz
-reproducers, interrupted opens, allocation failures, busy-open behavior,
-and the related unbind case. Please continue review in the existing
-thread instead of sending a parallel patch.
-
-The existing patch still needs a new revision with the Fixes tag changed
-to a2dd235df435 and the additional syzbot report tags. The kernel-doc
-clarification from this AI patch may also be folded into that revision.
-
-#syz reject
-
--- 
-Krystian Kaniewski
+> This report is generated by a bot. It may contain errors.
+> syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+>
+> The email will later be sent to:
+> [ernest.borowski.git@proton.me hyc.lee@gmail.com linkinjeon@kernel.org li=
+nux-kernel@vger.kernel.org liubaolin12138@163.com ntfs@lists.linux.dev stab=
+le@vger.kernel.org zhanxusheng1024@gmail.com zhanxusheng@xiaomi.com]
+>
+> If the report looks fine to you, reply with:
+> #syz upstream
+>
+> If the report is a false positive, reply with
+> #syz invalid
+>
+> --
+> You received this message because you are subscribed to the Google Groups=
+ "syzkaller-upstream-moderation" group.
+> To unsubscribe from this group and stop receiving emails from it, send an=
+ email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
+> To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
+-upstream-moderation/6b1115ad.3ba11d86.1c9c77.0049.GAE%40google.com.
