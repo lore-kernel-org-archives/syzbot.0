@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331568;
-	b=SlGm86ZL8SwsbSfRbNiXLcuyWaOG7hCwmS/YpFVZMCkthhTDR3b4xkCAxGLZUmWJpKcX
-	 UHEKeo2KbjlNzs0JjiO+pgs+n8itzGiKkJEmBj9cIkSZl8PD1IbxBj1HguSbRqIUVX9pu
-	 brpQM8dmpLqVWzvPwYp1C+8AYiDJQOYy9xyK995AvTAXdSzHvtmJP0Yp/W9lJwDi6fus2
-	 fAWWDjwZLXSxdzEc1LJJXEPzPVg5cHaTHWQr07HEyU1c+hSTpC56g5xdp1G9XLvO6wIQa
-	 f7DdKn1J3sbZ0TCGDsPlkzW42PGRpy+QOK5oq+nhqMmkq3EW9wLPxIamYlvYixaHYTQ==
+	t=1796332108;
+	b=Eubo7LEfmWpEg66SZPxf8BZ6qxl8Cg1zFmGaV2kpEKRUVTIweEidzNEzQEOoSHhwPGDc
+	 LCuoAxDxPfoQT5Yx8qTMOTkOCkh0IecH8a9/bCOxrRA3+cKgc9+HjSERGq7Ibn/0venUu
+	 Ckx6oLE+DzWY1n3X8DFZjRWtdwFflcQGCnUycwT8QGfb91EU+8cmszAiv43eOBoc6d+GT
+	 5SCLVtY2V4qw5/kYKnQIM+Df3zxbgghiRT3xYwD5h9TTK/rZsWCKy/yeSS8lzkUjpnJ8M
+	 8Mja+nMtytVfgVPR8inBcLf2JTkuT61zDPt1aDEI2cUfSQ8EUXwogElcOPdw0AR6Vwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=8ZG5/ExmbKWJX7aPVV2mAkZMYm2VVNkrDfB57gviuNg=;
-	b=2DWaN3VcMAtOgoN1Cc7/TIqi53FvCt5Jhfaz91zBB1+vQB1uJKfQw9bgUIfK/qLvNEsR
-	 71e6oLIbODARvE7bdr6QbPSKGF++S42PLf+iRnnxm+CyTId7NDONWucxrdUgqh0CSjzFu
-	 x6jO3KFZUKxYRT8zuFJAZ0utjjTiBthtDufXaT2waPufKrW/AZ6fMcx97aPnvj81b7Urv
-	 Ui44/zQicEZ20CJipOwRFoOK4LCl0avf1uZcCVu6PZlBrG28ZbnbWsGUh9FJs7gGcGIJ9
-	 S0PrkcsOe76HwtPGxZdz2GYYZCuhQbGAljwg7fhJlDutMfR3nDVywY1sqmpUEdj1NAw==
+	bh=Dj6/IAbWLErdHoipjy6OY+lXkIR+z8e3+ZhNgiU8efM=;
+	b=tUZJm8ReNCtGBNAk4IGiHUwTONcHY/LTfcTdwKE9FhNuOVFdmSWa+Ts5+dK/E/AQrVzy
+	 Fb8dcSysgr+Jn8CbTKBYWGiN7G/ddX30aONP+Hq7J2vQmJBy08K4CI2DUIImkdlA4Qnq0
+	 P38kQLoluiAAoucIkKj5hjrfUYA/6WKwdCgBUNka23NQ77/RT+8Avo2Pe48jXxneoZx9n
+	 wuWAnBXRPdbzWiNzYIkjwINIYXalT20WyiAAmKvIKkYVC0ovIJveXIp7/yCp4/wW9D7cV
+	 5c2okEOzkNRbXqBZxlCV9RCviNxRY8c1pwiVLuFB15OYgGjHpC8fGsNageqF8/qim3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUiJN2Qy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICZWCxRN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 97069606A322
-	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3BA6606A322
+	for <syzbot@lists.linux.dev>; Thu,  3 Dec 2026 21:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUiJN2Qy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 63EF91F000C2;
-	Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICZWCxRN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4C81C1F000CE;
+	Thu,  3 Dec 2026 21:08:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331568;
-	bh=8ZG5/ExmbKWJX7aPVV2mAkZMYm2VVNkrDfB57gviuNg=;
+	s=k20260515; t=1796332108;
+	bh=Dj6/IAbWLErdHoipjy6OY+lXkIR+z8e3+ZhNgiU8efM=;
 	h=From:To:Cc:Subject:Date;
-	b=XUiJN2QyjhaejSohqKUdNoqdIbYdTOCRSC1p/UNK7K/1+ni3MxjdkqnAGH/bLEzMP
-	 BqIdhnvzdFI+VKwFUNkdRHgBS+roHLW6SxAsqwuqqnWKjh3VVCfobczZPm/oARskyn
-	 TUlOWfa72lxckRgUooLyXietQ+qwTFD4aAgvkl6bRcW+ZY+If2YZgIz8/Fqw8I+81W
-	 xIVxIN/GRhCA+KezgKQ1avBQE7qp3t4c4meGgPdgmMKayQ/3w897o/ssX6f6JX0neT
-	 jv2nsIu7VxuH/FYz4GZP6kIke8t4xNdomWYGxtOuZW9WzwxqVfiVIdEHJ4y6dpi3wl
-	 Fr56OKDC6G4Hg==
+	b=ICZWCxRNpmwY6iLICxOKFuwRq2AOpZQLnE4vpV+HGEsX/x5VT47m14d4Rt43vlPd6
+	 cGcZQPG+GA46usNSVTvbWE3Z2Qwo7pN16KqvFB1S1zzlNvM78Fw18UGmhNKc+QX6gF
+	 OlpjufYyShld0dqZdd4FOaDWUbhoZ6JMDAK/9owg2Xr+125Ws9ZVFz5EFYYeeDPuGO
+	 irWHim4NU9cvsRctdDYHh2juXl9lCAembQx+V7SFfBMcnFMec0a5oZbIYAUmOqPKpO
+	 CrySCHu0PKlJyG/KScyys+bTjLXBaCcCCa5jV33CXOjncwsT46Q71gfRPmoddOrjCl
+	 ljUSM08jfav1A==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: em28xx: clear dev->v4l2 under lock to fix use-after-free
-Message-ID: <5156f0a1-16b8-44fe-ac5e-3ff801068216@mail.kernel.org>
+Subject: [PATCH RFC] block: make blkdev_fallocate() and range ioctls killable
+Message-ID: <6118a678-b89e-435e-a088-c9eefc9b531f@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,189 +55,247 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu,  3 Dec 2026 20:59:28 +0000 (UTC)
+Date: Thu,  3 Dec 2026 21:08:28 +0000 (UTC)
 
-In em28xx, dev->v4l2 was cleared asynchronously inside the v4l2_device
-release callback em28xx_free_v4l2() without holding dev->lock, and
-em28xx_v4l2_fini() read dev->v4l2 before acquiring dev->lock. If
-em28xx_v4l2_init() failed after registering a video_device while a
-concurrent open() held a reference on vdev->dev, dropping the initial
-v4l2_device reference in the unregister_dev error path did not trigger
-em28xx_free_v4l2(), leaving dev->v4l2 set. The blocked em28xx_v4l2_open()
-then succeeded on the unregistered device, and a subsequent
-em28xx_v4l2_fini() on disconnect called v4l2_device_put() a second time,
-freeing struct em28xx_v4l2 prematurely while vdev and its media entity were
-still alive and triggering a KASAN slab-use-after-free in
-media_device_unregister() or em28xx_v4l2_fini() as well as a refcount_t
-underflow.
+When blkdev_fallocate() zeroes a large range on a block device, it holds
+inode->i_rwsem and mapping->invalidate_lock across blkdev_issue_zeroout()
+without passing BLKDEV_ZERO_KILLABLE. As a result, a long-running zeroout
+operation cannot be aborted by a fatal signal, and any concurrent callers
+of blkdev_fallocate() or block range ioctls that acquire inode_lock() and
+filemap_invalidate_lock() sleep uninterruptibly in
+rwsem_down_write_slowpath(), ignoring pending fatal signals and triggering
+hung-task warnings ("INFO: task ... blocked for more than 143 seconds").
 
-Clear dev->v4l2 synchronously under dev->lock after unregistering the video
-devices in both em28xx_v4l2_fini() and the unregister_dev error path of
-em28xx_v4l2_init(), and remove the unlocked assignment from
-em28xx_free_v4l2(). Also move the read and NULL check of dev->v4l2 in
-em28xx_v4l2_fini() inside dev->lock so teardown cannot run twice or race
-with asynchronous release.
+Add filemap_invalidate_lock_killable() using down_write_killable() and
+convert blkdev_fallocate(), blk_ioctl_discard(), blk_ioctl_secure_erase(),
+blk_ioctl_zeroout(), and blkdev_reset_zone() to acquire both locks via
+inode_lock_killable() and filemap_invalidate_lock_killable() after
+validating arguments. Pass BLKDEV_ZERO_KILLABLE for all supported modes in
+blkdev_fallocate(), and return -EINTR from blkdev_issue_write_zeroes(),
+blkdev_issue_zero_pages(), and blk_ioctl_discard() when a fatal signal is
+already pending before any bio is allocated so aborted operations do not
+report success.
 
-Since dev->v4l2 can now become NULL before open file handles are closed,
-update em28xx_v4l2_open() to fail with -ENODEV when
-!video_is_registered(vdev), and update em28xx_v4l2_close(), queue_setup(),
-and vbi_queue_setup() to obtain struct em28xx_v4l2 via container_of()
-rather than dev->v4l2 while checking video_is_registered() where needed. In
-em28xx_v4l2_close(), also guard _vb2_fop_release() on vdev->queue (falling
-back to v4l2_fh_release() for devices without a queue such as radio) and
-skip tuner standby and usb_set_interface() when the device is disconnected
-or unregistered.
-
-Fixes: 288254383674 ("media: em28xx: use v4l2_device release callback")
 Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+16062f26c6480975e5ed@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=16062f26c6480975e5ed
-Link: https://syzkaller.appspot.com/ai_job?id=355b977e-d642-4224-921d-692a78f75fa1
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Hans Verkuil" <hverkuil+cisco@kernel.org>
+Reported-by: syzbot+39b75c02b8be0a061bfc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=39b75c02b8be0a061bfc
+Link: https://syzkaller.appspot.com/ai_job?id=cae55204-0810-4eaa-a7d6-a0699a3da9b2
+To: "Jens Axboe" <axboe@kernel.dk>
+To: "Christian Brauner" <brauner@kernel.org>
+To: "Damien Le Moal" <dlemoal@kernel.org>
+To: <linux-block@vger.kernel.org>
+To: <linux-fsdevel@vger.kernel.org>
+To: "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Jan Kara" <jack@suse.cz>
 
 ---
-diff --git a/drivers/media/usb/em28xx/em28xx-vbi.c b/drivers/media/usb/em28xx/em28xx-vbi.c
-index 8c5d95181..03a5ab7c9 100644
---- a/drivers/media/usb/em28xx/em28xx-vbi.c
-+++ b/drivers/media/usb/em28xx/em28xx-vbi.c
-@@ -22,9 +22,14 @@ static int vbi_queue_setup(struct vb2_queue *vq,
- 			   unsigned int *nbuffers, unsigned int *nplanes,
- 			   unsigned int sizes[], struct device *alloc_devs[])
+diff --git a/block/blk-lib.c b/block/blk-lib.c
+index e98aa4837..0f1692af2 100644
+--- a/block/blk-lib.c
++++ b/block/blk-lib.c
+@@ -157,6 +157,9 @@ static int blkdev_issue_write_zeroes(struct block_device *bdev, sector_t sector,
+ 	if (bio) {
+ 		ret = bio_submit_or_kill(bio, flags);
+ 		bio_put(bio);
++	} else if ((flags & BLKDEV_ZERO_KILLABLE) &&
++		   fatal_signal_pending(current)) {
++		ret = -EINTR;
+ 	}
+ 	blk_finish_plug(&plug);
+ 
+@@ -232,6 +235,9 @@ static int blkdev_issue_zero_pages(struct block_device *bdev, sector_t sector,
+ 	if (bio) {
+ 		ret = bio_submit_or_kill(bio, flags);
+ 		bio_put(bio);
++	} else if ((flags & BLKDEV_ZERO_KILLABLE) &&
++		   fatal_signal_pending(current)) {
++		ret = -EINTR;
+ 	}
+ 	blk_finish_plug(&plug);
+ 
+diff --git a/block/blk-zoned.c b/block/blk-zoned.c
+index 4c5889296..42a7e33b3 100644
+--- a/block/blk-zoned.c
++++ b/block/blk-zoned.c
+@@ -541,18 +541,22 @@ static int blkdev_reset_zone(struct block_device *bdev, blk_mode_t mode,
+ 			     struct blk_zone_range *zrange)
  {
--	struct em28xx *dev = vb2_get_drv_priv(vq);
--	struct em28xx_v4l2 *v4l2 = dev->v4l2;
--	unsigned long size = v4l2->vbi_width * v4l2->vbi_height * 2;
-+	struct em28xx_v4l2 *v4l2 =
-+		container_of(vq, struct em28xx_v4l2, vb_vbiq);
-+	unsigned long size;
-+
-+	if (!video_is_registered(&v4l2->vbi_dev))
-+		return -ENODEV;
-+
-+	size = v4l2->vbi_width * v4l2->vbi_height * 2;
+ 	loff_t start, end;
+-	int ret = -EINVAL;
++	int ret;
  
- 	if (*nbuffers < 2)
- 		*nbuffers = 2;
-diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
-index 84424284d..f777df53a 100644
---- a/drivers/media/usb/em28xx/em28xx-video.c
-+++ b/drivers/media/usb/em28xx/em28xx-video.c
-@@ -1195,9 +1195,14 @@ static int queue_setup(struct vb2_queue *vq,
- 		       unsigned int sizes[], struct device *alloc_devs[])
- {
- 	struct em28xx *dev = vb2_get_drv_priv(vq);
--	struct em28xx_v4l2 *v4l2 = dev->v4l2;
--	unsigned long size =
--		    (v4l2->width * v4l2->height * v4l2->format->depth + 7) >> 3;
-+	struct em28xx_v4l2 *v4l2 =
-+		container_of(vq, struct em28xx_v4l2, vb_vidq);
-+	unsigned long size;
-+
-+	if (!video_is_registered(&v4l2->vdev))
-+		return -ENODEV;
-+
-+	size = (v4l2->width * v4l2->height * v4l2->format->depth + 7) >> 3;
+-	inode_lock(bdev->bd_mapping->host);
+-	filemap_invalidate_lock(bdev->bd_mapping);
+ 	if (zrange->sector + zrange->nr_sectors <= zrange->sector ||
+ 	    zrange->sector + zrange->nr_sectors > get_capacity(bdev->bd_disk))
+-		/* Out of range */
+-		goto out_unlock;
++		return -EINVAL;
  
- 	if (*nplanes)
- 		return sizes[0] < size ? -EINVAL : 0;
-@@ -2333,7 +2338,6 @@ static void em28xx_free_v4l2(struct v4l2_device *v4l2_dev)
+ 	start = zrange->sector << SECTOR_SHIFT;
+ 	end = ((zrange->sector + zrange->nr_sectors) << SECTOR_SHIFT) - 1;
  
- 	v4l2_ctrl_handler_free(&v4l2->ctrl_handler);
- 	v4l2_device_unregister(v4l2_dev);
--	dev->v4l2 = NULL;
- 	kfree(v4l2);
- 	kref_put(&dev->ref, em28xx_free_device);
++	ret = inode_lock_killable(bdev->bd_mapping->host);
++	if (ret)
++		return ret;
++	ret = filemap_invalidate_lock_killable(bdev->bd_mapping);
++	if (ret)
++		goto out_inode_unlock;
++
+ 	ret = truncate_bdev_range(bdev, mode, start, end);
+ 	if (ret)
+ 		goto out_unlock;
+@@ -561,6 +565,7 @@ static int blkdev_reset_zone(struct block_device *bdev, blk_mode_t mode,
+ 			       zrange->nr_sectors);
+ out_unlock:
+ 	filemap_invalidate_unlock(bdev->bd_mapping);
++out_inode_unlock:
+ 	inode_unlock(bdev->bd_mapping->host);
+ 	return ret;
  }
-@@ -2367,7 +2371,7 @@ static int em28xx_v4l2_open(struct file *filp)
- 		return -ERESTARTSYS;
+diff --git a/block/fops.c b/block/fops.c
+index 084379778..8e718fbc4 100644
+--- a/block/fops.c
++++ b/block/fops.c
+@@ -957,25 +957,28 @@ static long blkdev_fallocate(struct file *file, int mode, loff_t start,
+ 	if ((start | len) & (bdev_logical_block_size(bdev) - 1))
+ 		return -EINVAL;
  
- 	v4l2 = dev->v4l2;
--	if (!v4l2) {
-+	if (!v4l2 || !video_is_registered(vdev)) {
- 		mutex_unlock(&dev->lock);
- 		return -ENODEV;
- 	}
-@@ -2414,7 +2418,7 @@ static int em28xx_v4l2_open(struct file *filp)
-  */
- static int em28xx_v4l2_fini(struct em28xx *dev)
- {
--	struct em28xx_v4l2 *v4l2 = dev->v4l2;
-+	struct em28xx_v4l2 *v4l2;
- 
- 	if (dev->is_audio_only) {
- 		/* Shouldn't initialize IR for this interface */
-@@ -2426,13 +2430,16 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
- 		return 0;
- 	}
- 
--	if (!v4l2)
-+	mutex_lock(&dev->lock);
-+
-+	v4l2 = dev->v4l2;
-+	if (!v4l2) {
-+		mutex_unlock(&dev->lock);
- 		return 0;
-+	}
- 
- 	dev_info(&dev->intf->dev, "Closing video extension\n");
- 
--	mutex_lock(&dev->lock);
+-	inode_lock(inode);
+-	filemap_invalidate_lock(inode->i_mapping);
 -
- 	v4l2_device_disconnect(&v4l2->v4l2_dev);
- 
- 	em28xx_uninit_usb_xfer(dev, EM28XX_ANALOG_MODE);
-@@ -2455,6 +2462,8 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
- 		vb2_video_unregister_device(&v4l2->vdev);
+ 	switch (mode) {
+ 	case FALLOC_FL_ZERO_RANGE:
+ 	case FALLOC_FL_ZERO_RANGE | FALLOC_FL_KEEP_SIZE:
+-		flags = BLKDEV_ZERO_NOUNMAP;
++		flags = BLKDEV_ZERO_NOUNMAP | BLKDEV_ZERO_KILLABLE;
+ 		break;
+ 	case FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE:
+-		flags = BLKDEV_ZERO_NOFALLBACK;
++		flags = BLKDEV_ZERO_NOFALLBACK | BLKDEV_ZERO_KILLABLE;
+ 		break;
+ 	case FALLOC_FL_WRITE_ZEROES:
+-		flags = 0;
++		flags = BLKDEV_ZERO_KILLABLE;
+ 		break;
+ 	default:
+-		error = -EOPNOTSUPP;
+-		goto fail;
++		return -EOPNOTSUPP;
  	}
  
-+	dev->v4l2 = NULL;
++	error = inode_lock_killable(inode);
++	if (error)
++		return error;
++	error = filemap_invalidate_lock_killable(inode->i_mapping);
++	if (error)
++		goto fail_inode_unlock;
 +
- 	mutex_unlock(&dev->lock);
- 
  	/*
-@@ -2502,20 +2511,27 @@ static int em28xx_v4l2_close(struct file *filp)
+ 	 * Invalidate the page cache, including dirty pages, for valid
+ 	 * de-allocate mode calls to fallocate().
+@@ -988,6 +991,7 @@ static long blkdev_fallocate(struct file *file, int mode, loff_t start,
+ 				     len >> SECTOR_SHIFT, GFP_KERNEL, flags);
+  fail:
+ 	filemap_invalidate_unlock(inode->i_mapping);
++ fail_inode_unlock:
+ 	inode_unlock(inode);
+ 	return error;
+ }
+diff --git a/block/ioctl.c b/block/ioctl.c
+index 96da0c878..2b66a7ffe 100644
+--- a/block/ioctl.c
++++ b/block/ioctl.c
+@@ -144,8 +144,12 @@ static int blk_ioctl_discard(struct block_device *bdev, blk_mode_t mode,
+ 	if (err)
+ 		return err;
+ 
+-	inode_lock(bdev->bd_mapping->host);
+-	filemap_invalidate_lock(bdev->bd_mapping);
++	err = inode_lock_killable(bdev->bd_mapping->host);
++	if (err)
++		return err;
++	err = filemap_invalidate_lock_killable(bdev->bd_mapping);
++	if (err)
++		goto fail_inode_unlock;
+ 	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
+ 	if (err)
+ 		goto fail;
+@@ -166,10 +170,13 @@ static int blk_ioctl_discard(struct block_device *bdev, blk_mode_t mode,
+ 		if (err == -EOPNOTSUPP)
+ 			err = 0;
+ 		bio_put(prev);
++	} else if (fatal_signal_pending(current)) {
++		err = -EINTR;
+ 	}
+ 	blk_finish_plug(&plug);
+ fail:
+ 	filemap_invalidate_unlock(bdev->bd_mapping);
++fail_inode_unlock:
+ 	inode_unlock(bdev->bd_mapping->host);
+ 	return err;
+ }
+@@ -193,13 +200,18 @@ static int blk_ioctl_secure_erase(struct block_device *bdev, blk_mode_t mode,
+ 	if (err)
+ 		return err;
+ 
+-	inode_lock(bdev->bd_mapping->host);
+-	filemap_invalidate_lock(bdev->bd_mapping);
++	err = inode_lock_killable(bdev->bd_mapping->host);
++	if (err)
++		return err;
++	err = filemap_invalidate_lock_killable(bdev->bd_mapping);
++	if (err)
++		goto fail_inode_unlock;
+ 	err = truncate_bdev_range(bdev, mode, start, start + len - 1);
+ 	if (!err)
+ 		err = blkdev_issue_secure_erase(bdev, start >> 9, len >> 9,
+ 						GFP_KERNEL);
+ 	filemap_invalidate_unlock(bdev->bd_mapping);
++fail_inode_unlock:
+ 	inode_unlock(bdev->bd_mapping->host);
+ 	return err;
+ }
+@@ -232,8 +244,12 @@ static int blk_ioctl_zeroout(struct block_device *bdev, blk_mode_t mode,
+ 		return -EINVAL;
+ 
+ 	/* Invalidate the page cache, including dirty pages */
+-	inode_lock(bdev->bd_mapping->host);
+-	filemap_invalidate_lock(bdev->bd_mapping);
++	err = inode_lock_killable(bdev->bd_mapping->host);
++	if (err)
++		return err;
++	err = filemap_invalidate_lock_killable(bdev->bd_mapping);
++	if (err)
++		goto fail_inode_unlock;
+ 	err = truncate_bdev_range(bdev, mode, start, end);
+ 	if (err)
+ 		goto fail;
+@@ -243,6 +259,7 @@ static int blk_ioctl_zeroout(struct block_device *bdev, blk_mode_t mode,
+ 
+ fail:
+ 	filemap_invalidate_unlock(bdev->bd_mapping);
++fail_inode_unlock:
+ 	inode_unlock(bdev->bd_mapping->host);
+ 	return err;
+ }
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5b3a100ab..d0706957c 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1082,6 +1082,12 @@ static inline void filemap_invalidate_lock(struct address_space *mapping)
+ 	down_write(&mapping->invalidate_lock);
+ }
+ 
++static inline __must_check int filemap_invalidate_lock_killable(
++						struct address_space *mapping)
++{
++	return down_write_killable(&mapping->invalidate_lock);
++}
++
+ static inline void filemap_invalidate_unlock(struct address_space *mapping)
  {
- 	struct video_device   *vdev = video_devdata(filp);
- 	struct em28xx         *dev  = video_drvdata(filp);
--	struct em28xx_v4l2    *v4l2 = dev->v4l2;
--	struct usb_device *udev = interface_to_usbdev(dev->intf);
-+	struct em28xx_v4l2    *v4l2 =
-+		container_of(vdev->v4l2_dev, struct em28xx_v4l2, v4l2_dev);
- 	int              err;
- 	bool last_user;
- 
- 	mutex_lock(&dev->lock);
- 	last_user = v4l2_fh_is_singular_file(filp);
--	_vb2_fop_release(filp, vdev->queue->lock);
-+	if (vdev->queue)
-+		_vb2_fop_release(filp, vdev->queue->lock);
-+	else
-+		v4l2_fh_release(filp);
- 
- 	if (last_user) {
-+		struct usb_device *udev;
-+
- 		/* No sense to try to write to the device */
--		if (dev->disconnected)
-+		if (dev->disconnected || !video_is_registered(vdev))
- 			goto exit;
- 
-+		udev = interface_to_usbdev(dev->intf);
-+
- 		/* Save some power by putting tuner to sleep */
- 		v4l2_device_call_all(&v4l2->v4l2_dev, 0, tuner, standby);
- 
-@@ -3129,6 +3145,8 @@ static int em28xx_v4l2_init(struct em28xx *dev)
- 		vb2_video_unregister_device(&v4l2->vdev);
- 	}
- 
-+	dev->v4l2 = NULL;
-+
- 	mutex_unlock(&dev->lock);
- 
- 	/*
+ 	up_write(&mapping->invalidate_lock);
 
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
