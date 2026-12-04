@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387562;
-	b=npGttFf2G9boslBC0YmAW7KG1F4dgm6/VGNJC/4UaK2D+J+787SJ5VCGV/zHDfBkh0E1
-	 jMW5bNlEfEzuTcaHjxMxLtB+70q/Afc3agkzj8PokTBxI7cEOjyYTIiKQKsT4dSEZRrU9
-	 7qBkNhxn2Ra4O7WK8q7PQGWAlEg2Bo4DnlRUgvRH6R+Cp2RcfhUWt2jqq9eK7nS1hxaFn
-	 oa3UEkJeznzMjOXb0fINCEq1gKdlLUKWz0W8V6LE7FDl2agYfLCYL2D5ljhkoLZ2ZsHiR
-	 OysUJ77dGmU/y8zNDfc0maPicz0e5IFqLcyHO88sFwsU9PhD2TYfPC6Qd4WCXFKPR7Q==
+	t=1796388773;
+	b=3zNUVMu7JWadeI34edygj62RHLFzhW4zj9wdNuORLNUvsyqyMBg3rkLdfikvgp7NWhKW
+	 crrQB9e0cVqchRdqls6dIZ4V6H28iczelo02jjWStQt6WizjTPjb9HeXYWFwfdTvJ/L9g
+	 FpPyYqEqBDQJv3LIFV1E6d/5Ia0Bol0kn5vz2WtLek2aeFMf0O3sr638PM6a8oCUjG0KQ
+	 oi0wzsy+IMPxgc304cv1QAFkDl1liaYlD8TCUdAuA0sSUjULiXKM/AazbOTVaNKL37D8Z
+	 5UI5nToETYVHDrGBvGi15nys4UOtGK2YQ7YglEhK597mSVn8oF16f+bXsirmzKn+ywg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=4m2urJTGAI1j+ZChDKEA7e/R9QO5jVqNrAh8BqoZGLo=;
-	b=bleMif36nNOemgewPlhR8/uA74Y+UkEHSv/iJ/C+lW/8K5Q01xH8ySSqGZFBLcniu1Wv
-	 yJFAGP4I0Hzkp2/6rQgwF4QlP4NZixiG5KmkvodLIJThP2uxl+pEb1mK4eE6QLsw7ip9s
-	 J7ZADy2VNB28tPxd1Ik/d2U8W8QZcW1koIMvrunquYU7jdDA7gwG7TIw868Kr+AmvGC74
-	 uLgmJK7OarCez+9AQrcvsBrn7e6TqUP9kFGn8tUZHBFpIIMrMhKSyAvBGLv/kdu52+DQk
-	 AVP92/3ZF2aBeevWosWlv0zQ72EXOKbSK1RzWnpQyP28DTTc/GopVhe3rs0NgIHfmKQ==
+	bh=9HgABQPIKwr6i1Mj+jFGUYqtiRX0cEtqB7UNBmptlLE=;
+	b=TKuSL1+ysTLcbO8wfR9x7lY17FPZQk1c0anxMoEF6f9hFOGDOBj0S5lk7TFphHzJ/XhZ
+	 KCGyWjalebMNGTwpAXP5n8zTZ37FO5n8f1NUg0l0A5z4fFJJ6unS2ye+qGhhBTHMxyb/X
+	 e8FqEkW7k0F15c0qtAeOdmjisDyBWjoi9Mg8iGFWABLbQsDfidUTPnO78sLnJP9U8Cakx
+	 xOufsffwTfoGaYkd6wLf4THmDOt/hMcifoZKy4eAKPXX/4l5Vuxpe16cCF49t1457x3tF
+	 SJappJXauOVZ8s+YZCPGdnk4xKGAW5ipAtaYmoSp3/x4Nfe/okXjfyZx00PGDpp3ivw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V45ew9QM;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoJ7xDrR;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D88606A322
-	for <syzbot@lists.linux.dev>; Fri,  4 Dec 2026 12:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4D88606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C432606A32F
+	for <syzbot@lists.linux.dev>; Fri,  4 Dec 2026 12:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C432606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V45ew9QM
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c50933bdf4bso179583166b.1
-        for <syzbot@lists.linux.dev>; Fri, 04 Dec 2026 04:32:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yoJ7xDrR
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1170330a12.1
+        for <syzbot@lists.linux.dev>; Fri, 04 Dec 2026 04:52:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796387560; x=1796992360; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796388771; x=1796993571; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4m2urJTGAI1j+ZChDKEA7e/R9QO5jVqNrAh8BqoZGLo=;
-        b=V45ew9QM/s06LoBi/NDIv4MHbz6+nTBt3oakVqxVErMET4KAMKzFsfVvxcYNKKhmvA
-         /kkkOV4B6xMHJitNlECNui9jUWCOQMxHwIabgpTKpnQ3oYHQkH5hi3WfOgb4LmUdlPim
-         rpB8LpSP+h+qHS18nWDd65+7t2lhJQIUwWfqoT6PqA28ye4e9hd2MMcob8ttWAU6hj+5
-         87wozeg2xCr6Y23BB/e60kFAoTtRtGByZEb7OwtP/uK0k6pHR6a55gxMqUMflJF0M+cF
-         479YVJHfZ1kvaNIlJC2vxEtUKRE9ip3gSe850IaCo1GZmgwDNvQykQ77Dy31JuHvKzkf
-         i2uQ==
+        bh=9HgABQPIKwr6i1Mj+jFGUYqtiRX0cEtqB7UNBmptlLE=;
+        b=yoJ7xDrR2zjZyTvFcurpY9HkaVTff745QtKK6RQE//V9jY25M9WXGk+UwhAGQJhrKb
+         iGfWbWYPSql4WDk3OinOyxFmSxxtWLIUH/AhrnsS1zk39TwMYMhXSSmpb0kw2hyjYMix
+         yvdMO30XoNd6VU/eqSWdRnO/kTVVv/k5QtVpLPDpxRzMl6iQQ8DJWAZQr721StWq6bGL
+         2+feQqlO5Q0PZ/TFsMFLOzbYtQ7+YcrLAjZKbkcFq9EbvjnjKnpTVkvitaDv7/bAG/ZL
+         6PQgSrigyh6aD643sxaMu6jss1lyQ6pEtfrA/YRBtpCHIuIsMDUvU5ocZaLAuHlfbx1r
+         vQCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796387560; x=1796992360;
+        d=1e100.net; s=20260707; t=1796388771; x=1796993571;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4m2urJTGAI1j+ZChDKEA7e/R9QO5jVqNrAh8BqoZGLo=;
-        b=uuVqXu6gyf+3iMRUmm8DUcl91Rs/RDzMssxZJMBUEoGWmLJNiSndoIPag+JqLee+xJ
-         nXb0AlUZnCb+KfV7//IRDhNh5IPKUGFvTYSgXLDy/fqWVTD2q19IZR3WCk0fh8ZE+jwh
-         imZlKc3gxlagQhtcDr4caYlsGnt4o1+yi52421QUQzK81/f/5gFb4gUuL1FlpxW3jTxB
-         coPmgJS5eUTPjIBvUkSjl05MqA9dqIn7DU4Ea8BXYEQf8T/wcbd2Y7e+VU+aN4AxTK9u
-         F9ZkBgDjRXW54v+d5uFRI8nDsseZolpnBpQNoweKgLaoHlBDAn0pc+NejVZaWqSSfSmj
-         MPQw==
-X-Forwarded-Encrypted: i=1; AL+hErHo+KkYyRn07oLh78Avl43L4B0vxs/fsd2TANXy5kM3Qs0UfPXaDNZtkNXKLlb2gfHTBgtpj2c=@lists.linux.dev
-X-Gm-Message-State: APuU4Z99qyxvxPGgJRTcXMVHoJhrfrA0ZkX1eF9qJuoimsbYur0Kf8k7
-	vnaOmaac4NML+5RAeNm5ocIg7rLelKKmsJ2hHMgXEYFuzbHO6G7HJxoNmAyiTw==
-X-Gm-Gg: AZFdTZd++6AaNkV2oLAy4Sqj8YrK56SPutUvuZ1BRUSVlOJAzZeZLModSA1G8QIX0y4
-	hhcgahKXScd7/18YFhrqOC3RMfjUxnH3p0w5VuJT75KQfwsbLHexIW7lRtVLFsFv1Mm/ILuT20i
-	93TxdZRFaqLHaIbvaIA96Xq13k8+pKlEVzpLBZFh+7zPHtVT/Z+X4cA7POmYBGjUqC9U4gf02oW
-	+W+O9WoiFobiFKl9QfyxUSpw27b3UjN9pU18nSkSIyOJd5O5mNKDw6vg4ugorlwZW2Pi/UXJfBW
-	/4WcnbmL/zt+uJGbx6fqVLaKbJ1My1nQcZ9KNXzTKkATRCgGhUIgQsDuSqfY7UL2IIfMRGgUU12
-	Km9McfQDJDfghk/NJ8dBp3JMoMVzKlwk8DgbCgC0aDsAMnuFhqy9HcSA7yjQ/4nnP/+3Bp7SbuK
-	zJ4HFpkiF/8yIZpqZRF5wClHEzGc6mvUA+LzBDdAQuc/XjCbH3WGiPrTW3Qet+rm5qaLsuRMA3G
-	qgzdSXVS1mlWfmOoOpSXtIqO6bDqx7TUmLO0dU0CQpd9DXro97+e/P7P8TUn8nuSzsryvvJ7E/c
-	cqOgqDJsewlne1ceNKoNqIHOic/ZSpOE0OLrdQDB/ctPj+uNaCTaNrwymg==
-X-Received: by 2002:a17:907:3f83:b0:c25:5159:6a25 with SMTP id a640c23a62f3a-c5249062388mr413712366b.6.1796387559964;
-        Fri, 04 Dec 2026 04:32:39 -0800 (PST)
+        bh=9HgABQPIKwr6i1Mj+jFGUYqtiRX0cEtqB7UNBmptlLE=;
+        b=h2uvO2Zw7PQhcPCUNt0DpnFrYIv977PaBIQiWiCg7nfiTRkjo7IuO2MdeGv4ZkE1JC
+         Kt5/P4kG29yBBXUrZPS0lph2uXQrwGL0Tl8vq1b2YSa0/jXNF0yfVVTlsY2FoIvdxol4
+         V3ik/LBiBWXGbn0SV2t5cM5jVx6DuwNf2G+gZRrV+pqEvqgxLYM6e2uuVHWEKRU60zSr
+         QZ+ceSvLVXX/78sBmAzhr2b+e8SAjc8o4PxWaj/mXRNOxO06VcAULAy4aZpsKtZIM9K+
+         W4xDZQwaa8i5EuAIcLJYFwYsnTUrlIJ43M714CCQFz9Q+cuxQwEjO4dtUui9526YGEw4
+         41sg==
+X-Forwarded-Encrypted: i=1; AL+hErF3WL+hnr0VX0pKdkNdIPrMS5BkNxe3ptcm2Cwrhi/BVw9r0vK489zhLJo5ABrsLlsMSn+jLPg=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+AENOTpS2Cup7l/ssUUWaGBc+s1IOlGg+7J/ugKNskm+lXb1x8
+	ERX+KdFPmK3lH6vP8hwjVjAqJ0B0X4ii3Eg/1E3ugabFAQ3zT4ArQBFFv/NSTg==
+X-Gm-Gg: AZFdTZd1733sgMSS6WzPzxmE4sf9rKO9LHfhrq5m5hpfxW8eFLBxK78+RflFpIbRMp9
+	0GylkxMQV0LprNWmAkAgBlxROpJ7R7FpZFvzL9e0Mq64eeEBcwAk46PyJTbyh83dZglfd2eDAvK
+	4lqRfJAjydMSB7JMV+X3FM2ddSD6gopVkbQswEGAkA3T/1WJ4QHzehgZesgGsQetTHbAtPSU9DG
+	Jeb0t8qvWRpBQpFI214M/7yqNgDDTMvmD6zCHjb1mh88XjULXkE5+PsKOyIY0kBKxlJyD4XggaZ
+	zOnUai0kSZuNRgCqrDIHLT1FzZX2lX3spS2nOD2W96BLOSJUOTDEw7y0GsbIbckGyA1GoHzMmyc
+	63oOk80/tuRvVKg35YjGeJnpQ0f02thx3fVkdrVsVyf0o8qEVvVzq4MoPXZ1K03f6voiI5VMA1V
+	EKp6Pnmb4j/U0O6b67MwBnOS0PIyhJl8u7cJEWMeStQA6yG08m/4JbbNKr9F0WPaW3GAWBr+k6M
+	2WF9gLbYsYJ+yxNObtEyS4tJkw5s5hqvX/DvM6WVvZLo255Nqh9mwguft5kMmh/gu4hHD9Ds4mB
+	aQ2VG/IX0zzC89MKahMcRfzB76PbMLSU/+LyHpBImQDTYowN1PlROWu3hg==
+X-Received: by 2002:a05:6402:2713:b0:6b8:7e86:3e90 with SMTP id 4fb4d7f45d1cf-6bcc2254933mr1266694a12.38.1796388770635;
+        Fri, 04 Dec 2026 04:52:50 -0800 (PST)
 Received: from localhost ([188.146.172.182])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff8f96sm821243a12.27.2026.12.04.04.32.38
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbc01c4c0sm778108a12.37.2026.12.04.04.52.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 04:32:39 -0800 (PST)
-Date: Fri, 4 Dec 2026 13:32:38 +0100
+        Fri, 04 Dec 2026 04:52:50 -0800 (PST)
+Date: Fri, 4 Dec 2026 13:52:49 +0100
 From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
 To: syzbot <syzbot@kernel.org>
 Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
-Subject: Re: [PATCH RFC v3] media: dw2102: Fix null-ptr-deref in i2c transfer
- callbacks
-Message-ID: <my33pfs4f2s45g6jkzfgamhrbtcxpxmq42dbi2w4syen3scx3t@mcizcblade6n>
-References: <5c9e0753-cd9b-4a67-b31a-c84d01c701db@mail.kernel.org>
+Subject: Re: [PATCH RFC v5] media: az6007: Fix mutex reinitialization and
+ buffer overflows
+Message-ID: <rfwril52boa42li4gmwueke3bx4x3i34iw6dyvubdac3v7c3xc@tm2avyp3mpx7>
+References: <64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -98,283 +98,532 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5c9e0753-cd9b-4a67-b31a-c84d01c701db@mail.kernel.org>
+In-Reply-To: <64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org>
 
-The v3 SU3000 guards check both command lengths before accessing their buffers.
-A check using the exact v3 callback code found that the additional dw2104 and
-s6x0 changes still send a zero-length userspace read with I2C_M_RD |
-I2C_M_DMA_SAFE as a USB write, so this version needs a narrower code change
-and a matching commit message.
+Version 5 moves mutex initialization to probe for both device variants, which
+addresses the live waiter-list reset seen in the historical trace. Its buffer
+guards and log limits address separate problems, so this patch should be
+narrowed to the mutex fix before submission.
 
 Required changes:
-- Commit message: Change the subject to "media: dvb-usb: reject short SU3000
-  control messages" and describe only the SU3000 stream-control and RC-query
-  checks. Replace the shortened d2ffc447cabb title in the prose with
-  "[media] dw2102: add support for Geniatech SU3000 USB DVB-S2 card". Keep
-  the single Fixes: trailer, which already has the correct title.
-- Code: Keep the two SU3000 length guards. Remove the edits to the other I2C
-  callbacks and the two warning log index changes in
-  dw2102_earda_i2c_transfer() from this patch.
+- Commit message: Say that a historical trace captured mutex_init() resetting
+  this mutex's live waiter list before the selected list_del warning in the
+  lock path. Keep the description focused on the mutex lifetime fix.
+- Code: Make this revision a mutex-only patch. Leave the I2C buffer bounds,
+  short-reply checks, 64-byte write guard and error-log limits for separate
+  follow-up patches. The log limits answer the earlier review request; keep
+  that work in the follow-up.
 
 Kind Regards,
 BART CHRONOWSKI
 
-On Thu, Nov 26, 2026 at 01:52:43PM +0000, syzbot wrote:
-> When user space issues an I2C_RDWR ioctl on an exposed I2C device
-> (/dev/i2c-X) with a zero-length message (msg.len == 0), i2cdev_ioctl_rdwr()
-> allocates the message buffer using memdup_user(), which returns
-> ZERO_SIZE_PTR (0x10) for a length of 0. When su3000_i2c_transfer()
-> subsequently processes the request, it accesses the buffer without checking
-> its length, unconditionally dereferencing msg[j].buf[0] for
-> SU3000_STREAM_CTRL commands. Dereferencing ZERO_SIZE_PTR leads to a general
-> protection fault and KASAN null-ptr-deref report.
+On Thu, Nov 26, 2026 at 02:56:13PM +0000, syzbot wrote:
+> A DEBUG_LOCKS_WARN_ON() warning can occur in the mutex lock acquisition
+> path (__mutex_lock() / __mutex_lock_common() / __mutex_remove_waiter()) due
+> to corruption of the mutex wait list. Note that the crash report does not
+> identify the specific store that damaged the mutex wait list. As a separate
+> targeted observation, a failed-power mutex reset with a queued waiter can
+> occur: mutex_init(&state->mutex) was called inside az6007_power_ctrl()
+> whenever !state->warm. If the initial power-on command fails, state->warm
+> remains false, leaving state->mutex subject to reinitialization on
+> subsequent invocations of az6007_power_ctrl() while the device is active.
+> If another thread holds state->mutex during az6007_i2c_xfer() and one or
+> more I2C threads are queued on its wait list, a concurrent
+> az6007_power_ctrl() call executes mutex_init(&state->mutex), replacing the
+> live I2C waiter list with an empty list and clearing the lock owner. When a
+> queued waiter subsequently tries to remove itself in
+> __mutex_remove_waiter() on the __mutex_lock() / __mutex_lock_common() path,
+> its list pointers no longer match the reinitialized mutex wait list,
+> triggering the wait-list corruption warning in the mutex lock path.
 > 
-> Oops: general protection fault, probably for non-canonical address
-> 0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-> KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-> RIP: 0010:su3000_i2c_transfer+0x1aa/0xfc0
-> drivers/media/usb/dvb-usb/dw2102.c:740
+> Distinct from the mutex wait-list corruption warning, an out-of-bounds
+> buffer access was separately reported by UBSAN in az6007_i2c_xfer().
+> User-controlled I2C messages transferred via /dev/i2c-* (through i2c-dev)
+> can specify lengths up to 8192 bytes. The driver uses a fixed 4096-byte
+> bounce buffer, st->data, defined in struct az6007_device_state. The driver
+> does not validate message lengths against sizeof(st->data) before copying
+> data or issuing USB control transfers, leading to out-of-bounds buffer
+> accesses.
+> 
+> When userspace reads from an I2C device (such as via preadv() on
+> /dev/i2c-*), i2cdev_read() calls i2c_master_recv() -> i2c_transfer() ->
+> __i2c_transfer() -> az6007_i2c_xfer() with msgs[0].len matching the
+> requested read size. In the single read branch, length is computed as
+> msgs[i].len + 6. If msgs[i].len exceeds 4090 bytes, length exceeds
+> sizeof(st->data). Furthermore, the return value of __az6007_read() was not
+> validated before copying bytes from st->data[j + 5] into msgs[i].buf[j].
+> When a large read request fails at the USB level, the copy loop still
+> executes unconditionally. When j reaches 4091, j + 5 equals 4096, reading
+> past the end of st->data and triggering a UBSAN array-index-out-of-bounds
+> warning:
+> 
+> UBSAN: array-index-out-of-bounds in
+> drivers/media/usb/dvb-usb-v2/az6007.c:821:22
+> index 4096 is out of range for type 'unsigned char[4096]'
 > Call Trace:
 >  <TASK>
+>  dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+>  ubsan_epilogue+0xa/0x30 lib/ubsan.c:233
+>  __ubsan_handle_out_of_bounds+0xe8/0xf0 lib/ubsan.c:455
+>  az6007_i2c_xfer+0x419/0xaa0 drivers/media/usb/dvb-usb-v2/az6007.c:821
 >  __i2c_transfer+0x7bf/0x1fe0 drivers/i2c/i2c-core-base.c:-1
 >  i2c_transfer+0x1cb/0x2d0 drivers/i2c/i2c-core-base.c:2350
->  i2cdev_ioctl_rdwr+0x460/0x740 drivers/i2c/i2c-dev.c:306
->  i2cdev_ioctl+0x6a5/0x880 drivers/i2c/i2c-dev.c:467
->  vfs_ioctl fs/ioctl.c:51 [inline]
->  __do_sys_ioctl fs/ioctl.c:597 [inline]
->  __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:583
->  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
->  do_syscall_64+0x155/0x510 arch/x86/entry/syscall_64.c:84
->  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>  i2c_transfer_buffer_flags+0x10d/0x1a0 drivers/i2c/i2c-core-base.c:2378
+>  i2c_master_recv include/linux/i2c.h:79 [inline]
+>  i2cdev_read+0x10d/0x250 drivers/i2c/i2c-dev.c:155
+>  vfs_readv+0x57c/0x850 fs/read_write.c:1021
+>  do_preadv fs/read_write.c:1133 [inline]
 >  </TASK>
 > 
-> Commit d2ffc447cabb ("[media] dw2102: add SU3000 support") specifically
-> introduced the SU3000 support and the unvalidated buffer access in
-> su3000_i2c_transfer(). In addition, similar missing length checks exist
-> across the other transfer callbacks in drivers/media/usb/dvb-usb/dw2102.c
-> dating back to their original introductions, while dw2102_i2c_transfer()
-> was previously fixed in commit 5ae544d94abc ("media: dw2102: Fix
-> null-ptr-deref in dw2102_i2c_transfer()"). Specifically, SU3000_STREAM_CTRL
-> requires msg[j].len >= 1 to read msg[j].buf[0]; DW2102_RC_QUERY requires
-> msg[].len >= 2 to store the 2-byte query response across all callbacks;
-> DW2102_VOLTAGE_CTRL requires msg[].len >= 1 in dw2102_serit_i2c_transfer,
-> dw2102_earda_i2c_transfer, and dw2104_i2c_transfer to read msg[].buf[0],
-> but requires msg[j].len >= 2 in s6x0_i2c_transfer to read msg[j].buf[1];
-> DW2102_LED_CTRL requires msg[j].len >= 1 in s6x0_i2c_transfer to read
-> msg[j].buf[0]; and default firmware write paths in dw2104_i2c_transfer and
-> s6x0_i2c_transfer require msg[j].len >= 1 to inspect msg[j].buf[0].
-> Additionally, dw2102_earda_i2c_transfer() suffered from an out-of-bounds
-> read when num == 1 by reading msg[1].len outside the message array in
-> warning logs when validating the transfer buffer size.
+> Similar buffer overflow issues exist in the other transfer paths: the
+> combined write+read branch lacked checks on msgs[i + 1].len < 1 and length
+> > sizeof(st->data), while the write branch copied msgs[i].len - 1 bytes
+> into st->data without verifying that the payload fit within the 64-byte
+> maximum supported by __az6007_write(). In addition, the read loops accessed
+> st->data[j + 5] without verifying that __az6007_read() returned at least 5
+> + len bytes. Additionally, in __az6007_write(), the blen > 64 check was
+> performed after dumping the payload to the kernel log under
+> az6007_xfer_debug.
 > 
-> Fix these issues by validating msg[].len against each command's minimum
-> required size before indexing into or copying to msg[].buf across all
-> dw2102 I2C transfer callbacks (returning -EOPNOTSUPP on failure, or
-> guarding the firmware write check with msg[j].len >= 1 in
-> dw2104_i2c_transfer and s6x0_i2c_transfer so zero-length writes fall
-> through to the generic write path), and correct the out-of-bounds read in
-> dw2102_earda_i2c_transfer() by referencing msg[0].len.
+> Fix these issues by:
+> - Moving mutex initialization out of az6007_power_ctrl() into a newly
+> introduced probe callback (az6007_probe) that initializes state->mutex,
+> state->err_rl_lock, and the error ratelimit states once upon device
+> probing.
+> - Adding upper-bound checks against sizeof(st->data) in the single read and
+> combined write+read paths of az6007_i2c_xfer(), and verifying msgs[i +
+> 1].len >= 1 in the combined path.
+> - Making writes over 64 bytes fail with -EOPNOTSUPP before copying into the
+> state buffer st->data in the write path.
+> - Ensuring that short USB replies now return -EIO and that __az6007_read()
+> returned at least 5 + len bytes before copying data from st->data to
+> msgs[i].buf in the single read and combined paths.
+> - Moving the blen > 64 check in __az6007_write() before the debug hex dump.
+> - Rate-limiting error logging in __az6007_read(), __az6007_write(), and
+> az6007_i2c_xfer() per error code via dev_warn(), dev_err(), and dev_info()
+> with message suppression reporting. Note that the suppressed error count
+> appears only if another error arrives after the rate-limit window; a quiet
+> burst has no final suppressed count.
 > 
-> Fixes: d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB DVB-S2 card")
+> Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")
 > Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-> Reported-by: syzbot+d99f3a288cc7d8ef60fb@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=d99f3a288cc7d8ef60fb
-> Link: https://syzkaller.appspot.com/ai_job?id=562fa217-697d-40d1-9159-4daa0bcecc54
+> Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
+> Link: https://syzkaller.appspot.com/ai_job?id=549dc6b7-a77b-4d90-91a4-9ccb36192192
 > To: <linux-media@vger.kernel.org>
 > To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-> To: "Igor M. Liplianin" <liplianin@me.by>
 > Cc: <linux-kernel@vger.kernel.org>
 > 
 > ---
+> v5:
+> - Extended per-error rate-limiting to __az6007_read() and __az6007_write() using dev_warn()/dev_err(), passing struct dvb_usb_device * instead of struct usb_device *.
+> - Generalized the rate-limiter into struct az6007_err_rl (16 slots with explicit used tracking and fallback state) protected by state->err_rl_lock, initialized in az6007_probe().
+> - Updated commit description to place the mutex wait-list corruption in the lock acquisition path and note when suppressed error counts are printed.
+> 
+> v4:
+> - Replaced pr_info_ratelimited() with per-error dev_info() ratelimiting and message suppression reporting in az6007_i2c_xfer().
+> - Initialized per-error ratelimit structures in az6007_probe().
+> - Updated description to state that the crash report does not identify the specific store that damaged the mutex wait list.
+> - Kept the mutex wait-list corruption warning clearly separate from the oversized-read UBSAN report, noting the failed-power mutex reset as a separate targeted observation.
+> https://lore.kernel.org/all/3358bfbf-b3f2-4d79-ba21-7f6cc50adb62@mail.kernel.org/T/
+> 
 > v3:
-> - Guarded firmware write checks in dw2104_i2c_transfer() and s6x0_i2c_transfer() with msg[j].len >= 1 instead of returning -EOPNOTSUPP so zero-length messages fall through to the generic write path.
-> - Removed the duplicate Fixes tag from the commit description body.
+> - Use pr_info_ratelimited() instead of pr_info() for transfer error logging in az6007_i2c_xfer().
+> - Reorder the commit description to lead with the mutex wait-list corruption warning and keep the oversized buffer access issue distinct.
+> - Describe the failed-power reset with a queued I2C waiter as observed on the base commit.
+> - Clarify in the description that short USB replies now return -EIO and writes over 64 bytes fail before copying into the bounce buffer.
+> https://lore.kernel.org/all/391e1e11-54c8-4c10-ad15-7ea3659ec388@mail.kernel.org/T/
 > 
 > v2:
-> - Clarified that zero-length memdup_user() returns ZERO_SIZE_PTR and dropped the reference to kmalloc_track_caller().
-> - Documented the minimum required length for each guarded command across the transfer callbacks.
-> - Described the msg[1].len access in dw2102_earda_i2c_transfer() as an out-of-bounds read when num == 1.
-> - Clarified the history of the fixes, tying Fixes: d2ffc447cabb specifically to su3000_i2c_transfer().
-> https://lore.kernel.org/all/c05e1655-d5b4-445d-aebf-e06ba6b44ad2@mail.kernel.org/T/
+> - Require ret >= 5 + len instead of ret >= len in read paths before copying from st->data.
+> - Limit write transfers to 64 bytes instead of sizeof(st->data).
+> - Clarify in commit description that the crash report indicates mutex wait list corruption, distinct from the out-of-bounds read buffer issue, and that the failed-power mutex reset was observed on the base commit.
+> https://lore.kernel.org/all/baa09ccd-e29d-4434-bfd6-cebf6a9b8413@mail.kernel.org/T/
 > 
 > v1:
-> https://lore.kernel.org/all/9dda9080-8d80-4504-95dd-0faef04af12d@mail.kernel.org/T/
+> https://lore.kernel.org/all/98467e25-6e27-41d8-94d9-5367714ce9b0@mail.kernel.org/T/
 > ---
-> diff --git a/drivers/media/usb/dvb-usb/dw2102.c b/drivers/media/usb/dvb-usb/dw2102.c
-> index 4fecf2f96..9c94b94f7 100644
-> --- a/drivers/media/usb/dvb-usb/dw2102.c
-> +++ b/drivers/media/usb/dvb-usb/dw2102.c
-> @@ -265,12 +265,20 @@ static int dw2102_serit_i2c_transfer(struct i2c_adapter *adap,
->  				     msg[0].len + 2, DW210X_WRITE_MSG);
->  			break;
->  		case(DW2102_RC_QUERY):
-> +			if (msg[0].len < 2) {
-> +				num = -EOPNOTSUPP;
-> +				break;
+> diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
+> index 65ef045b7..048f95f9b 100644
+> --- a/drivers/media/usb/dvb-usb-v2/az6007.c
+> +++ b/drivers/media/usb/dvb-usb-v2/az6007.c
+> @@ -13,6 +13,7 @@
+>   *	tons of bugs got fixed, and converted to use dvb-usb-v2.
+>   */
+>  
+> +#include <linux/ratelimit.h>
+>  #include "drxk.h"
+>  #include "mt2063.h"
+>  #include <media/dvb_ca_en50221.h>
+> @@ -38,12 +39,30 @@ DVB_DEFINE_MOD_OPT_ADAPTER_NR(adapter_nr);
+>  #define AZ6007_TS_THROUGH	0xc7
+>  #define AZ6007_READ_IR		0xb4
+>  
+> +#define AZ6007_ERR_SLOTS	16
+> +
+> +struct az6007_err_rl_slot {
+> +	bool			used;
+> +	int			err;
+> +	struct ratelimit_state	rs;
+> +};
+> +
+> +struct az6007_err_rl {
+> +	struct az6007_err_rl_slot	slots[AZ6007_ERR_SLOTS];
+> +	struct ratelimit_state		fallback_rs;
+> +};
+> +
+>  struct az6007_device_state {
+>  	struct mutex		mutex;
+>  	struct mutex		ca_mutex;
+> +	spinlock_t		err_rl_lock;
+>  	struct dvb_ca_en50221	ca;
+>  	unsigned		warm:1;
+>  	int			(*gate_ctrl) (struct dvb_frontend *, int);
+> +	struct az6007_err_rl	read_err_rl;
+> +	struct az6007_err_rl	write_err_rl;
+> +	struct ratelimit_state	write_len_rs;
+> +	struct az6007_err_rl	i2c_err_rl;
+>  	unsigned char		data[4096];
+>  };
+>  
+> @@ -97,18 +116,87 @@ static struct mt2063_config az6007_mt2063_config = {
+>  	.refclock = 36125000,
+>  };
+>  
+> -static int __az6007_read(struct usb_device *udev, u8 req, u16 value,
+> -			    u16 index, u8 *b, int blen)
+> +static void az6007_ratelimit_init(struct ratelimit_state *rs)
+> +{
+> +	ratelimit_default_init(rs);
+> +	ratelimit_set_flags(rs, RATELIMIT_MSG_ON_RELEASE);
+> +}
+> +
+> +static void az6007_err_rl_init(struct az6007_err_rl *rl)
+>  {
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(rl->slots); i++)
+> +		az6007_ratelimit_init(&rl->slots[i].rs);
+> +	az6007_ratelimit_init(&rl->fallback_rs);
+> +}
+> +
+> +static struct ratelimit_state *
+> +az6007_err_rs(struct az6007_device_state *st, struct az6007_err_rl *rl, int err)
+> +{
+> +	struct ratelimit_state *rs = &rl->fallback_rs;
+> +	unsigned long flags;
+> +	unsigned int i;
+> +
+> +	spin_lock_irqsave(&st->err_rl_lock, flags);
+> +	for (i = 0; i < ARRAY_SIZE(rl->slots); i++) {
+> +		if (rl->slots[i].used && rl->slots[i].err == err) {
+> +			rs = &rl->slots[i].rs;
+> +			break;
+> +		}
+> +		if (!rl->slots[i].used) {
+> +			rl->slots[i].used = true;
+> +			rl->slots[i].err = err;
+> +			rs = &rl->slots[i].rs;
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (!rs->interval)
+> +		az6007_ratelimit_init(rs);
+> +	spin_unlock_irqrestore(&st->err_rl_lock, flags);
+> +
+> +	return rs;
+> +}
+> +
+> +static bool az6007_err_ratelimit(struct az6007_device_state *st,
+> +				 struct az6007_err_rl *rl, int err,
+> +				 int *missed)
+> +{
+> +	struct ratelimit_state *rs = az6007_err_rs(st, rl, err);
+> +
+> +	if (__ratelimit(rs)) {
+> +		*missed = ratelimit_state_reset_miss(rs);
+> +		return true;
+> +	}
+> +
+> +	*missed = 0;
+> +	return false;
+> +}
+> +
+> +static int __az6007_read(struct dvb_usb_device *d, u8 req, u16 value,
+> +			 u16 index, u8 *b, int blen)
+> +{
+> +	struct az6007_device_state *st = d_to_priv(d);
+> +	int missed;
+>  	int ret;
+>  
+> -	ret = usb_control_msg(udev,
+> -			      usb_rcvctrlpipe(udev, 0),
+> +	ret = usb_control_msg(d->udev,
+> +			      usb_rcvctrlpipe(d->udev, 0),
+>  			      req,
+>  			      USB_TYPE_VENDOR | USB_DIR_IN,
+>  			      value, index, b, blen, 5000);
+>  	if (ret < 0) {
+> -		pr_warn("usb read operation failed. (%d)\n", ret);
+> +		if (az6007_err_ratelimit(st, &st->read_err_rl, ret, &missed)) {
+> +			if (missed)
+> +				dev_warn(&d->intf->dev,
+> +					 "usb read operation failed. (%d) (%d suppressed)\n",
+> +					 ret, missed);
+> +			else
+> +				dev_warn(&d->intf->dev,
+> +					 "usb read operation failed. (%d)\n",
+> +					 ret);
+> +		}
+>  		return -EIO;
+>  	}
+>  
+> @@ -131,18 +219,35 @@ static int az6007_read(struct dvb_usb_device *d, u8 req, u16 value,
+>  	if (mutex_lock_interruptible(&st->mutex) < 0)
+>  		return -EAGAIN;
+>  
+> -	ret = __az6007_read(d->udev, req, value, index, b, blen);
+> +	ret = __az6007_read(d, req, value, index, b, blen);
+>  
+>  	mutex_unlock(&st->mutex);
+>  
+>  	return ret;
+>  }
+>  
+> -static int __az6007_write(struct usb_device *udev, u8 req, u16 value,
+> -			     u16 index, u8 *b, int blen)
+> +static int __az6007_write(struct dvb_usb_device *d, u8 req, u16 value,
+> +			  u16 index, u8 *b, int blen)
+>  {
+> +	struct az6007_device_state *st = d_to_priv(d);
+> +	int missed;
+>  	int ret;
+>  
+> +	if (blen > 64) {
+> +		if (__ratelimit(&st->write_len_rs)) {
+> +			missed = ratelimit_state_reset_miss(&st->write_len_rs);
+> +			if (missed)
+> +				dev_err(&d->intf->dev,
+> +					"tried to write %d bytes, but I2C max size is 64 bytes (%d suppressed)\n",
+> +					blen, missed);
+> +			else
+> +				dev_err(&d->intf->dev,
+> +					"tried to write %d bytes, but I2C max size is 64 bytes\n",
+> +					blen);
+> +		}
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+>  	if (az6007_xfer_debug) {
+>  		printk(KERN_DEBUG "az6007: OUT req: %02x, value: %04x, index: %04x\n",
+>  		       req, value, index);
+> @@ -150,19 +255,24 @@ static int __az6007_write(struct usb_device *udev, u8 req, u16 value,
+>  				     DUMP_PREFIX_NONE, b, blen);
+>  	}
+>  
+> -	if (blen > 64) {
+> -		pr_err("az6007: tried to write %d bytes, but I2C max size is 64 bytes\n",
+> -		       blen);
+> -		return -EOPNOTSUPP;
+> -	}
+> -
+> -	ret = usb_control_msg(udev,
+> -			      usb_sndctrlpipe(udev, 0),
+> +	ret = usb_control_msg(d->udev,
+> +			      usb_sndctrlpipe(d->udev, 0),
+>  			      req,
+>  			      USB_TYPE_VENDOR | USB_DIR_OUT,
+>  			      value, index, b, blen, 5000);
+>  	if (ret != blen) {
+> -		pr_err("usb write operation failed. (%d)\n", ret);
+> +		int err = ret < 0 ? ret : 0;
+> +
+> +		if (az6007_err_ratelimit(st, &st->write_err_rl, err, &missed)) {
+> +			if (missed)
+> +				dev_err(&d->intf->dev,
+> +					"usb write operation failed. (%d) (%d suppressed)\n",
+> +					ret, missed);
+> +			else
+> +				dev_err(&d->intf->dev,
+> +					"usb write operation failed. (%d)\n",
+> +					ret);
+> +		}
+>  		return -EIO;
+>  	}
+>  
+> @@ -178,7 +288,7 @@ static int az6007_write(struct dvb_usb_device *d, u8 req, u16 value,
+>  	if (mutex_lock_interruptible(&st->mutex) < 0)
+>  		return -EAGAIN;
+>  
+> -	ret = __az6007_write(d->udev, req, value, index, b, blen);
+> +	ret = __az6007_write(d, req, value, index, b, blen);
+>  
+>  	mutex_unlock(&st->mutex);
+>  
+> @@ -694,8 +804,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
+>  	pr_debug("%s()\n", __func__);
+>  
+>  	if (!state->warm) {
+> -		mutex_init(&state->mutex);
+> -
+>  		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
+>  		if (ret < 0)
+>  			return ret;
+> @@ -745,6 +853,8 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  {
+>  	struct dvb_usb_device *d = i2c_get_adapdata(adap);
+>  	struct az6007_device_state *st = d_to_priv(d);
+> +	bool log_err = false;
+> +	int missed = 0;
+>  	int i, j, len;
+>  	int ret = 0;
+>  	u16 index;
+> @@ -770,14 +880,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			if (az6007_xfer_debug)
+>  				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
+>  				       addr, msgs[i].len, msgs[i + 1].len);
+> +			if (msgs[i + 1].len < 1) {
+> +				ret = -EIO;
+> +				goto err;
 > +			}
->  			dw210x_op_rw(d->udev, 0xb8, 0, 0,
->  				     buf6, 2, DW210X_READ_MSG);
->  			msg[0].buf[0] = buf6[0];
->  			msg[0].buf[1] = buf6[1];
->  			break;
->  		case(DW2102_VOLTAGE_CTRL):
-> +			if (msg[0].len < 1) {
-> +				num = -EOPNOTSUPP;
-> +				break;
-> +			}
->  			buf6[0] = 0x30;
->  			buf6[1] = msg[0].buf[0];
->  			dw210x_op_rw(d->udev, 0xb2, 0, 0,
-> @@ -334,7 +342,7 @@ static int dw2102_earda_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg ms
->  
->  			if (2 + msg[0].len > sizeof(obuf)) {
->  				warn("i2c wr: len=%d is too big!\n",
-> -				     msg[1].len);
-> +				     msg[0].len);
->  				ret = -EOPNOTSUPP;
->  				goto unlock;
->  			}
-> @@ -352,7 +360,7 @@ static int dw2102_earda_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg ms
->  
->  			if (2 + msg[0].len > sizeof(obuf)) {
->  				warn("i2c wr: len=%d is too big!\n",
-> -				     msg[1].len);
-> +				     msg[0].len);
->  				ret = -EOPNOTSUPP;
->  				goto unlock;
->  			}
-> @@ -367,6 +375,10 @@ static int dw2102_earda_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg ms
->  		case(DW2102_RC_QUERY): {
->  			u8 ibuf[2];
->  
-> +			if (msg[0].len < 2) {
+>  			req = AZ6007_I2C_RD;
+>  			index = msgs[i].buf[0];
+>  			value = addr | (1 << 8);
+>  			length = 6 + msgs[i + 1].len;
+>  			len = msgs[i + 1].len;
+> -			ret = __az6007_read(d->udev, req, value, index,
+> +			if (length > sizeof(st->data)) {
 > +				ret = -EOPNOTSUPP;
-> +				goto unlock;
+> +				goto err;
 > +			}
->  			dw210x_op_rw(d->udev, 0xb8, 0, 0,
->  				     ibuf, 2, DW210X_READ_MSG);
->  			memcpy(msg[0].buf, ibuf, 2);
-> @@ -375,6 +387,10 @@ static int dw2102_earda_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg ms
->  		case(DW2102_VOLTAGE_CTRL): {
->  			u8 obuf[2];
->  
-> +			if (msg[0].len < 1) {
+> +			ret = __az6007_read(d, req, value, index,
+>  					    st->data, length);
+> -			if (ret >= len) {
+> +			if (ret >= 5 + len) {
+>  				for (j = 0; j < len; j++)
+>  					msgs[i + 1].buf[j] = st->data[j + 5];
+>  			} else
+> @@ -797,10 +915,14 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			value = addr | (1 << 8);
+>  			length = msgs[i].len - 1;
+>  			len = msgs[i].len - 1;
+> +			if (length > 64) {
 > +				ret = -EOPNOTSUPP;
-> +				goto unlock;
+> +				goto err;
 > +			}
->  			obuf[0] = 0x30;
->  			obuf[1] = msg[0].buf[0];
->  			dw210x_op_rw(d->udev, 0xb2, 0, 0,
-> @@ -407,6 +423,10 @@ static int dw2104_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[], i
->  		case(DW2102_RC_QUERY): {
->  			u8 ibuf[2];
->  
-> +			if (msg[j].len < 2) {
+>  			for (j = 0; j < len; j++)
+>  				st->data[j] = msgs[i].buf[j + 1];
+> -			ret =  __az6007_write(d->udev, req, value, index,
+> -					      st->data, length);
+> +			ret = __az6007_write(d, req, value, index,
+> +					     st->data, length);
+>  		} else {
+>  			/* read bytes */
+>  			if (az6007_xfer_debug)
+> @@ -815,19 +937,39 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			value = addr;
+>  			length = msgs[i].len + 6;
+>  			len = msgs[i].len;
+> -			ret = __az6007_read(d->udev, req, value, index,
+> +			if (length > sizeof(st->data)) {
 > +				ret = -EOPNOTSUPP;
-> +				goto unlock;
+> +				goto err;
 > +			}
->  			dw210x_op_rw(d->udev, 0xb8, 0, 0,
->  				     ibuf, 2, DW210X_READ_MSG);
->  			memcpy(msg[j].buf, ibuf, 2);
-> @@ -415,6 +435,10 @@ static int dw2104_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[], i
->  		case(DW2102_VOLTAGE_CTRL): {
->  			u8 obuf[2];
+> +			ret = __az6007_read(d, req, value, index,
+>  					    st->data, length);
+> -			for (j = 0; j < len; j++)
+> -				msgs[i].buf[j] = st->data[j + 5];
+> +			if (ret >= 5 + len) {
+> +				for (j = 0; j < len; j++)
+> +					msgs[i].buf[j] = st->data[j + 5];
+> +			} else {
+> +				ret = -EIO;
+> +			}
+>  		}
+>  		if (ret < 0)
+>  			goto err;
+>  	}
+>  err:
+> +	if (ret < 0)
+> +		log_err = az6007_err_ratelimit(st, &st->i2c_err_rl, ret,
+> +					       &missed);
+>  	mutex_unlock(&st->mutex);
 >  
-> +			if (msg[j].len < 1) {
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
+>  	if (ret < 0) {
+> -		pr_info("%s ERROR: %i\n", __func__, ret);
+> +		if (log_err) {
+> +			if (missed) {
+> +				dev_info(&adap->dev,
+> +					 "%s ERROR: %d (%d suppressed)\n",
+> +					 __func__, ret, missed);
+> +			} else {
+> +				dev_info(&adap->dev, "%s ERROR: %d\n",
+> +					 __func__, ret);
 > +			}
->  			obuf[0] = 0x30;
->  			obuf[1] = msg[j].buf[0];
->  			dw210x_op_rw(d->udev, 0xb2, 0, 0,
-> @@ -444,8 +468,9 @@ static int dw2104_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[], i
->  					     DW210X_READ_MSG);
->  				memcpy(msg[j].buf, ibuf + 2, msg[j].len);
->  				mdelay(10);
-> -			} else if (((msg[j].buf[0] == 0xb0) && (msg[j].addr == 0x68)) ||
-> -				   ((msg[j].buf[0] == 0xf7) && (msg[j].addr == 0x55))) {
-> +			} else if (msg[j].len >= 1 &&
-> +				   (((msg[j].buf[0] == 0xb0) && (msg[j].addr == 0x68)) ||
-> +				    ((msg[j].buf[0] == 0xf7) && (msg[j].addr == 0x55)))) {
->  				/* write firmware */
->  				u8 obuf[19];
+> +		}
+>  		return ret;
+>  	}
+>  	return num;
+> @@ -855,7 +997,7 @@ static int az6007_identify_state(struct dvb_usb_device *d, const char **name)
+>  		return -ENOMEM;
 >  
-> @@ -557,6 +582,10 @@ static int dw3101_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  		case(DW2102_RC_QUERY): {
->  			u8 ibuf[2];
+>  	/* Try to read the mac address */
+> -	ret = __az6007_read(d->udev, AZ6007_READ_DATA, 6, 0, mac, 6);
+> +	ret = __az6007_read(d, AZ6007_READ_DATA, 6, 0, mac, 6);
+>  	if (ret == 6)
+>  		ret = WARM;
+>  	else
+> @@ -864,9 +1006,9 @@ static int az6007_identify_state(struct dvb_usb_device *d, const char **name)
+>  	kfree(mac);
 >  
-> +			if (msg[0].len < 2) {
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
-> +			}
->  			dw210x_op_rw(d->udev, 0xb8, 0, 0,
->  				     ibuf, 2, DW210X_READ_MSG);
->  			memcpy(msg[0].buf, ibuf, 2);
-> @@ -597,6 +626,10 @@ static int s6x0_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  		case (DW2102_RC_QUERY): {
->  			u8 ibuf[5];
+>  	if (ret == COLD) {
+> -		__az6007_write(d->udev, 0x09, 1, 0, NULL, 0);
+> -		__az6007_write(d->udev, 0x00, 0, 0, NULL, 0);
+> -		__az6007_write(d->udev, 0x00, 0, 0, NULL, 0);
+> +		__az6007_write(d, 0x09, 1, 0, NULL, 0);
+> +		__az6007_write(d, 0x00, 0, 0, NULL, 0);
+> +		__az6007_write(d, 0x00, 0, 0, NULL, 0);
+>  	}
 >  
-> +			if (msg[j].len < 2) {
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
-> +			}
->  			dw210x_op_rw(d->udev, 0xb8, 0, 0,
->  				     ibuf, 5, DW210X_READ_MSG);
->  			memcpy(msg[j].buf, ibuf + 3, 2);
-> @@ -605,6 +638,10 @@ static int s6x0_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  		case (DW2102_VOLTAGE_CTRL): {
->  			u8 obuf[2];
+>  	pr_debug("Device is on %s state\n",
+> @@ -889,6 +1031,20 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
+>  	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
+>  }
 >  
-> +			if (msg[j].len < 2) {
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
-> +			}
->  			obuf[0] = 1;
->  			obuf[1] = msg[j].buf[1];/* off-on */
->  			dw210x_op_rw(d->udev, 0x8a, 0, 0,
-> @@ -618,6 +655,10 @@ static int s6x0_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  		case (DW2102_LED_CTRL): {
->  			u8 obuf[2];
+> +static int az6007_probe(struct dvb_usb_device *d)
+> +{
+> +	struct az6007_device_state *state = d_to_priv(d);
+> +
+> +	mutex_init(&state->mutex);
+> +	spin_lock_init(&state->err_rl_lock);
+> +	az6007_err_rl_init(&state->read_err_rl);
+> +	az6007_err_rl_init(&state->write_err_rl);
+> +	az6007_ratelimit_init(&state->write_len_rs);
+> +	az6007_err_rl_init(&state->i2c_err_rl);
+> +
+> +	return 0;
+> +}
+> +
+>  /* DVB USB Driver stuff */
+>  static struct dvb_usb_device_properties az6007_props = {
+>  	.driver_name         = KBUILD_MODNAME,
+> @@ -897,6 +1053,7 @@ static struct dvb_usb_device_properties az6007_props = {
 >  
-> +			if (msg[j].len < 1) {
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
-> +			}
->  			obuf[0] = 5;
->  			obuf[1] = msg[j].buf[0];
->  			dw210x_op_rw(d->udev, 0x8a, 0, 0,
-> @@ -647,7 +688,8 @@ static int s6x0_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  						DW210X_READ_MSG);
->  				memcpy(msg[j].buf, ibuf, msg[j].len);
->  				break;
-> -			} else if ((msg[j].buf[0] == 0xb0) && (msg[j].addr == 0x68)) {
-> +			} else if (msg[j].len >= 1 &&
-> +				   (msg[j].buf[0] == 0xb0) && (msg[j].addr == 0x68)) {
->  				/* write firmware */
->  				u8 obuf[19];
+>  	.adapter_nr          = adapter_nr,
+>  	.size_of_priv        = sizeof(struct az6007_device_state),
+> +	.probe               = az6007_probe,
+>  	.i2c_algo            = &az6007_i2c_algo,
+>  	.tuner_attach        = az6007_tuner_attach,
+>  	.frontend_attach     = az6007_frontend_attach,
+> @@ -919,6 +1076,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
 >  
-> @@ -737,6 +779,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  	while (j < num) {
->  		switch (msg[j].addr) {
->  		case SU3000_STREAM_CTRL:
-> +			if (msg[j].len < 1) {
-> +				num = -EOPNOTSUPP;
-> +				break;
-> +			}
->  			state->data[0] = msg[j].buf[0] + 0x36;
->  			state->data[1] = 3;
->  			state->data[2] = 0;
-> @@ -745,6 +791,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
->  				err("i2c transfer failed.");
->  			break;
->  		case DW2102_RC_QUERY:
-> +			if (msg[j].len < 2) {
-> +				num = -EOPNOTSUPP;
-> +				break;
-> +			}
->  			state->data[0] = 0x10;
->  			if (dvb_usb_generic_rw(d, state->data, 1,
->  					       state->data, 2, 0) < 0)
+>  	.adapter_nr          = adapter_nr,
+>  	.size_of_priv        = sizeof(struct az6007_device_state),
+> +	.probe               = az6007_probe,
+>  	.i2c_algo            = &az6007_i2c_algo,
+>  	.tuner_attach        = az6007_tuner_attach,
+>  	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
 > 
 > 
 > base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
