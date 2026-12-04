@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362558;
-	b=tsfm84Ochv9yADWYcb/s+woKGS5+BXegaId+vmyWwHIp+nuEdqKePKn0SMelqC1QTPz3
-	 o+EhaPkNyjPrCjVnuIZ3WbtbhofuGN36e1H0xgHIuEahgLfEH6YmXeWC9KurRw4r0F8pX
-	 DH4bBm0+p0z7wAbIR4oh6YQ/awWOS4iUVvu//92he6QzHmeUh/g3DTmCJXgkmqoloBWZZ
-	 5t6RQjo6t25pjCgfSBg8MEdORH/dWvCPewfI0WYAl2o5cdhbsNdhzOAHVSzKPBjH0S73p
-	 eVCbi5A30l3CAgPlI6U4d0Ib6jTNQNyarsUPb3yaqYSe+ASq3R6snPrsOK47Bf49baw==
+	t=1796366901;
+	b=Pz8XIqjei17bBxgbr8L+U4hlcdrg/uXL1VVrEs+zQYbbnvSOBZTKsjzKdegkD0A42V8E
+	 69tW86TEg+DH2fCYLMsP94DdFQU0SRmtB1yBO9Bd15TDZAtUeVuiBoO4wT/832+cDl/06
+	 E3P4+lwXzJ5Kg/erCO65awIvb10VPuIMsfiEkp5+nBxy8cWDACUgikXP+igHzaZkWaKdU
+	 dKfVZIGWfr06T6tdTBtY5QgMuM4oA8cN9UBKzO4TV38mYQQQGlWnRRznMswiEshvO9W2C
+	 gwPxBb6pxOGq2d0aqpRyG4QOKuvjCihKK+vQKIXbEYvQ8PsGneg8mUq2heJI2ABj4gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362558;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=vUk++fkRp6p/ZaWkZmU/IzpagzmrTVojEx+2a6NdQLg=;
-	b=sTMWMSl5VBhrrA12bE+LZtl78MFXmpFKNASb1pWGy92Mm2thzFVI0y2w9an5N6LSXEFb
-	 Xm7omiou9d5wxx0r8cb+4TDH5ERNEv6rsPUFqLzmusHmecTV9UtgFZn4mDQrY2ATDo5UO
-	 WTVFXChRjQkElU+cQdumCQcjnDjupeyMZndKym/Sxi/k3ULmsogvoTvrZUeuSWr0q8IUc
-	 OlJIEtv2ERb+lpwaJw1hz9jZfPDSCmkNDnTIDJ/TgrL/AswHDQqdd3xT7Il48+ODAykjV
-	 qqOhOorB2FQjOMR/e/tuiHE/GpmrmTkosgQ6wL8CG6h2sm3Q+fi/2jqMgmYAK962d/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366901;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=W2HKS2BQUO45UKl8GyvSvEkqvAZ8Xh7T1rlVZTX0sAw=;
+	b=dLYtjucZMrLask1Sev8uonNnLUZzqwyX4NifvnI7AcVJqDZQaENKC9hK72loFaD/oyai
+	 mbpLyf97ycL8uTupPwjVsT1cyOpcejoH1B/blg8ZUa2mqKTXzn8vwoZ82//ieJNCMFGzs
+	 sfRkzAQn0SZfhgSHlz/EO3MPkQ6TPsvhxJBnu2rqm5ryJ7tNFvmVKzic+THYeRuE3Xanb
+	 jGDCqSHF2dFaeZ6nnzAq3xGEcYa1M/ZRQTqcK1jlR5rtLGikbI9ha1ZhaG7j+GYQ4ZMaD
+	 hjETmf7wG620N5pzM9lpaI95JVKxHtrg1sEdPDLITqOT6vBngIoklIuvmogKQLsrVVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlA48lUa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4759606A32C
-	for <syzbot@lists.linux.dev>; Fri,  4 Dec 2026 05:35:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlA48lUa
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C1131F000C2;
-	Fri,  4 Dec 2026 05:35:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796362558;
-	bh=vUk++fkRp6p/ZaWkZmU/IzpagzmrTVojEx+2a6NdQLg=;
-	h=From:To:Cc:Subject:Date;
-	b=HlA48lUax7lC0BM9Er4ocHm9lp5haNf5O+8Y8JeIguV8Eh9Uokx0GXaToWDzUm/Tc
-	 CUdK+k/Q8qfc320Og/6K/nvZMs0qhkDBztLsA+UjPO3vPBXS588GkFYLhMNz55Fvic
-	 x3dfi5zCdS/4lq/uwTp2/SNGuzma+obuN+l/1Sd4RlvIy21O814uSa7mruzk63s1fP
-	 M9DFHSeS0rSSAsQwZ54Ldb7FCZF2ScWOTpGUSQDJy0eppG2xQcWO+VByOyr6Fm9hdp
-	 vhFpupK62zHNYDgoQU3sLiljdVJGRnM1zmbWEmRBsxuM02ZlkHLmbVJ/5CByNOiDvB
-	 r3XItaUIiaBLA==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: em28xx: fix v4l2_device use-after-free on init failure
-Message-ID: <7e831751-8791-4609-923b-bc1772083061@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0F0606A322
+	for <syzbot@lists.linux.dev>; Fri,  4 Dec 2026 06:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0F0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71aefbef495so654311eaf.2
+        for <syzbot@lists.linux.dev>; Thu, 03 Dec 2026 22:48:20 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796366899; x=1796971699;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W2HKS2BQUO45UKl8GyvSvEkqvAZ8Xh7T1rlVZTX0sAw=;
+        b=2qI1BIHxj44W0+4pSHbA//V1kpj68UPJIDDM2X+NHhGPgHIMhVhkIo4QTx7uORnuSc
+         /6lV4I5qRWCRfPBUKyxhnTb6Vhj+h2UPXAFRp+2xKPWJ5uDJUHKaO9BLtYsBev+fcysy
+         FKIbH4z5OE/pVhfL14MRpmE5prYhF+b7XVlvh2qv8Ax1EfkDkk+KxgIl87BEwJ8Tybeq
+         WJLXCNPpV9J1xBLMPoOlSr+1/HTxiWGDz7SXBZainpdaTKuPUSLi+1vuAufLhQIBQZT/
+         VRgTqbZrL13eRJGbuHBwlyLQ258B/LKHgk5HZh/78kmFFidqLXvzB+Gm/Mc+FngyqYgY
+         NVaA==
+X-Gm-Message-State: APuU4Z9Ha0XPCcOp+VmmsjzkPvNdAgv+rgIyCLbD4dMIA7U2qf2jttgj
+	4LQ9AgAgrmF//ADm77AtPrhUxnHlNiUuh0jSmW9Yd5bFKpGDYHou5b5ii+T6B3hNx8l20/sZbjY
+	edgvQl3jQ/WBjPOnk8o9YYK/F1BEfvAD+XjzY1xbGBRDEJshTcMnFUiwpaBY=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,196 +57,158 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Fri,  4 Dec 2026 05:35:58 +0000 (UTC)
+X-Received: by 2002:a05:6820:350b:20b0:71a:f228:3222 with SMTP id
+ 006d021491bc7-71bf21c5930mr632209eaf.77.1796366899641; Thu, 03 Dec 2026
+ 22:48:19 -0800 (PST)
+Date: Thu, 03 Dec 2026 22:48:19 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b126233.dc4039fe.2621a.0b06.GAE@google.com>
+Subject: [moderation/CI] Re: x86: Quiesce text_poke() IPIs
+From: syzbot ci <syzbot+cifb7a195269e62393@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When em28xx_v4l2_init() fails after registering video device nodes, it
-unregisters them and drops its initial v4l2_device reference via
-v4l2_device_put() without clearing dev->v4l2, relying on em28xx_free_v4l2()
-to clear it once the refcount reaches zero. If userspace opens a video node
-before it is unregistered, v4l2_open() holds a reference that keeps
-v4l2_device alive so em28xx_free_v4l2() does not run, and
-em28xx_v4l2_open() succeeds once it acquires dev->lock because it does not
-check video_is_registered(). On USB disconnect, em28xx_v4l2_fini() sees
-dev->v4l2 still non-NULL and calls v4l2_device_put() a second time, freeing
-struct em28xx_v4l2 while the file handle is still open and triggering a
-KASAN use-after-free in v4l2_ioctl() when reading vdev->fops.
+syzbot ci has tested the following series
 
-Fix this by clearing dev->v4l2 under dev->lock after unregistering the
-video devices in both em28xx_v4l2_init() and em28xx_v4l2_fini(), reading
-and checking dev->v4l2 under dev->lock in em28xx_v4l2_fini(), and removing
-the unlocked dev->v4l2 assignment from em28xx_free_v4l2(). Also check
-video_is_registered() under dev->lock in em28xx_v4l2_open() to reject opens
-on already-unregistered nodes with -ENODEV, and resolve v4l2 from
-vdev->v4l2_dev in em28xx_v4l2_close() instead of reading dev->v4l2,
-deferring interface_to_usbdev() until after the dev->disconnected check.
+[v10] x86: Quiesce text_poke() IPIs
+https://lore.kernel.org/all/20261127201221.434876-1-vschneid@redhat.com
+* [PATCH v10 01/10] objtool: Make validate_call() recognize indirect calls =
+to pv_ops[]
+* [PATCH v10 02/10] objtool: Flesh out warning related to pv_ops[] calls
+* [PATCH v10 03/10] objtool: Always pass a section to validate_unwind_hints=
+()
+* [PATCH v10 04/10] x86/retpoline: Make warn_thunk_thunk .noinstr
+* [PATCH v10 05/10] jump_label: Add annotations for validating .entry.text =
+key usage
+* [PATCH v10 06/10] objtool: Add .entry.text validation for static branches
+* [PATCH v10 07/10] x86/jump_label: Add ASM support for static_branch_likel=
+y()
+* [PATCH v10 08/10] x86/mm/pti: Introduce kernel_cr3_loaded
+* [PATCH v10 09/10] x86/mm/pti: Drive kernel_cr3_loaded
+* [PATCH v10 10/10] context_tracking,x86: Quiesce kernel text patching IPIs=
+ when tracking CR3 switches
 
-In addition, split media device cleanup from unregistration so
-dev->media_dev stays allocated until em28xx_free_device() runs. When an
-open video file handle outlives disconnect, v4l2_device_release() and
-em28xx_free_v4l2() still access v4l2_dev->mdev after
-em28xx_release_resources() has unregistered the media device. Keep
-media_device_unregister() in em28xx_unregister_media_device(), move
-media_device_cleanup() and freeing into a new em28xx_cleanup_media_device()
-helper called from em28xx_free_device() and the em28xx_init_dev() error
-path, and initialize dev->media_dev to NULL in em28xx_media_device_init().
+and found the following issue:
+kernel BUG in __jump_label_patch
 
-Fixes: 288254383674 ("media: em28xx: use v4l2_device release callback")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+b2391895514ed9ef4a8e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=b2391895514ed9ef4a8e
-Link: https://syzkaller.appspot.com/ai_job?id=68bb1a13-9f5b-4a81-8574-aa23f4847291
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Hans Verkuil" <hverkuil+cisco@kernel.org>
+Full report is available here:
+https://ci.syzbot.org/series/651c9101-68db-46a5-b059-311fa83b60a7
+
+***
+
+kernel BUG in __jump_label_patch
+
+tree:      linux-next
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/next/li=
+nux-next
+base:      8f6626bd6594a78f454d02b27b74a580c890cab9
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/01c55802-5740-48e7-808d-688d28aa40a=
+0/config
+syz repro: https://ci.syzbot.org/findings/a1c67c82-9f1a-4b7e-9892-508e04625=
+c0b/syz_repro
+
+jump_label: Fatal kernel bug, unexpected op at ceph_parse_fsid+0x90/0x490 [=
+ffffffff8ba66480] (e9 41 03 00 00 !=3D 0f 1f 44 00 00)) size:5 type:1
+------------[ cut here ]------------
+kernel BUG at arch/x86/kernel/jump_label.c:73!
+Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+CPU: 1 UID: 0 PID: 5891 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(ful=
+l)=20
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16=
+.2-1 04/01/2014
+RIP: 0010:__jump_label_patch+0x485/0x4a0 arch/x86/kernel/jump_label.c:73
+Code: e8 c0 f8 5d 00 48 c7 c7 c0 52 06 8c 48 8b 4c 24 10 48 89 ce 48 89 ca =
+4d 89 e0 4c 8b 0c 24 41 56 e8 60 b4 bc ff 48 83 c4 08 90 <0f> 0b e8 94 f8 5=
+d 00 90 0f 0b e8 8c f8 5d 00 90 0f 0b e8 84 f8 5d
+RSP: 0018:ffffc9000408f7e0 EFLAGS: 00010292
+RAX: 000000000000008e RBX: ffffffff949baa60 RCX: dcbdd5ab1a163000
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: ffffc9000408f920 R08: ffffc9000408f547 R09: 1ffff92000811ea8
+R10: dffffc0000000000 R11: fffff52000811ea9 R12: ffffffff8c066f8a
+R13: 00000000000000da R14: 0000000000000001 R15: ffffffff8c066f8a
+FS:  00007f3722e146c0(0000) GS:ffff8882a7c95000(0000) knlGS:000000000000000=
+0
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000001b2d463fff CR3: 000000010ba2e000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ arch_jump_label_transform_queue+0x69/0x110 arch/x86/kernel/jump_label.c:13=
+7
+ __jump_label_update+0x189/0x370 kernel/jump_label.c:513
+ static_key_enable_cpuslocked+0x128/0x240 kernel/jump_label.c:210
+ static_key_enable+0x1a/0x20 kernel/jump_label.c:223
+ ddebug_change lib/dynamic_debug.c:255 [inline]
+ ddebug_exec_query lib/dynamic_debug.c:561 [inline]
+ ddebug_exec_queries+0xfdf/0x1eb0 lib/dynamic_debug.c:587
+ ddebug_proc_write+0x50/0xd0 lib/dynamic_debug.c:1022
+ full_proxy_write+0x127/0x1f0 fs/debugfs/file.c:389
+ vfs_write+0x296/0xba0 fs/read_write.c:685
+ ksys_write+0x150/0x270 fs/read_write.c:739
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x166/0x520 arch/x86/entry/syscall_64.c:84
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f3721fa9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 =
+48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f3722e14028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007f3722235fa0 RCX: 00007f3721fa9b59
+RDX: 0000000000000012 RSI: 00002000000001c0 RDI: 0000000000000003
+RBP: 00007f372203a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f3722236038 R14: 00007f3722235fa0 R15: 00007fff9559e388
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:__jump_label_patch+0x485/0x4a0 arch/x86/kernel/jump_label.c:73
+Code: e8 c0 f8 5d 00 48 c7 c7 c0 52 06 8c 48 8b 4c 24 10 48 89 ce 48 89 ca =
+4d 89 e0 4c 8b 0c 24 41 56 e8 60 b4 bc ff 48 83 c4 08 90 <0f> 0b e8 94 f8 5=
+d 00 90 0f 0b e8 8c f8 5d 00 90 0f 0b e8 84 f8 5d
+RSP: 0018:ffffc9000408f7e0 EFLAGS: 00010292
+RAX: 000000000000008e RBX: ffffffff949baa60 RCX: dcbdd5ab1a163000
+RDX: 0000000000000000 RSI: 8000000000000000 RDI: 0000000000000000
+RBP: ffffc9000408f920 R08: ffffc9000408f547 R09: 1ffff92000811ea8
+R10: dffffc0000000000 R11: fffff52000811ea9 R12: ffffffff8c066f8a
+R13: 00000000000000da R14: 0000000000000001 R15: ffffffff8c066f8a
+FS:  00007f3722e146c0(0000) GS:ffff8882a7c95000(0000) knlGS:000000000000000=
+0
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000001b2d463fff CR3: 000000010ba2e000 CR4: 00000000000006f0
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-diff --git a/drivers/media/usb/em28xx/em28xx-cards.c b/drivers/media/usb/em28xx/em28xx-cards.c
-index 1d4f30cba..a1f74ed8f 100644
---- a/drivers/media/usb/em28xx/em28xx-cards.c
-+++ b/drivers/media/usb/em28xx/em28xx-cards.c
-@@ -3754,6 +3754,8 @@ static int em28xx_media_device_init(struct em28xx *dev,
- #ifdef CONFIG_MEDIA_CONTROLLER
- 	struct media_device *mdev;
- 
-+	dev->media_dev = NULL;
-+
- 	mdev = kzalloc_obj(*mdev);
- 	if (!mdev)
- 		return -ENOMEM;
-@@ -3773,8 +3775,15 @@ static int em28xx_media_device_init(struct em28xx *dev,
- static void em28xx_unregister_media_device(struct em28xx *dev)
- {
- #ifdef CONFIG_MEDIA_CONTROLLER
--	if (dev->media_dev) {
-+	if (dev->media_dev)
- 		media_device_unregister(dev->media_dev);
-+#endif
-+}
-+
-+static void em28xx_cleanup_media_device(struct em28xx *dev)
-+{
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+	if (dev->media_dev) {
- 		media_device_cleanup(dev->media_dev);
- 		kfree(dev->media_dev);
- 		dev->media_dev = NULL;
-@@ -3826,6 +3835,8 @@ void em28xx_free_device(struct kref *ref)
- 	if (!dev->disconnected)
- 		em28xx_release_resources(dev);
- 
-+	em28xx_cleanup_media_device(dev);
-+
- 	if (dev->ts == PRIMARY_TS)
- 		kfree(dev->alt_max_pkt_size_isoc);
- 
-@@ -3996,7 +4007,7 @@ static int em28xx_init_dev(struct em28xx *dev, struct usb_device *udev,
- err_unreg_i2c:
- 	em28xx_i2c_unregister(dev, 0);
- err_deinit_media:
--	em28xx_unregister_media_device(dev);
-+	em28xx_cleanup_media_device(dev);
- 	return retval;
- }
- 
-diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
-index 84424284d..a1a9e1ddd 100644
---- a/drivers/media/usb/em28xx/em28xx-video.c
-+++ b/drivers/media/usb/em28xx/em28xx-video.c
-@@ -2333,7 +2333,6 @@ static void em28xx_free_v4l2(struct v4l2_device *v4l2_dev)
- 
- 	v4l2_ctrl_handler_free(&v4l2->ctrl_handler);
- 	v4l2_device_unregister(v4l2_dev);
--	dev->v4l2 = NULL;
- 	kfree(v4l2);
- 	kref_put(&dev->ref, em28xx_free_device);
- }
-@@ -2367,7 +2366,7 @@ static int em28xx_v4l2_open(struct file *filp)
- 		return -ERESTARTSYS;
- 
- 	v4l2 = dev->v4l2;
--	if (!v4l2) {
-+	if (!v4l2 || !video_is_registered(vdev)) {
- 		mutex_unlock(&dev->lock);
- 		return -ENODEV;
- 	}
-@@ -2414,7 +2413,7 @@ static int em28xx_v4l2_open(struct file *filp)
-  */
- static int em28xx_v4l2_fini(struct em28xx *dev)
- {
--	struct em28xx_v4l2 *v4l2 = dev->v4l2;
-+	struct em28xx_v4l2 *v4l2;
- 
- 	if (dev->is_audio_only) {
- 		/* Shouldn't initialize IR for this interface */
-@@ -2426,13 +2425,16 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
- 		return 0;
- 	}
- 
--	if (!v4l2)
-+	mutex_lock(&dev->lock);
-+
-+	v4l2 = dev->v4l2;
-+	if (!v4l2) {
-+		mutex_unlock(&dev->lock);
- 		return 0;
-+	}
- 
- 	dev_info(&dev->intf->dev, "Closing video extension\n");
- 
--	mutex_lock(&dev->lock);
--
- 	v4l2_device_disconnect(&v4l2->v4l2_dev);
- 
- 	em28xx_uninit_usb_xfer(dev, EM28XX_ANALOG_MODE);
-@@ -2455,6 +2457,7 @@ static int em28xx_v4l2_fini(struct em28xx *dev)
- 		vb2_video_unregister_device(&v4l2->vdev);
- 	}
- 
-+	dev->v4l2 = NULL;
- 	mutex_unlock(&dev->lock);
- 
- 	/*
-@@ -2502,8 +2505,9 @@ static int em28xx_v4l2_close(struct file *filp)
- {
- 	struct video_device   *vdev = video_devdata(filp);
- 	struct em28xx         *dev  = video_drvdata(filp);
--	struct em28xx_v4l2    *v4l2 = dev->v4l2;
--	struct usb_device *udev = interface_to_usbdev(dev->intf);
-+	struct em28xx_v4l2    *v4l2 =
-+		container_of(vdev->v4l2_dev, struct em28xx_v4l2, v4l2_dev);
-+	struct usb_device *udev;
- 	int              err;
- 	bool last_user;
- 
-@@ -2516,6 +2520,8 @@ static int em28xx_v4l2_close(struct file *filp)
- 		if (dev->disconnected)
- 			goto exit;
- 
-+		udev = interface_to_usbdev(dev->intf);
-+
- 		/* Save some power by putting tuner to sleep */
- 		v4l2_device_call_all(&v4l2->v4l2_dev, 0, tuner, standby);
- 
-@@ -3129,6 +3135,7 @@ static int em28xx_v4l2_init(struct em28xx *dev)
- 		vb2_video_unregister_device(&v4l2->vdev);
- 	}
- 
-+	dev->v4l2 = NULL;
- 	mutex_unlock(&dev->lock);
- 
- 	/*
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
+The email will later be sent to:
+[acme@kernel.org akpm@linux-foundation.org ardb@kernel.org arnd@arndb.de bo=
+qun.feng@gmail.com bp@alien8.de dan.beimborn@qube-rt.com dan.carpenter@lina=
+ro.org dave.hansen@linux.intel.com davem@davemloft.net dwagner@suse.de fred=
+eric@kernel.org hpa@zytor.com jannh@google.com jbaron@akamai.com joelagnelf=
+@nvidia.com josh@joshtriplett.org jpoimboe@kernel.org juri.lelli@redhat.com=
+ linux-kernel@vger.kernel.org linux-mm@kvack.org luto@kernel.org masahiroy@=
+kernel.org mathieu.desnoyers@efficios.com mgorman@suse.de mingo@redhat.com =
+mtosatti@redhat.com neeraj.upadhyay@kernel.org nsaenzju@redhat.com oleg@red=
+hat.com pak-hung.chiu@qube-rt.com paulmck@kernel.org pbonzini@redhat.com pe=
+terz@infradead.org ptesarik@suse.com riel@surriel.com rostedt@goodmis.org s=
+amitolvanen@google.com shenhan@google.com sshegde@linux.ibm.com tglozar@red=
+hat.com tglx@linutronix.de urezki@gmail.com vschneid@redhat.com williams@re=
+dhat.com x86@kernel.org ypodemsk@redhat.com]
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+If the report looks fine to you, reply with:
+#syz upstream
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+If the report is a false positive, reply with
+#syz invalid
+
