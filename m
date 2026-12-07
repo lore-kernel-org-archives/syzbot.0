@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647199;
-	b=qfSJFsSzF5mjXIblXqycdR/EJWtcosjkSG0GN2L0w0CKgqr2+7JTjuh5uXT8Tvbu8qPB
-	 r0IsgefLiVMz+zek/9EDRGgV2myYYKriyUyD9sKcbvCyGqVY8RmF/NjBqHCyWhyjI/UTE
-	 gi7eBwlfmruVjHMf9jWWHpyrVHueLgSOOgdlZ9XSdjGz8umX7nmLBLPLNQ5e9Fmkvx5/E
-	 MajD5vQBWBgULz4HxppI/WZYCRHqy5EWTxH7sKmXpZ1YY8sB6u364qlhtWnB2vQ/cf7rK
-	 buphWSPe72OhZBMYP6QQNrXBsngauH/xTkwLk+mAajvNLW0pPHwncRFnu1rqMVIVrEg==
+	t=1796658850;
+	b=V3hIiEnGJPCXnPcS5b7BNaIWcmh7jXvm16P2WK/M/AnMZqwUMeN2ecS7wKQIUsrN2Hm9
+	 7Fh5rnOgowhYHg3WGr36WrtmbDcviRN/HUnmhTd+UBqBxkhOsWVUYZ6zyMMpIVYBZpedE
+	 J6JqIhYNEb1L9NFScd2QAz1n0Rsrk8dQlgwzckwPOtYTTlekmipFTDfE+LTsufcfv2fdo
+	 HQHuBsI52X7iLqdVXF/OmA9vC47OFuGop3V4RsYdFuTXdqU3VkP5wfBGr8dtpgEUjWAYX
+	 Ct2C4leUgag5UpOTG2SwfriXAVHqJcRiGhUVY2pr8pdDgPUXFGjSAYuwfEcr24yVZnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658850;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
 	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=TYB65tLz73IJ2Kx50d0TV9ZcLJrUeMoDpea86np0X+k=;
-	b=bGiMwDbMCxjvFPPQnio15BAGFCzi0J6G5fYmMJMaGH5mrPDsqfS3hTD7j7p3a4fkbC2o
-	 CQJqSiM8qx8jB/YdI146DQ6OjIkCB2KTMVdP/nvHle94w/WMCEshN8pvICsQU2urV3QXx
-	 wcw8hh72EDhIh/aS6q7Tu+ysvly56cV+HvFCDjMnfQQfRHVf5yj4M3kaTSGJgHYhN2v8+
-	 GXTd+iag8Sl485iQB7YKMRg9mZ9/cs0++NrnmOvR4kNTSTEh1TzVGaHrA0L1l+dJ/99lN
-	 Ip+T3Ydu9/1+efsKF1qmG/FF/Ga9XSihM0xaFu8KBE0sQLbr1LouvCpWmodsCEdNrbQ==
+	bh=X2tV1Wy+mP3oSfC8gzeJ/58+nD8DYrRr9C6PvPXQu2g=;
+	b=DWL0ZjI2qFBDaFB3doNtQ8fhHMmM42vRUbIDCz767bSP3QW30IyHqCbw/LLix9Gxp3PD
+	 0McBXUqNvhAx8uhD6q0c4GhSev1skFJhgjbroinaWGrtcStpVV/cNBhRtzjyjrhO+PEpF
+	 npmks1mYVYiL5PS8X3BbB/nM0H9r6+u9gOHL0cheWMAnWuAs78gLmeWfJkDmJLzRu0c6y
+	 7f4Qu8MBs2lTZnSu3FxyPMQD40UP3kzCgzFxFHWlldL7UIXLfhTcgf/od6W6hIUzWGZzP
+	 E5PL8JgVL1hVVJhCnPb2jGhOhjMVevShluo9UXq3UcOQcrBIbS6HmpEyaZIzbjLM76Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833DD606A31F
-	for <syzbot@lists.linux.dev>; Mon,  7 Dec 2026 12:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 833DD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088BB606A31F
+	for <syzbot@lists.linux.dev>; Mon,  7 Dec 2026 15:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088BB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-862a2ece202so3703168a34.2
-        for <syzbot@lists.linux.dev>; Mon, 07 Dec 2026 04:39:59 -0800 (PST)
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-574f8578e48so3249303b6e.2
+        for <syzbot@lists.linux.dev>; Mon, 07 Dec 2026 07:54:09 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647198; x=1797251998;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=TYB65tLz73IJ2Kx50d0TV9ZcLJrUeMoDpea86np0X+k=;
-        b=FLaKxvorxAGZEg0cogWoLmKPp7zcG01MdFLdcCuceuJ5unYk6f9abMJFkTJw72dD5M
-         k1vKhV92Ig70fTD77iDxBiJEsVKW0wazZczrAhK8HQ5J1Smh8Snn8i6TulnGoSRuS3bW
-         HYjmaZ7HgqxNSdzoxcSNAgnt4o3BiSESYi+DG3Ld4YlmATLVv4r9RUDAhzIH2Maji6SF
-         OrSCqFzOXMtVP7XbNcDasNR4ptEZysqbwRewAFXNzo1Lc5wloTaL8YoWCNlyXdXS7poK
-         YlizL1tWhwiIUfiAoftVw+NQtuVSYgLBsP6SVtGzYe7SJ381Cn6owb+ctONq76HIDbEd
-         /9IA==
-X-Gm-Message-State: AB4q+uFTrP17mUr9FI+ppJt2mhbeQnzdnWFVXjJGS/wzNe1+M17qcPnD
-	ypadhkhvBQJtCEnESDH/io3yMDUx1+tMc6sdw8EEMeDc7J5IkoQ/JHl+brpleco0JN7WsCDluev
-	vQLe6AEpKxqGDNqBbDgsxwh49lvClAWRjDNdX3sfKZOZVeO4isfi2Ms7hPiI=
+        d=1e100.net; s=20260707; t=1796658849; x=1797263649;
+        h=content-type:cc:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=X2tV1Wy+mP3oSfC8gzeJ/58+nD8DYrRr9C6PvPXQu2g=;
+        b=yz+ifTFwei8A1gdIXLXJyG0jbV3tIGexNJvSw4tIGCXdxuynvzHf8H/eDBcGH36bN3
+         qqt6Kk6pWwBMz/w6WJpuFDBXLfYByh+W9SmoUd/XFKuIglpS0ROlKC9z2+f47s6eOr4Z
+         1pI4qUW/lg23ahEdBsHXvunlUSwUtDhR8vH71R4lMRINbOcgj+R/FP1nRHXdLop1eWyo
+         LKS9oSv47wGiHC1AguVbsvBFP0MKgihppE2yrlDDSRAZfri2pwBvF8wfG3FBmYRwxFHh
+         9/+D9yCTnC5VSYeq+o1T1jhQRJ4VVUMCkzlP/+isaEutZ/lrqwKB0kIar0jyC2kXnvb4
+         84ng==
+X-Gm-Message-State: APuU4Z8riEk0S3tOZHLkfG1DDp0Pm/QwXIyFRJ5gzFK1XrMc/rTG91lN
+	w/eCt/bZRO5HrurbsCKZoOP8xeQ07WHC3MhvCq+DLr5DKit+pcNjhh39d7xUR3XYM+LJjHJkZvn
+	ItVvIG2OjFz3/66wkkGMRLDm2edJRhg9BxGdnhDiU7FZCq88W9uMPFdxYWfw=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,110 +57,139 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:5091:b0:4ef:2584:78a3 with SMTP id
- 5614622812f47-57f207f5bb3mr9336587b6e.52.1796647198721; Mon, 07 Dec 2026
- 04:39:58 -0800 (PST)
-Date: Mon, 07 Dec 2026 04:39:58 -0800
-In-Reply-To: <20261201075058.64049-1-alex000young@gmail.com>
+X-Received: by 2002:a05:6808:1301:b0:56c:c450:7a6f with SMTP id
+ 5614622812f47-57f20752055mr10575795b6e.21.1796658849144; Mon, 07 Dec 2026
+ 07:54:09 -0800 (PST)
+Date: Mon, 07 Dec 2026 07:54:09 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b16a91e.7375a9b9.1d867b.110c.GAE@google.com>
-Subject: [syzbot ci] Re: net/sched: cls_u32: fix hnode UAF in u32_change
-From: syzbot ci <syzbot+ci1bcb264438a12aa1@syzkaller.appspotmail.com>
-To: alex000young@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
-	jhs@mojatatu.com, jiri@resnulli.us, kuba@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, willemb@google.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Message-ID: <6b16d6a1.8e7d6985.3a952.0170.GAE@google.com>
+Subject: [moderation/CI] Re: netfilter: conntrack: serialize helper extension allocation
+From: syzbot ci <syzbot+ci4cee0af2ad2c79a5@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
 syzbot ci has tested the following series
 
-[v1] net/sched: cls_u32: fix hnode UAF in u32_change
-https://lore.kernel.org/all/20261201075058.64049-1-alex000young@gmail.com
-* [PATCH net] net/sched: cls_u32: fix hnode UAF in u32_change
+[v1] netfilter: conntrack: serialize helper extension allocation
+https://lore.kernel.org/all/20261201085814.82573-1-alex000young@gmail.com
+* [PATCH net] netfilter: conntrack: serialize helper extension allocation
 
 and found the following issue:
-WARNING: refcount bug in u32_change
+INFO: trying to register non-static key in nf_ct_helper_ext_add
 
 Full report is available here:
-https://ci.syzbot.org/series/1b653b63-c59b-4f41-9eb9-1fcdd4fb1cc4
+https://ci.syzbot.org/series/6761df87-b76d-4b3c-80ff-3b3a54bb4242
 
 ***
 
-WARNING: refcount bug in u32_change
+INFO: trying to register non-static key in nf_ct_helper_ext_add
 
 tree:      net
 URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/netdev/net.git
 base:      229a3df3965f65d673a40b89433518812091eee5
 arch:      amd64
 compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/83abc2fb-6cd9-45ff-9b1e-8a87d34f7326/config
-syz repro: https://ci.syzbot.org/findings/d85e6c64-1a47-4938-b47f-50940dab463b/syz_repro
+config:    https://ci.syzbot.org/builds/ac38eb7b-80da-4211-9d9f-aff64c934cfe/config
+syz repro: https://ci.syzbot.org/findings/10737bbe-8ad3-46bd-b701-be3b82948430/syz_repro
 
-------------[ cut here ]------------
-refcount_t: decrement hit 0; leaking memory.
-WARNING: lib/refcount.c:40 at refcount_warn_saturate+0x82/0x110 lib/refcount.c:40, CPU#0: syz.1.18/5850
-Modules linked in:
-CPU: 0 UID: 0 PID: 5850 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
+INFO: trying to register non-static key.
+The code is fine but needs lockdep annotation, or maybe
+you didn't initialize this object before use?
+turning off the locking correctness validator.
+CPU: 0 UID: 0 PID: 5897 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
 Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:refcount_warn_saturate+0x82/0x110 lib/refcount.c:40
-Code: 30 83 fb 01 75 48 e8 cd 4d d7 fc 48 8d 3d 16 69 d7 0c 67 48 0f b9 3a eb 46 83 fb 04 75 26 e8 b5 4d d7 fc 48 8d 3d 0e 69 d7 0c <67> 48 0f b9 3a eb 2e e8 a2 4d d7 fc 48 8d 3d 0b 69 d7 0c 67 48 0f
-RSP: 0018:ffffc90003aff0a8 EFLAGS: 00010293
-RAX: ffffffff84f201fb RBX: 0000000000000004 RCX: ffff888170318000
-RDX: 0000000000000000 RSI: ffffffff909a1580 RDI: ffffffff91c96b10
-RBP: ffffc90003aff298 R08: ffff888170318000 R09: 0000000000000005
-R10: 0000000000000004 R11: 0000000000000000 R12: 0000000000000000
-R13: ffff88801345e310 R14: ffff88801345e310 R15: 0000000000000000
-FS:  00007fa907efb6c0(0000) GS:ffff88818bdf2000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fa907efaff8 CR3: 000000010dd56000 CR4: 00000000000006f0
 Call Trace:
  <TASK>
- u32_change+0x1d79/0x2900 net/sched/cls_u32.c:1240
- tc_new_tfilter+0x1324/0x1900 net/sched/cls_api.c:2468
- rtnetlink_rcv_msg+0x802/0xc00 net/core/rtnetlink.c:7169
- netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:800
- __sock_sendmsg net/socket.c:818 [inline]
- ____sys_sendmsg+0x49f/0x790 net/socket.c:2713
- ___sys_sendmsg+0x2f8/0x3d0 net/socket.c:2770
- __sys_sendmsg net/socket.c:2802 [inline]
- __do_sys_sendmsg net/socket.c:2807 [inline]
- __se_sys_sendmsg net/socket.c:2805 [inline]
- __x64_sys_sendmsg+0x1b1/0x290 net/socket.c:2805
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
+ register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
+ __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5162
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __raw_spin_lock_bh include/linux/spinlock_api_smp.h:182 [inline]
+ _raw_spin_lock_bh+0x36/0x50 kernel/locking/spinlock.c:205
+ spin_lock_bh include/linux/spinlock.h:353 [inline]
+ nf_ct_helper_ext_add+0x23/0xb0 net/netfilter/nf_conntrack_helper.c:187
+ xt_ct_set_helper net/netfilter/xt_CT.c:94 [inline]
+ xt_ct_tg_check+0x5d6/0xa00 net/netfilter/xt_CT.c:204
+ xt_ct_tg_check_v0+0x191/0x2c0 net/netfilter/xt_CT.c:251
+ xt_checkentry_target net/netfilter/x_tables.c:1115 [inline]
+ xt_check_target+0x619/0xca0 net/netfilter/x_tables.c:1138
+ check_target net/ipv4/netfilter/ip_tables.c:511 [inline]
+ find_check_entry net/ipv4/netfilter/ip_tables.c:553 [inline]
+ translate_table+0x17a1/0x1f70 net/ipv4/netfilter/ip_tables.c:717
+ do_replace net/ipv4/netfilter/ip_tables.c:1136 [inline]
+ do_ipt_set_ctl+0xa53/0xe20 net/ipv4/netfilter/ip_tables.c:1635
+ nf_setsockopt+0x26f/0x290 net/netfilter/nf_sockopt.c:101
+ do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
+ __sys_setsockopt net/socket.c:2424 [inline]
+ __do_sys_setsockopt net/socket.c:2430 [inline]
+ __se_sys_setsockopt net/socket.c:2427 [inline]
+ __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
  do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
  do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fa906fa9b59
+RIP: 0033:0x7f0941da9b59
 Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fa907efb028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 00007fa907235fa0 RCX: 00007fa906fa9b59
-RDX: 0000000000000000 RSI: 0000200000000300 RDI: 0000000000000006
-RBP: 00007fa90703a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fa907236038 R14: 00007fa907235fa0 R15: 00007ffccb7d3178
+RSP: 002b:00007f0942d26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000036
+RAX: ffffffffffffffda RBX: 00007f0942035fa0 RCX: 00007f0941da9b59
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f0941e3a18b R08: 0000000000000248 R09: 0000000000000000
+R10: 0000200000000080 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f0942036038 R14: 00007f0942035fa0 R15: 00007ffe2b8be498
  </TASK>
-----------------
-Code disassembly (best guess):
-   0:	30 83 fb 01 75 48    	xor    %al,0x487501fb(%rbx)
-   6:	e8 cd 4d d7 fc       	call   0xfcd74dd8
-   b:	48 8d 3d 16 69 d7 0c 	lea    0xcd76916(%rip),%rdi        # 0xcd76928
-  12:	67 48 0f b9 3a       	ud1    (%edx),%rdi
-  17:	eb 46                	jmp    0x5f
-  19:	83 fb 04             	cmp    $0x4,%ebx
-  1c:	75 26                	jne    0x44
-  1e:	e8 b5 4d d7 fc       	call   0xfcd74dd8
-  23:	48 8d 3d 0e 69 d7 0c 	lea    0xcd7690e(%rip),%rdi        # 0xcd76938
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	eb 2e                	jmp    0x5f
-  31:	e8 a2 4d d7 fc       	call   0xfcd74dd8
-  36:	48 8d 3d 0b 69 d7 0c 	lea    0xcd7690b(%rip),%rdi        # 0xcd76948
-  3d:	67                   	addr32
-  3e:	48                   	rex.W
-  3f:	0f                   	.byte 0xf
+BUG: sleeping function called from invalid context at ./include/linux/sched/mm.h:322
+in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 5897, name: syz.0.17
+preempt_count: 201, expected: 0
+RCU nest depth: 0, expected: 0
+INFO: lockdep is turned off.
+Preemption disabled at:
+[<0000000000000000>] 0x0
+CPU: 0 UID: 0 PID: 5897 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ __might_resched+0x36a/0x4c0 kernel/sched/core.c:9250
+ might_alloc include/linux/sched/mm.h:322 [inline]
+ slab_pre_alloc_hook mm/slub.c:4673 [inline]
+ slab_alloc_node mm/slub.c:5011 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_node_track_caller_noprof+0xec/0x720 mm/slub.c:5662
+ __do_krealloc mm/slub.c:7075 [inline]
+ krealloc_node_align_noprof+0x19a/0x390 mm/slub.c:7096
+ nf_ct_ext_add+0x1f3/0x4a0 net/netfilter/nf_conntrack_extend.c:126
+ nf_ct_helper_ext_add+0x2f/0xb0 net/netfilter/nf_conntrack_helper.c:188
+ xt_ct_set_helper net/netfilter/xt_CT.c:94 [inline]
+ xt_ct_tg_check+0x5d6/0xa00 net/netfilter/xt_CT.c:204
+ xt_ct_tg_check_v0+0x191/0x2c0 net/netfilter/xt_CT.c:251
+ xt_checkentry_target net/netfilter/x_tables.c:1115 [inline]
+ xt_check_target+0x619/0xca0 net/netfilter/x_tables.c:1138
+ check_target net/ipv4/netfilter/ip_tables.c:511 [inline]
+ find_check_entry net/ipv4/netfilter/ip_tables.c:553 [inline]
+ translate_table+0x17a1/0x1f70 net/ipv4/netfilter/ip_tables.c:717
+ do_replace net/ipv4/netfilter/ip_tables.c:1136 [inline]
+ do_ipt_set_ctl+0xa53/0xe20 net/ipv4/netfilter/ip_tables.c:1635
+ nf_setsockopt+0x26f/0x290 net/netfilter/nf_sockopt.c:101
+ do_sock_setsockopt+0x17c/0x1b0 net/socket.c:2399
+ __sys_setsockopt net/socket.c:2424 [inline]
+ __do_sys_setsockopt net/socket.c:2430 [inline]
+ __se_sys_setsockopt net/socket.c:2427 [inline]
+ __x64_sys_setsockopt+0x13d/0x1b0 net/socket.c:2427
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f0941da9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f0942d26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000036
+RAX: ffffffffffffffda RBX: 00007f0942035fa0 RCX: 00007f0941da9b59
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000003
+RBP: 00007f0941e3a18b R08: 0000000000000248 R09: 0000000000000000
+R10: 0000200000000080 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f0942036038 R14: 00007f0942035fa0 R15: 00007ffe2b8be498
+ </TASK>
+ip_tables: iptables: counters copy to user failed while replacing table
 
 
 ***
@@ -172,3 +201,13 @@ separate fix, please add the following tag to your commit message:
 ---
 This report is generated by a bot. It may contain errors.
 syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+
+The email will later be sent to:
+[alex000young@gmail.com coreteam@netfilter.org davem@davemloft.net edumazet@kernel.org fw@strlen.de kuba@kernel.org netdev@vger.kernel.org netfilter-devel@vger.kernel.org pabeni@redhat.com pablo@netfilter.org willemb@google.com]
+
+If the report looks fine to you, reply with:
+#syz upstream
+
+If the report is a false positive, reply with
+#syz invalid
+
