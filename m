@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010946;
-	b=4SyJeOtEXkMFVaFAFhCqa4m7IZOPD6cOnWpfI5JLkhkATZy5UgGF/4Ms9TKZTgTWKi7b
-	 CheFNDrvMiRRz6BuSA4QHOTL5xmJMsezLiulZan9/tkrEQqWnD7nAdKKwVLmdhztLn0/R
-	 PCrfIRUom4OQjmGz8DNp4TmSr0Kp9aDHq+Z61rk84oArlvKt7+sjlCkPBc7s9R0ql7L1+
-	 OHe+7TgBIJc41JCIUyCJyGoMB+pCRhU5si/w+IBo/P7vcd9JZxGeYRR0wk3NaEJlHYRFE
-	 Obcrc+UGhTDRZfjHU5IUxvy1xo/IhRs/vm0MXVhW04MxpwJ9wO72N2MarIKjevOsWzQ==
+	t=1797011127;
+	b=c6SSoKfcNOxOLpdNS7iG5AvRyrjv090mxjMTbZbQiUrJxl7TuzYzl56fikrVSVSApgjZ
+	 zUZLpMbnGRBY1s+mz3F2bbm+0uAWIa/jnq+XvKqJajy23H0x6McSiPpSIGZmLnaxS68Y8
+	 Sn3edBuXHoIZAzAhmBPnpnoDNDtJq0R1a0kLr0lBpb7QHH3FJdbShHEOzisnDAj7VCjAM
+	 IOf7YYQ8PsYy+xEPBxiYqBviHaY4/BTZAtDuawnkHCxh+jla1/LmwpRn/8PO4De7vaYmv
+	 VF9i6Ho6ZPkl6HoTTx6cEICEj6J3Eoopxf7LGzJp9+DB3s2XWx5DJBupT+eGiY4TATw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011127;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
 	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=8ZPkcR457ZoeonYNHLFOUgZ1NODn7ziT4wZr8RfikR8=;
-	b=t92DaKb6zycPpx3m2J8AFPmWCRslkc3w2pJlqUh5788cYSNtCmlOcv4OlItcNkTYX5wu
-	 HVQz0DeogyCL6fk83JEwZHunL29TljfGu3s1GZxaz/IlBYG6MQITAJ6mBq9XWdagPyUSG
-	 b99l6xTxRr6OaijvFCPD/jO0b9ZhbBwxZJMXFCTGKPwq1FSmEr1JjVI+dKz5wMbYBm4ky
-	 WJ6/nx0XAeESUUHWqsxA+/t+/Lwr6a7KCkXV0GWFN4sLKOL7jGaD4SJYWOeEWoYIU9VZV
-	 TJf+WjGmC0pyGAoSoWmnuz/umH6BTCibAB6dVP5gkji486x2Z6QV/Hb07k+oMiqjHrw==
+	bh=MYJ/bN7wIcfMvw8m1gKENJu0CY7j7raOgpZXSQB7nuE=;
+	b=L2NaSpC9Q+BTjMCH831x3QAD0ZmvKle8EwNFQ1J030II0UZUPrmn8fMSnRtSJGceTydM
+	 sMj6W0KxSF6EbaXLe4l1c1dsRV1n0uAhwuVo/Ew4b8Nj4l96EQN9su3N2oIcotzqS/L/a
+	 6WTS1akJNR+WhH9NbB/XCm+iZR0PyG4y4V3oKir7sLjdGP3iLkXLe+AetlO98XyRJabS1
+	 p2eEXjWebHwv+W2RGGH61WuVslTHXZXzPvBDp0WaUNN2AgeijyccxF2h7iTEaP8bobRY8
+	 MWZ7EPiVl76D5+u33bReihoUNnBpTLj8AibzDJ4zkXyc3k6PsEEu5ygOJbK6dj3Anfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542FD606A31A
-	for <syzbot@lists.linux.dev>; Fri, 11 Dec 2026 17:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542FD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDB6606A325
+	for <syzbot@lists.linux.dev>; Fri, 11 Dec 2026 17:45:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DDB6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8643c5315b3so1945150a34.1
-        for <syzbot@lists.linux.dev>; Fri, 11 Dec 2026 09:42:25 -0800 (PST)
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86445b6e293so1253952a34.2
+        for <syzbot@lists.linux.dev>; Fri, 11 Dec 2026 09:45:26 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797010944; x=1797615744;
+        d=1e100.net; s=20260707; t=1797011125; x=1797615925;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8ZPkcR457ZoeonYNHLFOUgZ1NODn7ziT4wZr8RfikR8=;
-        b=h+JqZMVvp21sdXlRGuw2r1Y73o5ETWsmKw3fOy6qEgp9HcMLtaK5jI8jw76VcBmLmt
-         hhsTdyMWKtds69pvSl5ONz1s+q3LwqahbAVYgQlnqJr1rfLPgUho1o5Qi4ZXyU1q+QN/
-         YqRp/GfQqF/b2HKI4sxT8Oqd3RC+PoSKNPTLpAgpaZa+zIV3X/ZoAh9UDmGruFqci/8z
-         bE0zJIn43+x6kl8LWe4g1O7f0LLKS/1SLYxgspndVSQtN9yIjGlNEh2QX+1L1whAdb2q
-         QIH2R1bqc93u1VUax4mpvI8KIrKwmTl3yCAMBKJy+4arrr/H0hdKGsDUEf7ybJPNFMiv
-         IJQA==
-X-Gm-Message-State: APuU4Z9+a51q/TXU8vipexbsMCq+lor1djwnMm1qHoMNiTrNxm+F0phN
-	gYlfLLOEmL/OFW32ikJ3zey6nOhk6p5J3vgRxlSwPLkj5yDOfJx76/ZZ9yBliWYifnvqKTzH0AT
-	ID87WsUmnbNhVsq+O7lD3uI5v6RptfIhdpXYhgAwQvUuvbi5MrWtl1pxeeyw=
+        bh=MYJ/bN7wIcfMvw8m1gKENJu0CY7j7raOgpZXSQB7nuE=;
+        b=qnKyUtaWdncuEn/M+R5e/3JZ/IezN7FN/ppUF+T8ni5G3fgLfLl49fStjUIfoo/aA9
+         UwXULWwnDDUPaK9sLL3unXlM+ZhsMNk46UNJydq6V6r55vW+XF7/tOckz5ZIfqFYEuXN
+         p/Zq8QzfIDlQgbz/kXpzE4bmtd+M/ppFpAOhF6dnH0IKVEEhToqCjvDzEYha8b7I+T39
+         bbxfjYC4yrT/1UVYRaFpNfy/ow02rfjc8LNLf7OXYT9+rR72rOHzVCRTGgMxnl8vcrPs
+         DXAy/47Lw120njRV/tIlvQP+yJV25McRLqwqXHTwXbYTKLD2PeGuznwnS7KJCEyJ7h2L
+         k6iA==
+X-Gm-Message-State: AB4q+uEh1U5YS+EjoRbQ1xRT4hvlpr+/63mYxBd8+P48syWfPOhQb4Qy
+	ryAvTYM8v6Zsvk1XCkoGm3CBUCqzWv6PmY+n5MH7qbl6EM4I54UJwljkRgwy/2twAsGuSIakCL9
+	eUs3NITF9iHA3cwmCfFBJ3y9JXEODSTlajJkYZdyfgcveJbOCeFMuqa1Gcp8=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,15 +57,15 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1918:b0:568:e5e:8058 with SMTP id
- 5614622812f47-57fc6287743mr3804079b6e.19.1797010944241; Fri, 11 Dec 2026
- 09:42:24 -0800 (PST)
-Date: Fri, 11 Dec 2026 09:42:24 -0800
+X-Received: by 2002:a05:6808:508e:b0:4b9:e65b:8c2c with SMTP id
+ 5614622812f47-57fc60ae4ffmr4270322b6e.26.1797011125080; Fri, 11 Dec 2026
+ 09:45:25 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:45:25 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1c3600.77af066b.f53e0.0046.GAE@google.com>
-Subject: [moderation/CI] Re: 6.18.68-rc1 review
-From: syzbot ci <syzbot+cibc98ddc0b1d6ef7c@syzkaller.appspotmail.com>
+Message-ID: <6b1c36b5.52e61036.2cb50a.0007.GAE@google.com>
+Subject: [moderation/CI] Re: 6.1.195-rc1 review
+From: syzbot ci <syzbot+cib51b0f7248abfa1d@syzkaller.appspotmail.com>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
@@ -73,1033 +73,769 @@ Content-Transfer-Encoding: quoted-printable
 
 syzbot ci has tested the following series
 
-[v1] 6.18.68-rc1 review
-https://lore.kernel.org/all/20261210134031.977578958@linuxfoundation.org
-* [PATCH 6.18 001/588] rose: answer a packet on a logical channel we do not=
- know
-* [PATCH 6.18 002/588] drm/amdgpu: clear the entire mapping when partially =
-unmapping
-* [PATCH 6.18 003/588] nvmet-auth: store the DH-CHAP key offset instead of =
-hardcoding it
-* [PATCH 6.18 004/588] drm/amd/display: Hold the VRR vblank reference only =
-on active CRTCs
-* [PATCH 6.18 005/588] nvmet: synchronize DH-CHAP secret removal
-* [PATCH 6.18 006/588] KVM: x86: Grab lapic_timer in a local variable to cl=
-eanup periodic code
-* [PATCH 6.18 007/588] KVM: x86/mmu: Flush TLBs if child SPTE is zapped whe=
-n splitting a huge SPTE
-* [PATCH 6.18 008/588] KVM: x86/mmu: Propagate the return from kvm_zap_all_=
-rmap_sptes() out of __rmap_add()
-* [PATCH 6.18 009/588] KVM: x86: Disable hypervisor (VMX Preemption) timer =
-if TSC deadline wraps
-* [PATCH 6.18 010/588] KVM: x86: Reset local APIC timer metadata on RESET, =
-INIT, and KVM_SET_LAPIC
-* [PATCH 6.18 011/588] LoongArch: KVM: Flush TLBs *before* dropping mmu_loc=
-k
-* [PATCH 6.18 012/588] KVM: x86/mmu: Flush all TLB entries, not a precise r=
-ange, when yielding
-* [PATCH 6.18 013/588] KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if=
- the unmap may block/yield
-* [PATCH 6.18 014/588] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when=
- setting event channel
-* [PATCH 6.18 015/588] KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifi=
-er_release()
-* [PATCH 6.18 016/588] KVM: WARN if there are in-flight memslot updates whe=
-n a VMs process exits
-* [PATCH 6.18 017/588] KVM: Set mn_active_invalidate_count when the VMs mm =
-is released
-* [PATCH 6.18 018/588] KVM: Invalidate all GFN=3D>PFN caches when VM and/or=
- its process is dying
-* [PATCH 6.18 019/588] x86/fpu: Bail early from guest XFD update if XFD isn=
-t supported
-* [PATCH 6.18 020/588] x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if =
-guest FPU isnt in-use
-* [PATCH 6.18 021/588] x86/fpu: Ensure guest FPU is resident in hardware wh=
-en updating actual XFD MSR
-* [PATCH 6.18 022/588] KVM: VMX: Ensure pCPU is valid before sending IPI to=
- deliver posted IRQ
-* [PATCH 6.18 023/588] mm: fix deferred split queue races during migration
-* [PATCH 6.18 024/588] mm/page_owner: use memcg_data snapshot to avoid TOCT=
-OU in print_page_owner_memcg()
-* [PATCH 6.18 025/588] rose: test the length before the next byte in the fa=
-cility loops
-* [PATCH 6.18 026/588] rose: count the length byte when checking the facili=
-ties length
-* [PATCH 6.18 027/588] net: rose: fix OOB read in CCITT facility parsing
-* [PATCH 6.18 028/588] smb: client: reject short or out-of-range FIND respo=
-nse parameters
-* [PATCH 6.18 029/588] KVM: arm64: vgic-its: Stop the VM when handling MOVA=
-LL
-* [PATCH 6.18 030/588] KVM: arm64: vgic-its: Bound PINTID during ITE table =
-restore
-* [PATCH 6.18 031/588] irqchip/gic-v4: Contain VMAPTI vINTID to the expecte=
-d boundaries
-* [PATCH 6.18 032/588] KVM: arm64: vgic-its: Add signal checks in scan_its_=
-table()
-* [PATCH 6.18 033/588] KVM: arm64: vgic: Linearise AP list pruning process
-* [PATCH 6.18 034/588] serial: core: fix NULL pointer dereference in serial=
-_core_unregister_port()
-* [PATCH 6.18 035/588] io_uring/net: dont charge the folio offset to truesi=
-ze for managed frags
-* [PATCH 6.18 036/588] io_uring/net: dont copy msg_name on a recvmsg retry
-* [PATCH 6.18 037/588] io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer p=
-ut
-* [PATCH 6.18 038/588] io_uring/tctx: add separate lock for list of tctxs i=
-n ctx
-* [PATCH 6.18 039/588] io_uring: free the task context after a grace period
-* [PATCH 6.18 040/588] io_uring: free the ring after a grace period
-* [PATCH 6.18 041/588] io_uring/filetable: dont install O_PATH files
-* [PATCH 6.18 042/588] io_uring/cancel: always walk links under timeout_loc=
-k
-* [PATCH 6.18 043/588] io_uring/net: dont count the buffers of a send bundl=
-e
-* [PATCH 6.18 044/588] io_uring/net: restore the cmsg buffer on recvmsg ret=
-ry
-* [PATCH 6.18 045/588] io_uring: close poll activation race when enabling r=
-ings
-* [PATCH 6.18 046/588] io_uring/cancel: arm local work wakeups only for sub=
-mitter
-* [PATCH 6.18 047/588] io_uring/zcrx: cache fallback availability in zcrx c=
-tx
-* [PATCH 6.18 048/588] io_uring/zcrx: dont sync dma-bufs
-* [PATCH 6.18 049/588] ntfs3: fix OOB write in attr_wof_frame_info()
-* [PATCH 6.18 050/588] ipv6: flowlabel: take ip6_fl_lock across mem_check a=
-nd fl_intern
-* [PATCH 6.18 051/588] ipv6: flowlabel: enforce per-netns limit for unprivi=
-leged callers
-* [PATCH 6.18 052/588] drm/pagemap: Fix folio allocation fallback and use-a=
-fter-put
-* [PATCH 6.18 053/588] btrfs: fix barrier usage in btrfs_record_root_in_tra=
-ns()
-* [PATCH 6.18 054/588] wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID =
-list
-* [PATCH 6.18 055/588] wifi: rtw88: validate RX rate to prevent out-of-boun=
-d
-* [PATCH 6.18 056/588] wifi: rtw88: coex: Ignore BT info byte 5 from RTL882=
-1A
-* [PATCH 6.18 057/588] wifi: rtw88: Add more validation for the RX descript=
-or
-* [PATCH 6.18 058/588] ALSA: pcm: oss: Refine slave hw_params after setting=
- format
-* [PATCH 6.18 059/588] KEYS: trusted: TEE: Synchronize session lifetime
-* [PATCH 6.18 060/588] userfaultfd: clear the inherited uffd bit in move_sw=
-ap_pte()
-* [PATCH 6.18 061/588] tracing: Validate user addresses in faultable buffer=
- copies
-* [PATCH 6.18 062/588] HID: logitech-hidpp: Check bounds when deleting forc=
-e-feedback effects
-* [PATCH 6.18 063/588] bootconfig: Avoid out-of-bounds pointer arithmetic i=
-n xbc_snprint_cmdline_filter()
-* [PATCH 6.18 064/588] bootconfig: Fix xbc_node_compose_key_after() for val=
-ue nodes
-* [PATCH 6.18 065/588] bootconfig: Fix xbc_verify_tree() to check subkeys o=
-f valued keys
-* [PATCH 6.18 066/588] bootconfig: Free the initrd memory used by bootconfi=
-g
-* [PATCH 6.18 067/588] tools/bootconfig: Reject short reads of configuratio=
-n data
-* [PATCH 6.18 068/588] tools/bootconfig: Report initrd append failures
-* [PATCH 6.18 069/588] tls: set the copy cursor before cloning plaintext
-* [PATCH 6.18 070/588] tipc: restore write readiness when a sockets group g=
-oes away
-* [PATCH 6.18 071/588] tcp: do not pass a BPF reqsk to an MPTCP listener
-* [PATCH 6.18 072/588] tcp: fix shift-out-of-bounds in inet_csk_rto_backoff=
-()
-* [PATCH 6.18 073/588] r8169: clear RxOverflow before unmasking interrupts
-* [PATCH 6.18 074/588] rxrpc: Fix kvec overflow when padding a path-MTU pro=
-be ACK
-* [PATCH 6.18 075/588] phonet: fix use-after-free in can_respond()
-* [PATCH 6.18 076/588] ocfs2: dont free a NULL chunk in ocfs2_local_quota_a=
-dd_chunk()
-* [PATCH 6.18 077/588] ocfs2: unregister the JBD2 shrinker before journal s=
-hutdown
-* [PATCH 6.18 078/588] nvmet-fc: clear the DMA address of the fod that fail=
-ed mapping
-* [PATCH 6.18 079/588] nvmet-fc: skip hostport handling when the LLDD provi=
-des no hosthandle
-* [PATCH 6.18 080/588] nvmet-tcp: reserve connect header digest and align P=
-DUs
-* [PATCH 6.18 081/588] nvmet: bound zone append to BIO_MAX_VECS segments
-* [PATCH 6.18 082/588] nvmet: fix the CSTS state iteration in debugfs
-* [PATCH 6.18 083/588] nvmet: read CRTO from the capability register
-* [PATCH 6.18 084/588] nvmet: validate the LBA format count of a passthroug=
-h namespace
-* [PATCH 6.18 085/588] nvmet: zero the reservation report tail beyond NUMD
-* [PATCH 6.18 086/588] net/tcp-ao: fix reset key lookup for IPv4 segments o=
-n IPv6 listeners
-* [PATCH 6.18 087/588] net/x25: inherit the listening sockets security labe=
-l on accept
-* [PATCH 6.18 088/588] net: add __sk_net_refcnt_upgrade() with a GFP mask
-* [PATCH 6.18 089/588] net: af_key: fix use-after-free in dump_sp() on poli=
-cy migrate
-* [PATCH 6.18 090/588] net: dsa: mv88e6xxx: do not override PHYIDs on exter=
-nal MDIO
-* [PATCH 6.18 091/588] net: gso: cow head on tcp fraglist fallback to skb_s=
-egment
-* [PATCH 6.18 092/588] net: gso: fall back to skb_segment when fraglist can=
-not satisfy checksum
-* [PATCH 6.18 093/588] net: hinic: Dont fail probe when firmware lacks rx-v=
-lan-filter
-* [PATCH 6.18 094/588] net: openvswitch: make transport checksums writable
-* [PATCH 6.18 095/588] net: release netpoll dev_lock when NETDEV_PRE_UP vet=
-oes an open
-* [PATCH 6.18 096/588] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_R=
-EUSEPORT_BPF
-* [PATCH 6.18 097/588] net: stmmac: dwmac-socfpga: disable split header on =
-Agilex 5
-* [PATCH 6.18 098/588] net: xfrm: interface: restore dst_orig on every xfrm=
- interface
-* [PATCH 6.18 099/588] net: zero the tail of ha->addr when allocating addre=
-ss list entries
-* [PATCH 6.18 100/588] net/sched: sch_teql: unshare the header before writi=
-ng and fix retry strip
-* [PATCH 6.18 101/588] net/sched: dualpi2: refresh head timestamps after tr=
-imming
-* [PATCH 6.18 102/588] net/sched: act_csum: reject over-long packets before=
- adding the offset
-* [PATCH 6.18 103/588] namespace: allow bind mounts of ephemeral procfs fil=
-es again
-* [PATCH 6.18 104/588] fork: clear p->mm when copy_process() fails
-* [PATCH 6.18 105/588] hugetlbfs: fix integer overflow in fallocate()
-* [PATCH 6.18 106/588] hugetlbfs: fix unmapping folios from private VMAs
-* [PATCH 6.18 107/588] mm/hugetlb: fix mremap() racing with page migration
-* [PATCH 6.18 108/588] mm/mmu_gather: delay rmap removal on UP as well
-* [PATCH 6.18 109/588] mm/swap: skip relocation of tableless clusters
-* [PATCH 6.18 110/588] mm/vma: drop mm asynchronously in vma_start_read()
-* [PATCH 6.18 111/588] mm: flush stale TLB entries before installing a CoWe=
-d folio
-* [PATCH 6.18 112/588] net: skbuff: limit folio refcount when splicing from=
- sockets
-* [PATCH 6.18 113/588] net: skbuff: limit folio refcount when splicing page=
-s into skbs
-* [PATCH 6.18 114/588] USB: cdc-acm: add control line state quirk for Telit=
- QCX216 modems
-* [PATCH 6.18 115/588] USB: cdc-acm: refuse writes after disconnect
-* [PATCH 6.18 116/588] usbip: vudc: free the unlink item if the send fails
-* [PATCH 6.18 117/588] usbip: clear actual_length after a failed receive
-* [PATCH 6.18 118/588] ACPI: utils: Ignore leading root scope prefix in str=
-ing _UID match
-* [PATCH 6.18 119/588] fhandle: only warn about disconnected directories
-* [PATCH 6.18 120/588] kernfs: recheck of->released after acquiring the act=
-ive reference
-* [PATCH 6.18 121/588] user: dont let a chrooted task join a user namespace
-* [PATCH 6.18 122/588] inet: reject unhashed sockets during timewait purge
-* [PATCH 6.18 123/588] inet: release newly acquired port on inet_csk_listen=
-_start() hash error
-* [PATCH 6.18 124/588] kcm: reject TLS on attached TCP sockets
-* [PATCH 6.18 125/588] l2tp: reject short IPv6 address attributes
-* [PATCH 6.18 126/588] mptcp: pm: dont let listeners pin their netns
-* [PATCH 6.18 127/588] selinux: initialize sport/dport in __ad_net_init()
-* [PATCH 6.18 128/588] Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->se=
-ssion dereference
-* [PATCH 6.18 129/588] ata: libata-core: Disable LPM on ADATA SU650 with fi=
-rmware XD0R3C0F
-* [PATCH 6.18 130/588] block: bounce user PI when writes may remap referenc=
-e tags
-* [PATCH 6.18 131/588] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 H=
-X D8WGKG
-* [PATCH 6.18 132/588] ASoC: nau8822: reprogram PLL after it has been disab=
-led
-* [PATCH 6.18 133/588] futex: Dont check lock_ptr of an unqueued requeue-PI=
- waiter
-* [PATCH 6.18 134/588] filemap: prefault writes starting beyond EOF
-* [PATCH 6.18 135/588] lsm: put the copy up creds when an LSM hook fails
-* [PATCH 6.18 136/588] xfrm: keep the mode module pinned until destroy_stat=
-e returns
-* [PATCH 6.18 137/588] xfrm: serialize SA activation with state deletion
-* [PATCH 6.18 138/588] clk: qcom: gcc-glymur: use collapse-voting for PCIe =
-GDSCs
-* [PATCH 6.18 139/588] xfrm: keep old state references until migration dele=
-tion completes
-* [PATCH 6.18 140/588] media: videobuf2: finish prepared buffers in VIDIOC_=
-REMOVE_BUFS
-* [PATCH 6.18 141/588] xfrm: account XFRMA_MARK in xfrm_sa_len()
-* [PATCH 6.18 142/588] xfrm: replay: Fix late packet handling with ESN cryp=
-to offload
-* [PATCH 6.18 143/588] virtio-mem: only mark the device ready in kdump mode=
- with vmcore support
-* [PATCH 6.18 144/588] tools/virtio/virtio-trace: fix swapped read/write la=
-bel in path error
-* [PATCH 6.18 145/588] tools/virtio/virtio_test: advance next_reset by rese=
-t_n, not completed
-* [PATCH 6.18 146/588] virtio_console: defer HVC polling out of the virtque=
-ue callback
-* [PATCH 6.18 147/588] virtio_balloon: drain update works on probe error pa=
-ths
-* [PATCH 6.18 148/588] xfrm: espintcp: read the socket error queue for MSG_=
-ERRQUEUE
-* [PATCH 6.18 149/588] xfrm: iptfs: force a dst reference before queueing a=
-n skb
-* [PATCH 6.18 150/588] mtd: rawnand: samsung: fix pages_per_eraseblock calc=
-ulation
-* [PATCH 6.18 151/588] nvme-pci: handle the missed doorbell write due to pa=
-ssthrough req
-* [PATCH 6.18 152/588] drm/mediatek: mtk_hdmi: Drop redundant clock retriev=
-al in mtk_hdmi_get_cec_dev
-* [PATCH 6.18 153/588] drm/mediatek: mtk_hdmi: Improve mtk_hdmi_get_all_clk=
-() flexibility
-* [PATCH 6.18 154/588] drm/mediatek: mtk_hdmi: Add HDMI IP version configur=
-ation to pdata
-* [PATCH 6.18 155/588] drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
-* [PATCH 6.18 156/588] drm/mediatek: mtk_hdmi: Improve the secure output bi=
-t toggle
-* [PATCH 6.18 157/588] drm/mediatek: Simplify mtk_crtc allocation
-* [PATCH 6.18 158/588] drm/mediatek: mtk_crtc: Look up connector routes in =
-the CRTCs own mmsys
-* [PATCH 6.18 159/588] drm/mediatek: mtk_crtc: Skip the empty connector rou=
-te slot in destroy
-* [PATCH 6.18 160/588] drm/mediatek: mtk_crtc: Pick the connector route on =
-every CRTC enable
-* [PATCH 6.18 161/588] nvme-multipath: keep a large delayed_removal_secs fr=
-om wrapping around
-* [PATCH 6.18 162/588] nvme-multipath: put module reference when delayed re=
-moval work is canceled
-* [PATCH 6.18 163/588] nvme: use assign_bit() where applicable
-* [PATCH 6.18 164/588] nvme-multipath: apply delayed_removal_secs changes t=
-o a pending removal
-* [PATCH 6.18 165/588] Bluetooth: hci_event: Dont report a cancelled PA syn=
-c as failed
-* [PATCH 6.18 166/588] Bluetooth: hci_event: Terminate PA sync transferred =
-while not pending
-* [PATCH 6.18 167/588] Bluetooth: hci_uart: Fix NULL deref in recv callback=
-s when priv is uninitialized
-* [PATCH 6.18 168/588] Bluetooth: Move H:4 reassembly into the Bluetooth co=
-re
-* [PATCH 6.18 169/588] Bluetooth: hci_h4: Ignore the RFU bits of the ISO da=
-ta load length
-* [PATCH 6.18 170/588] Bluetooth: hci_sync: Dont make a periodic advertisin=
-g set connectable
-* [PATCH 6.18 171/588] Bluetooth: hci_sync: invoke destroy callbacks outsid=
-e lock
-* [PATCH 6.18 172/588] Bluetooth: hci_sync: Sync to an RPA broadcaster with=
-out its IRK
-* [PATCH 6.18 173/588] Bluetooth: hci_sync: Write the default page timeout =
-to the controller
-* [PATCH 6.18 174/588] Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm=
-_dev_add()
-* [PATCH 6.18 175/588] Bluetooth: RFCOMM: hold port reference during TTY re=
-gistration
-* [PATCH 6.18 176/588] Bluetooth: RFCOMM: Hold the listener across child un=
-link
-* [PATCH 6.18 177/588] Bluetooth: RFCOMM: Close the socket before transferr=
-ing its DLC
-* [PATCH 6.18 178/588] Bluetooth: SMP: Check the key size against le_min_ke=
-y_size
-* [PATCH 6.18 179/588] xfs: initialize error in xfs_getfsmap_rtdev_rtbitmap=
-()
-* [PATCH 6.18 180/588] Bluetooth: hci_event: Dont keep the handle of a fail=
-ed PA sync
-* [PATCH 6.18 181/588] Bluetooth: hci_event: Terminate a PA sync nobody acc=
-epts
-* [PATCH 6.18 182/588] Bluetooth: hci_conn: Fix BIG cleanup while BISes are=
- still bound
-* [PATCH 6.18 183/588] Bluetooth: hci_conn: Terminate a BIG before its peri=
-odic advertising
-* [PATCH 6.18 184/588] xfs: pass proper leaf argument from xfs_rtrefcountbt=
-_broot_realloc()
-* [PATCH 6.18 185/588] pinctrl: scmi: Add SCMI_PIN_INPUT_VALUE
-* [PATCH 6.18 186/588] pinctrl: scmi: ignore PIN_CONFIG_PERSIST_STATE
-* [PATCH 6.18 187/588] pinctrl: scmi: send the drive strength in microamper=
-es
-* [PATCH 6.18 188/588] pinctrl: scmi: report an off setting as not set
-* [PATCH 6.18 189/588] pinctrl: scmi: send the settings without argument as=
- enabled
-* [PATCH 6.18 190/588] pinctrl: scmi: refuse an inexact drive strength in m=
-illiamperes
-* [PATCH 6.18 191/588] mac802154: Cancel scan work synchronously during har=
-dware teardown
-* [PATCH 6.18 192/588] ieee802154: keep the original error after a netns ro=
-llback
-* [PATCH 6.18 193/588] mac802154: free a replaced child
-* [PATCH 6.18 194/588] mac802154: look up children by extended address
-* [PATCH 6.18 195/588] pinctrl: meson: meson8: fix I2S pin group names
-* [PATCH 6.18 196/588] btrfs: fix anon_dev leak when snapshot creation race=
-s with a root read
-* [PATCH 6.18 197/588] btrfs: fix double free of anon_dev in btrfs_get_root=
-_ref() on -EEXIST
-* [PATCH 6.18 198/588] btrfs: zoned: dont treat a negative zone reservation=
- as free zones
-* [PATCH 6.18 199/588] btrfs: tracepoints: fix wrong order when printing ex=
-tent map type
-* [PATCH 6.18 200/588] btrfs: zoned: dont release active zone reservations =
-for conventional zones
-* [PATCH 6.18 201/588] btrfs: fix return value to report partial success fo=
-r direct IO writes
-* [PATCH 6.18 202/588] signal: fix lockup in complete_signal() racing with =
-mt exec
-* [PATCH 6.18 203/588] fs/stat: reject invalid flags for empty paths
-* [PATCH 6.18 204/588] bdev: do not report a statx block size below the blo=
-ck size
-* [PATCH 6.18 205/588] ext4: dont use the kiocb after a direct read was que=
-ued
-* [PATCH 6.18 206/588] pinctrl: qcom: sm8250: mark egpio as a GPIO pin func=
-tion
-* [PATCH 6.18 207/588] pinctrl: qcom: milos: mark egpio as a GPIO pin funct=
-ion
-* [PATCH 6.18 208/588] net: lan966x: use a dedicated device for DMA operati=
-ons
-* [PATCH 6.18 209/588] net: lan966x: return an error for XDP frames that ar=
-e not queued
-* [PATCH 6.18 210/588] net: sparx5/lan969x: only check the DSM calendar on =
-sparx5
-* [PATCH 6.18 211/588] netfilter: synproxy: prevent unbounded recursion in =
-transmit path
-* [PATCH 6.18 212/588] ipv6: fix ioam6_id_wide sysctl on 32-bit architectur=
-es
-* [PATCH 6.18 213/588] ipvlan: Convert ipvl_port.count to refcount_t.
-* [PATCH 6.18 214/588] ipvlan: Protect ipvl_port.ipvlans with mutex.
-* [PATCH 6.18 215/588] ipvlan: update port flags only after ipvlan_set_port=
-_mode() succeeds
-* [PATCH 6.18 216/588] net: marvell: prestera: Fix skb leak on error in pre=
-stera_rxtx_xmit()
-* [PATCH 6.18 217/588] sctp: pick the AUTH key by the data chunk type that =
-is sent
-* [PATCH 6.18 218/588] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __i=
-p6_append_data()
-* [PATCH 6.18 219/588] ice: dont unintentionally switch to symmetric RSS ha=
-sh
-* [PATCH 6.18 220/588] iavf: dont unintentionally switch to symmetric RSS h=
-ash
-* [PATCH 6.18 221/588] net: pse-pd: tps23881: Fix reported power class
-* [PATCH 6.18 222/588] net/mlx5: E-Switch, Fix offloaded nf flowtable rules=
- never being hit
-* [PATCH 6.18 223/588] net: tn40xx: terminate the PHY software node propert=
-y array
-* [PATCH 6.18 224/588] ipv6: anycast: delete the anycast route under idev->=
-lock
-* [PATCH 6.18 225/588] ieee802154: 6lowpan: validate fragment offset agains=
-t datagram size
-* [PATCH 6.18 226/588] tipc: compute the rekeying delay without wrapping
-* [PATCH 6.18 227/588] gpio: mxc: Register syscore callbacks after the plat=
-form driver
-* [PATCH 6.18 228/588] xfrm: Give GC list nodes their own storage
-* [PATCH 6.18 229/588] xfrm: Serialize device state teardown
-* [PATCH 6.18 230/588] xfrm: Wait for an RCU grace period before freeing de=
-vice state
-* [PATCH 6.18 231/588] ipv6: reject released nexthop object routes in ip6_d=
-st_check()
-* [PATCH 6.18 232/588] net/mlx5: fix a stack over-read in the QP debugfs
-* [PATCH 6.18 233/588] tcp: fix CA module refcount underflow in tcp_v4_syn_=
-recv_sock()
-* [PATCH 6.18 234/588] net/sched: fq_pie: clear memory_usage and flow backl=
-og in fq_pie_reset()
-* [PATCH 6.18 235/588] gpio: loongson: Fix potential use-after-free on unbi=
-nd
-* [PATCH 6.18 236/588] gpio: sifive: Unregister the GPIO chip on unbind
-* [PATCH 6.18 237/588] gpio: xlp: Unregister the GPIO chip on unbind
-* [PATCH 6.18 238/588] net/mlx5e: fix NULL pointer dereference in arfs_crea=
-te_groups()
-* [PATCH 6.18 239/588] net/ncsi: bound channel walks by a valid Channel Cou=
-nt
-* [PATCH 6.18 240/588] virtio_ring: reject a split ring size that is not a =
-power of two again
-* [PATCH 6.18 241/588] nvmet-fc: put queue ref after FCP IOD cleanup
-* [PATCH 6.18 242/588] nvme-tcp: fix use of a released socket in nvme_tcp_p=
-oll()
-* [PATCH 6.18 243/588] nvme-auth: validate DH value length when reusing a g=
-roup
-* [PATCH 6.18 244/588] drm/panthor: Fix NULL pointer dereference in sync si=
-gnal cleanup
-* [PATCH 6.18 245/588] nvme-fc: initialize result on transport failure
-* [PATCH 6.18 246/588] netfilter: nft_synproxy: only handle pure SYN and AC=
-K packets
-* [PATCH 6.18 247/588] netfilter: synproxy: fix double tsoff application in=
- server ACK TSecr
-* [PATCH 6.18 248/588] netfilter: nf_tables: only disable tables on a dorma=
-nt transition
-* [PATCH 6.18 249/588] watchdog: arm_smc_wdt: Set .owner =3D THIS_MODULE in=
- watchdog_ops
-* [PATCH 6.18 250/588] net: mlx4_en: report the actual RX classification ru=
-le count
-* [PATCH 6.18 251/588] bpf: Prevent reopening BPF token inodes
-* [PATCH 6.18 252/588] bpf: Clear invalid tail bits when populating a cpuma=
-sk
-* [PATCH 6.18 253/588] ALSA: FCP: avoid leaking uninitialized heap memory i=
-n fcp_ioctl_cmd()
-* [PATCH 6.18 254/588] ALSA: hda/realtek: Restore headset mic COEF and rest=
-art HP JD on init
-* [PATCH 6.18 255/588] can: j1939: return 0 instead of user value in j1939_=
-sk_setsockopt_flag()
-* [PATCH 6.18 256/588] net/mlx5: HWS, fix action STE double free on rule up=
-date
-* [PATCH 6.18 257/588] vfs: fix file_getattr hint to request xflags
-* [PATCH 6.18 258/588] statmount: retry an overflowed seq buffer before any=
- other check
-* [PATCH 6.18 259/588] iomap: disable I/O polling when direct I/O must wait
-* [PATCH 6.18 260/588] watchdog: bd96801_wdt: Set .owner =3D THIS_MODULE in=
- watchdog_ops
-* [PATCH 6.18 261/588] watchdog: ebc-c384_wdt: Set .owner =3D THIS_MODULE i=
-n watchdog_ops
-* [PATCH 6.18 262/588] watchdog: max77620: Set .owner =3D THIS_MODULE in wa=
-tchdog_ops
-* [PATCH 6.18 263/588] watchdog: meson_gxbb_wdt: Set .owner =3D THIS_MODULE=
- in watchdog_ops
-* [PATCH 6.18 264/588] ice: do not report CHECKSUM_COMPLETE when an XDP pro=
-gram is attached
-* [PATCH 6.18 265/588] tipc: require a NUL-terminated media name
-* [PATCH 6.18 266/588] net/mlx5e: TC, Fix parse_attr leak on branch attr al=
-loc failure
-* [PATCH 6.18 267/588] sctp: keep the port of a bound socket when adding an=
- address fails
-* [PATCH 6.18 268/588] tipc: initialize the whole connect retry delay
-* [PATCH 6.18 269/588] xsk: keep the charged page count when pinning a umem=
- fails
-* [PATCH 6.18 270/588] dpll: send the device delete notification on the las=
-t unregistration
-* [PATCH 6.18 271/588] ipv6: skip walkers of other tables when a route leav=
-es the tree
-* [PATCH 6.18 272/588] vlan: drop the promisc/allmulti references on the re=
-al device on delete
-* [PATCH 6.18 273/588] tipc: free the tunnel packets when failover tunnelli=
-ng stops early
-* [PATCH 6.18 274/588] tap: do not take consumer_lock in tap_sock_destruct(=
-)
-* [PATCH 6.18 275/588] net/mlx5: Fix left shift overflow calculating sf_bar=
-_length
-* [PATCH 6.18 276/588] genetlink: Reject joining multicast groups no family=
- owns
-* [PATCH 6.18 277/588] xsk: parse Tx batches in packet units for all shared=
--UMEM pools
-* [PATCH 6.18 278/588] net/mlx5e: TC, use the owner eswitch for encap neigh=
- updates
-* [PATCH 6.18 279/588] net: keep skbs that carry a socket out of gro_cells =
-gro
-* [PATCH 6.18 280/588] drm/bridge: lt9611uxc: read the flash back in read m=
-ode
-* [PATCH 6.18 281/588] drm/bridge: lt9611uxc: report a failed firmware upda=
-te as a failure
-* [PATCH 6.18 282/588] pfcp: drop packets until the device is initialised
-* [PATCH 6.18 283/588] nvmet: introduce struct nvmet_passthru
-* [PATCH 6.18 284/588] nvmet: use scnprintf() in the passthru device_path s=
-how
-* [PATCH 6.18 285/588] net: dont leave napi->timer queued when deleting a n=
-api
-* [PATCH 6.18 286/588] drm/xe: Hold a fence reference while waiting for mig=
-ration
-* [PATCH 6.18 287/588] drm/xe/survivability: Fix infinite loop in aux info =
-traversal
-* [PATCH 6.18 288/588] drm/xe: Unplug the drm device on probe failure
-* [PATCH 6.18 289/588] drm/xe/configfs: Fix out-of-bounds read in parse_wa_=
-bb_lines()
-* [PATCH 6.18 290/588] drm/xe/guc: Reject a duplicate deregister-done G2H
-* [PATCH 6.18 291/588] um: time-travel: dont use uninitialized fds from STA=
-RT ACK
-* [PATCH 6.18 292/588] drm/mediatek: dsi: Dont let a signal cut the IRQ wai=
-t short
-* [PATCH 6.18 293/588] drm/mediatek: dp: Unregister child devices on probe =
-failure
-* [PATCH 6.18 294/588] drm/mediatek: mtk_hdmi: Split driver and add common =
-probe function
-* [PATCH 6.18 295/588] drm/mediatek: mtk_hdmi_common: Fix clock reference l=
-eaks
-* [PATCH 6.18 296/588] drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_=
-build()
-* [PATCH 6.18 297/588] drm/mediatek: dsi: return tx_len for write transfers=
- in mtk_dsi_host_transfer()
-* [PATCH 6.18 298/588] tcp: fix spurious RST when SYN_RECV race is lost
-* [PATCH 6.18 299/588] ipv6: advance the serial after rebalancing in fib6_i=
-fup and fib6_ifdown
-* [PATCH 6.18 300/588] bpf: Use the checked TCP header length in the syncoo=
-kie helpers
-* [PATCH 6.18 301/588] tcp: do not BUG on an unreadable urgent byte
-* [PATCH 6.18 302/588] gpio: avoid undersized array bitmap in get fastpath
-* [PATCH 6.18 303/588] gpio: virtuser: refuse the atomic attributes for lin=
-es that can sleep
-* [PATCH 6.18 304/588] gpio: pxa: Publish the legacy IRQ domain after GPIO =
-setup succeeds
-* [PATCH 6.18 305/588] tcp_metrics: fix zero snd_cwnd_clamp from a half upd=
-ated entry
-* [PATCH 6.18 306/588] net: stmmac: Advertise TX checksum offload only when=
- supported
-* [PATCH 6.18 307/588] nvme-hwmon: clamp threshold input before Kelvin conv=
-ersion
-* [PATCH 6.18 308/588] watchdog: rzv2h: Avoid 32-bit overflow in max_hw_hea=
-rtbeat_ms calculation
-* [PATCH 6.18 309/588] bpf: Reject raw tracepoint links on coming modules
-* [PATCH 6.18 310/588] bpf: Reject kprobe_multi links on coming modules
-* [PATCH 6.18 311/588] bpf: Read the pid ns once in bpf_task_from_vpid()
-* [PATCH 6.18 312/588] lib/buildid: Check FMODE_READ before __kernel_read()
-* [PATCH 6.18 313/588] lib/buildid: Check the offset before __kernel_read()
-* [PATCH 6.18 314/588] lib/buildid: Check the file type before __kernel_rea=
-d()
-* [PATCH 6.18 315/588] lib/buildid: Limit the number of ELF notes per parse
-* [PATCH 6.18 316/588] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-* [PATCH 6.18 317/588] firewire: core: fix use-after-free in build_tree() e=
+[v1] 6.1.195-rc1 review
+https://lore.kernel.org/all/20261210134019.829754986@linuxfoundation.org
+* [PATCH 6.1 001/443] nvme: reject invalid reconnect_delay sysfs values
+* [PATCH 6.1 002/443] drm/amdgpu: clear the entire mapping when partially u=
+nmapping
+* [PATCH 6.1 003/443] nvmet-auth: store the DH-CHAP key offset instead of h=
+ardcoding it
+* [PATCH 6.1 004/443] gve: fix RX page refcount overflow from INT_MAX pagec=
+nt_bias
+* [PATCH 6.1 005/443] drm/amd/display: Hold the VRR vblank reference only o=
+n active CRTCs
+* [PATCH 6.1 006/443] nvmet: lock config semaphore when accessing DH-HMAC-C=
+HAP key
+* [PATCH 6.1 007/443] arm64: avoid executing padding bytes during kexec / h=
+ibernation
+* [PATCH 6.1 008/443] arm64: kexec: use a typed entry to fix kCFI oops
+* [PATCH 6.1 009/443] ASoC: qcom: audioreach: use a 32-bit container for S2=
+4_LE PCM
+* [PATCH 6.1 010/443] cpufreq: Consolidate some code in cpufreq_online()
+* [PATCH 6.1 011/443] cpufreq: Split cpufreq_online()
+* [PATCH 6.1 012/443] cpufreq: Add and use cpufreq policy locking guards
+* [PATCH 6.1 013/443] cpufreq: Skip inactive policies in cpufreq_driver_tar=
+get()
+* [PATCH 6.1 014/443] drm/vc4: Hold a runtime PM reference while allocating=
+ the binner BO
+* [PATCH 6.1 015/443] dma: swiotlb: Round restricted DMA pool size down to =
+IO_TLB_SEGSIZE
+* [PATCH 6.1 016/443] dma-pool: remove a __maybe_unused label in atomic_poo=
+l_expand
+* [PATCH 6.1 017/443] dma-pool: fix page leak in atomic_pool_expand() clean=
+up
+* [PATCH 6.1 018/443] dma-pool: release CMA pages on atomic_pool_expand() e=
 rror path
-* [PATCH 6.18 318/588] xfrm: state: exact mark/mask match for SPI-keyed con=
-trol-plane SA lookups
-* [PATCH 6.18 319/588] wifi: ath10k: Stop unanswered temperature reads
-* [PATCH 6.18 320/588] wifi: ath12k: set MSDU payload correctly
-* [PATCH 6.18 321/588] bpf: Fix bpf_dynptr_copy() for overlapping ranges in=
- one packet
-* [PATCH 6.18 322/588] bpf: Dont let bpf_arena_free_pages() see a half-set =
-user range
-* [PATCH 6.18 323/588] bpf: Set a dst for test runs of lwt_in progs
-* [PATCH 6.18 324/588] bpf: Dont let lwt_in progs call into IPv6 when it is=
- disabled
-* [PATCH 6.18 325/588] ASoC: tas2770: Configure transmit clock edge when se=
-tting DAI format
-* [PATCH 6.18 326/588] erofs: apply the stacked fs check to extra file-back=
-ed devices
-* [PATCH 6.18 327/588] net: phy: dont require RTNL to detach a PHY from an =
-unregistered netdev
-* [PATCH 6.18 328/588] bpf: Dont move a MAP_FIXED address in arena_get_unma=
-pped_area()
-* [PATCH 6.18 329/588] sched_ext: Reject scx_bpf_destroy_dsq() in tracing p=
-rograms
-* [PATCH 6.18 330/588] Bluetooth: hci_sync: Update the CIS host feature whe=
-n enabling LE
-* [PATCH 6.18 331/588] Bluetooth: SMP: Protect link keys during LTK derivat=
-ion
-* [PATCH 6.18 332/588] Bluetooth: SMP: Protect LTK encryption with RCU
-* [PATCH 6.18 333/588] bpf: Emit timed may_goto for JITed progs only
-* [PATCH 6.18 334/588] virtio_ring: code cleanup in detach_buf_split
-* [PATCH 6.18 335/588] virtio_ring: factor out split indirect detaching log=
-ic
-* [PATCH 6.18 336/588] virtio_ring: use shadow flags when detaching split d=
-escriptors
-* [PATCH 6.18 337/588] virtio_blk: freeze the virtqueue layout at probe tim=
+* [PATCH 6.1 019/443] fbcon: Avoid cancel_delayed_work_sync() in atomic con=
+text
+* [PATCH 6.1 020/443] fgraph: Allocate shadow stacks inline with GFP_NOWAIT
+* [PATCH 6.1 021/443] gpio: mlxbf2: Disable interrupts around the chip lock=
+ in direction ops
+* [PATCH 6.1 022/443] drm/syncobj: Limit the number of handles and use kvma=
+lloc for user-sized arrays
+* [PATCH 6.1 023/443] drm/amd/display: Keep FreeSync flip timing across pla=
+ne resets
+* [PATCH 6.1 024/443] drm/vc4: Drop BO usecnt before releasing the old FB
+* [PATCH 6.1 025/443] drm/vmwgfx: Fix frame-size warning in vmw_mksstat_add=
+_ioctl
+* [PATCH 6.1 026/443] drm/vmwgfx: bound MKSSTAT lengths before rounding to =
+pages
+* [PATCH 6.1 027/443] drm/vmwgfx: validate backup buffer size in command bu=
+ffer processing
+* [PATCH 6.1 028/443] drm/vmwgfx: close TOCTOU on guest_memory_bo in surfac=
+e reference ioctl
+* [PATCH 6.1 029/443] i40e: fix freeing of TX rings on RX allocation failur=
 e
-* [PATCH 6.18 338/588] can: dev: can_tdc_fill_info(): dont read automatic T=
-DCV if interface is down
-* [PATCH 6.18 339/588] ipmr, ip6mr: queue netlink route queries out of band
-* [PATCH 6.18 340/588] net: do not delay zero-copy skbs in skb_attempt_defe=
-r_free()
-* [PATCH 6.18 341/588] net: stop defer_count outliving the deferred-free li=
-st
-* [PATCH 6.18 342/588] ipv6: Flush rt->from in rt6_uncached_list_flush_dev(=
-).
-* [PATCH 6.18 343/588] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP=
- OmniBook 7
-* [PATCH 6.18 344/588] introduce a flag for explicitly marking persistently=
- pinned dentries
-* [PATCH 6.18 345/588] libfs: walk offset directories in offset order
-* [PATCH 6.18 346/588] libfs: end offset readdir at positions past DIR_OFFS=
-ET_EOD
-* [PATCH 6.18 347/588] sched/deadline: Fix this_bw on class change of a dyi=
-ng task
-* [PATCH 6.18 348/588] drm/xe/pat: Return error from xe_pat_init_early() on=
- unknown platform
-* [PATCH 6.18 349/588] drm/xe/guc: Protect timeout handling from device unp=
-lug
-* [PATCH 6.18 350/588] drm/xe/hwmon: Fix pcode power limit handling
-* [PATCH 6.18 351/588] drm/xe/gt: Use GT ordered workqueue for wedging
-* [PATCH 6.18 352/588] drm/xe: Access GT MMIO after pcode init
-* [PATCH 6.18 353/588] drm/xe/guc: Do not attribute a TDR disable to a pend=
-ing suspend
-* [PATCH 6.18 354/588] cgroup/cpuset: Reset partition data when an invalid =
-partition stays invalid
-* [PATCH 6.18 355/588] net: mana: fix XDP_REDIRECT of pre-allocated RX buff=
-ers
-* [PATCH 6.18 356/588] cgroup/cpuset: Protect current->mems_allowed read in=
- cpuset_fork()
-* [PATCH 6.18 357/588] NFS: dont let delegated c/mtime stamps go backward
-* [PATCH 6.18 358/588] NFS: stamp after the servers ctime when truncating u=
-nder delegated times
-* [PATCH 6.18 359/588] NFSv4: remember that the server may send CB_NOTIFY_L=
-OCK
-* [PATCH 6.18 360/588] net/mlx5e: Serialize ipsec encap reservations with e=
-switch operations
-* [PATCH 6.18 361/588] net/mlx5e: Block E-Switch mode changes during IPsec =
-policy creation
-* [PATCH 6.18 362/588] net/mlx5e: Block E-Switch mode changes during IPsec =
-state creation
-* [PATCH 6.18 363/588] erofs: reset buf->off in erofs_init_metabuf()
-* [PATCH 6.18 364/588] tcp: Clear DEFER_CONNECT before tcp_connect() and in=
- tcp_abort().
-* [PATCH 6.18 365/588] drm/xe/pm: Apply tile workarounds after PCODE initia=
-lization
-* [PATCH 6.18 366/588] drm/xe/pf: Program LMTT directory pointer from each =
-GTs init path
-* [PATCH 6.18 367/588] sched_ext: Reject DSQ iterator kfuncs in tracing pro=
-grams
-* [PATCH 6.18 368/588] net/mlx5e: Fix false WARN_ON_ONCE in flow steering c=
-leanup on RX init failure
-* [PATCH 6.18 369/588] tls: Break the connection after a burst of empty dat=
-a records
-* [PATCH 6.18 370/588] tls: Consume empty data records in tls_sw_splice_rea=
-d()
-* [PATCH 6.18 371/588] cpuset: generalize the validate_partition() interfac=
+* [PATCH 6.1 030/443] i40e: avoid resetting BQL state when freeing temporar=
+y Tx rings in set_ringparam
+* [PATCH 6.1 031/443] riscv: Fix SR_SUM leakage across context switches
+* [PATCH 6.1 032/443] virtiofs: fix use-after-free of fs->tag on device rem=
+oval
+* [PATCH 6.1 033/443] tracing/filters: Dynamically allocate filter_pred.reg=
+ex
+* [PATCH 6.1 034/443] tracing/filters: Treat zero-length dynamic strings as=
+ empty
+* [PATCH 6.1 035/443] drm/vmwgfx: log MOB limits outside the manager spinlo=
+ck
+* [PATCH 6.1 036/443] KVM: arm64: vgic-its: Stop the VM when handling MOVAL=
+L
+* [PATCH 6.1 037/443] KVM: arm64: vgic-its: Bound PINTID during ITE table r=
+estore
+* [PATCH 6.1 038/443] irqchip/gic-v4: Contain VMAPTI vINTID to the expected=
+ boundaries
+* [PATCH 6.1 039/443] KVM: arm64: vgic-its: Add signal checks in scan_its_t=
+able()
+* [PATCH 6.1 040/443] KVM: arm64: vgic: Linearise AP list pruning process
+* [PATCH 6.1 041/443] smb: client: fail SMB2 responses with a bad signature
+* [PATCH 6.1 042/443] smb: client: fix busy dentry and inode on unmount fro=
+m late oplock break
+* [PATCH 6.1 043/443] mm/khugepaged: dont map folios that are not uptodate =
+in MADV_COLLAPSE
+* [PATCH 6.1 044/443] libperf cpumap: Add for_each_cpu() that skips the "an=
+y CPU" case
+* [PATCH 6.1 045/443] perf record: Reject CPU indices equal to the mask siz=
 e
-* [PATCH 6.18 372/588] arm64: errata: Extend the workaround for broken AMEV=
-CNTR01 counter
-* [PATCH 6.18 373/588] LoongArch: BPF: Make use of beqz and bnez for trampo=
-line branches
-* [PATCH 6.18 374/588] LoongArch: KVM: Clear device pointer in irqchip dest=
-roy callbacks
-* [PATCH 6.18 375/588] gpiolib: synchronize updates of descriptor labels
-* [PATCH 6.18 376/588] smb: client: retry writeback on interrupts and alloc=
-ation failures
-* [PATCH 6.18 377/588] mei: me: add ice lake point LP iTouch DID
-* [PATCH 6.18 378/588] mm/page_alloc: cleanup flag vars in alloc_pages_bulk=
-_noprof()
-* [PATCH 6.18 379/588] mm/page_alloc: apply per-task GFP context in bulk al=
-locator
-* [PATCH 6.18 380/588] sched_ext: make DSQ iterator stay drained after NULL
-* [PATCH 6.18 381/588] gve: Fix backward stats when interface goes down or =
-configuration is adjusted
-* [PATCH 6.18 382/588] NFSv4: wake blocking lock waiters when a delegated l=
-ock is released
-* [PATCH 6.18 383/588] smb: client: retry writeback after losing the connec=
-tion, share or handle
-* [PATCH 6.18 384/588] smb: client: let umount -f stop waiting for reconnec=
-ts on hard mounts
-* [PATCH 6.18 385/588] smb: client: dont replay handle reopens inside SMB2_=
-open()
-* [PATCH 6.18 386/588] btrfs: fix the fsverity callback where unexpected ra=
-nge is verified
-* [PATCH 6.18 387/588] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_=
-CREDITS
-* [PATCH 6.18 388/588] s390/cert_store: Hold keyring->sem while reading the=
- keyring
-* [PATCH 6.18 389/588] s390/cert_store: Fix return code handling in invalid=
-ate_keyring_keys()
-* [PATCH 6.18 390/588] s390/cert_store: Fix potential use-after-free in inv=
-alidate_keyring_keys()
-* [PATCH 6.18 391/588] s390/cert_store: Unlink before invalidate in invalid=
-ate_keyring_keys()
-* [PATCH 6.18 392/588] Bluetooth: hci_sync: Fix remaining advertising insta=
-nce UAFs
-* [PATCH 6.18 393/588] Bluetooth: hci_sync: Use controller handles for peri=
-odic advertising
-* [PATCH 6.18 394/588] fbnic: Cover all of the HW stats with the stats lock
-* [PATCH 6.18 395/588] fbnic: Initialize and reset the HW stats before they=
- can be read
-* [PATCH 6.18 396/588] Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_=
-pcie_get_mac_access()
-* [PATCH 6.18 397/588] eth: fbnic: wait on the correct queues in fbnic_queu=
-e_stop()
-* [PATCH 6.18 398/588] scsi: ufs: core: Introduce a new ufshcd vops negotia=
-te_pwr_mode()
-* [PATCH 6.18 399/588] scsi: ufs-mediatek: Use devm_regulator_get() for the=
- va09 regulator
-* [PATCH 6.18 400/588] ASoC: fsl_asrc: Replace dma_request_slave_channel() =
-by dma_request_chan()
-* [PATCH 6.18 401/588] ASoC: fsl_asrc_dma: release DMA channels on repeated=
- hw_params
-* [PATCH 6.18 402/588] tick/sched: Make tick_nohz_full_mask and HK_TYPE_KER=
-NEL_NOISE cpumask consistent
-* [PATCH 6.18 403/588] bpf: Check that an extension fits the hook of its ta=
-rget
-* [PATCH 6.18 404/588] bpf: save the start of functions in bpf_prog_aux
-* [PATCH 6.18 405/588] bpf: generalize and export map_get_next_key for arra=
-ys
-* [PATCH 6.18 406/588] bpf: make bpf_insn_successors to return a pointer
-* [PATCH 6.18 407/588] bpf: Take the attach type of the target for tail cal=
-ls of an extension
-* [PATCH 6.18 408/588] bpf: Compare what a hook tells next to its prototype=
- at tail calls
-* [PATCH 6.18 409/588] bpf: Reserve cookie and ip in the trampoline for tai=
-l calls
-* [PATCH 6.18 410/588] bpf: Leave nothing behind in the frame of bpf_throw(=
+* [PATCH 6.1 046/443] RDMA/mlx5: Skip vport context query on FW without ib_=
+virt support
+* [PATCH 6.1 047/443] selinux: check MAP_SHARED_VALIDATE mappings as shared
+* [PATCH 6.1 048/443] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get(=
+) helper
+* [PATCH 6.1 049/443] tracing/user_events: Dont free an event that a dynami=
+c event still references
+* [PATCH 6.1 050/443] tracing: Do not allow user events to add a system nam=
+e
+* [PATCH 6.1 051/443] tracing: Drop the synthetic event ref when clearing h=
+ist triggers
+* [PATCH 6.1 052/443] mm: fix shmem THP counters on migration
+* [PATCH 6.1 053/443] mm/migrate: move NR_FILE_THPS on cross-node migration
+* [PATCH 6.1 054/443] io_uring/net: dont copy msg_name on a recvmsg retry
+* [PATCH 6.1 055/443] io_uring/tctx: add separate lock for list of tctxs in=
+ ctx
+* [PATCH 6.1 056/443] io_uring: free the task context after a grace period
+* [PATCH 6.1 057/443] io_uring: free the ring after a grace period
+* [PATCH 6.1 058/443] io_uring/filetable: dont install O_PATH files
+* [PATCH 6.1 059/443] io_uring: make ctx->timeout_lock a raw spinlock
+* [PATCH 6.1 060/443] io_uring/timeout: flush timeouts outside of the timeo=
+ut lock
+* [PATCH 6.1 061/443] io_uring/cancel: always walk links under timeout_lock
+* [PATCH 6.1 062/443] io_uring/net: restore the cmsg buffer on recvmsg retr=
+y
+* [PATCH 6.1 063/443] ntfs3: fix OOB write in attr_wof_frame_info()
+* [PATCH 6.1 064/443] btrfs: fix barrier usage in btrfs_record_root_in_tran=
+s()
+* [PATCH 6.1 065/443] drm/vc4: Rebuild the V3D interrupt mask on every powe=
+r transition
+* [PATCH 6.1 066/443] drm/vmwgfx: reserve cursor MOBs before unpinning them
+* [PATCH 6.1 067/443] hwmon: (nct6775) Fix target temp and tolerance for NC=
+T6106/6116/6126
+* [PATCH 6.1 068/443] ipvs: skip cport 0 connections in ip_vs_conn_out_get(=
 )
-* [PATCH 6.18 411/588] bpf: Require CAP_PERFMON for the dump of all storage=
-s of sockets
-* [PATCH 6.18 412/588] bpf, arm64: Restore the shadow call stack pointer af=
-ter an exception
-* [PATCH 6.18 413/588] bpf: Fix slices behind the end of an XDP packet
-* [PATCH 6.18 414/588] bpf, sockmap: Keep the parser and sk_data_ready in s=
-ync
-* [PATCH 6.18 415/588] libbpf: Fix struct_ops members 59-61 and optional st=
-ruct_ops maps
-* [PATCH 6.18 416/588] bpf: Extract program_returns_void() for clarity
-* [PATCH 6.18 417/588] bpf: Check the type of R0 at the exit of a struct_op=
-s program
-* [PATCH 6.18 418/588] tls: dont hide a queued KeyUpdate from poll()
-* [PATCH 6.18 419/588] bpf: Undo insn aux changes of a failed speculative p=
-ath
-* [PATCH 6.18 420/588] bpf: Emit nospec after calls and atomics that write =
-to the stack
-* [PATCH 6.18 421/588] selftests/ublk: use the configured kernel UAPI heade=
-rs
-* [PATCH 6.18 422/588] sched/core: Rank DL server picks as deadline in the =
-core-wide pick
-* [PATCH 6.18 423/588] drm/amdgpu: fix TLB invalidation fence handling v4
-* [PATCH 6.18 424/588] drm/amdgpu: release the IMU firmware with the other =
-GFX microcode
-* [PATCH 6.18 425/588] amdkfd: Only ignore -ENOENT for KFD init failuires
-* [PATCH 6.18 426/588] drm/amdgpu: nuke amdgpu_userq_fence_slab v2
-* [PATCH 6.18 427/588] drm/amdgpu: unwind module init on failure
-* [PATCH 6.18 428/588] drm/amdgpu: wait for tlb flush before freeing BO
-* [PATCH 6.18 429/588] drm/amdkfd: Acquire buffers in CRIU queue restore (a=
-gain)
-* [PATCH 6.18 430/588] arm64: cpufeature: Remove Cortex-X4 from the BBML3 a=
-llow list
-* [PATCH 6.18 431/588] ipvs: wait grace period before reusing destinations
-* [PATCH 6.18 432/588] vhost: split out-of-order used ring batches at every=
- wrap
-* [PATCH 6.18 433/588] x86/resctrl: Add SNC support for Granite Rapids "D" =
-CPU
-* [PATCH 6.18 434/588] scsi: ufs: hwmon, debugfs: Propagate runtime PM resu=
-me errors
-* [PATCH 6.18 435/588] smb: client: dont use read data that failed signatur=
-e verification
-* [PATCH 6.18 436/588] ALSA: usb-audio: fix list_add double-add in push_bac=
-k_to_ready_list
-* [PATCH 6.18 437/588] ALSA: usb-audio: Dont queue playback URBs after stop
-* [PATCH 6.18 438/588] ALSA: timer: Protect the slave instance flags with t=
-he timer lock
-* [PATCH 6.18 439/588] wifi: ath12k: Fix failure to create ath12k_dp_peer o=
-n MLO reconnect
-* [PATCH 6.18 440/588] ipvs: fix problems during connection deletion
-* [PATCH 6.18 441/588] ipvs: avoid stack overflow from recursive connection=
- expiration
-* [PATCH 6.18 442/588] Bluetooth: L2CAP: Hold incoming data until encryptio=
-n key size is known
-* [PATCH 6.18 443/588] bpf: Check that a program and a struct_ops map are f=
-or the same struct
-* [PATCH 6.18 444/588] ax25: let the application read data that arrived bef=
-ore DISC
-* [PATCH 6.18 445/588] netrom: let the application read data that arrived b=
-efore DISC
-* [PATCH 6.18 446/588] rose: let the application read data that arrived bef=
-ore CLEAR
-* [PATCH 6.18 447/588] mm/mglru: fix a no-op lru_gen_clear_refs() call in l=
-ru_lazyfree()
-* [PATCH 6.18 448/588] serial: txx9: Drop usage of uart_match_port()
-* [PATCH 6.18 449/588] serial: 8250: Make uart_match_port() a 8250 specific=
- function
-* [PATCH 6.18 450/588] sched_ext: Save and restore scx_locked_rq across SCX=
-_CALL_OP
-* [PATCH 6.18 451/588] sched_ext: Preserve rq tracking across local DSQ dis=
-patch
-* [PATCH 6.18 452/588] sched_ext: Fix this_rq() assumptions in dispatch kfu=
-ncs
-* [PATCH 6.18 453/588] net/ipv6: Drop HBH for BIG TCP on TX side
-* [PATCH 6.18 454/588] net/ipv6: Drop HBH for BIG TCP on RX side
-* [PATCH 6.18 455/588] net/ipv6: Remove jumbo_remove step from TX path
-* [PATCH 6.18 456/588] net/mlx5e: Remove jumbo_remove step from TX path
-* [PATCH 6.18 457/588] net/mlx4: Remove jumbo_remove step from TX path
-* [PATCH 6.18 458/588] ice: Remove jumbo_remove step from TX path
-* [PATCH 6.18 459/588] bnxt_en: Remove jumbo_remove step from TX path
-* [PATCH 6.18 460/588] gve: Remove jumbo_remove step from TX path
-* [PATCH 6.18 461/588] net: mana: Remove jumbo_remove step from TX path
-* [PATCH 6.18 462/588] net/ipv6: Remove HBH helpers
-* [PATCH 6.18 463/588] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-=
-use-profi)
-* [PATCH 6.18 464/588] gve: Fix link flap after ethtool ops
-* [PATCH 6.18 465/588] net: starfire: fix ioaddr sign-extension causing ior=
-emap() failure
-* [PATCH 6.18 466/588] xen/events: take xenbus device reference for events
-* [PATCH 6.18 467/588] xen/blkback: avoid freeing xenbus-device before end =
-of use
-* [PATCH 6.18 468/588] xen/pciback: fix config space access validation
-* [PATCH 6.18 469/588] xen-netback: serialise multicast filter list updates=
- across queues
-* [PATCH 6.18 470/588] xen-netback: reset the hash configuration when the c=
-ontrol ring goes away
-* [PATCH 6.18 471/588] xen-netfront: unregister the XDP rxq before destroyi=
-ng its page_pool
-* [PATCH 6.18 472/588] tracing/filters: Use atomic bitops and READ_ONCE() f=
-or trace_event_file::flags
-* [PATCH 6.18 473/588] tracing/user_events: Fail fork when event state dupl=
-ication fails
-* [PATCH 6.18 474/588] tracing: Hold file reference in splice buffer_ref
-* [PATCH 6.18 475/588] tracing: Fix crash on lseek of recursed_functions fi=
-le in WRONLY mode
-* [PATCH 6.18 476/588] tracing/histograms: Reject non-string fields for syn=
-thetic string fields
-* [PATCH 6.18 477/588] tracing/filters: Fix glob matching on zero size stri=
-ng fields
-* [PATCH 6.18 478/588] bpf: Use array_map_meta_equal for percpu array inner=
- map replacement
-* [PATCH 6.18 479/588] bonding: fix the program leak when XDP is replaced
-* [PATCH 6.18 480/588] mmc: sdhci-esdhc-imx: wait for data transfer complet=
-ion before reset
-* [PATCH 6.18 481/588] mm: report all-zero cachestat for DAX mappings
-* [PATCH 6.18 482/588] scsi: target: core: Disable protection processing fo=
-r zero-block transfers
-* [PATCH 6.18 483/588] scsi: mpt3sas: Fix off-by-one in NVMe PRP list trans=
-fer size limit
-* [PATCH 6.18 484/588] usb: storage: shuttle_usbat: set the ATA sector size=
- at device init
-* [PATCH 6.18 485/588] cgroup: Fix divide error on long fractions in cgroup=
-_parse_float()
-* [PATCH 6.18 486/588] xfrm: esp: reset outer TCP GSO metadata on espintcp =
-input
-* [PATCH 6.18 487/588] nvme: reject a controller type change on reinitializ=
-ation
-* [PATCH 6.18 488/588] xfs: force all shared extent swap to use rmap shared=
- path
-* [PATCH 6.18 489/588] tcp: Apply max RTO to non-TFO SYN+ACK.
-* [PATCH 6.18 490/588] tcp: fix shift-out-of-bounds in SYN-ACK retransmit t=
-imers
-* [PATCH 6.18 491/588] tools/bootconfig: Consolidate xbc_init() to error me=
-ssage wrapper
-* [PATCH 6.18 492/588] bootconfig: Exclude alignment padding from bootconfi=
-g max size
-* [PATCH 6.18 493/588] inet: move reqsk_queue_alloc() to net/ipv4/inet_conn=
-ection_sock.c
-* [PATCH 6.18 494/588] tcp: purge Fast Open RST queue when listen() fails
-* [PATCH 6.18 495/588] tcp: drain the queues of a listen() that fails
-* [PATCH 6.18 496/588] nvmet: fix one-byte overflow in configfs string show=
- callbacks
-* [PATCH 6.18 497/588] net: Add sk_clone().
-* [PATCH 6.18 498/588] net: initialize sk_peer_lock in cloned sockets
-* [PATCH 6.18 499/588] memcg: flush nr_charged_bytes when the obj stock try=
-lock fails
-* [PATCH 6.18 500/588] mm/memory: mark unshare copies dirty to fix MADV_FRE=
-E data loss
-* [PATCH 6.18 501/588] mm/madvise: fix MADV_FREE handling for PMD-mapped TH=
-Ps
-* [PATCH 6.18 502/588] mm/vmscan: flush deferred writable TLB entries befor=
-e unlocking the folio
-* [PATCH 6.18 503/588] mm/migrate: rename PAGE_ migration flags to FOLIO_
-* [PATCH 6.18 504/588] mm/migrate: use migrate_info field instead of privat=
-e
-* [PATCH 6.18 505/588] mm/migrate: allocate destination folios before locki=
-ng a batch
-* [PATCH 6.18 506/588] mm: vmscan: remove folio_test_private() check in pag=
-eout()
-* [PATCH 6.18 507/588] mm: vmscan: simplify the folio refcount check in pag=
-eout()
-* [PATCH 6.18 508/588] mm: vmscan: allow writeout of swapcache folios witho=
-ut anon mappings
-* [PATCH 6.18 509/588] mm/huge_memory: flush dirty file PMDs before removin=
-g rmap
-* [PATCH 6.18 510/588] mm/migrate_device: fix ksmd oops on a migrated KSM p=
-age
-* [PATCH 6.18 511/588] mm/migrate_device: fix use-after-free of the anon rm=
-ap
-* [PATCH 6.18 512/588] mm: use PFN_PHYS() in phys_mem_access_prot()
-* [PATCH 6.18 513/588] mm/huge_memory: use NOFS when allocating while split=
-ting folios
-* [PATCH 6.18 514/588] net: skbuff: limit folio refcount when copying skb f=
-rag references
-* [PATCH 6.18 515/588] mptcp: fix use-after-free of the subflow context on =
-the delegated list
-* [PATCH 6.18 516/588] fs: reintroduce SB_I_MULTIROOT
-* [PATCH 6.18 517/588] net: dont leak pidfds through a short SO_PEERPIDFD o=
-ptlen
-* [PATCH 6.18 518/588] block: add a BIO_MAX_SIZE constant and use it
-* [PATCH 6.18 519/588] block: fix discard alignment for non-power-of-two gr=
-anularities
-* [PATCH 6.18 520/588] kbuild: move gccs -Wconstant-logical-operand to W=3D=
-2
-* [PATCH 6.18 521/588] kho: dont release incoming bootmem areas when kho_in=
-it() fails
-* [PATCH 6.18 522/588] netfilter: xt_IDLETIMER: restrict to init_net
-* [PATCH 6.18 523/588] netfilter: conntrack: wait for RCU readers before fr=
-eeing the hash
-* [PATCH 6.18 524/588] netfilter: conntrack: skip unconfirmed entries in /p=
-roc/net/nf_conntrack
-* [PATCH 6.18 525/588] netfilter: conntrack: prevent helper extension reloc=
-ation
-* [PATCH 6.18 526/588] netfilter: bridge: detach conntrack template on inva=
-lid IP frames
-* [PATCH 6.18 527/588] xfrm: iptfs: make room before copying a continuation=
- in reassembly
-* [PATCH 6.18 528/588] xfrm: ipcomp: account full fragment pages in truesiz=
-e
-* [PATCH 6.18 529/588] xfrm: fix selector matching for IPv6 atomic fragment=
-s
-* [PATCH 6.18 530/588] xfrm: fix IPv6 first-fragment protocol decode
-* [PATCH 6.18 531/588] xfrm: check inner family via skb_dst for small_ipv6 =
-DF clearing
-* [PATCH 6.18 532/588] xfrm/compat: pass on the translated length of a sock=
-et policy
-* [PATCH 6.18 533/588] selinux: reject a 65535-byte xfrm context that ctx_l=
-en cannot hold
-* [PATCH 6.18 534/588] scsi: target: iscsi: Run the Time2Retain handler in =
-process context
-* [PATCH 6.18 535/588] usb: gadget: composite: pass the validated interface=
- index
-* [PATCH 6.18 536/588] x86/sev: Handle DR7 accesses in the #VC handler afte=
-r GHCB teardown
-* [PATCH 6.18 537/588] efistub/x86: Fix the size type of the Apple properti=
-es protocol
-* [PATCH 6.18 538/588] x86/CPU: Fix FPDSS on Hygon
-* [PATCH 6.18 539/588] x86/entry: Make SafeRET robust also against NMIs
-* [PATCH 6.18 540/588] workqueue: fix cancel_work_sync() on ordered workque=
-ues
-* [PATCH 6.18 541/588] virtio: Release the OF node when unregistering the d=
-evice
-* [PATCH 6.18 542/588] vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE=
- reads
-* [PATCH 6.18 543/588] vsock/bpf: release sock lock while waiting for data =
-in recvmsg
-* [PATCH 6.18 544/588] mptcp: clear inet_opt in the child of an IPv6 listen=
-er
-* [PATCH 6.18 545/588] mptcp: do not use a raised snd_wnd for the send wind=
-ow
-* [PATCH 6.18 546/588] mptcp: dont leak an orphan when the PM closes its la=
-st subflow
-* [PATCH 6.18 547/588] mptcp: dont send a FIN before the pending data on fa=
-llback
-* [PATCH 6.18 548/588] mptcp: drain the queues of a listen() that fails
-* [PATCH 6.18 549/588] mptcp: fix dummy mapping of overlapping segments
-* [PATCH 6.18 550/588] mptcp: initialize drop_req in subflow_init_req()
-* [PATCH 6.18 551/588] mptcp: push pending data after a sendmsg copy fault
-* [PATCH 6.18 552/588] mptcp: push queued data on subflows falling back at =
-the handshake
-* [PATCH 6.18 553/588] mptcp: use sk instead of casting msk in check_fully_=
-established()
-* [PATCH 6.18 554/588] mptcp: push queued data on passive TFO subflows beco=
-ming established
-* [PATCH 6.18 555/588] watchdog: npcm: Enable clock before checking running=
- state in probe
-* [PATCH 6.18 556/588] watchdog: sbsa: Evaluate MediaTek WS0 workaround aft=
-er IRQ fallback
-* [PATCH 6.18 557/588] watchdog: sp805: re-enable the clock in the restart =
-handler
-* [PATCH 6.18 558/588] parisc: Let RCU watch interrupts taken from idle
-* [PATCH 6.18 559/588] dt-bindings: watchdog: arm,sp805: reference the Prim=
-eCell binding
-* [PATCH 6.18 560/588] pmdomain: rockchip: Only put clocks that have been s=
-uccessfully obtained
-* [PATCH 6.18 561/588] usb: gadget: u_ether: Fix NULL pointer deref in debu=
-g logging
-* [PATCH 6.18 562/588] usb: dwc2: gadget: fix off-by-one in ep_from_windex =
-bounds check
-* [PATCH 6.18 563/588] usb: gadget: u_ether: Protect dev->gadget access wit=
-h dev->lock
-* [PATCH 6.18 564/588] usb: gadget: pch_udc: dont call pch_udc_remove() fro=
-m the probe error path
-* [PATCH 6.18 565/588] usb: gadget: f_fs: let the request keep its fence
-* [PATCH 6.18 566/588] usb: gadget: f_tcm: queue the BOT status requests wi=
-th GFP_ATOMIC
-* [PATCH 6.18 567/588] USB: gadget: Fix UAF in gadgetfs_fill_super()
-* [PATCH 6.18 568/588] usb: cdns3: imx: fix kernel panic on remove due to k=
-free of static platform_data
-* [PATCH 6.18 569/588] usb-storage: add usb_stor_bulk_transfer_buf_timeout(=
+* [PATCH 6.1 069/443] ring-buffer: Do not check si_mem_available() before d=
+eferred init completes
+* [PATCH 6.1 070/443] riscv: mm: reserve the DTB before scanning reserved m=
+emory
+* [PATCH 6.1 071/443] nvme: avoid wrapping admin_timeout and io_timeout
+* [PATCH 6.1 072/443] smb: client: fix busy dentry on unmount from persiste=
+nt handle reopen
+* [PATCH 6.1 073/443] tracing/filters: Fix false success return in process_=
+system_preds()
+* [PATCH 6.1 074/443] tracing/filters: Fix MATCH_END_ONLY regex matching fo=
+r fixed-size strings
+* [PATCH 6.1 075/443] net: stmmac: drop the rest of the frame when napi_bui=
+ld_skb() fails
+* [PATCH 6.1 076/443] KEYS: trusted: TEE: Synchronize session lifetime
+* [PATCH 6.1 077/443] vhost: reject used ring batches larger than the ring
+* [PATCH 6.1 078/443] ntfs3: initialize err in attr_wof_frame_info
+* [PATCH 6.1 079/443] Revert "drm/vc4: Rebuild the V3D interrupt mask on ev=
+ery power transition"
+* [PATCH 6.1 080/443] bootconfig: Avoid out-of-bounds pointer arithmetic in=
+ xbc_snprint_cmdline_filter()
+* [PATCH 6.1 081/443] bootconfig: Fix xbc_node_compose_key_after() for valu=
+e nodes
+* [PATCH 6.1 082/443] bootconfig: Fix xbc_verify_tree() to check subkeys of=
+ valued keys
+* [PATCH 6.1 083/443] bootconfig: Free the initrd memory used by bootconfig
+* [PATCH 6.1 084/443] tools/bootconfig: Reject short reads of configuration=
+ data
+* [PATCH 6.1 085/443] tools/bootconfig: Report initrd append failures
+* [PATCH 6.1 086/443] tls: set the copy cursor before cloning plaintext
+* [PATCH 6.1 087/443] tipc: restore write readiness when a sockets group go=
+es away
+* [PATCH 6.1 088/443] tcp: fix shift-out-of-bounds in inet_csk_rto_backoff(=
 )
-* [PATCH 6.18 570/588] usb-storage: ene_ub6250: dont let the card-type prob=
-e hang forever
-* [PATCH 6.18 571/588] usb-storage: onetouch: Fix potential use-after-free =
-on input failure
-* [PATCH 6.18 572/588] usb-storage: reject too small values in max_sectors_=
-store()
-* [PATCH 6.18 573/588] usb: dwc2: fix fifo reinit in dwc2_hsotg_core_init_d=
-isconnected
-* [PATCH 6.18 574/588] usb: dwc2: wa for isoc packet tx fifo flush at perio=
-dic frame boundary
-* [PATCH 6.18 575/588] usb: dwc2: wait for the TT clear in endpoint_disable
-* [PATCH 6.18 576/588] usb: dwc3-am62: shut down refclk on remove
-* [PATCH 6.18 577/588] usb: dwc3: host: fix props[] overflow when all quirk=
-s are enabled
-* [PATCH 6.18 578/588] usb: gadget: bdc: the resume callback is optional
-* [PATCH 6.18 579/588] usb: gadget: snps_udc_plat: lock out the interrupt
-* [PATCH 6.18 580/588] usb: host: ehci-orion: fix the probe without DT
-* [PATCH 6.18 581/588] usb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock
-* [PATCH 6.18 582/588] usb: isp1760: wait for the TT clear in endpoint_disa=
-ble
-* [PATCH 6.18 583/588] usb: renesas_usbhs: link URBs with interrupts disabl=
+* [PATCH 6.1 089/443] phonet: fix use-after-free in can_respond()
+* [PATCH 6.1 090/443] ocfs2: dont free a NULL chunk in ocfs2_local_quota_ad=
+d_chunk()
+* [PATCH 6.1 091/443] nvmet-fc: clear the DMA address of the fod that faile=
+d mapping
+* [PATCH 6.1 092/443] nvmet-tcp: reserve connect header digest and align PD=
+Us
+* [PATCH 6.1 093/443] nvmet: validate the LBA format count of a passthrough=
+ namespace
+* [PATCH 6.1 094/443] net/x25: inherit the listening sockets security label=
+ on accept
+* [PATCH 6.1 095/443] net: af_key: fix use-after-free in dump_sp() on polic=
+y migrate
+* [PATCH 6.1 096/443] net: dsa: mv88e6xxx: do not override PHYIDs on extern=
+al MDIO
+* [PATCH 6.1 097/443] net: gso: cow head on tcp fraglist fallback to skb_se=
+gment
+* [PATCH 6.1 098/443] net: openvswitch: make transport checksums writable
+* [PATCH 6.1 099/443] net: release netpoll dev_lock when NETDEV_PRE_UP veto=
+es an open
+* [PATCH 6.1 100/443] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_RE=
+USEPORT_BPF
+* [PATCH 6.1 101/443] net: zero the tail of ha->addr when allocating addres=
+s list entries
+* [PATCH 6.1 102/443] net/sched: sch_teql: unshare the header before writin=
+g and fix retry strip
+* [PATCH 6.1 103/443] net/sched: act_csum: reject over-long packets before =
+adding the offset
+* [PATCH 6.1 104/443] fork: clear p->mm when copy_process() fails
+* [PATCH 6.1 105/443] hugetlbfs: fix integer overflow in fallocate()
+* [PATCH 6.1 106/443] USB: cdc-acm: add control line state quirk for Telit =
+QCX216 modems
+* [PATCH 6.1 107/443] USB: cdc-acm: refuse writes after disconnect
+* [PATCH 6.1 108/443] usbip: vudc: free the unlink item if the send fails
+* [PATCH 6.1 109/443] usbip: clear actual_length after a failed receive
+* [PATCH 6.1 110/443] kernfs: recheck of->released after acquiring the acti=
+ve reference
+* [PATCH 6.1 111/443] user: dont let a chrooted task join a user namespace
+* [PATCH 6.1 112/443] inet: release newly acquired port on inet_csk_listen_=
+start() hash error
+* [PATCH 6.1 113/443] kcm: reject TLS on attached TCP sockets
+* [PATCH 6.1 114/443] l2tp: reject short IPv6 address attributes
+* [PATCH 6.1 115/443] Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->ses=
+sion dereference
+* [PATCH 6.1 116/443] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX=
+ D8WGKG
+* [PATCH 6.1 117/443] ASoC: nau8822: reprogram PLL after it has been disabl=
 ed
-* [PATCH 6.18 584/588] usb: typec: anx7411: zero on-stack alt mode descript=
-ors
-* [PATCH 6.18 585/588] usb: typec: mux: tusb1046: fix oops on accessory mod=
-es
-* [PATCH 6.18 586/588] Revert "USB: cdc-acm: refuse writes after disconnect=
-"
-* [PATCH 6.18 587/588] ipvlan: unregister upper devices outside pnodes_lock
-* [PATCH 6.18 588/588] Revert "vhost: split out-of-order used ring batches =
-at every wrap"
+* [PATCH 6.1 118/443] futex: Dont check lock_ptr of an unqueued requeue-PI =
+waiter
+* [PATCH 6.1 119/443] xfrm: serialize SA activation with state deletion
+* [PATCH 6.1 120/443] xfrm: keep old state references until migration delet=
+ion completes
+* [PATCH 6.1 121/443] xfrm: account XFRMA_MARK in xfrm_sa_len()
+* [PATCH 6.1 122/443] xfrm: replay: Fix late packet handling with ESN crypt=
+o offload
+* [PATCH 6.1 123/443] tools/virtio/virtio-trace: fix swapped read/write lab=
+el in path error
+* [PATCH 6.1 124/443] tools/virtio/virtio_test: advance next_reset by reset=
+_n, not completed
+* [PATCH 6.1 125/443] virtio_console: defer HVC polling out of the virtqueu=
+e callback
+* [PATCH 6.1 126/443] virtio_balloon: factor out virtballoon_quiesce()
+* [PATCH 6.1 127/443] virtio_balloon: drain update works on probe error pat=
+hs
+* [PATCH 6.1 128/443] mtd: rawnand: samsung: fix pages_per_eraseblock calcu=
+lation
+* [PATCH 6.1 129/443] nvme-pci: handle the missed doorbell write due to pas=
+sthrough req
+* [PATCH 6.1 130/443] drm/mediatek: mtk_hdmi: Improve the secure output bit=
+ toggle
+* [PATCH 6.1 131/443] Bluetooth: hci_sync: Dont make a periodic advertising=
+ set connectable
+* [PATCH 6.1 132/443] Bluetooth: hci_sync: invoke destroy callbacks outside=
+ lock
+* [PATCH 6.1 133/443] Bluetooth: hci_sync: Write the default page timeout t=
+o the controller
+* [PATCH 6.1 134/443] Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_=
+dev_add()
+* [PATCH 6.1 135/443] Bluetooth: RFCOMM: hold port reference during TTY reg=
+istration
+* [PATCH 6.1 136/443] Bluetooth: RFCOMM: Hold the listener across child unl=
+ink
+* [PATCH 6.1 137/443] Bluetooth: RFCOMM: Close the socket before transferri=
+ng its DLC
+* [PATCH 6.1 138/443] Bluetooth: SMP: Check the key size against le_min_key=
+_size
+* [PATCH 6.1 139/443] pinctrl: meson: meson8: fix I2S pin group names
+* [PATCH 6.1 140/443] btrfs: fix anon_dev leak when snapshot creation races=
+ with a root read
+* [PATCH 6.1 141/443] btrfs: fix double free of anon_dev in btrfs_get_root_=
+ref() on -EEXIST
+* [PATCH 6.1 142/443] btrfs: tracepoints: fix wrong order when printing ext=
+ent map type
+* [PATCH 6.1 143/443] ext4: dont use the kiocb after a direct read was queu=
+ed
+* [PATCH 6.1 144/443] net: marvell: prestera: Fix skb leak on error in pres=
+tera_rxtx_xmit()
+* [PATCH 6.1 145/443] net/mlx5: E-Switch, Fix offloaded nf flowtable rules =
+never being hit
+* [PATCH 6.1 146/443] ieee802154: 6lowpan: validate fragment offset against=
+ datagram size
+* [PATCH 6.1 147/443] tipc: compute the rekeying delay without wrapping
+* [PATCH 6.1 148/443] ipv6: reject released nexthop object routes in ip6_ds=
+t_check()
+* [PATCH 6.1 149/443] net/mlx5: fix a stack over-read in the QP debugfs
+* [PATCH 6.1 150/443] tcp: only release congestion control if it has been i=
+nitialized
+* [PATCH 6.1 151/443] tcp: fix CA module refcount underflow in tcp_v4_syn_r=
+ecv_sock()
+* [PATCH 6.1 152/443] net/sched: fq_pie: clear memory_usage and flow backlo=
+g in fq_pie_reset()
+* [PATCH 6.1 153/443] gpio: loongson: Fix potential use-after-free on unbin=
+d
+* [PATCH 6.1 154/443] gpio: xlp: Unregister the GPIO chip on unbind
+* [PATCH 6.1 155/443] net/mlx5e: fix NULL pointer dereference in arfs_creat=
+e_groups()
+* [PATCH 6.1 156/443] net/ncsi: bound channel walks by a valid Channel Coun=
+t
+* [PATCH 6.1 157/443] virtio_ring: reject a split ring size that is not a p=
+ower of two again
+* [PATCH 6.1 158/443] nvmet-fc: put queue ref after FCP IOD cleanup
+* [PATCH 6.1 159/443] nvme-tcp: fix use of a released socket in nvme_tcp_po=
+ll()
+* [PATCH 6.1 160/443] nvme-auth: validate DH value length when reusing a gr=
+oup
+* [PATCH 6.1 161/443] nvme-fc: initialize result on transport failure
+* [PATCH 6.1 162/443] netfilter: nft_synproxy: only handle pure SYN and ACK=
+ packets
+* [PATCH 6.1 163/443] netfilter: synproxy: fix double tsoff application in =
+server ACK TSecr
+* [PATCH 6.1 164/443] watchdog: arm_smc_wdt: Set .owner =3D THIS_MODULE in =
+watchdog_ops
+* [PATCH 6.1 165/443] net: mlx4_en: report the actual RX classification rul=
+e count
+* [PATCH 6.1 166/443] ALSA: hda/realtek: Restore headset mic COEF and resta=
+rt HP JD on init
+* [PATCH 6.1 167/443] can: j1939: return 0 instead of user value in j1939_s=
+k_setsockopt_flag()
+* [PATCH 6.1 168/443] watchdog: ebc-c384_wdt: Set .owner =3D THIS_MODULE in=
+ watchdog_ops
+* [PATCH 6.1 169/443] watchdog: max77620: Set .owner =3D THIS_MODULE in wat=
+chdog_ops
+* [PATCH 6.1 170/443] watchdog: meson_gxbb_wdt: Set .owner =3D THIS_MODULE =
+in watchdog_ops
+* [PATCH 6.1 171/443] tipc: require a NUL-terminated media name
+* [PATCH 6.1 172/443] sctp: keep the port of a bound socket when adding an =
+address fails
+* [PATCH 6.1 173/443] tipc: initialize the whole connect retry delay
+* [PATCH 6.1 174/443] xsk: keep the charged page count when pinning a umem =
+fails
+* [PATCH 6.1 175/443] vlan: drop the promisc/allmulti references on the rea=
+l device on delete
+* [PATCH 6.1 176/443] tipc: free the tunnel packets when failover tunnellin=
+g stops early
+* [PATCH 6.1 177/443] tap: do not take consumer_lock in tap_sock_destruct()
+* [PATCH 6.1 178/443] net/mlx5: Remove redundant max_sfs check and field fr=
+om struct mlx5_sf_dev_table
+* [PATCH 6.1 179/443] net/mlx5: Fix left shift overflow calculating sf_bar_=
+length
+* [PATCH 6.1 180/443] drm/bridge: lt9611uxc: read the flash back in read mo=
+de
+* [PATCH 6.1 181/443] drm/bridge: lt9611uxc: report a failed firmware updat=
+e as a failure
+* [PATCH 6.1 182/443] drm/mediatek: dsi: Dont let a signal cut the IRQ wait=
+ short
+* [PATCH 6.1 183/443] drm/mediatek: dp: Use devm variant of drm_bridge_add(=
+)
+* [PATCH 6.1 184/443] drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bu=
+s
+* [PATCH 6.1 185/443] drm/mediatek: dp: Unregister child devices on probe f=
+ailure
+* [PATCH 6.1 186/443] drm/mediatek: dsi: return tx_len for write transfers =
+in mtk_dsi_host_transfer()
+* [PATCH 6.1 187/443] tcp: fix spurious RST when SYN_RECV race is lost
+* [PATCH 6.1 188/443] ipv6: advance the serial after rebalancing in fib6_if=
+up and fib6_ifdown
+* [PATCH 6.1 189/443] tcp: set TCP_SYNCNT locklessly
+* [PATCH 6.1 190/443] tcp: set TCP_USER_TIMEOUT locklessly
+* [PATCH 6.1 191/443] tcp: add tcp_sock_set_maxseg
+* [PATCH 6.1 192/443] tcp: annotate data-races around tp->rx_opt.user_mss
+* [PATCH 6.1 193/443] bpf: Use the checked TCP header length in the syncook=
+ie helpers
+* [PATCH 6.1 194/443] tcp_metrics: fix zero snd_cwnd_clamp from a half upda=
+ted entry
+* [PATCH 6.1 195/443] nvme-hwmon: clamp threshold input before Kelvin conve=
+rsion
+* [PATCH 6.1 196/443] bpf: Reject raw tracepoint links on coming modules
+* [PATCH 6.1 197/443] bpf: Fix stale skb->csum in bpf_redirect_neigh()
+* [PATCH 6.1 198/443] 9p: fix kernel-doc warning for enum p9_session_flags
+* [PATCH 6.1 199/443] 9p: fall back to the normal open path for non-regular=
+ files
+* [PATCH 6.1 200/443] wifi: ath10k: Stop unanswered temperature reads
+* [PATCH 6.1 201/443] btrfs: fix fiemap merging compressed extents
+* [PATCH 6.1 202/443] ptp: vclock: preserve missing hardware timestamps
+* [PATCH 6.1 203/443] bpf: Clamp the trace length before the skip test in s=
+tackid_init()
+* [PATCH 6.1 204/443] bpf: Require prog fd or capability for cgroup detach
+* [PATCH 6.1 205/443] bpf, cgroup: Keep the skb network offset signed
+* [PATCH 6.1 206/443] bpf: Set a dst for test runs of lwt_in progs
+* [PATCH 6.1 207/443] bpf: Dont let lwt_in progs call into IPv6 when it is =
+disabled
+* [PATCH 6.1 208/443] ASoC: tas2770: Configure transmit clock edge when set=
+ting DAI format
+* [PATCH 6.1 209/443] ipv6: fix fib6 walker UAF on NLM_F_REPLACE
+* [PATCH 6.1 210/443] ata: libata-eh: Retry non-NCQ commands when their sen=
+se data asks for it
+* [PATCH 6.1 211/443] net: stmmac: take ownership of saved RX state at poll=
+ entry
+* [PATCH 6.1 212/443] net: stmmac: drop multi-buffer frames in XDP mode
+* [PATCH 6.1 213/443] net: stmmac: fix VLAN tag stripping on short and non-=
+linear RX frames
+* [PATCH 6.1 214/443] net: stmmac: fix XDP RX buffer DMA sync length
+* [PATCH 6.1 215/443] vdpa: invalidate DMA mappings before releasing memory
+* [PATCH 6.1 216/443] vhost-vdpa: drop the parents vq callback before the c=
+all fd is released
+* [PATCH 6.1 217/443] virtio-blk: clamp max_segments to virtqueue ring size
+* [PATCH 6.1 218/443] Bluetooth: hci_core: Fix queuing rx_work while workqu=
+eue is drained
+* [PATCH 6.1 219/443] Bluetooth: hci_sync: Copy the LE accept list under hd=
+ev->lock
+* [PATCH 6.1 220/443] Bluetooth: SMP: Protect link keys during LTK derivati=
+on
+* [PATCH 6.1 221/443] Bluetooth: SMP: Protect LTK encryption with RCU
+* [PATCH 6.1 222/443] Bluetooth: validate retained LE Create CIS command le=
+ngth
+* [PATCH 6.1 223/443] Bluetooth: validate retained LE Set CIG Parameters co=
+mmand length
+* [PATCH 6.1 224/443] vhost-scsi: do not count PI bytes in the data length
+* [PATCH 6.1 225/443] vhost-vdpa: initialize state before publishing cdev
+* [PATCH 6.1 226/443] blk-mq: reset queue state on scheduler teardown
+* [PATCH 6.1 227/443] block: report the correct discard alignment in sysfs
+* [PATCH 6.1 228/443] virtio_blk: freeze the virtqueue layout at probe time
+* [PATCH 6.1 229/443] can: dev: can_tdc_fill_info(): dont read automatic TD=
+CV if interface is down
+* [PATCH 6.1 230/443] ipmr, ip6mr: queue netlink route queries out of band
+* [PATCH 6.1 231/443] nvmet-auth: keep the old keys if the new ones fail
+* [PATCH 6.1 232/443] ASoC: rockchip_i2s: select REGMAP_MMIO
+* [PATCH 6.1 233/443] ASoC: rockchip_i2s_tdm: select REGMAP_MMIO
+* [PATCH 6.1 234/443] ASoC: rockchip_pdm: select REGMAP_MMIO
+* [PATCH 6.1 235/443] ASoC: rockchip_spdif: select REGMAP_MMIO
+* [PATCH 6.1 236/443] ipv6: Flush rt->from in rt6_uncached_list_flush_dev()=
+.
+* [PATCH 6.1 237/443] tcp: ipv6: do not read ireq->pktopts from tcp_v6_send=
+_synack()
+* [PATCH 6.1 238/443] bonding: fix missing down path on speed/duplex failur=
+e after FAIL->UP
+* [PATCH 6.1 239/443] tcp: initialize send sequence numbers before deferrin=
+g TFO
+* [PATCH 6.1 240/443] initrd: flush deferred fput() before mounting root
+* [PATCH 6.1 241/443] iov_iter: take an unsigned long segment count in impo=
+rt_iovec()
+* [PATCH 6.1 242/443] fs: reject negative offsets for SEEK_DATA and SEEK_HO=
+LE in default_llseek()
+* [PATCH 6.1 243/443] sched/deadline: Fix this_bw on class change of a dyin=
+g task
+* [PATCH 6.1 244/443] perf: Fix racy update of cpc->hrtimer_interval
+* [PATCH 6.1 245/443] ata: libata-scsi: do not accept subpage code FFh in M=
+ODE SELECT
+* [PATCH 6.1 246/443] ata: libata-scsi: fix MODE SELECT field pointer for u=
+nsupported subpages
+* [PATCH 6.1 247/443] ata: libata-scsi: pass the whole mode page to the MOD=
+E SELECT handlers
+* [PATCH 6.1 248/443] gpiolib: fix GPIO descriptor leak in gpiod_get_array(=
+)
+* [PATCH 6.1 249/443] gpiolib: fix fast-path cancellation in gpiod_get_arra=
+y()
+* [PATCH 6.1 250/443] ASoC: soc-core: copy the DAI link names into the card
+* [PATCH 6.1 251/443] btrfs: zoned: fix possible UAF in wait_eb_writebacks(=
+)
+* [PATCH 6.1 252/443] btrfs: zoned: dont wait for ordered extents in do_zon=
+e_finish()
+* [PATCH 6.1 253/443] btrfs: zstd: prevent leak of workspace below maximum =
+level
+* [PATCH 6.1 254/443] ublk: publish a new device by its id only once it is =
+set up
+* [PATCH 6.1 255/443] net: skbuff: preserve fclone lifetime when freeing st=
+olen heads
+* [PATCH 6.1 256/443] af_unix: Convert unsigned long to u64 for GC.
+* [PATCH 6.1 257/443] ovl: release the upperdir/workdir in-use locks before=
+ the umount sync
+* [PATCH 6.1 258/443] cgroup/cpuset: Protect current->mems_allowed read in =
+cpuset_fork()
+* [PATCH 6.1 259/443] NFSv4: remember that the server may send CB_NOTIFY_LO=
+CK
+* [PATCH 6.1 260/443] net: Segment CHECKSUM_UNNECESSARY GSO skbs other than=
+ fraglist
+* [PATCH 6.1 261/443] net: skbuff: uncharge trimmed zerocopy frags on error
+* [PATCH 6.1 262/443] tcp: do not resurrect a former listener with SO_ATTAC=
+H_REUSEPORT_[CE]BPF
+* [PATCH 6.1 263/443] tcp: Clear DEFER_CONNECT before tcp_connect() and in =
+tcp_abort().
+* [PATCH 6.1 264/443] tcp: Drop any segments if DEFER_CONNECT is set.
+* [PATCH 6.1 265/443] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cl=
+eanup on RX init failure
+* [PATCH 6.1 266/443] tls: Break the connection after a burst of empty data=
+ records
+* [PATCH 6.1 267/443] tls: Consume empty data records in tls_sw_splice_read=
+()
+* [PATCH 6.1 268/443] KEYS: Expand key->{datalen,quotalen} to unsigned int
+* [PATCH 6.1 269/443] ALSA: hda/realtek: Fix the Dell XPS 8940 headset micr=
+ophone
+* [PATCH 6.1 270/443] kprobes: Fix double free and NULL deref in unregister=
+_kretprobes()
+* [PATCH 6.1 271/443] mm/mmzone: read each zoneref slot once when filtering=
+ by nodemask
+* [PATCH 6.1 272/443] net/smc: fix lgr/lnk lifetime vs diag reader race
+* [PATCH 6.1 273/443] net/smc: fix link group ownership in handshake abort
+* [PATCH 6.1 274/443] arm64: errata: Add Cortex-A715/A720 AMU core counter =
+workaround
+* [PATCH 6.1 275/443] spi: tegra210-quad: Unmap DMA buffers on transfer tim=
+eout
+* [PATCH 6.1 276/443] hwmon: (pmbus/mp2975) Get vout fault limits dynamical=
+ly
+* [PATCH 6.1 277/443] wifi: cfg80211: preserve mesh A-MSDU lengths when add=
+ing mesh headers
+* [PATCH 6.1 278/443] smb: client: dont block dying tasks waiting for write=
+back on fsync
+* [PATCH 6.1 279/443] smb: client: fix out-of-bounds read in dfs_parse_targ=
+et_referral()
+* [PATCH 6.1 280/443] dm: Reject table setup after queue or disk teardown
+* [PATCH 6.1 281/443] mei: me: add ice lake point LP iTouch DID
+* [PATCH 6.1 282/443] usb: xhci: disable the correct slot on alloc_dev fail=
+ure
+* [PATCH 6.1 283/443] iio: inv_sensors: prevent timestamps going back in ti=
+me in transitions
+* [PATCH 6.1 284/443] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_=
+noprof()
+* [PATCH 6.1 285/443] mm/page_alloc: apply per-task GFP context in bulk all=
+ocator
+* [PATCH 6.1 286/443] NFS: avoid spurious warning of lost lock that is bein=
+g unlocked.
+* [PATCH 6.1 287/443] NFSv4: wake blocking lock waiters when a delegated lo=
+ck is released
+* [PATCH 6.1 288/443] firmware: arm_scmi: Update ARM_SCMI_HAVE_TRANSPORT ra=
+tionale
+* [PATCH 6.1 289/443] irqchip/gic-v3: Select HAVE_ARM_SMCCC_DISCOVERY only =
+on arm64
+* [PATCH 6.1 290/443] scsi: lpfc: Fix race conditions in ELS retry handling
+* [PATCH 6.1 291/443] scsi: ch: Remove the minor from ch_index_idr after de=
+vice_destroy()
+* [PATCH 6.1 292/443] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_C=
+REDITS
+* [PATCH 6.1 293/443] Bluetooth: SMP: Serialize link key updates from smp_n=
+otify_keys()
+* [PATCH 6.1 294/443] Bluetooth: hci_event: Validate sent command length in=
+ LE Set Ext Adv Enable
+* [PATCH 6.1 295/443] Bluetooth: hci_debugfs: Fix racy toggling of debugfs =
+controlled flags
+* [PATCH 6.1 296/443] Bluetooth: hci_sync: Fix remaining advertising instan=
+ce UAFs
+* [PATCH 6.1 297/443] scsi: pm8001: Offset hardware queue index for MSI-X p=
+re-vector
+* [PATCH 6.1 298/443] net/mlx5e: SHAMPO: Do not merge packets with differen=
+t kTLS RX state
+* [PATCH 6.1 299/443] af_packet: avoid waiting for TPACKET_V3 copies at ret=
+irement
+* [PATCH 6.1 300/443] net: clear skb->mac_len in skb_unset_mac_header()
+* [PATCH 6.1 301/443] scsi: ufs-mediatek: Use devm_regulator_get() for the =
+va09 regulator
+* [PATCH 6.1 302/443] tun: complete the zerocopy buffer of packets consumed=
+ by XDP
+* [PATCH 6.1 303/443] btrfs: send: fix missing hole punching during increme=
+ntal send
+* [PATCH 6.1 304/443] ASoC: fsl_asrc_dma: release DMA channels on repeated =
+hw_params
+* [PATCH 6.1 305/443] btrfs: remove devid kobject when deleting a missing d=
+evice
+* [PATCH 6.1 306/443] btrfs: fix race between concurrent sync direct IO wri=
+tes
+* [PATCH 6.1 307/443] btrfs: zstd: fix UAF due to race between putting work=
+space and reclaim
+* [PATCH 6.1 308/443] btrfs: fiemap: deal with inline extent in fiemap_find=
+_last_extent_offset()
+* [PATCH 6.1 309/443] btrfs: fix double release of space when cloning compr=
+essed inline extent
+* [PATCH 6.1 310/443] btrfs: abort transaction on failure to update inode a=
+fter hole punching
+* [PATCH 6.1 311/443] efi: xen: Implement memory descriptor lookup based on=
+ hypercall
+* [PATCH 6.1 312/443] efi: Apply allowlist to EFI configuration tables when=
+ running under Xen
+* [PATCH 6.1 313/443] x86/efi: skip memattr table on kexec boot
+* [PATCH 6.1 314/443] x86/efi: Disregard the INITRD and MEMATTR config tabl=
+es after kexec
+* [PATCH 6.1 315/443] efi/tpm: Allocate the event log from EFI loader data =
+again
+* [PATCH 6.1 316/443] net: dsa: b53: move writing ARL entries into their ow=
+n functions
+* [PATCH 6.1 317/443] net: dsa: b53: clear stale state when creating an ARL=
+ entry
+* [PATCH 6.1 318/443] net: dsa: b53: fix mirror destination and source stat=
+e tracking
+* [PATCH 6.1 319/443] ipv4: fix conntrack defrag forwarding after ip_frag_r=
+einit()
+* [PATCH 6.1 320/443] tun: bound the NAPI receive queue
+* [PATCH 6.1 321/443] gpiolib: fix inverted trace values in gpiod_get_array=
+_value()
+* [PATCH 6.1 322/443] net: dsa: felix: fix NULL pointer dereference in feli=
+x_port_enable()
+* [PATCH 6.1 323/443] bpf: Check that an extension fits the hook of its tar=
+get
+* [PATCH 6.1 324/443] bpf: Take the attach type of the target for tail call=
+s of an extension
+* [PATCH 6.1 325/443] bpf: Reserve cookie and ip in the trampoline for tail=
+ calls
+* [PATCH 6.1 326/443] bpf: Check the attach type when a cgroup link gets an=
+other program
+* [PATCH 6.1 327/443] bpf: Give syscall programs without CAP_PERFMON the ba=
+se helpers only
+* [PATCH 6.1 328/443] bpf: Limit reads of variables of the kernel
+* [PATCH 6.1 329/443] io_uring/io-wq: apply the current cpuset to new worke=
+rs
+* [PATCH 6.1 330/443] xfrm: state: exact mark/mask match for SPI-keyed cont=
+rol-plane SA lookups
+* [PATCH 6.1 331/443] 9p: do not store the create fid on special files
+* [PATCH 6.1 332/443] vdpa_sim: serialize IOTLB updates with dataplane acce=
+ss
+* [PATCH 6.1 333/443] Bluetooth: L2CAP: Hold incoming data until encryption=
+ key size is known
+* [PATCH 6.1 334/443] Bluetooth: MGMT: Fix discovery stuck after a failed S=
+top Discovery
+* [PATCH 6.1 335/443] virtio_ring: use shadow flags when detaching split de=
+scriptors
+* [PATCH 6.1 336/443] nvme-loop: delete the controller if a reset fails
+* [PATCH 6.1 337/443] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP =
+OmniBook 7
+* [PATCH 6.1 338/443] wifi: mac80211: abort chanswitch when leaving an IBSS
+* [PATCH 6.1 339/443] net: gro: invalidate frag0 after a pull
+* [PATCH 6.1 340/443] arm64: errata: Extend the workaround for broken AMEVC=
+NTR01 counter
+* [PATCH 6.1 341/443] smb: client: fix double conversion of DFS path in set=
+up_dfs_ref()
+* [PATCH 6.1 342/443] smb: client: dont write back through O_DIRECT handles
+* [PATCH 6.1 343/443] bpf: Require CAP_PERFMON to read pinned maps with spe=
+cial fields
+* [PATCH 6.1 344/443] bpf: Require CAP_PERFMON for the dump of all storages=
+ of sockets
+* [PATCH 6.1 345/443] bpf: Take a neighbour of the L3 master in bpf_redirec=
+t_neigh()
+* [PATCH 6.1 346/443] bpf, sockmap: Keep the parser and sk_data_ready in sy=
+nc
+* [PATCH 6.1 347/443] tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY=
+ append
+* [PATCH 6.1 348/443] perf: Fix sigtrap for software events
+* [PATCH 6.1 349/443] block: fix BLKSECDISCARD zero-length range causing pa=
+ge cache invalidation
+* [PATCH 6.1 350/443] drm/i915/psr: Re-arm PSR after flush
+* [PATCH 6.1 351/443] drm/i915/psr: Clear CFF state on flip flush
+* [PATCH 6.1 352/443] drm/amdgpu: release the IMU firmware with the other G=
+FX microcode
+* [PATCH 6.1 353/443] drm/amdgpu: unwind module init on failure
+* [PATCH 6.1 354/443] drm/amdkfd: Dont reuse a VRAM page that is still refe=
+renced
+* [PATCH 6.1 355/443] drm/amdkfd: keep the DMA addresses of a range intact =
+if splitting fails
+* [PATCH 6.1 356/443] drm/amdkfd: wait for the queue quiesce in concurrent =
+SVM evictions
+* [PATCH 6.1 357/443] drm/vc4: Look up the async page flip fence before com=
+mitting the flip
+* [PATCH 6.1 358/443] fuse: clear the old EOF tail before writeback-cache w=
+rites
+* [PATCH 6.1 359/443] hwmon: (dell-smm) Reject a fan_max that the BIOS cann=
+ot take
+* [PATCH 6.1 360/443] ipv6: mcast: use skb_set_transport_header_careful() i=
+n ipv6_mc_check_exthdrs()
+* [PATCH 6.1 361/443] mm/memfd: handle GUP pins more reliably when write-se=
+aling
+* [PATCH 6.1 362/443] mm/mmu_gather: flush pending references early before =
+the folio limit
+* [PATCH 6.1 363/443] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when wr=
+ite_end fails
+* [PATCH 6.1 364/443] sctp: use skb_set_transport_header_careful() in sctp_=
+v6_err()
+* [PATCH 6.1 365/443] udp: use skb_set_transport_header_careful() in __udp6=
+_lib_err_encap()
+* [PATCH 6.1 366/443] userfaultfd: clear uffd state in child PTEs if uffd i=
+s released during fork
+* [PATCH 6.1 367/443] net: openvswitch: use skb_set_transport_header_carefu=
+l() in parse_ipv6hdr()
+* [PATCH 6.1 368/443] nvmet: zero the entire Get Log Page transfer buffer
+* [PATCH 6.1 369/443] scsi: ufs: bsg: Abort ufs_bsg_request() when runtime =
+resume fails
+* [PATCH 6.1 370/443] scsi: ufs: hwmon, debugfs: Propagate runtime PM resum=
+e errors
+* [PATCH 6.1 371/443] scsi: ufs: sysfs: Propagate runtime PM resume errors
+* [PATCH 6.1 372/443] ALSA: usb-audio: Dont queue playback URBs after stop
+* [PATCH 6.1 373/443] ALSA: timer: Protect the slave instance flags with th=
+e timer lock
+* [PATCH 6.1 374/443] ipvs: fix problems during connection deletion
+* [PATCH 6.1 375/443] ipvs: avoid stack overflow from recursive connection =
+expiration
+* [PATCH 6.1 376/443] Revert "selftests/bpf: Update tests for new ct zone o=
+pts for nf_conntrack kfuncs"
+* [PATCH 6.1 377/443] Input: elan_i2c - release firmware on the too-small e=
+rror path
+* [PATCH 6.1 378/443] wifi: mac80211: fix use-after-free when MLO link setu=
+p is rolled back
+* [PATCH 6.1 379/443] usb: gadget: f_tcm: Track BOT command kref
+* [PATCH 6.1 380/443] xfrm: hold net_device reference under RCU in bundle c=
+reation
+* [PATCH 6.1 381/443] HID: logitech-hidpp: Check bounds when deleting force=
+-feedback effects
+* [PATCH 6.1 382/443] Revert "ACPI: PM: Avoid initializing power management=
+ for absent devices"
+* [PATCH 6.1 383/443] Revert "ACPI: scan: Stop calling acpi_bus_init_power(=
+) early"
+* [PATCH 6.1 384/443] kbuild: refactor cc-option-yn, cc-disable-warning, ru=
+st-option-yn macros
+* [PATCH 6.1 385/443] Make cc-option work correctly for the -Wno-xyzzy patt=
+ern
+* [PATCH 6.1 386/443] gve: Fix race between stats query and queue reconfig
+* [PATCH 6.1 387/443] gve: Fix backward stats when interface goes down or c=
+onfiguration is adjusted
+* [PATCH 6.1 388/443] gve: Fix link flap after ethtool ops
+* [PATCH 6.1 389/443] net: starfire: fix ioaddr sign-extension causing iore=
+map() failure
+* [PATCH 6.1 390/443] NFSD: Retransmit callbacks after client reconnects
+* [PATCH 6.1 391/443] nfsd: prepare nfsd4_cb_sequence_done() for error hand=
+ling rework
+* [PATCH 6.1 392/443] nfsd: lift NFSv4.0 handling out of nfsd4_cb_sequence_=
+done()
+* [PATCH 6.1 393/443] nfsd: only check RPC_SIGNALLED() when restarting rpc_=
+task
+* [PATCH 6.1 394/443] nfsd: prevent callback tasks running concurrently
+* [PATCH 6.1 395/443] nfsd: move cb_need_restart flag into cb_flags
+* [PATCH 6.1 396/443] nfsd: RCU-protect cl_cb_session to fix use-after-free=
+ on session teardown
+* [PATCH 6.1 397/443] nfsd: clear CALLBACK_RUNNING on failed delegation rec=
+all queue
+* [PATCH 6.1 398/443] xen/events: take xenbus device reference for events
+* [PATCH 6.1 399/443] xen/blkback: avoid freeing xenbus-device before end o=
+f use
+* [PATCH 6.1 400/443] xen/pciback: fix config space access validation
+* [PATCH 6.1 401/443] xen-netback: serialise multicast filter list updates =
+across queues
+* [PATCH 6.1 402/443] xen-netback: reset the hash configuration when the co=
+ntrol ring goes away
+* [PATCH 6.1 403/443] xen-netfront: unregister the XDP rxq before destroyin=
+g its page_pool
+* [PATCH 6.1 404/443] tracing: Fix crash on lseek of recursed_functions fil=
+e in WRONLY mode
+* [PATCH 6.1 405/443] tracing/histograms: Reject non-string fields for synt=
+hetic string fields
+* [PATCH 6.1 406/443] tracing/filters: Fix glob matching on zero size strin=
+g fields
+* [PATCH 6.1 407/443] scsi: target: core: Disable protection processing for=
+ zero-block transfers
+* [PATCH 6.1 408/443] usb: storage: shuttle_usbat: set the ATA sector size =
+at device init
+* [PATCH 6.1 409/443] cgroup: Fix divide error on long fractions in cgroup_=
+parse_float()
+* [PATCH 6.1 410/443] xfrm: esp: reset outer TCP GSO metadata on espintcp i=
+nput
+* [PATCH 6.1 411/443] netfilter: xt_IDLETIMER: restrict to init_net
+* [PATCH 6.1 412/443] netfilter: conntrack: wait for RCU readers before fre=
+eing the hash
+* [PATCH 6.1 413/443] netfilter: conntrack: skip unconfirmed entries in /pr=
+oc/net/nf_conntrack
+* [PATCH 6.1 414/443] netfilter: conntrack: prevent helper extension reloca=
+tion
+* [PATCH 6.1 415/443] xfrm/compat: pass on the translated length of a socke=
+t policy
+* [PATCH 6.1 416/443] x86/CPU: Fix FPDSS on Hygon
+* [PATCH 6.1 417/443] mptcp: clear inet_opt in the child of an IPv6 listene=
+r
+* [PATCH 6.1 418/443] mptcp: do not use a raised snd_wnd for the send windo=
+w
+* [PATCH 6.1 419/443] mptcp: dont send a FIN before the pending data on fal=
+lback
+* [PATCH 6.1 420/443] mptcp: initialize drop_req in subflow_init_req()
+* [PATCH 6.1 421/443] mptcp: push pending data after a sendmsg copy fault
+* [PATCH 6.1 422/443] watchdog: npcm: Enable clock before checking running =
+state in probe
+* [PATCH 6.1 423/443] watchdog: sbsa: Evaluate MediaTek WS0 workaround afte=
+r IRQ fallback
+* [PATCH 6.1 424/443] watchdog: sp805: re-enable the clock in the restart h=
+andler
+* [PATCH 6.1 425/443] parisc: Let RCU watch interrupts taken from idle
+* [PATCH 6.1 426/443] dt-bindings: watchdog: arm,sp805: reference the Prime=
+Cell binding
+* [PATCH 6.1 427/443] usb: dwc2: gadget: fix off-by-one in ep_from_windex b=
+ounds check
+* [PATCH 6.1 428/443] usb: gadget: u_ether: Protect dev->gadget access with=
+ dev->lock
+* [PATCH 6.1 429/443] usb: gadget: pch_udc: dont call pch_udc_remove() from=
+ the probe error path
+* [PATCH 6.1 430/443] USB: gadget: Fix UAF in gadgetfs_fill_super()
+* [PATCH 6.1 431/443] usb-storage: add usb_stor_bulk_transfer_buf_timeout()
+* [PATCH 6.1 432/443] usb-storage: ene_ub6250: dont let the card-type probe=
+ hang forever
+* [PATCH 6.1 433/443] usb-storage: onetouch: Fix potential use-after-free o=
+n input failure
+* [PATCH 6.1 434/443] usb: dwc2: wa for isoc packet tx fifo flush at period=
+ic frame boundary
+* [PATCH 6.1 435/443] usb: dwc2: wait for the TT clear in endpoint_disable
+* [PATCH 6.1 436/443] usb: dwc3-am62: shut down refclk on remove
+* [PATCH 6.1 437/443] usb: gadget: bdc: the resume callback is optional
+* [PATCH 6.1 438/443] usb: gadget: snps_udc_plat: lock out the interrupt
+* [PATCH 6.1 439/443] usb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock
+* [PATCH 6.1 440/443] usb: isp1760: wait for the TT clear in endpoint_disab=
+le
+* [PATCH 6.1 441/443] usb: renesas_usbhs: link URBs with interrupts disable=
+d
+* [PATCH 6.1 442/443] Revert "USB: cdc-acm: refuse writes after disconnect"
+* [PATCH 6.1 443/443] drm/mediatek: dp: drm_err =3D> dev_err in HPD path to=
+ avoid NULL ptr
 
 and found the following issue:
 kernel build error
 
 Full report is available here:
-https://ci.syzbot.org/series/fd7396b1-9c74-4f24-96c5-92c35f87e1f4
+https://ci.syzbot.org/series/e674f32f-f596-4dbe-b68a-6fdf2fb6a325
 
 ***
 
@@ -1108,15 +844,35 @@ kernel build error
 tree:      stable
 URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/=
 linux-stable.git
-base:      18432203ad73e7a43af5a25973d8c8f0746a8121
+base:      4560fa720c48d7341a248bbd0d722db71ba6b421
 arch:      amd64
 compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/bed2c37a-a8a4-4e3e-9624-ae126f6d6d7=
-c/config
+config:    https://ci.syzbot.org/builds/64ad4fb2-5efd-4386-a2cb-fb17dfe9d74=
+4/config
 
-fs/nfs/nfs4proc.c:7333:30: error: variable has incomplete type 'struct cb_n=
+scripts/bpf_doc.py:62: SyntaxWarning: invalid escape sequence '\w'
+scripts/bpf_doc.py:64: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:116: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:120: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:135: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:143: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:156: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:169: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:182: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:221: SyntaxWarning: invalid escape sequence '\s'
+scripts/bpf_doc.py:226: SyntaxWarning: invalid escape sequence '\s'
+scripts/bpf_doc.py:241: SyntaxWarning: invalid escape sequence '\w'
+scripts/bpf_doc.py:264: SyntaxWarning: invalid escape sequence '\s'
+scripts/bpf_doc.py:277: SyntaxWarning: invalid escape sequence '\('
+scripts/bpf_doc.py:410: SyntaxWarning: invalid escape sequence '\*'
+scripts/bpf_doc.py:501: SyntaxWarning: invalid escape sequence '\ '
+scripts/bpf_doc.py:583: SyntaxWarning: invalid escape sequence '\ '
+init/do_mounts_rd.c:277:2: error: call to undeclared function 'init_flush_f=
+put'; ISO C99 and later do not support implicit function declarations [-Wim=
+plicit-function-declaration]
+fs/nfs/nfs4proc.c:7115:30: error: variable has incomplete type 'struct cb_n=
 otify_lock_args'
-fs/nfs/nfs4proc.c:7337:19: error: no member named 'cl_lock_waitq' in 'struc=
+fs/nfs/nfs4proc.c:7119:19: error: no member named 'cl_lock_waitq' in 'struc=
 t nfs_client'
 
 ***
