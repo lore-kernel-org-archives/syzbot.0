@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244520;
-	b=2JG+w4GnHJbfryadCZCu2MzByBBNnwH/Xb0qkAu466++rkYwvuCIoeljUcbUzjtAJ/6Q
-	 +vA/MZIDUfdrCPCGi7jl+2dbsVlzc9sq+rxC3BFcPMM/zOgaqf4nNPk6P51bXGttL4no7
-	 +F2cImZzcJEcupMxtPG2tT6kuq3CMVQ/qgVvAjdc+qi4lWwLkaAp8auwsMWjpb05nvjbV
-	 6KYvy60Nl3BubEJl5Arthx34QdA4n7H4FhyJhAImPr9tFjsUBGmzuPHC1uYQKK3QwtNZu
-	 tfhs1HS4KimkQDQCawD1DVN2G5+0cqRNgExsYPhmYXunosRg16805QwHdUhn1AIa+zw==
+	t=1797244772;
+	b=K/jbsFStcDNlLK3NdmdA7h68RTCWV3MKlzVB/pvJgcGvzYFVYfOmKRf+XjorMYOeq8L+
+	 KarXXvwsgYx4f1yL3q6Tso6C8YK8w1XNysmWCdNdJsTDjziR+pVvl/RgPJQjvw/BYzDS0
+	 xzBAnSr8aGFskrlouFeVT7DHDItWar8csFklmjtQqxqQxiiIIjhcsl972KK6/HWZ+/KFa
+	 N4VHav0jZHGzFBm9oTZCck74ZnMNYL2Wo453MkWOeDE1hgnhG1/jMlnC5mnY2t5nFuowm
+	 +kUIXocrAkelOe8J1AsN3q+CYhey4CtC571e+amTRpgJjkH3ceylYtSzFx5vbuAibtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244520;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=9a5uIHnfilW3ESMsRTpz65nihQmotoVRsvgfs3V/8VQ=;
-	b=qI5/sR+yotFwkHW0pAcXj1NO/B3L6MSPwgK76uBnB42WCB8Dz5AO8X6G6o6taQX8Aw7s
-	 dGhIUt68WYrNtxcEA4DrYDGBJLDVDlD3M/VN3iR1JctIkbdN+AJg3mRgxwI4IaTiBFplQ
-	 97X+6AYALPnNEACbHSl0odRJRgd1zgyTfGEiHQU85mEDpW0bqmPw3svFNqG298zgCOLMC
-	 +b/Fw4r+/2XnpjW5re96J3yQ/6TAWR6LjFBE9cRHy2xO5Q/dR9MN+g0VHankSYt2rt8sX
-	 7vMzSioTm/VG1MOBIC4Daxu5O86Me59X9632pLRlQbqgi9xYkkVLpIHovyNY9dxqcSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244772;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qToo4rTr67vIaeDf2MsoywnuM0I1/X9fIKScQkJAR1U=;
+	b=mwPrJRXOfw+BjeIEgguuqg14+6HobjcupPABajcbqEkKP8NXqCpVtffJcJ7ltfkCmB3X
+	 A9Eega6PjHxlkM7f5GE+Cz9yQPOH3zwgfgWruugLMFtYg2ZhndwxX+pkqjfwb4qSU2JbY
+	 9WV9RpWj1wPA6m6Lo4Uhu0uZxUZLpbXB1sKxz77drdd/9gBHVn6uxtVwvvuvNC9f1itPt
+	 CY7rJtDQEpLVISbfISr9k6ilGiFzad6PL+ZbgzgZyITRN659YL7gWpRPplxjw06GA8L8U
+	 YXcVyF1CHv4dbrTq6UjYq+AaekwIKiZhJAP1zGars/mtM0hBGMY+U8pQ9+PTCV7bOUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLUNm8RD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="I6P/lT0w";
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3B26606A689
-	for <syzbot@lists.linux.dev>; Mon, 14 Dec 2026 10:35:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A264606A31D
+	for <syzbot@lists.linux.dev>; Mon, 14 Dec 2026 10:39:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A264606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLUNm8RD
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D11621F01567;
-	Mon, 14 Dec 2026 10:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244520;
-	bh=9a5uIHnfilW3ESMsRTpz65nihQmotoVRsvgfs3V/8VQ=;
-	h=From:To:Cc:Subject:Date;
-	b=mLUNm8RDIoMVjx5ILD4o70O/U5iynYSf5K5BawYbzBSxn+gLbA0SCIr8BFeyiZ/VO
-	 g7Dti6Qr9bh+32yugdrYbiBonrk56f944LMOxcu4vf8iOHBYYAe1la9BDE7lFGMqNi
-	 Fu6gqzOqfp2YGgkbwd08d0v9nNSkWY/R/LeEF6cfxzGixcHWYQfj98P95+ZR+CyWmA
-	 yvKdQfxSue+ycR38WhI8q7HlPfO8c4cQjyBE/z6+Y/IUfg7X7qAARrody5d7FLm1Xv
-	 67kyFsgr13aRGjojWmPUMTJsOrx5eF0SWT2xY4ZGcoXSwkxrN2EU3gYonRWoSpItIo
-	 JG9ANa1zZSVyQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "David Airlie" <airlied@gmail.com>, <dri-devel@lists.freedesktop.org>, "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>, "Simona Vetter" <simona@ffwll.ch>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Daniel Vetter" <daniel.vetter@ffwll.ch>
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH] drm/atomic: Fix use-after-free in drm_atomic_helper_wait_for_vblanks()
-Message-ID: <9aa59b37-f8a7-4d75-b170-9f3ad706aa75@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6P/lT0w
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so4040040a12.0
+        for <syzbot@lists.linux.dev>; Mon, 14 Dec 2026 02:39:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797244771; x=1797849571; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qToo4rTr67vIaeDf2MsoywnuM0I1/X9fIKScQkJAR1U=;
+        b=I6P/lT0w+0/QQ6V2DK1hXhAKflQ3y+07upqkMdz4ykiqBXsMb7As3xD3X9wuzzVgoX
+         FQO6CkY+uYjDXOENHwEvy4kO9VQ1OviGQUR46PwNZr+mv+CibId3l5s2tCHWL5bJSLgl
+         X2K8PBXRkqX4lXl9Y6snAliRDUEBev536tSksUSVM/Xl6eQZUAW1DLt2l8KQS66VG1dk
+         BTF5J21YujVldU1FWODroSlDJ+ZviI+BY0aElJjGux+k4ITEU5OalrAN9r3FC/bkIoo3
+         Xm89GUX5FJrPCUKcnrlT5LoJiVmlgfoBmgNBbf2+3JbDXHMa8VG06V0YMyxI3JlNkL7d
+         73Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797244771; x=1797849571;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qToo4rTr67vIaeDf2MsoywnuM0I1/X9fIKScQkJAR1U=;
+        b=fWVfkhey6OpQqxGu65KGOnLiYNbFyhLrO6PDOp/y2cns4ALTF4IRwE/HkahHT+Fo8r
+         7osNCnwfkV5QBPIpFY/5PdNpf2WQIi3t8OM/H5SQs1ygStKtVVXYyIg0Nls5sSO5w+5D
+         BFaxJBvumk0f579L5h3kXlEtDiT3mFXbTmWmZ8ZhjCHt56Z8ti2vmp15kDSq77aITZJ0
+         jh3feYzAxE5//KrOkTS4jS+LW10SDBIu02ZnX86bFsQo2pxzIhiwlTNMkpKyWIIMNQK6
+         FUq1GIGNj8Dw9r6RWDcm3KCQIaU3l+sfl/sUQ4+Pe3l4gAuvEZFGS36FddQG8lkBLWug
+         sH7g==
+X-Gm-Message-State: AB4q+uFJ53IVXs653a6WmDTtmhbixi3h6LcOVEZH/zU1dnv/y475KsxD
+	xOLitpI6Qiv+Hllx8E7yZUXfDa3WJXXPcTcYHackvTdm2TBR8+FxcJgO
+X-Gm-Gg: AZFdTZcRLcYgIE9RBPda1np8K3nXjZ+pdy6g/iYQa4LPWoYAfYEZAOcDvynD6w3de8r
+	WHclmoEuZfh8T+EkJ+wb0g1zMLG4mOmhE5hMBzmF1Ak2FYnb5HKNmSXuFLe2iAHy97B2qPsUmvb
+	pJK2uSkhHBIz8RD3v0H3yyYtn86+Naph2zYHYwK8rmN0TyyzIl8+CpToJFW98fpA2X7j2LsQ1Yy
+	DXGVoJECLM3ia3uoERWy6Ub4Wh9m1HPSEP7ghTHo1SxlPHS/utu1Sxrj8EPE2hEbBhZnGlUejEN
+	DHNIEw74dsiOk+rvojEV8c9C98QaDfZPEGBF9XfYVdp8ppx11/7ZYzE/iIblbF+TI81QD/1phsQ
+	SYv0YCy9l0yEEhGSBV/maeSv5gWzWhS7dKAQ3mG2AY8ioJhR4F73pYZW/FZiLCi1f1DJucwOBn9
+	iLIAOrx2G+i+QX/wRUSPh52W9tqJORKn/ZRJ5QDO9b8Qz3aTIpYvmgdmgr1j50XJwrKgIP3pGBS
+	XerGhZx7GxJICLEPV9OIGal8bL6LQCLWFd3RpCSig6Z7joFkAvcmUrEB1Cmvr+oewy2Cg9Di7SW
+	wBIA/0cj9XBJUkZyCIypsuUseKESmfqvDdeiDb8qfJDaTKDEn8F0G+wR4WOKFfFoWlSLHmvRDDL
+	C9vMnvBjDWLyWzA64Yg1XkdF6hVey1COCmBT6WOAM3HP4WGTh0mTkHdvRtfwjOCuF40Y5Deuulv
+	bIQO1hvnwOuY5sM7RoyWy/0tfMNbUcos3Sh4J53Cqjj+Sjy9kSOrMCHud3YY14Sbo=
+X-Received: by 2002:a05:6402:2707:b0:6bc:a8dc:54fb with SMTP id 4fb4d7f45d1cf-6c3c3abce0dmr2806250a12.4.1797244770350;
+        Mon, 14 Dec 2026 02:39:30 -0800 (PST)
+Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acb9df4sm1823722a12.2.2026.12.14.02.39.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 02:39:30 -0800 (PST)
+Message-ID: <5ca7237f-7ed0-48fc-928b-0f6ab5f3e143@gmail.com>
+Date: Mon, 14 Dec 2026 11:39:29 +0100
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,111 +92,196 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Mon, 14 Dec 2026 10:35:19 +0000 (UTC)
-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] usb: gadget: mass_storage: defer file open to
+ workqueue
+To: syzbot <syzbot@kernel.org>, syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+References: <dba5bf38-fc4a-4f36-9069-397e269115ce@mail.kernel.org>
+Content-Language: en-US
 From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+In-Reply-To: <dba5bf38-fc4a-4f36-9069-397e269115ce@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In the atomic commit pipeline, drm_atomic_helper_wait_for_vblanks() is
-called after drm_atomic_helper_commit_hw_done() has signaled completion of
-the hardware commit. Once drm_atomic_helper_swap_state() installs
-new_crtc_state into crtc->state and hw_done is signaled, the commit no
-longer owns new_crtc_state. A subsequent commit only waits on hw_done and
-flip_done before swapping out and freeing the previous crtc->state via
-drm_atomic_commit_default_clear(). If a nonblocking commit's commit_work
-worker is preempted between drm_atomic_helper_commit_hw_done() and
-drm_atomic_helper_wait_for_vblanks(), a concurrent synchronous commit can
-free new_crtc_state, causing a slab-use-after-free read when
-drm_atomic_helper_wait_for_vblanks() checks new_crtc_state->active.
+On 8/5/26 14:23, syzbot wrote:
+> When a user writes a file path to a configfs attribute (e.g., the
+> lun.0/file attribute of the USB mass storage gadget) and the provided path
+> happens to reside on the same configfs filesystem, it triggers a lockdep
+> warning about a possible recursive locking on the sb_writers percpu rwsem.
+> 
+> Because configfs attributes are regular files, the VFS layer acquires the
+> sb_writers freeze protection lock for the configfs superblock when the
+> write() syscall is issued. When the driver's store method subsequently
+> calls filp_open() to open the backing file, filp_open() attempts to acquire
+> the sb_writers lock again for the target path's superblock. If the target
+> path is also on configfs, it results in a recursive lock on the same
+> superblock, which lockdep correctly flags as a potential deadlock.
+> 
+> Fix this lock inversion by deferring the execution of fsg_lun_open() to a
+> system workqueue. By executing the file opening in a separate worker
+> thread, it escapes the lockdep context of the write() syscall and does not
+> inherit the sb_writers lock held by vfs_write(). The store method uses
+> flush_work() to wait for completion and return the synchronous error code,
+> preserving the existing API behavior.
+> 
+> The lockdep warning is as follows:
+> 
+> WARNING: possible recursive locking detected
+> task is trying to acquire lock:
+> ffff8881899b0500 (sb_writers#12){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90
+> fs/namespace.c:494
+> 
+> but task is already holding lock:
+> ffff8881899b0500 (sb_writers#12){.+.+}-{0:0}, at: file_start_write
+> include/linux/fs.h:2733 [inline]
+> ffff8881899b0500 (sb_writers#12){.+.+}-{0:0}, at: vfs_write+0x231/0xbb0
+> fs/read_write.c:683
+> 
+> other info that might help us debug this:
+>  Possible unsafe locking scenario:
+> 
+>        CPU0
+>   lock(sb_writers#12);
+>   lock(sb_writers#12);
+> 
+>  *** DEADLOCK ***
+> 
+> Call Trace:
+>  <TASK>
+>  sb_start_write+0x4d/0x1c0 include/linux/fs/super.h:125
+>  mnt_want_write+0x41/0x90 fs/namespace.c:494
+>  path_openat+0xa7b/0x3850 fs/namei.c:4860
+>  do_file_open+0x23e/0x4a0 fs/namei.c:4892
+>  filp_open+0x16d/0x1d0 fs/open.c:1343
+>  fsg_lun_open+0x6c/0xe00 drivers/usb/gadget/function/storage_common.c:194
+>  fsg_store_file+0x19e/0x400
+>  drivers/usb/gadget/function/storage_common.c:455
+>  configfs_write_iter+0x33a/0x430 fs/configfs/file.c:229
+>  vfs_write+0x61e/0xbb0 fs/read_write.c:687
+>  ksys_write+0x156/0x270 fs/read_write.c:739
+>  do_syscall_64+0x174/0x580 arch/x86/entry/syscall_64.c:94
+>  </TASK>
+> 
+> Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
+> Assisted-by: Gemini:gemini-3.5-flash Gemini:gemini-3.1-pro-preview syzbot
+> Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
+> Link: https://syzkaller.appspot.com/ai_job?id=43881a07-9f58-4a9b-b110-6696a48ed088
+> To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+> To: <linux-usb@vger.kernel.org>
+> To: "Andrzej Pietrasiewicz" <andrzej.p@samsung.com>
+> Cc: <linux-kernel@vger.kernel.org>
+> 
+> ---
+> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
+> index 75831f2c7..45842f8e0 100644
+> --- a/drivers/usb/gadget/function/storage_common.c
+> +++ b/drivers/usb/gadget/function/storage_common.c
+> @@ -24,6 +24,7 @@
+>  #include <linux/file.h>
+>  #include <linux/fs.h>
+>  #include <linux/kstrtox.h>
+> +#include <linux/workqueue.h>
+>  #include <linux/usb/composite.h>
+>  
+>  #include "storage_common.h"
+> @@ -434,6 +435,21 @@ ssize_t fsg_store_nofua(struct fsg_lun *curlun, const char *buf, size_t count)
+>  }
+>  EXPORT_SYMBOL_GPL(fsg_store_nofua);
+>  
+> +struct fsg_lun_open_work {
+> +	struct work_struct	work;
+> +	struct fsg_lun		*curlun;
+> +	const char		*filename;
+> +	int			rc;
+> +};
+> +
+> +static void fsg_lun_open_work_func(struct work_struct *work)
+> +{
+> +	struct fsg_lun_open_work	*fwork;
+> +
+> +	fwork = container_of(work, struct fsg_lun_open_work, work);
+> +	fwork->rc = fsg_lun_open(fwork->curlun, fwork->filename);
+> +}
+> +
+>  ssize_t fsg_store_file(struct fsg_lun *curlun, struct rw_semaphore *filesem,
+>  		       const char *buf, size_t count)
+>  {
+> @@ -451,8 +467,17 @@ ssize_t fsg_store_file(struct fsg_lun *curlun, struct rw_semaphore *filesem,
+>  	/* Load new medium */
+>  	down_write(filesem);
+>  	if (count > 0 && buf[0]) {
+> +		struct fsg_lun_open_work fwork;
+> +
+> +		fwork.curlun = curlun;
+> +		fwork.filename = buf;
+> +		INIT_WORK_ONSTACK(&fwork.work, fsg_lun_open_work_func);
+> +		schedule_work(&fwork.work);
+> +		flush_work(&fwork.work);
+> +		destroy_work_on_stack(&fwork.work);
+> +		rc = fwork.rc;
+> +
+>  		/* fsg_lun_open() will close existing file if any. */
+> -		rc = fsg_lun_open(curlun, buf);
+>  		if (rc == 0)
+>  			curlun->unit_attention_data =
+>  					SS_NOT_READY_TO_READY_TRANSITION;
+> 
+> 
+> base-commit: 075b74841bd0065a3bda3440873c747938e69b68
+Please drop the workqueue deferral and keep the open in the writer's
+task.
 
-Add a bool active field to struct __drm_crtcs_state, reset it in
-drm_atomic_commit_default_clear(), and cache new_crtc_state->active into
-state->crtcs[i].active during drm_atomic_helper_swap_state() before hw_done
-can be signaled. Update drm_atomic_helper_wait_for_vblanks() to iterate
-with for_each_old_crtc_in_state() and check state->crtcs[i].active instead
-of dereferencing new_crtc_state. This keeps the flag within the lifetime of
-struct drm_atomic_commit without delaying hw_done until after vblank waits.
+Running fsg_lun_open() from a kworker does not remove the recursive
+freeze protection. The writer still holds sb_writers of configfs while
+it waits in flush_work(), and the kworker still takes sb_writers of the
+same superblock in open_last_lookups() when the name is on configfs and
+misses the dcache, for example an absolute name below the configfs
+mount. The nested acquisition only moves into another task that the
+writer waits for, and on a freezable superblock that deadlocks as soon
+as a freeze is pending. The same deferral was proposed on linux-usb in
+July and rejected for this reason [1].
 
-Fixes: 9f2a7950e77a ("drm/atomic-helper: nonblocking commit support")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0f999d26a4fd79c3a23b
-Link: https://syzkaller.appspot.com/ai_job?id=a0c63f30-6a0c-4071-bd8a-8aeba5423908
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+The kworker also changes what is opened and with which rights. It
+resolves the name with the root, working directory and mount namespace
+of init, so relative names, a chroot and the mount namespace of the
+writer are ignored, and it opens the file with kernel credentials, so
+the permission and LSM checks and the read-only fallback on -EACCES no
+longer apply to the writer. The reproducer passes only because its
+relative name file0 no longer reaches configfs.
 
----
-diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-index 9bb761eda..25414f803 100644
---- a/drivers/gpu/drm/drm_atomic.c
-+++ b/drivers/gpu/drm/drm_atomic.c
-@@ -318,6 +318,7 @@ void drm_atomic_commit_default_clear(struct drm_atomic_commit *state)
- 		state->crtcs[i].state_to_destroy = NULL;
- 		state->crtcs[i].old_state = NULL;
- 		state->crtcs[i].new_state = NULL;
-+		state->crtcs[i].active = false;
- 
- 		if (state->crtcs[i].commit) {
- 			drm_crtc_commit_put(state->crtcs[i].commit);
-diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index ccfe3840d..24c50f89b 100644
---- a/drivers/gpu/drm/drm_atomic_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -1890,7 +1890,7 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
- 				   struct drm_atomic_commit *state)
- {
- 	struct drm_crtc *crtc;
--	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
-+	struct drm_crtc_state *old_crtc_state;
- 	int i, ret;
- 	unsigned int crtc_mask = 0;
- 
-@@ -1901,8 +1901,8 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
- 	if (state->legacy_cursor_update)
- 		return;
- 
--	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
--		if (!new_crtc_state->active)
-+	for_each_old_crtc_in_state(state, crtc, old_crtc_state, i) {
-+		if (!state->crtcs[i].active)
- 			continue;
- 
- 		ret = drm_crtc_vblank_get(crtc);
-@@ -3333,6 +3333,7 @@ int drm_atomic_helper_swap_state(struct drm_atomic_commit *state,
- 		new_crtc_state->state = NULL;
- 
- 		state->crtcs[i].state_to_destroy = old_crtc_state;
-+		state->crtcs[i].active = new_crtc_state->active;
- 		crtc->state = new_crtc_state;
- 
- 		if (new_crtc_state->commit) {
-diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
-index 3ae35b09c..5224e1a98 100644
---- a/include/drm/drm_atomic.h
-+++ b/include/drm/drm_atomic.h
-@@ -231,6 +231,17 @@ struct __drm_crtcs_state {
- 
- 	s32 __user *out_fence_ptr;
- 	u64 last_vblank_count;
-+
-+	/**
-+	 * @active:
-+	 *
-+	 * Cached value of &drm_crtc_state.active from @new_state, saved in
-+	 * drm_atomic_helper_swap_state() for use by
-+	 * drm_atomic_helper_wait_for_vblanks() after
-+	 * drm_atomic_helper_commit_hw_done() is called, when @new_state may
-+	 * already have been freed by a concurrent commit.
-+	 */
-+	bool active;
- };
- 
- struct __drm_connnectors_state {
+Instead, change fsg_lun_open() so that no write-intent lookup happens.
+Resolve the name once with kern_path(filename, LOOKUP_FOLLOW, &path),
+reject anything that is not a regular file or a block device before
+opening it, and open the resolved path with
+file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0), falling back to
+O_RDONLY on -EROFS or -EACCES as today. Drop the path reference after
+the opens. With an empty name there is no last component to look up,
+so no freeze protection is taken, while may_open(), the LSM and IMA
+hooks and the read-only fallback still run with the writer's
+credentials. The type check after the open then becomes redundant, and
+the remaining "file not readable" path needs an explicit -EINVAL,
+because rc no longer starts with that value.
 
+Please also rewrite the description for the new change. This is a
+recursive acquisition of sb_writers on the same superblock, not a lock
+inversion, and moving the open out of the lockdep context of write() is
+not a fix. Mention that configfs and sysfs cannot be frozen, so the
+report is a lockdep violation and not a hang. Keep the existing Fixes
+tag for ef0aa4b92cf1, which made the backing file settable through
+configfs.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+While rewriting it, a few smaller points would also help. Use the
+subject prefix "usb: gadget: f_mass_storage:", which most commits to
+the mass storage function and the commit named in the Fixes tag use,
+and replace the full lockdep dump with the two acquisition sites and
+the key call chain, vfs_write() into configfs_write_iter(),
+fsg_store_file(), fsg_lun_open(), filp_open() and mnt_want_write(). The
+dump is longer than the rest of the description, and several of its
+lines are broken in the middle of a frame.
+
+[1] https://lore.kernel.org/linux-usb/085a5b28-97c3-4934-9006-bb140c45ebcf@rowland.harvard.edu/
+
 -- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Krystian Kaniewski
