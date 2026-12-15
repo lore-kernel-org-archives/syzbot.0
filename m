@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346533;
-	b=WkYPZu7+M3ipNWgF8xSxnAH32qVPyBrrsAk2P0zRAc1N5DE1NGNdizo4L6bJPWQvcnXD
-	 6pn2QMHFJffLMht7L796a7n4lhrsP6hcBoWPdnYYdrXf7j+geW19Ri/40/kS+iX4yDqFK
-	 5wWc5tlVgT3G+WDEo4ffGfm7i+yTym9KFx8e/CGIq03N/F4dHHnRO0ZymZjeSJy5tUko/
-	 IQiWXVZwRe16P1ejRpkXBghi8iSxV6xxOBVQ1oTBFwx+PSAPrjZ0jB8C/LWhmsGWH+HNU
-	 Nr1bjDL6q1QHWo7qUqE1dhn2ZvUJVPTiKerhIkCnT6MQtde7G+DgtaGmVZTYI1fi9wA==
+	t=1797364244;
+	b=sZH3o55HuNEKMzOKWKW41W34koTf8uEGNqCCM66pxUdQdzWzoilaTaKUo7IJ+o6AmYkX
+	 UxHwHC6twIKjxmo765toFYkwKCSXxzQteqh+9GFlL3lBQLHAl0W3JjWSJrVdMi+otcBsI
+	 rMzEguNZMfBPH9F8Q6oK8pCiLrjt17x2HVb+38rxlxk6wpnSEiRSVCDi/O/78j4BKM59N
+	 QYH7LjPEgVNgLs1tHxhQlDqi28hy9nMR99ye79Mh72dcviy6J8SFYcRnSKGIH8VU6PVhf
+	 sNjOhjdYNwEpID4yGbZhx18N3GdHoJ6W+Dl3RU0GrgJqCcTIMqoLOU6g8ViPwhl4I5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364244;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=4Ude9NljdZFauZond+4C43bGIMUKveesvHFAV8PuJl0=;
-	b=2FtGAe4O8aWbMGwKAmzdD7RZG4pp/JHbDk5uJrp50ftjUPUxmvYPJmDKplX/zNten0C1
-	 EdYU+sjnJnN7w+9QJdjy647boO39vhlNaa7TV8U1uwp69+EXV2rABQhqDVaaV5UvPrbnz
-	 6fIc20uAm3URifOxq6j3Or5uxTg/ENBl3DQRc3QylMheV4kMMxGsdnafqC9H0flSwR1oB
-	 ULZ4MqK+5ODUxmyHwd1BLkRLcYI5tmu+GGu2bPArXmk5oyPQdWK0X+GwkrIqcsGeqPyIg
-	 +Akf17I2biDEYU3u+m2ej0rkbpU0rv6G/gbCqmTQvb4jKL6dxBjBN0gU9/ygBVJGCzQ==
+	bh=/VyoT42XkrDneJXPgKK6sA7fdgsW9Bemz83k8DxmXos=;
+	b=jPEBdWOedyMRHHnIVMHxtZbQrj5YlnHtx4XfUCn0rq7xjpLZ5VgroWtkj54KY1cF9BUN
+	 rat59DXmQgV3S/syTJw75nf09/vBDto+t1Bkmlo3Ir49Jnn+6ufZRjgJyJSMwiHlHG/M5
+	 8C2ZuVN/NlTgoDkCSzCk5fkqyD013b1V9jIjF+Tns5GFpZ8BCayoE8KqixsnzwRgstO9R
+	 PpMcaLuZXwrtleTUR+m6GoVALIBOnpNuYDFNZD0/crJi5OXlqlEzsm9bxA+GC2PwmERb1
+	 PVM4PFn0IgnxR5Y5pVA9TnqW0z1IyxpdsYzIIU4lcheUo8CXtm0nwvN7+WEZ2zcJ+1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ituHGZce;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J8Ui/YrU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E34E606A68B
-	for <syzbot@lists.linux.dev>; Tue, 15 Dec 2026 14:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0851F606A31D
+	for <syzbot@lists.linux.dev>; Tue, 15 Dec 2026 19:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ituHGZce
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5ECE61F00936;
-	Tue, 15 Dec 2026 14:55:33 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J8Ui/YrU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 750531F00936;
+	Tue, 15 Dec 2026 19:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797346533;
-	bh=4Ude9NljdZFauZond+4C43bGIMUKveesvHFAV8PuJl0=;
+	s=k20260515; t=1797364243;
+	bh=/VyoT42XkrDneJXPgKK6sA7fdgsW9Bemz83k8DxmXos=;
 	h=From:To:Cc:Subject:Date;
-	b=ituHGZcefUXda4OAJ8po3f4MsUh6XQTBUseOyFM4VrN9gouA7T0vZ+8SLU0wXl/xd
-	 TJ/8TyRRQggMDW1MEhon8c5gtBtaSYzGCIjJriYz3wW4u/gLJ5yig3wx7DG5PfuzBm
-	 Dyf64JvH+5FirWez8onz4wRF1uwFNppGdDEoYDR4/l3HLIejvy+YyAjKZzz57VtCJJ
-	 5RELMFbgdzLeSJkAQztENwpiJZdhEobO8xLbgk1xPYELCr4rWSEUeKv4B49WtGC8vD
-	 +sPawDkD+FNwnqlcBPeu98fzDjw63ieZEa/HxgzNLwRX0Gc0L+nqUbtc9eq26uhy/N
-	 nJivPV2LaXQDg==
+	b=J8Ui/YrUhKX7KgsPie1PvKSF6LmsR3hICHzI09p2VHVpcGIvBjNvwThzjbebyftHb
+	 F0AYyVCO1R5ZWbpsh6th/EUHgSVoKVPYrSccvcSr7v5sOR7EJelPFE5zQL+G1qRZSA
+	 9zifjNq6k7D3T1IRc3nH2GFwgqUse8e3DpIb25BoL2IGNODP8H2vQnjdINcJpyD8Y6
+	 ftV84GkSuGsorgKI7NLLMlmrOmqac+fV9uXfCxXfth15qA67uXWotImq8bW7K/Kr4k
+	 IW82wSA/FFLhg9ZCrjZLUZVt82Y9LFDTAmkSjk1ya1zoIBm+18tYa7aEvS7GUxRSKc
+	 6MgVVVjb821uw==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: mc, v4l2: fix request object unbind race on teardown
-Message-ID: <c365569f-8a44-405f-9bf6-855a01f35993@mail.kernel.org>
+Subject: [PATCH RFC] RDMA/rxe: Fix per-netns UDP tunnel socket leaks and races
+Message-ID: <ae50f237-4981-4723-92f7-0b6fd0651fb5@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,576 +55,721 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Tue, 15 Dec 2026 14:55:33 +0000 (UTC)
+Date: Tue, 15 Dec 2026 19:50:43 +0000 (UTC)
 
-A request-scoped struct v4l2_ctrl_handler is linked into two separate lists
-with independent owners: req->objects on the media_request and requests on
-the parent main v4l2_ctrl_handler. Closing the request fd
-(media_request_release() -> media_request_clean()) and freeing the main
-control handler (v4l2_ctrl_handler_free() ->
-v4l2_ctrl_handler_free_request()) can race concurrently on the same
-media_request_object. Because media_request_object_unbind() reads obj->req
-without re-checking it under req->lock and returns void while callers
-unconditionally call media_request_object_put(), both teardown paths can
-try to delete and put the same object, triggering list_del corruption
-(kernel BUG at lib/list_debug.c:58) and potential use-after-free of the
-object, req, or main handler. In addition, media_request_clean() and
-v4l2_ctrl_handler_free_request() walk req->objects and hdl->requests
-without locking, and media_request_object_unbind() could decrement
-req->num_incomplete_objects for an already-completed object while the
-request is still queued.
+In the Soft-RoCE (rxe) driver, per-network-namespace UDPv4 and UDPv6 tunnel
+sockets are created on demand for the first RXE device in a namespace and
+tracked by overloading sk->sk_refcnt against SK_REF_FOR_TUNNEL (2) via
+sock_hold() and __sock_put(). Because rxe_newlink() called rxe_net_init()
+before rxe_net_add() without unwinding on failure, any failed device
+creation (such as ib_alloc_device() or ib_register_device() failing) leaked
+tunnel socket references, leaving the sockets unfreed when the namespace
+exited and causing kmemleak reports for struct udp_sock, struct udp6_sock,
+their LSM security blobs, and udp_prod_queue. Relying on sk->sk_refcnt for
+device counting was also racy and asymmetric: concurrent UDP stack lookups
+or concurrent rxe_newlink(), rxe_dellink(), and NETDEV_UNREGISTER calls
+could misread sk->sk_refcnt or invoke rxe_net_del() twice for the same
+device, and module unload via ib_unregister_driver() bypassed rxe_net_del()
+and leaked sockets whenever multiple devices existed in a namespace. In
+addition, NETDEV_UNREGISTER and rxe_enable_driver() relied on
+ib_device_get_by_netdev() and ib_device_get_netdev(), which could miss
+unregistration when ib_dev refcount was zero or race with netdev
+detachment.
 
-Make media_request_object_unbind() return bool and synchronize obj->req
-updates with READ_ONCE/WRITE_ONCE and an obj->req != req check under
-req->lock, unlinking via list_del_init() so only the winning caller invokes
-ops->unbind() and drops the bound object reference; update callers in
-mc-request.c, v4l2-ctrls-request.c, and videobuf2-core.c accordingly. Hoist
-the obj->completed check in media_request_object_unbind() to avoid
-decrementing req->num_incomplete_objects when unbinding a completed object,
-and apply the same obj->req validation in media_request_object_complete().
-Protect the state transition to MEDIA_REQUEST_STATE_CLEANING in
-media_request_release() with req->lock and drain req->objects in
-media_request_clean() under req->lock by taking a temporary reference with
-media_request_object_get() before unlocking to unbind.
+Replace the sk->sk_refcnt overloading with an explicit active-device
+counter and mutex in struct rxe_ns_sock via rxe_ns_get() and rxe_ns_put().
+When the first device attaches in a namespace, rxe_ns_get() creates both
+the IPv4 and IPv6 UDP tunnel sockets (releasing the IPv4 socket if IPv6
+setup fails with an error other than -EAFNOSUPPORT) before publishing them
+and incrementing the count. When the last user releases it in rxe_ns_put()
+(or defensively in rxe_ns_exit()), rxe_ns_release_socks() clears the
+pointers, waits for RCU readers with synchronize_rcu(), and releases the
+sockets with udp_tunnel_sock_release() under the mutex, leaving
+sk->sk_refcnt solely to the networking stack. Also hold the RCU read lock
+across ip6_dst_lookup_flow() in rxe_find_route6() instead of dropping it
+inside rxe_ns_pernet_sk6().
 
-Add a dedicated requests_lock spinlock and main_hdl pointer to struct
-v4l2_ctrl_handler to serialize list membership, request_is_queued, and
-detachment across v4l2_ctrl_handler_free_request(),
-v4l2_ctrl_request_bind(), v4l2_ctrl_request_queue(),
-v4l2_ctrl_request_unbind(), and v4l2_ctrl_request_complete(), using
-child-to-parent lock nesting where both handlers are locked. In
-v4l2_ctrl_handler_free_request(), drain hdl->requests under lock, pin the
-child handler and clear its main_hdl pointer, and acquire a temporary
-reference on req with media_request_get_unless_zero() before dropping
-requests_lock to unbind. Acquire the caller's object reference in
-v4l2_ctrl_request_bind() before publishing the handler on
-main_hdl->requests, and drop the redundant second
-media_request_object_find() lookup in v4l2_ctrl_request_complete().
+Move tunnel attachment into rxe_register_device() via rxe_net_attach() and
+serialize rxe_newlink() with rxe_newlink_mutex. Under rtnl_lock(),
+rxe_net_attach() checks that the net_device is registered and not moving
+namespaces, rejects duplicate RXE devices on the same net_device using an
+RTNL-protected rxe_dev_list, acquires the namespace reference with
+rxe_ns_get(), holds the net_device on rxe->ndev, and binds it with
+ib_device_set_netdev(), unwinding immediately on failure. Correspondingly,
+rxe_net_del() idempotently detaches rxe->ndev and calls rxe_ns_put() under
+rtnl_lock(), and is also invoked from rxe_dealloc() so all teardown paths
+(registration failure, rxe_dellink(), NETDEV_UNREGISTER, and module unload)
+maintain strict get/put symmetry. Finally, update
+rxe_notify(NETDEV_UNREGISTER) to look up the device in rxe_dev_list,
+synchronously detach rxe->ndev and drop the namespace reference while the
+net_device is still in that namespace, and queue unregistration only if
+ib_device_try_get() succeeds, and update rxe_enable_driver() to check
+rxe->ndev under rtnl_lock() and queue unregistration if it was already
+detached.
 
-Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
+Fixes: f1327abd6abe ("RDMA/rxe: Support RDMA link creation and destruction per net namespace")
 Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+df088ca5706662932a26@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=df088ca5706662932a26
-Link: https://syzkaller.appspot.com/ai_job?id=0713834a-d2f9-4516-a0fe-b9903dd2733e
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
-To: <linux-media@vger.kernel.org>
-To: "Marek Szyprowski" <m.szyprowski@samsung.com>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Sakari Ailus" <sakari.ailus@linux.intel.com>
-To: "Tomasz Figa" <tfiga@chromium.org>
-To: "Hans Verkuil" <hans.verkuil@cisco.com>
-Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
-Cc: "Sergey Shtylyov" <s.shtylyov@auroraos.dev>
+Reported-by: syzbot+e742cad7d71d21630c7d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e742cad7d71d21630c7d
+Link: https://syzkaller.appspot.com/ai_job?id=843f46ab-6640-4a52-9842-fab040166792
+To: "Jason Gunthorpe" <jgg@ziepe.ca>
+To: "Leon Romanovsky" <leon@kernel.org>
+To: <linux-rdma@vger.kernel.org>
+To: "Zhu Yanjun" <zyjzyj2000@gmail.com>
+To: "Zhu Yanjun" <yanjun.zhu@linux.dev>
 
 ---
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index bc432b8dd..a3211edae 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1256,8 +1256,8 @@ void vb2_buffer_done(struct vb2_buffer *vb, enum vb2_buffer_state state)
- 	atomic_dec(&q->owned_by_drv_count);
- 
- 	if (state != VB2_BUF_STATE_QUEUED && vb->req_obj.req) {
--		media_request_object_unbind(&vb->req_obj);
--		media_request_object_put(&vb->req_obj);
-+		if (media_request_object_unbind(&vb->req_obj))
-+			media_request_object_put(&vb->req_obj);
- 	}
- 
- 	spin_unlock_irqrestore(&q->done_lock, flags);
-@@ -1811,8 +1811,8 @@ static void __vb2_buf_cancel(struct vb2_buffer *vb)
- 	__vb2_dqbuf(vb);
- 
- 	if (vb->req_obj.req) {
--		media_request_object_unbind(&vb->req_obj);
--		media_request_object_put(&vb->req_obj);
-+		if (media_request_object_unbind(&vb->req_obj))
-+			media_request_object_put(&vb->req_obj);
- 	}
- 	if (vb->request)
- 		media_request_put(vb->request);
-@@ -2273,8 +2273,8 @@ int vb2_core_dqbuf(struct vb2_queue *q, unsigned int *pindex, void *pb,
- 	__vb2_dqbuf(vb);
- 
- 	if (WARN_ON(vb->req_obj.req)) {
--		media_request_object_unbind(&vb->req_obj);
--		media_request_object_put(&vb->req_obj);
-+		if (media_request_object_unbind(&vb->req_obj))
-+			media_request_object_put(&vb->req_obj);
- 	}
- 	if (vb->request)
- 		media_request_put(vb->request);
-diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
-index e1387f039..cf2b34f0e 100644
---- a/drivers/media/mc/mc-request.c
-+++ b/drivers/media/mc/mc-request.c
-@@ -38,23 +38,36 @@ media_request_state_str(enum media_request_state state)
- 
- static void media_request_clean(struct media_request *req)
- {
--	struct media_request_object *obj, *obj_safe;
-+	struct media_request_object *obj;
-+	unsigned long flags;
- 
- 	/* Just a sanity check. No other code path is allowed to change this. */
- 	WARN_ON(req->state != MEDIA_REQUEST_STATE_CLEANING);
- 	WARN_ON(req->updating_count);
- 	WARN_ON(req->access_count);
- 
--	list_for_each_entry_safe(obj, obj_safe, &req->objects, list) {
--		media_request_object_unbind(obj);
-+	for (;;) {
-+		spin_lock_irqsave(&req->lock, flags);
-+		obj = list_first_entry_or_null(&req->objects,
-+					       struct media_request_object,
-+					       list);
-+		if (!obj) {
-+			req->updating_count = 0;
-+			req->access_count = 0;
-+			WARN_ON(req->num_incomplete_objects);
-+			req->num_incomplete_objects = 0;
-+			req->manual_completion = false;
-+			spin_unlock_irqrestore(&req->lock, flags);
-+			break;
-+		}
-+		media_request_object_get(obj);
-+		spin_unlock_irqrestore(&req->lock, flags);
-+
-+		if (media_request_object_unbind(obj))
-+			media_request_object_put(obj);
- 		media_request_object_put(obj);
- 	}
- 
--	req->updating_count = 0;
--	req->access_count = 0;
--	WARN_ON(req->num_incomplete_objects);
--	req->num_incomplete_objects = 0;
--	req->manual_completion = false;
- 	wake_up_interruptible_all(&req->poll_wait);
- }
- 
-@@ -63,11 +76,13 @@ static void media_request_release(struct kref *kref)
- 	struct media_request *req =
- 		container_of(kref, struct media_request, kref);
- 	struct media_device *mdev = req->mdev;
-+	unsigned long flags;
- 
- 	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
- 
--	/* No other users, no need for a spinlock */
-+	spin_lock_irqsave(&req->lock, flags);
- 	req->state = MEDIA_REQUEST_STATE_CLEANING;
-+	spin_unlock_irqrestore(&req->lock, flags);
- 
- 	media_request_clean(req);
- 
-@@ -413,7 +428,7 @@ int media_request_object_bind(struct media_request *req,
- 		    req->state != MEDIA_REQUEST_STATE_QUEUED))
- 		goto unlock;
- 
--	obj->req = req;
-+	WRITE_ONCE(obj->req, req);
- 	obj->ops = ops;
- 	obj->priv = priv;
- 	obj->mdev = req->mdev;
-@@ -432,18 +447,22 @@ int media_request_object_bind(struct media_request *req,
- }
- EXPORT_SYMBOL_GPL(media_request_object_bind);
- 
--void media_request_object_unbind(struct media_request_object *obj)
-+bool media_request_object_unbind(struct media_request_object *obj)
- {
--	struct media_request *req = obj->req;
-+	struct media_request *req = READ_ONCE(obj->req);
- 	unsigned long flags;
- 	bool completed = false;
- 
--	if (WARN_ON(!req))
--		return;
-+	if (!req)
-+		return false;
- 
- 	spin_lock_irqsave(&req->lock, flags);
--	list_del(&obj->list);
--	obj->req = NULL;
-+	if (obj->req != req) {
-+		spin_unlock_irqrestore(&req->lock, flags);
-+		return false;
-+	}
-+	list_del_init(&obj->list);
-+	WRITE_ONCE(obj->req, NULL);
- 
- 	if (req->state == MEDIA_REQUEST_STATE_COMPLETE)
- 		goto unlock;
-@@ -451,11 +470,8 @@ void media_request_object_unbind(struct media_request_object *obj)
- 	if (WARN_ON(req->state == MEDIA_REQUEST_STATE_VALIDATING))
- 		goto unlock;
- 
--	if (req->state == MEDIA_REQUEST_STATE_CLEANING) {
--		if (!obj->completed)
--			req->num_incomplete_objects--;
-+	if (obj->completed)
- 		goto unlock;
--	}
- 
- 	if (WARN_ON(!req->num_incomplete_objects))
- 		goto unlock;
-@@ -474,17 +490,21 @@ void media_request_object_unbind(struct media_request_object *obj)
- 		obj->ops->unbind(obj);
- 	if (completed)
- 		media_request_put(req);
-+	return true;
- }
- EXPORT_SYMBOL_GPL(media_request_object_unbind);
- 
- void media_request_object_complete(struct media_request_object *obj)
- {
--	struct media_request *req = obj->req;
-+	struct media_request *req = READ_ONCE(obj->req);
- 	unsigned long flags;
- 	bool completed = false;
- 
-+	if (!req)
-+		return;
-+
- 	spin_lock_irqsave(&req->lock, flags);
--	if (obj->completed)
-+	if (obj->req != req || obj->completed)
- 		goto unlock;
- 	obj->completed = true;
- 	if (WARN_ON(!req->num_incomplete_objects) ||
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-request.c b/drivers/media/v4l2-core/v4l2-ctrls-request.c
-index 5c2fc767c..29a2e170e 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-request.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-request.c
-@@ -21,22 +21,24 @@ void v4l2_ctrl_handler_init_request(struct v4l2_ctrl_handler *hdl)
- 	INIT_LIST_HEAD(&hdl->requests);
- 	INIT_LIST_HEAD(&hdl->requests_queued);
- 	hdl->request_is_queued = false;
-+	hdl->main_hdl = NULL;
-+	spin_lock_init(&hdl->requests_lock);
- 	media_request_object_init(&hdl->req_obj);
- }
- 
- /* Free the request-related fields in a control handler */
- void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
- {
--	struct v4l2_ctrl_handler *req, *next_req;
-+	struct v4l2_ctrl_handler *req_hdl;
-+	unsigned long flags;
- 
- 	/*
--	 * Do nothing if this isn't the main handler or the main
--	 * handler is not used in any request.
-+	 * Do nothing if this isn't the main handler.
- 	 *
- 	 * The main handler can be identified by having a NULL ops pointer in
- 	 * the request object.
- 	 */
--	if (hdl->req_obj.ops || list_empty(&hdl->requests))
-+	if (hdl->req_obj.ops)
- 		return;
- 
- 	/*
-@@ -44,9 +46,44 @@ void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
- 	 * outstanding requests, then unbind and put those objects before
- 	 * freeing the main handler.
- 	 */
--	list_for_each_entry_safe(req, next_req, &hdl->requests, requests) {
--		media_request_object_unbind(&req->req_obj);
--		media_request_object_put(&req->req_obj);
-+	for (;;) {
-+		struct media_request *req = NULL;
-+
-+		spin_lock_irqsave(&hdl->requests_lock, flags);
-+		req_hdl = list_first_entry_or_null(&hdl->requests,
-+						   struct v4l2_ctrl_handler,
-+						   requests);
-+		if (req_hdl)
-+			media_request_object_get(&req_hdl->req_obj);
-+		spin_unlock_irqrestore(&hdl->requests_lock, flags);
-+
-+		if (!req_hdl)
-+			break;
-+
-+		spin_lock_irqsave(&req_hdl->requests_lock, flags);
-+		if (req_hdl->main_hdl == hdl) {
-+			spin_lock_nested(&hdl->requests_lock,
-+					 SINGLE_DEPTH_NESTING);
-+			list_del_init(&req_hdl->requests);
-+			if (req_hdl->request_is_queued) {
-+				list_del_init(&req_hdl->requests_queued);
-+				req_hdl->request_is_queued = false;
-+			}
-+			req_hdl->main_hdl = NULL;
-+			spin_unlock(&hdl->requests_lock);
-+
-+			req = READ_ONCE(req_hdl->req_obj.req);
-+			if (req && !media_request_get_unless_zero(req))
-+				req = NULL;
-+		}
-+		spin_unlock_irqrestore(&req_hdl->requests_lock, flags);
-+
-+		if (req) {
-+			if (media_request_object_unbind(&req_hdl->req_obj))
-+				media_request_object_put(&req_hdl->req_obj);
-+			media_request_put(req);
-+		}
-+		media_request_object_put(&req_hdl->req_obj);
- 	}
- }
- 
-@@ -84,27 +121,42 @@ static void v4l2_ctrl_request_queue(struct media_request_object *obj)
- {
- 	struct v4l2_ctrl_handler *hdl =
- 		container_of(obj, struct v4l2_ctrl_handler, req_obj);
--	struct v4l2_ctrl_handler *main_hdl = obj->priv;
--
--	mutex_lock(main_hdl->lock);
--	list_add_tail(&hdl->requests_queued, &main_hdl->requests_queued);
--	hdl->request_is_queued = true;
--	mutex_unlock(main_hdl->lock);
-+	struct v4l2_ctrl_handler *main_hdl;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&hdl->requests_lock, flags);
-+	main_hdl = hdl->main_hdl;
-+	if (main_hdl) {
-+		spin_lock_nested(&main_hdl->requests_lock,
-+				 SINGLE_DEPTH_NESTING);
-+		list_add_tail(&hdl->requests_queued, &main_hdl->requests_queued);
-+		hdl->request_is_queued = true;
-+		spin_unlock(&main_hdl->requests_lock);
-+	}
-+	spin_unlock_irqrestore(&hdl->requests_lock, flags);
- }
- 
- static void v4l2_ctrl_request_unbind(struct media_request_object *obj)
- {
- 	struct v4l2_ctrl_handler *hdl =
- 		container_of(obj, struct v4l2_ctrl_handler, req_obj);
--	struct v4l2_ctrl_handler *main_hdl = obj->priv;
--
--	mutex_lock(main_hdl->lock);
--	list_del_init(&hdl->requests);
--	if (hdl->request_is_queued) {
--		list_del_init(&hdl->requests_queued);
--		hdl->request_is_queued = false;
-+	struct v4l2_ctrl_handler *main_hdl;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&hdl->requests_lock, flags);
-+	main_hdl = hdl->main_hdl;
-+	if (main_hdl) {
-+		spin_lock_nested(&main_hdl->requests_lock,
-+				 SINGLE_DEPTH_NESTING);
-+		list_del_init(&hdl->requests);
-+		if (hdl->request_is_queued) {
-+			list_del_init(&hdl->requests_queued);
-+			hdl->request_is_queued = false;
-+		}
-+		hdl->main_hdl = NULL;
-+		spin_unlock(&main_hdl->requests_lock);
- 	}
--	mutex_unlock(main_hdl->lock);
-+	spin_unlock_irqrestore(&hdl->requests_lock, flags);
- }
- 
- static void v4l2_ctrl_request_release(struct media_request_object *obj)
-@@ -151,18 +203,24 @@ static int v4l2_ctrl_request_bind(struct media_request *req,
- 				  struct v4l2_ctrl_handler *hdl,
- 				  struct v4l2_ctrl_handler *from)
- {
-+	unsigned long flags;
- 	int ret;
- 
- 	ret = v4l2_ctrl_request_clone(hdl, from);
- 
- 	if (!ret) {
-+		spin_lock_irqsave(&hdl->requests_lock, flags);
- 		ret = media_request_object_bind(req, &req_ops,
- 						from, false, &hdl->req_obj);
- 		if (!ret) {
--			mutex_lock(from->lock);
-+			spin_lock_nested(&from->requests_lock,
-+					 SINGLE_DEPTH_NESTING);
-+			media_request_object_get(&hdl->req_obj);
-+			hdl->main_hdl = from;
- 			list_add_tail(&hdl->requests, &from->requests);
--			mutex_unlock(from->lock);
-+			spin_unlock(&from->requests_lock);
- 		}
-+		spin_unlock_irqrestore(&hdl->requests_lock, flags);
- 	}
- 	return ret;
- }
-@@ -212,7 +270,6 @@ v4l2_ctrls_find_req_obj(struct v4l2_ctrl_handler *hdl,
- 		return ERR_PTR(ret);
- 	}
- 
--	media_request_object_get(obj);
- 	return obj;
- }
- 
-@@ -327,6 +384,7 @@ void v4l2_ctrl_request_complete(struct media_request *req,
- 	struct media_request_object *obj;
- 	struct v4l2_ctrl_handler *hdl;
- 	struct v4l2_ctrl_ref *ref;
-+	unsigned long flags;
- 
- 	if (!req || !main_hdl)
- 		return;
-@@ -348,12 +406,20 @@ void v4l2_ctrl_request_complete(struct media_request *req,
- 		ret = v4l2_ctrl_handler_init(hdl, (main_hdl->nr_of_buckets - 1) * 8);
- 		if (!ret)
- 			ret = v4l2_ctrl_request_bind(req, hdl, main_hdl);
--		if (ret)
--			goto error;
--		hdl->request_is_queued = true;
--		obj = media_request_object_find(req, &req_ops, main_hdl);
--		if (!obj)
--			goto error;
-+		if (ret) {
-+			v4l2_ctrl_handler_free(hdl);
-+			kfree(hdl);
-+			return;
-+		}
-+		spin_lock_irqsave(&hdl->requests_lock, flags);
-+		if (hdl->main_hdl == main_hdl) {
-+			spin_lock_nested(&main_hdl->requests_lock,
-+					 SINGLE_DEPTH_NESTING);
-+			hdl->request_is_queued = true;
-+			spin_unlock(&main_hdl->requests_lock);
-+		}
-+		spin_unlock_irqrestore(&hdl->requests_lock, flags);
-+		obj = &hdl->req_obj;
- 	}
- 	hdl = container_of(obj, struct v4l2_ctrl_handler, req_obj);
- 
-@@ -381,18 +447,18 @@ void v4l2_ctrl_request_complete(struct media_request *req,
- 		v4l2_ctrl_unlock(ctrl);
- 	}
- 
--	mutex_lock(main_hdl->lock);
--	WARN_ON(!hdl->request_is_queued);
--	list_del_init(&hdl->requests_queued);
--	hdl->request_is_queued = false;
--	mutex_unlock(main_hdl->lock);
-+	spin_lock_irqsave(&hdl->requests_lock, flags);
-+	if (hdl->main_hdl == main_hdl) {
-+		spin_lock_nested(&main_hdl->requests_lock,
-+				 SINGLE_DEPTH_NESTING);
-+		WARN_ON(!hdl->request_is_queued);
-+		list_del_init(&hdl->requests_queued);
-+		hdl->request_is_queued = false;
-+		spin_unlock(&main_hdl->requests_lock);
-+	}
-+	spin_unlock_irqrestore(&hdl->requests_lock, flags);
- 	media_request_object_complete(obj);
- 	media_request_object_put(obj);
--	return;
--
--error:
--	v4l2_ctrl_handler_free(hdl);
--	kfree(hdl);
- }
- EXPORT_SYMBOL(v4l2_ctrl_request_complete);
- 
-diff --git a/include/media/media-request.h b/include/media/media-request.h
-index 43ed18c11..1250811eb 100644
---- a/include/media/media-request.h
-+++ b/include/media/media-request.h
-@@ -183,6 +183,20 @@ static inline void media_request_get(struct media_request *req)
- 	kref_get(&req->kref);
- }
- 
-+/**
-+ * media_request_get_unless_zero - Get the media request unless refcount is 0
-+ *
-+ * @req: The media request
-+ *
-+ * Get the media request if its reference count is non-zero. Returns true if a
-+ * reference was acquired, false otherwise.
-+ */
-+static inline bool __must_check
-+media_request_get_unless_zero(struct media_request *req)
-+{
-+	return kref_get_unless_zero(&req->kref);
-+}
-+
- /**
-  * media_request_put - Put the media request
-  *
-@@ -260,6 +274,12 @@ static inline void media_request_get(struct media_request *req)
- {
- }
- 
-+static inline bool __must_check
-+media_request_get_unless_zero(struct media_request *req)
-+{
-+	return false;
-+}
-+
- static inline void media_request_put(struct media_request *req)
- {
- }
-@@ -402,8 +422,12 @@ int media_request_object_bind(struct media_request *req,
-  * @obj: The object
-  *
-  * Unbind the media request object from the request.
-+ *
-+ * Return: true if the object was bound and unbound by this call (in which case
-+ * the caller is responsible for dropping the bound reference via
-+ * media_request_object_put()), or false if it was already unbound.
+diff --git a/drivers/infiniband/sw/rxe/rxe.c b/drivers/infiniband/sw/rxe/rxe.c
+index af39209d0..314f3ee8e 100644
+--- a/drivers/infiniband/sw/rxe/rxe.c
++++ b/drivers/infiniband/sw/rxe/rxe.c
+@@ -4,6 +4,8 @@
+  * Copyright (c) 2015 System Fabric Works, Inc. All rights reserved.
   */
--void media_request_object_unbind(struct media_request_object *obj);
-+bool media_request_object_unbind(struct media_request_object *obj);
  
- /**
-  * media_request_object_complete - Mark the media request object as complete
-@@ -467,8 +491,9 @@ static inline int media_request_object_bind(struct media_request *req,
++#include <linux/cleanup.h>
++#include <linux/mutex.h>
+ #include <rdma/rdma_netlink.h>
+ #include <net/addrconf.h>
+ #include "rxe.h"
+@@ -22,6 +24,8 @@ void rxe_dealloc(struct ib_device *ib_dev)
+ {
+ 	struct rxe_dev *rxe = container_of(ib_dev, struct rxe_dev, ib_dev);
+ 
++	rxe_net_del(ib_dev);
++
+ 	rxe_pool_cleanup(&rxe->uc_pool);
+ 	rxe_pool_cleanup(&rxe->pd_pool);
+ 	rxe_pool_cleanup(&rxe->ah_pool);
+@@ -185,6 +189,7 @@ static void rxe_init(struct rxe_dev *rxe, struct net_device *ndev)
+ 	spin_lock_init(&rxe->mcg_lock);
+ 	rxe->mcg_tree = RB_ROOT;
+ 
++	INIT_LIST_HEAD(&rxe->list);
+ 	mutex_init(&rxe->usdev_lock);
+ }
+ 
+@@ -217,35 +222,23 @@ int rxe_add(struct rxe_dev *rxe, unsigned int mtu, const char *ibdev_name,
+ 	return rxe_register_device(rxe, ibdev_name, ndev);
+ }
+ 
++static DEFINE_MUTEX(rxe_newlink_mutex);
++
+ static int rxe_newlink(const char *ibdev_name, struct net_device *ndev)
+ {
+-	struct rxe_dev *rxe;
+-	int err = 0;
++	int err;
+ 
+ 	if (is_vlan_dev(ndev)) {
+ 		rxe_err("rxe creation allowed on top of a real device only\n");
+-		err = -EPERM;
+-		goto err;
+-	}
+-
+-	rxe = rxe_get_dev_from_net(ndev);
+-	if (rxe) {
+-		ib_device_put(&rxe->ib_dev);
+-		rxe_err_dev(rxe, "already configured on %s\n", ndev->name);
+-		err = -EEXIST;
+-		goto err;
++		return -EPERM;
+ 	}
+ 
+-	err = rxe_net_init(ndev);
+-	if (err)
+-		return err;
++	guard(mutex)(&rxe_newlink_mutex);
+ 
+ 	err = rxe_net_add(ibdev_name, ndev);
+-	if (err) {
++	if (err)
+ 		rxe_err("failed to add %s\n", ndev->name);
+-		goto err;
+-	}
+-err:
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index c572cda8f..0ce62d8d7 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -9,6 +9,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/if.h>
+ #include <linux/if_vlan.h>
++#include <linux/rtnetlink.h>
+ #include <net/udp_tunnel.h>
+ #include <net/sch_generic.h>
+ #include <linux/netfilter.h>
+@@ -19,9 +20,7 @@
+ #include "rxe_loc.h"
+ #include "rxe_ns.h"
+ 
+-#ifndef SK_REF_FOR_TUNNEL
+-#define SK_REF_FOR_TUNNEL	2
+-#endif
++static LIST_HEAD(rxe_dev_list);
+ 
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+ /*
+@@ -141,7 +140,9 @@ static struct dst_entry *rxe_find_route6(struct rxe_qp *qp,
+ 	memcpy(&fl6.daddr, daddr, sizeof(*daddr));
+ 	fl6.flowi6_proto = IPPROTO_UDP;
+ 
++	rcu_read_lock();
+ 	ndst = ip6_dst_lookup_flow(net, rxe_ns_pernet_sk6(net), &fl6, NULL);
++	rcu_read_unlock();
+ 	if (IS_ERR(ndst)) {
+ 		rxe_dbg_qp(qp, "no route to %pI6\n", daddr);
+ 		return NULL;
+@@ -256,8 +257,7 @@ static int rxe_udp_encap_recv(struct sock *sk, struct sk_buff *skb)
  	return 0;
  }
  
--static inline void media_request_object_unbind(struct media_request_object *obj)
-+static inline bool media_request_object_unbind(struct media_request_object *obj)
+-static struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port,
+-					   bool ipv6)
++struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port, bool ipv6)
  {
-+	return false;
+ 	int err;
+ 	struct socket *sock;
+@@ -288,12 +288,6 @@ static struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port,
+ 	return sock;
  }
  
- static inline void media_request_object_complete(struct media_request_object *obj)
-diff --git a/include/media/v4l2-ctrls.h b/include/media/v4l2-ctrls.h
-index cec9217d9..859f4068d 100644
---- a/include/media/v4l2-ctrls.h
-+++ b/include/media/v4l2-ctrls.h
-@@ -10,6 +10,7 @@
+-static void rxe_release_udp_tunnel(struct sock *sk)
+-{
+-	if (sk)
+-		udp_tunnel_sock_release(sk);
+-}
+-
+ static void prepare_udp_hdr(struct sk_buff *skb, __be16 src_port,
+ 			    __be16 dst_port)
+ {
+@@ -665,39 +659,72 @@ int rxe_net_add(const char *ibdev_name, struct net_device *ndev)
+ 	return 0;
+ }
  
- #include <linux/list.h>
- #include <linux/mutex.h>
-+#include <linux/spinlock.h>
- #include <linux/videodev2.h>
- #include <media/media-request.h>
+-static void rxe_sock_put(struct sock *sk,
+-					void (*set_sk)(struct net *, struct sock *),
+-					struct net *net)
++static struct rxe_dev *rxe_find_dev_by_ndev(struct net_device *ndev)
+ {
+-	if (refcount_read(&sk->sk_refcnt) > SK_REF_FOR_TUNNEL) {
+-		__sock_put(sk);
+-	} else {
+-		set_sk(net, NULL);
+-		rxe_release_udp_tunnel(sk);
++	struct rxe_dev *rxe;
++
++	ASSERT_RTNL();
++
++	list_for_each_entry(rxe, &rxe_dev_list, list) {
++		if (rxe->ndev == ndev)
++			return rxe;
+ 	}
++
++	return NULL;
+ }
  
-@@ -406,6 +407,10 @@ struct v4l2_ctrl_ref {
-  * @requests_queued: List of the queued requests. This determines the order
-  *		in which these controls are applied. Once the request is
-  *		completed it is removed from this list.
-+ * @main_hdl:	Pointer to the parent control handler for request objects;
-+ *		NULL for main handlers or once detached.
-+ * @requests_lock: Spinlock protecting @requests, @requests_queued,
-+ *		@request_is_queued, and @main_hdl.
-  * @req_obj:	The &struct media_request_object, used to link into a
-  *		&struct media_request. This request object has a refcount.
-  */
-@@ -423,6 +428,8 @@ struct v4l2_ctrl_handler {
- 	bool request_is_queued;
- 	struct list_head requests;
- 	struct list_head requests_queued;
-+	struct v4l2_ctrl_handler *main_hdl;
-+	spinlock_t requests_lock;
- 	struct media_request_object req_obj;
+-void rxe_net_del(struct ib_device *dev)
++int rxe_net_attach(struct rxe_dev *rxe, struct net_device *ndev)
+ {
+-	struct net_device *ndev;
+-	struct sock *sk;
+-	struct net *net;
++	int err;
+ 
+-	ndev = ib_device_get_netdev(dev, 1);
+-	if (!ndev)
+-		return;
++	rtnl_lock();
++	if (ndev->reg_state != NETREG_REGISTERED || ndev->moving_ns) {
++		rtnl_unlock();
++		return -ENODEV;
++	}
++
++	if (rxe_find_dev_by_ndev(ndev)) {
++		rtnl_unlock();
++		rxe_err("already configured on %s\n", ndev->name);
++		return -EEXIST;
++	}
++
++	err = rxe_ns_get(dev_net(ndev));
++	if (err) {
++		rtnl_unlock();
++		return err;
++	}
+ 
+-	net = dev_net(ndev);
++	dev_hold(ndev);
++	rxe->ndev = ndev;
++	list_add_tail(&rxe->list, &rxe_dev_list);
+ 
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk4, net);
++	err = ib_device_set_netdev(&rxe->ib_dev, ndev, 1);
++	if (err) {
++		list_del_init(&rxe->list);
++		rxe->ndev = NULL;
++		rxe_ns_put(dev_net(ndev));
++		dev_put(ndev);
++	}
++	rtnl_unlock();
+ 
+-	sk = rxe_ns_pernet_sk6(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk6, net);
++	return err;
++}
+ 
+-	dev_put(ndev);
++void rxe_net_del(struct ib_device *dev)
++{
++	struct rxe_dev *rxe = to_rdev(dev);
++	struct net_device *ndev;
++
++	rtnl_lock();
++	ndev = rxe->ndev;
++	if (ndev) {
++		list_del_init(&rxe->list);
++		rxe->ndev = NULL;
++		rxe_ns_put(dev_net(ndev));
++		dev_put(ndev);
++	}
++	rtnl_unlock();
+ }
+ 
+ static void rxe_port_event(struct rxe_dev *rxe,
+@@ -770,8 +797,29 @@ static int rxe_notify(struct notifier_block *not_blk,
+ 		      void *arg)
+ {
+ 	struct net_device *ndev = netdev_notifier_info_to_dev(arg);
+-	struct rxe_dev *rxe = rxe_get_dev_from_net(ndev);
++	struct rxe_dev *rxe;
++
++	if (event == NETDEV_UNREGISTER) {
++		ASSERT_RTNL();
++		rxe = rxe_find_dev_by_ndev(ndev);
++		if (!rxe)
++			return NOTIFY_OK;
+ 
++		list_del_init(&rxe->list);
++		rxe->ndev = NULL;
++		rxe_ns_put(dev_net(ndev));
++		ib_device_set_netdev(&rxe->ib_dev, NULL, 1);
++		dev_put(ndev);
++
++		if (ib_device_try_get(&rxe->ib_dev)) {
++			rxe_flush_qps(rxe);
++			ib_unregister_device_queued(&rxe->ib_dev);
++			ib_device_put(&rxe->ib_dev);
++		}
++		return NOTIFY_OK;
++	}
++
++	rxe = rxe_get_dev_from_net(ndev);
+ 	if (!rxe)
+ 		return NOTIFY_OK;
+ 
+@@ -780,11 +828,6 @@ static int rxe_notify(struct notifier_block *not_blk,
+ 		/* Start draining TX queues before the netdev disappears. */
+ 		rxe_flush_qps(rxe);
+ 		break;
+-	case NETDEV_UNREGISTER:
+-		rxe_flush_qps(rxe);
+-		ib_unregister_device_queued(&rxe->ib_dev);
+-		rxe_net_del(&rxe->ib_dev);
+-		break;
+ 	case NETDEV_CHANGEMTU:
+ 		rxe_dbg_dev(rxe, "%s changed mtu to %d\n", ndev->name, ndev->mtu);
+ 		rxe_set_mtu(rxe, ndev->mtu);
+@@ -812,56 +855,6 @@ static struct notifier_block rxe_net_notifier = {
+ 	.notifier_call = rxe_notify,
  };
  
+-static int rxe_net_ipv4_init(struct net *net)
+-{
+-	struct sock *sk;
+-	struct socket *sock;
+-
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk) {
+-		sock_hold(sk);
+-		return 0;
+-	}
+-
+-	sock = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false);
+-	if (IS_ERR(sock)) {
+-		pr_err("Failed to create IPv4 UDP tunnel\n");
+-		return -1;
+-	}
+-	rxe_ns_pernet_set_sk4(net, sock->sk);
+-
+-	return 0;
+-}
+-
+-static int rxe_net_ipv6_init(struct net *net)
+-{
+-#if IS_ENABLED(CONFIG_IPV6)
+-	struct sock *sk;
+-	struct socket *sock;
+-
+-	sk = rxe_ns_pernet_sk6(net);
+-	if (sk) {
+-		sock_hold(sk);
+-		return 0;
+-	}
+-
+-	sock = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), true);
+-	if (PTR_ERR(sock) == -EAFNOSUPPORT) {
+-		pr_warn("IPv6 is not supported, can not create a UDPv6 socket\n");
+-		return 0;
+-	}
+-
+-	if (IS_ERR(sock)) {
+-		pr_err("Failed to create IPv6 UDP tunnel\n");
+-		return -1;
+-	}
+-
+-	rxe_ns_pernet_set_sk6(net, sock->sk);
+-
+-#endif
+-	return 0;
+-}
+-
+ int rxe_register_notifier(void)
+ {
+ 	int err;
+@@ -879,30 +872,3 @@ void rxe_net_exit(void)
+ {
+ 	unregister_netdevice_notifier(&rxe_net_notifier);
+ }
+-
+-int rxe_net_init(struct net_device *ndev)
+-{
+-	struct net *net;
+-	struct sock *sk;
+-	int err;
+-
+-	net = dev_net(ndev);
+-
+-	err = rxe_net_ipv4_init(net);
+-	if (err)
+-		return err;
+-
+-	err = rxe_net_ipv6_init(net);
+-	if (err)
+-		goto err_out;
+-
+-	return 0;
+-
+-err_out:
+-	/* If ipv6 error, release ipv4 resource */
+-	sk = rxe_ns_pernet_sk4(net);
+-	if (sk)
+-		rxe_sock_put(sk, rxe_ns_pernet_set_sk4, net);
+-
+-	return err;
+-}
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.h b/drivers/infiniband/sw/rxe/rxe_net.h
+index 56249677d..d5ae9c169 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.h
++++ b/drivers/infiniband/sw/rxe/rxe_net.h
+@@ -11,11 +11,14 @@
+ #include <net/if_inet6.h>
+ #include <linux/module.h>
+ 
++struct rxe_dev;
++
+ int rxe_net_add(const char *ibdev_name, struct net_device *ndev);
++int rxe_net_attach(struct rxe_dev *rxe, struct net_device *ndev);
+ void rxe_net_del(struct ib_device *dev);
+ 
++struct socket *rxe_setup_udp_tunnel(struct net *net, __be16 port, bool ipv6);
+ int rxe_register_notifier(void);
+-int rxe_net_init(struct net_device *ndev);
+ void rxe_net_exit(void);
+ 
+ #endif /* RXE_NET_H */
+diff --git a/drivers/infiniband/sw/rxe/rxe_ns.c b/drivers/infiniband/sw/rxe/rxe_ns.c
+index 64621c89f..2fe0b7deb 100644
+--- a/drivers/infiniband/sw/rxe/rxe_ns.c
++++ b/drivers/infiniband/sw/rxe/rxe_ns.c
+@@ -3,11 +3,14 @@
+ #include <net/sock.h>
+ #include <net/netns/generic.h>
+ #include <net/net_namespace.h>
++#include <linux/cleanup.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/skbuff.h>
+ #include <linux/pid_namespace.h>
+ #include <net/udp_tunnel.h>
+ 
++#include "rxe.h"
+ #include "rxe_ns.h"
+ 
+ /*
+@@ -15,7 +18,11 @@
+  */
+ struct rxe_ns_sock {
+ 	struct sock __rcu *rxe_sk4;
++#if IS_ENABLED(CONFIG_IPV6)
+ 	struct sock __rcu *rxe_sk6;
++#endif
++	struct mutex lock;
++	unsigned int cnt;
+ };
+ 
+ /*
+@@ -23,14 +30,42 @@ struct rxe_ns_sock {
+  */
+ static unsigned int rxe_pernet_id;
+ 
++static void rxe_ns_release_socks(struct rxe_ns_sock *ns_sk)
++{
++	struct sock *sk4, *sk6 = NULL;
++
++	lockdep_assert_held(&ns_sk->lock);
++
++	sk4 = rcu_dereference_protected(ns_sk->rxe_sk4,
++					lockdep_is_held(&ns_sk->lock));
++	rcu_assign_pointer(ns_sk->rxe_sk4, NULL);
++
++#if IS_ENABLED(CONFIG_IPV6)
++	sk6 = rcu_dereference_protected(ns_sk->rxe_sk6,
++					lockdep_is_held(&ns_sk->lock));
++	rcu_assign_pointer(ns_sk->rxe_sk6, NULL);
++#endif
++
++	if (sk4 || sk6) {
++		synchronize_rcu();
++		if (sk4)
++			udp_tunnel_sock_release(sk4);
++		if (sk6)
++			udp_tunnel_sock_release(sk6);
++	}
++}
++
+ /*
+  * Called for every existing and added network namespaces
+  */
+ static int rxe_ns_init(struct net *net)
+ {
++	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
++
+ 	/* defer socket create in the namespace to the first
+ 	 * device create.
+ 	 */
++	mutex_init(&ns_sk->lock);
+ 
+ 	return 0;
+ }
+@@ -40,25 +75,12 @@ static void rxe_ns_exit(struct net *net)
+ 	/* called when the network namespace is removed
+ 	 */
+ 	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
+-
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk4);
+-	rcu_read_unlock();
+-	if (sk) {
+-		rcu_assign_pointer(ns_sk->rxe_sk4, NULL);
+-		udp_tunnel_sock_release(sk);
+-	}
+ 
+-#if IS_ENABLED(CONFIG_IPV6)
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk6);
+-	rcu_read_unlock();
+-	if (sk) {
+-		rcu_assign_pointer(ns_sk->rxe_sk6, NULL);
+-		udp_tunnel_sock_release(sk);
++	scoped_guard(mutex, &ns_sk->lock) {
++		WARN_ON_ONCE(ns_sk->cnt);
++		rxe_ns_release_socks(ns_sk);
+ 	}
+-#endif
++	mutex_destroy(&ns_sk->lock);
+ }
+ 
+ /*
+@@ -71,45 +93,67 @@ static struct pernet_operations rxe_net_ops = {
+ 	.size = sizeof(struct rxe_ns_sock),
+ };
+ 
+-struct sock *rxe_ns_pernet_sk4(struct net *net)
++int rxe_ns_get(struct net *net)
+ {
+ 	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
++	struct socket *sock4;
++#if IS_ENABLED(CONFIG_IPV6)
++	struct socket *sock6 = NULL;
++#endif
+ 
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk4);
+-	rcu_read_unlock();
++	guard(mutex)(&ns_sk->lock);
+ 
+-	return sk;
+-}
++	if (ns_sk->cnt > 0) {
++		ns_sk->cnt++;
++		return 0;
++	}
+ 
+-void rxe_ns_pernet_set_sk4(struct net *net, struct sock *sk)
+-{
+-	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
++	sock4 = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), false);
++	if (IS_ERR(sock4)) {
++		pr_err("Failed to create IPv4 UDP tunnel\n");
++		return PTR_ERR(sock4);
++	}
+ 
+-	rcu_assign_pointer(ns_sk->rxe_sk4, sk);
+-	synchronize_rcu();
+-}
++#if IS_ENABLED(CONFIG_IPV6)
++	sock6 = rxe_setup_udp_tunnel(net, htons(ROCE_V2_UDP_DPORT), true);
++	if (IS_ERR(sock6)) {
++		if (PTR_ERR(sock6) == -EAFNOSUPPORT) {
++			pr_warn("IPv6 is not supported, can not create a UDPv6 socket\n");
++			sock6 = NULL;
++		} else {
++			pr_err("Failed to create IPv6 UDP tunnel\n");
++			udp_tunnel_sock_release(sock4->sk);
++			return PTR_ERR(sock6);
++		}
++	}
++#endif
+ 
++	rcu_assign_pointer(ns_sk->rxe_sk4, sock4->sk);
+ #if IS_ENABLED(CONFIG_IPV6)
+-struct sock *rxe_ns_pernet_sk6(struct net *net)
++	if (sock6)
++		rcu_assign_pointer(ns_sk->rxe_sk6, sock6->sk);
++#endif
++	ns_sk->cnt = 1;
++
++	return 0;
++}
++
++void rxe_ns_put(struct net *net)
+ {
+ 	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+-	struct sock *sk;
+ 
+-	rcu_read_lock();
+-	sk = rcu_dereference(ns_sk->rxe_sk6);
+-	rcu_read_unlock();
++	guard(mutex)(&ns_sk->lock);
+ 
+-	return sk;
++	if (!WARN_ON_ONCE(!ns_sk->cnt) && --ns_sk->cnt == 0)
++		rxe_ns_release_socks(ns_sk);
+ }
+ 
+-void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk)
++#if IS_ENABLED(CONFIG_IPV6)
++struct sock *rxe_ns_pernet_sk6(struct net *net)
+ {
+ 	struct rxe_ns_sock *ns_sk = net_generic(net, rxe_pernet_id);
+ 
+-	rcu_assign_pointer(ns_sk->rxe_sk6, sk);
+-	synchronize_rcu();
++	return rcu_dereference(ns_sk->rxe_sk6);
+ }
+ #endif /* IPV6 */
+ 
+diff --git a/drivers/infiniband/sw/rxe/rxe_ns.h b/drivers/infiniband/sw/rxe/rxe_ns.h
+index 4da2709e6..3c7574bd0 100644
+--- a/drivers/infiniband/sw/rxe/rxe_ns.h
++++ b/drivers/infiniband/sw/rxe/rxe_ns.h
+@@ -3,21 +3,16 @@
+ #ifndef RXE_NS_H
+ #define RXE_NS_H
+ 
+-struct sock *rxe_ns_pernet_sk4(struct net *net);
+-void rxe_ns_pernet_set_sk4(struct net *net, struct sock *sk);
++int rxe_ns_get(struct net *net);
++void rxe_ns_put(struct net *net);
+ 
+ #if IS_ENABLED(CONFIG_IPV6)
+-void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk);
+ struct sock *rxe_ns_pernet_sk6(struct net *net);
+ #else /* IPv6 */
+ static inline struct sock *rxe_ns_pernet_sk6(struct net *net)
+ {
+ 	return NULL;
+ }
+-
+-static inline void rxe_ns_pernet_set_sk6(struct net *net, struct sock *sk)
+-{
+-}
+ #endif /* IPv6 */
+ 
+ int rxe_namespace_init(void);
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.c b/drivers/infiniband/sw/rxe/rxe_verbs.c
+index 46d0810ea..cb0d5c8d8 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.c
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/dma-mapping.h>
++#include <linux/rtnetlink.h>
+ #include <net/addrconf.h>
+ #include <rdma/uverbs_ioctl.h>
+ 
+@@ -1451,9 +1452,15 @@ static int rxe_enable_driver(struct ib_device *ib_dev)
+ 	struct rxe_dev *rxe = container_of(ib_dev, struct rxe_dev, ib_dev);
+ 	struct net_device *ndev;
+ 
+-	ndev = ib_device_get_netdev(ib_dev, 1);
+-	if (!ndev)
++	rtnl_lock();
++	ndev = rxe->ndev;
++	if (!ndev) {
++		rtnl_unlock();
++		ib_unregister_device_queued(&rxe->ib_dev);
+ 		return -ENODEV;
++	}
++	dev_hold(ndev);
++	rtnl_unlock();
+ 
+ 	rxe_set_port_state(rxe);
+ 	dev_info(&rxe->ib_dev.dev, "added %s\n", netdev_name(ndev));
+@@ -1548,7 +1555,7 @@ int rxe_register_device(struct rxe_dev *rxe, const char *ibdev_name,
+ 				BIT_ULL(IB_USER_VERBS_CMD_REQ_NOTIFY_CQ);
+ 
+ 	ib_set_device_ops(dev, &rxe_dev_ops);
+-	err = ib_device_set_netdev(&rxe->ib_dev, ndev, 1);
++	err = rxe_net_attach(rxe, ndev);
+ 	if (err)
+ 		return err;
+ 
+diff --git a/drivers/infiniband/sw/rxe/rxe_verbs.h b/drivers/infiniband/sw/rxe/rxe_verbs.h
+index 80df376e6..8efc17db6 100644
+--- a/drivers/infiniband/sw/rxe/rxe_verbs.h
++++ b/drivers/infiniband/sw/rxe/rxe_verbs.h
+@@ -449,6 +449,9 @@ struct rxe_dev {
+ 	atomic64_t		stats_counters[RXE_NUM_OF_COUNTERS];
+ 
+ 	struct rxe_port		port;
++
++	struct list_head	list;
++	struct net_device	*ndev;
+ };
+ 
+ static inline void rxe_counter_inc(struct rxe_dev *rxe, enum rxe_counters index)
 
 
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
