@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797299605;
-	b=gELy96DKkKddao/no6WzcW8KJ9yioZs5yc1xNWIRdJh8hdsu8klbqgcm8gJ0Arc4vH4k
-	 rzDVGQmvdm0NhwhGvPNCjKSWoq9iW7tD9toop4iKqmfOQOZP+zqA+M/FdLGa82IRo5FBh
-	 WRMTPMhyHqsbN6x43csjlPPQALezMmF8Q5qixtf6kWIB27GtOf0qhokrw0RzI6XW5YcyX
-	 d8lFg/athJm3hcNnkvNgNW2Mu81wJ5oxFZcdmMaSYffP6WPOhhrTw17rE2xMis6P/clUi
-	 4rn00OxGXen1Qi25MXDcwIsacvMFRV4ojWt5Ysvvu+lEE/OcOaJJUoeOCkp0DdwJSdA==
+	t=1797310685;
+	b=Fdn/AKQynRWQkAS5wLtNWrPNP0RuMG/gPnbEGZIk2uPio16zmSiPtlG62WKi9Qv9xGKa
+	 vfxnFAqTLwdYVVhVg5CZwfROqqEbesjUG2UnGNIq8ZMFcGqwwGvt+ud9LXUq6+MVwksaD
+	 zqnIy1/MGcnaBMnNhIZnB/Kj6s6GC/qkSbiGOA1x4+jQXgpsnw6R3PoGt9UH/w7x/e+3u
+	 Oy7OqjkWXrAstmH88JtLiIHcTuEhjsDaBgn+fVWqopO2jMN4jiwAA+pD8zdT+PZcmNfSP
+	 e6yZb4501ffXlDuQEShkVxTRfbRV2DAS6IqJVeLSTcHyTZ5bR2E2wZU67r/ORB5h2DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797299605;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=mfMCjGsyHhBon8+7Qm2T0vIvUhfqIvccdT8UCNqF89s=;
-	b=lU99jpj9f2pT7ctBrbgKgFGLbMklWIkz+/hIedXBG2bOpCMGieJocIZoTR6ePbgndxWX
-	 1qQGQ6VNj3QAJqZxNv2BSDt5i6M1uZRpvLCLUtRfnYNNYIsJQl9HrfSg/39ycA1KgeMYb
-	 vMSe1DDjKU/AJFo7jN+c1pSA9NpwM5l2SBwCuCPyFxxZIaSt3iZz/7IC8QZkrg4q9j+31
-	 N9yyKX+tc6Y0nZo3jc1T6XLG5Yyb90HrjRavw/C5ETrcfoEFg3U3b8UrkzClSVyTifP8n
-	 nHmbxiXkALXQ537nfsuYnDI211cNTcVBRkobl7YUwTmaU6WErXetrPxxbAhqnYltJQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310685;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kDB2IbqXcyRPb93Kc5q58+r/nGQp+jb4rJCJBDASQv8=;
+	b=kXBa6omljxgucdjhGFkoXGyJZQoQvmK4XUH9pArlJrcU+pwsFt8moDYkSlwreV6PwJ42
+	 ztIq21O9ldqH8f42nJ7YjLlXi91WmxcgzZ8RmFiA8y8mB7i/kkCGZsgy2SMp9/lBZtpoF
+	 e0ONtIjKbJtCdTtYw1z4qR6D2wTQiM5+p+e7ct/e8CU3sm32lnJoh6ERiyGgIuoL2qJh7
+	 FGauPtkrfhmcTHc5Wjw6BHqFXlD1tWcmVXz4ZTjJJXtomYZ5FXxxpm/av/iUA5Nfk1DNR
+	 +EeiUNwbF3+/EUwFfvGy0M3RdDdSMzyDfX//HwsKVKmwiSoEG5A/F+e5LkGR04y3WFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lw36+IDa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 47127606A32D
-	for <syzbot@lists.linux.dev>; Tue, 15 Dec 2026 01:53:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lw36+IDa
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 109E41F01565;
-	Tue, 15 Dec 2026 01:53:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797299605;
-	bh=mfMCjGsyHhBon8+7Qm2T0vIvUhfqIvccdT8UCNqF89s=;
-	h=From:To:Cc:Subject:Date;
-	b=Lw36+IDapGEwLbQWsXdJk2WiWsBw2biSYLVtSTz5StW3rGtieNVDhOLSZeFiNEhwZ
-	 z/IYkW+3rYVYnHpfmgzXC9emLE6DPk8hfnFIBlVxuC+j/k/Y98gBZ35HfqC52fTpdV
-	 NPM9OjKjVkzxOp8SNWrwivFoZbV0ODEuq+q3j7cPNtw4ymFnYzXNMA+MvbEnysrKi+
-	 okv2cD1LzfrmY6+5ntLHrB4sPjG9+lvITNDvZKe+IsneNmfCM1wgC5Miog0Vdxq4qh
-	 K3JxhRTSA/V0RdlVIKGF1xv5oMGv4/HxhV1ogUtGh7jSIBpejd2daA0lNwMJP+Xvla
-	 /pFHGQcLMbYaw==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] block: handle elevator_change_done() error in elv_update_nr_hw_queues()
-Message-ID: <a3e72f50-8ffe-464a-9413-77bcc703a7f5@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A8B606A31D
+	for <syzbot@lists.linux.dev>; Tue, 15 Dec 2026 04:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A8B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71be386bb06so685688eaf.1
+        for <syzbot@lists.linux.dev>; Mon, 14 Dec 2026 20:58:04 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797310684; x=1797915484;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kDB2IbqXcyRPb93Kc5q58+r/nGQp+jb4rJCJBDASQv8=;
+        b=WULYRcOR9Iv5waAiLcumGy2jUoSmEXNRib+eq7nrPl4CuHcg1ca/wYGXjUGGosR0XU
+         VHSnO8Dr7lr88ZzQfQZZoVlBFlNYvxo54h+gPMovyBey6qpZn7ISD4npy3BgDrlW4j6a
+         z0VB1MFXpgpXLdfFOeU315nZ2BAGGRl0J00IJYhhi1wpEnnz8kfQgFq4Uwe744/WeGDO
+         heeBY/i/Xf4OS7YVlIRnZRmxnFdawsKYslHG54QdZlNGvVL9F6HbwY+MefgzFSqfUvz4
+         b6MN8EVjHHCmdhaqI+ewYm19a8yoLFFo23g7UoLvKXzuhcDRAoK/7j7eOJ8VtHsCajaI
+         eT+g==
+X-Gm-Message-State: APuU4Z+73mgnEqgaScqNQSC3ly7He0bIE6pEslNdbK1BnK6VkrzVdlax
+	gEpDzFedB1rauKCyOb/5a9DKcXXRWyV4Q9KfkGySNEG0T4MG4FBsXLapOKFlMdficKWdICbNK1X
+	barPUk/iwLMloDmtO0ZcdHuKUpnp0jQBWKDRsKpepVb8nkO1DnJ3Y4SuEREY=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,75 +57,87 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Tue, 15 Dec 2026 01:53:25 +0000 (UTC)
+X-Received: by 2002:a05:6820:83c5:10b0:716:e25c:4a83 with SMTP id
+ 006d021491bc7-71df9eba727mr575730eaf.11.1797310683678; Mon, 14 Dec 2026
+ 20:58:03 -0800 (PST)
+Date: Mon, 14 Dec 2026 20:58:03 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b20c8db.c93f39fe.28201d.0071.GAE@google.com>
+Subject: [moderation/CI] Re: kdump: reduce vmcore size and capture time
+From: syzbot ci <syzbot+ci78deb944e3dd4286@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When updating the number of hardware queues in
-blk_mq_update_nr_hw_queues(), elv_update_nr_hw_queues() reattaches the
-previous I/O scheduler via elevator_switch() and then calls
-elevator_change_done() outside the queue freeze and q->elevator_lock.
-Inside elevator_change_done(), elv_register_queue() calls kobject_add() to
-expose the iosched sysfs directory, which can legitimately fail with
--ENOMEM under memory pressure. Because elv_update_nr_hw_queues() wrapped
-elevator_change_done() in WARN_ON_ONCE(), a kobject registration failure
-triggers a kernel WARNING at block/elevator.c:716 even though
-elevator_change_done() already cleans up and falls back to the "none"
-scheduler via elv_exit_and_release().
+syzbot ci has tested the following series
 
-Remove WARN_ON_ONCE() around elevator_change_done() in
-elv_update_nr_hw_queues(), since WARN_ON_ONCE() must not be used for
-conditions that can legitimately happen such as memory allocation failures.
-Instead, check the return value and log a pr_warn() message noting the
-fallback to "none", matching the error handling in elevator_switch().
+[v11] kdump: reduce vmcore size and capture time
+https://lore.kernel.org/all/20261208024932.2843062-1-chenwandun1@gmail.com
+* [PATCH v11 1/8] riscv: build crash_mem ranges from memblock instead of re=
+source tree
+* [PATCH v11 2/8] crash_core: fold duplicated memblock arch hooks into the =
+weak default
+* [PATCH v11 3/8] crash_core: serialize crash header preparation against ho=
+tplug
+* [PATCH v11 4/8] crash_core: replace for_each_mem_range() with for_each_me=
+m_region()
+* [PATCH v11 5/8] memblock: introduce MEMBLOCK_NODUMP flag
+* [PATCH v11 6/8] of: reserved_mem: add dumpable flag to opt-in vmcore
+* [PATCH v11 7/8] of: reserved_mem: mark /reserved-memory entries with MEMB=
+LOCK_NODUMP
+* [PATCH v11 8/8] crash_core: skip MEMBLOCK_NODUMP regions when building vm=
+core ELF header
 
-When elv_register_queue() fails, elv_exit_and_release() already freezes the
-queue, tears down the scheduler under q->elevator_lock, frees ctx->res, and
-drops the kobject reference while leaving ctx->new non-NULL so the trailing
-!ctx->new check in elv_update_nr_hw_queues() does not double-free ctx->res.
-Because elv_update_nr_hw_queues() returns void and "none" is a valid
-fallback state, no further error propagation is needed.
+and found the following issue:
+kernel build error
 
-Fixes: 559dc11143eb ("block: move elv_register[unregister]_queue out of elevator_lock")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+a0900e0475c9cda4d4ed@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a0900e0475c9cda4d4ed
-Link: https://syzkaller.appspot.com/ai_job?id=cf789d60-e4e0-4fa6-a07d-339f74b1a51c
-To: "Jens Axboe" <axboe@kernel.dk>
-To: <linux-block@vger.kernel.org>
-To: "Ming Lei" <ming.lei@redhat.com>
+Full report is available here:
+https://ci.syzbot.org/series/41104636-41f6-4d90-b924-39c178445808
+
+***
+
+kernel build error
+
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm=
+.git
+base:      c27a2b8918178edbb28c3ae5ed0317f10ce80295
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/e5e87880-ea18-4afd-8028-1bc638d95e7=
+6/config
+
+drivers/of/of_reserved_mem.c:691:6: error: use of undeclared identifier 're=
+served_mem_reserve_failed'; did you mean '__reserved_mem_reserve_reg'?
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-diff --git a/block/elevator.c b/block/elevator.c
-index 66edf1a57..01efd333f 100644
---- a/block/elevator.c
-+++ b/block/elevator.c
-@@ -712,8 +712,12 @@ void elv_update_nr_hw_queues(struct request_queue *q,
- 		mutex_unlock(&q->elevator_lock);
- 	}
- 	blk_mq_unfreeze_queue_nomemrestore(q);
--	if (!ret)
--		WARN_ON_ONCE(elevator_change_done(q, ctx));
-+	if (!ret) {
-+		ret = elevator_change_done(q, ctx);
-+		if (ret)
-+			pr_warn("elv: switch to \"%s\" failed (%d), falling back to \"none\"\n",
-+				ctx->name, ret);
-+	}
- 
- 	/*
- 	 * Free sched resource if it's allocated but we couldn't switch elevator.
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
+The email will later be sent to:
+[akpm@linux-foundation.org alex@ghiti.fr aou@eecs.berkeley.edu baoquan.he@l=
+inux.dev bp@alien8.de catalin.marinas@arm.com chenhuacai@kernel.org chenwan=
+dun1@gmail.com dave.hansen@linux.intel.com devicetree@vger.kernel.org hpa@z=
+ytor.com iommu@lists.linux.dev kernel@xen0n.name kexec@lists.infradead.org =
+linux-arm-kernel@lists.infradead.org linux-kernel@vger.kernel.org linux-mm@=
+kvack.org linux-riscv@lists.infradead.org loongarch@lists.linux.dev m.szypr=
+owski@samsung.com mark.rutland@arm.com mingo@redhat.com palmer@dabbelt.com =
+pasha.tatashin@soleen.com pjw@kernel.org pratyush@kernel.org robh@kernel.or=
+g robin.murphy@arm.com rppt@kernel.org ruanjinjie@huawei.com ruirui.yang@li=
+nux.dev saravanak@kernel.org tglx@kernel.org will@kernel.org x86@kernel.org=
+]
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+If the report looks fine to you, reply with:
+#syz upstream
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+If the report is a false positive, reply with
+#syz invalid
+
