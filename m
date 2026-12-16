@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451931;
-	b=1N7xj7ppsuNGLaK2IKSrDsuwqbVXcVnI+vHe1BY3RJLNrHQ9Jmo3ahNoGKU1cSnhjfWx
-	 eyf9aB766CN7lJYL3GruKfQfgp7w1cT5WEYdW5GAJ80IuGT77H5DtlxZtu+dAeVnFAR3p
-	 yOsaYIodDChcGKCeVYTwELkXCx8AMVcX1u+t0chpnM8Ey9D6EB9E/8cxrgr+kY/Bh9Leq
-	 4w6mgdUsTBRBEpJDeqmAQP4cZYCPw5SVPZZKUijmafdqgXr9sKqKP2w6wxo+NEp5S81/4
-	 meuiWcJbCiM7A59S2+RbQ1a+0n8ZC7UuBzmWfMS3gRTqFSJOOZ+QXpQCytwJk7wGlcA==
+	t=1797459221;
+	b=fyAT2lRKg1jyQ7raC8ZFDvnsaRFcolWvhZbTx1sJuo0are3tEnUTt8OjtrjNxalFA0tH
+	 vub5/d8yBNvU4wXQPitSLmEtlSQZhpsFMf5u0LSRUVAKMMaYblpobCiPUVRqhhwHcEfjG
+	 qfeDq6mccs4L2NFISTuKneUwKZ/g20FvZO5ZmvkBVTSdxnpOXGYLtpNrvloY1PyxrnhsY
+	 szqyyEaLFkCNhqYOxpnAZ5t+86VHS224SZFFfhQ/R2tDq0XnBtRRL4VQIFr2Q2E+libxJ
+	 rfslbSR4aADJ0L7b6+90QstmyB0g7rSH3nyEhF3K3YlzSYBXjbEl6qlYHMsmg5dWqtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=nFiE7jAiNcZFjRyVCAafBmajfs9uN0+UBTJU53uGawE=;
-	b=Jf7ZGnzzeJLvCQl83snACu5SSsLmCsQNt6ncE8TimJjxcWoAViDUFBiWZBTLQM9SoFC6
-	 Bgx20P3FL4cwXsyxp+7zZrJNSjYgv3CBfuSOeI01cftHjNzJj4IDSfNXItxO3rJQSSIMK
-	 LMnWWBhl60Y5c0ukDRWEW9rddIPwHSQTBTi6RUmKCYbkAzPTPRdo2RdaKLoTalUvSdPHO
-	 zGryTHvBf3Coi6VNNG/NXmHQeoLe7fKqjTBIUsVcaxxZGOUA2UFYUh02SN2sd/dPrz+N6
-	 WM5tFU9fNXHnOB01hto8DP0MovCIOpeC4CJBBQ7DXnRIAhsXfmNuJS5QJfWsn7xefug==
+	bh=9qFlBbviOiqhRt8Wzjl0Mcl/Fn3TQsbobNhZJ3ukC4A=;
+	b=RTQ33rwAQ2Xldj0NPyEsR+Qul3LUTfmFcjeJvCsiU4rAOprYN9BvT/PKEEQgwzAvRcV4
+	 YHjp9vS34Ze92uKFZUzVAAubE+rX1+xXHSQ08x3EeqpLQDCvyBHcpj7byo/2Nm1iADJbD
+	 HKrU4g4qhu/LMKglXR+nwn8jKme+3rQvan4qQX5qQEyHiih10DPr1llRezs3pTE/W7dQk
+	 KuQBbfclzA7//ziCHkf+sJa1qmL2dqTAvK6bX5ISHVCcHFz3yh9tOiQeajNva9tVZWBmb
+	 y5k6wsS+J4JNw0IpmBOTzGYLKqOMJ//2qARucEitcUwkw1yuJ9f6TS7wGRsJbzup/VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBs34eSB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uze0V+QC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DB836606A68C
-	for <syzbot@lists.linux.dev>; Wed, 16 Dec 2026 20:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F0E67606A31D
+	for <syzbot@lists.linux.dev>; Wed, 16 Dec 2026 22:13:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NBs34eSB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 99E001F00936;
-	Wed, 16 Dec 2026 20:12:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uze0V+QC
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B91F71F00936;
+	Wed, 16 Dec 2026 22:13:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451931;
-	bh=nFiE7jAiNcZFjRyVCAafBmajfs9uN0+UBTJU53uGawE=;
+	s=k20260515; t=1797459220;
+	bh=9qFlBbviOiqhRt8Wzjl0Mcl/Fn3TQsbobNhZJ3ukC4A=;
 	h=From:To:Cc:Subject:Date;
-	b=NBs34eSBujZJjaEyRwZx9jFV9+aB5+r2WkCD24mFY1C+Dfy6bNnJJDjXhjcoBTp73
-	 eoLSbVB7Avk92gmebrYZlXB0LtK/wPLm8e2mRDzwq72J1hynz3Uxw97NMgvMeeLFlS
-	 f91vTgsP6zY4zUEtvZ4JKiySMG58AkJov5EgglOSSbHHRx8woj/M+lTHvE8A2Rqb2d
-	 Vqq3Cjnx+vpmc21AVzcQdBKD2S930Wx795fBy4eyqCH93thdSy5H66VgnnHPLKmRly
-	 MyRFSA2va9hB/GLEE7PGFVCVaihSpTldZn3VdoebJSN/6MfTk8fuAHeMkp8iGL6qTJ
-	 4ct39TII34mvA==
+	b=Uze0V+QCjJj7Jofkc5SEVZlCa9+U2joDZ4diVqLcRbzwgbPH6uhulcGwYHVNPRKw9
+	 /0+dkLbRFpOltMOojp/iy5lKvXoUwtczbCxoeQb/GcqXa/DIe5ne3E5spI3voZi0Af
+	 328bfuLTUwOdmHfRKKac4/2nK2feed0SMKUWQ/tlaPi3YJsbObId479bZ8m+KZeYuC
+	 BB5lp0yXQW6N2X/bRodGezsHGTKbsuP0Ofn5XZ9jro/coFTwEgACDB5cXBZvpoLsKu
+	 HMjcvWdPngOsTzchd8a5KaYcoBY5zOHbAw7+5RLFO0B2nbvYC839aNUf1tCIacqMmR
+	 iCHAaalUEYnmg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
-Cc: immersa.bartosz.chronowski@gmail.com, syzbot@lists.linux.dev
-Subject: [PATCH RFC v8] media: az6007: Fix mutex reinitialization in az6007_power_ctrl()
-Message-ID: <02a99e69-24f2-4c43-9c2a-7f6b04fda5d6@mail.kernel.org>
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] dm-snapshot: fix double vfree on alloc_area() failure
+Message-ID: <80328a0d-0729-4d41-820d-d696549783fb@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,191 +55,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Wed, 16 Dec 2026 20:12:11 +0000 (UTC)
+Date: Wed, 16 Dec 2026 22:13:40 +0000 (UTC)
 
-A DEBUG_LOCKS_WARN_ON() warning can occur in the mutex lock acquisition
-path (__mutex_lock() / __mutex_lock_common() / __mutex_remove_waiter()) due
-to corruption of the mutex wait list. A historical trace captured
-mutex_init() resetting this mutex's live waiter list before the list_del
-warning in the lock path: mutex_init(&state->mutex) was called inside
-az6007_power_ctrl() whenever !state->warm. If the initial power-on command
-fails, state->warm remains false, leaving state->mutex subject to
-reinitialization on subsequent invocations of az6007_power_ctrl() while the
-device is active. If another thread holds state->mutex during
-az6007_i2c_xfer() and one or more I2C threads are queued on its wait list,
-a concurrent az6007_power_ctrl() call executes mutex_init(&state->mutex),
-replacing the live I2C waiter list with an empty list and clearing the lock
-owner. When a queued waiter subsequently tries to remove itself in
-__mutex_remove_waiter() on the __mutex_lock() / __mutex_lock_common() path,
-its list pointers no longer match the reinitialized mutex wait list,
-triggering the wait-list corruption warning in the mutex lock path.
+In drivers/md/dm-snap-persistent.c, alloc_area() allocates three
+chunk-sized metadata buffers (ps->area, ps->zero_area, and ps->header_area)
+using vmalloc() and vzalloc(). Previously, it stored each pointer directly
+in struct pstore as it was allocated, and on failure of the second or third
+allocation, the error path called vfree() on the earlier allocations
+without resetting those fields in struct pstore to NULL. When
+snapshot_ctr() subsequently fails and tears down the exception store via
+dm_exception_store_destroy() and persistent_dtr(), free_area() calls
+vfree() on all three fields, performing a double vfree() and triggering a
+"Trying to vfree() nonexistent vm area" warning in vfree().
 
-Fix this by removing mutex_init(&state->mutex) from az6007_power_ctrl() and
-moving it into a newly introduced probe callback (az6007_probe) wired to
-az6007_props and az6007_cablestar_hdci_props so state->mutex is initialized
-once upon device probing.
+Stage the three allocations in local variables in alloc_area() and assign
+ps->area, ps->zero_area, and ps->header_area only after all three succeed.
+On failure, free the already-allocated local pointers and leave the fields
+in struct pstore untouched so they remain NULL (as initialized in
+persistent_ctr() or cleared by free_area() before the second call in
+read_header()), making subsequent cleanup in persistent_dtr() safe.
 
-Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
-Link: https://syzkaller.appspot.com/ai_job?id=4f6ad70c-141c-4815-869e-c9b719829007
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-Cc: <linux-kernel@vger.kernel.org>
+Fixes: 7c9e6c17325f ("dm exception store: refactor zero_area")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon syzbot
+Reported-by: syzbot+a3ccc404fc43622ae50d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a3ccc404fc43622ae50d
+Link: https://syzkaller.appspot.com/ai_job?id=974611ec-08c7-4bef-880c-c4128b5643fa
+To: "Alasdair Kergon" <agk@redhat.com>
+To: "Benjamin Marzinski" <bmarzins@redhat.com>
+To: <dm-devel@lists.linux.dev>
+To: "Mikulas Patocka" <mpatocka@redhat.com>
+To: "Mike Snitzer" <snitzer@kernel.org>
 
 ---
-v8:
-- Updated commit subject and description to focus solely on the mutex
-lifetime defect and probe-time initialization fix, removing discussion of
-az6007_i2c_xfer() bounds, length, and short-reply checks.
-
-v7:
-- Dropped the change moving the blen > 64 check before debug output in
-__az6007_write().
-https://lore.kernel.org/all/85d8a174-8f4f-4ed1-9907-8f45a0435719@mail.kernel.org/T/
-
-v6:
-- Removed error-log rate-limiting infrastructure and dev_* logging
-conversions, leaving az6007_probe() to only initialize state->mutex.
-- Narrowed the commit subject and description to focus solely on the mutex
-lifetime fix and noted the historical trace of mutex_init() resetting the
-live waiter list before the list_del warning.
-https://lore.kernel.org/all/2fd6f04f-1ab5-420b-9e52-2112330e14d8@mail.kernel.org/T/
-
-v5:
-- Extended per-error rate-limiting to __az6007_read() and __az6007_write() using dev_warn()/dev_err(), passing struct dvb_usb_device * instead of struct usb_device *.
-- Generalized the rate-limiter into struct az6007_err_rl (16 slots with explicit used tracking and fallback state) protected by state->err_rl_lock, initialized in az6007_probe().
-- Updated commit description to place the mutex wait-list corruption in the lock acquisition path and note when suppressed error counts are printed.
-https://lore.kernel.org/all/64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org/T/
-
-v4:
-- Replaced pr_info_ratelimited() with per-error dev_info() ratelimiting and message suppression reporting in az6007_i2c_xfer().
-- Initialized per-error ratelimit structures in az6007_probe().
-- Updated description to state that the crash report does not identify the specific store that damaged the mutex wait list.
-- Kept the mutex wait-list corruption warning clearly separate from the oversized-read UBSAN report, noting the failed-power mutex reset as a separate targeted observation.
-https://lore.kernel.org/all/3358bfbf-b3f2-4d79-ba21-7f6cc50adb62@mail.kernel.org/T/
-
-v3:
-- Use pr_info_ratelimited() instead of pr_info() for transfer error logging in az6007_i2c_xfer().
-- Reorder the commit description to lead with the mutex wait-list corruption warning and keep the oversized buffer access issue distinct.
-- Describe the failed-power reset with a queued I2C waiter as observed on the base commit.
-- Clarify in the description that short USB replies now return -EIO and writes over 64 bytes fail before copying into the bounce buffer.
-https://lore.kernel.org/all/391e1e11-54c8-4c10-ad15-7ea3659ec388@mail.kernel.org/T/
-
-v2:
-- Require ret >= 5 + len instead of ret >= len in read paths before copying from st->data.
-- Limit write transfers to 64 bytes instead of sizeof(st->data).
-- Clarify in commit description that the crash report indicates mutex wait list corruption, distinct from the out-of-bounds read buffer issue, and that the failed-power mutex reset was observed on the base commit.
-https://lore.kernel.org/all/baa09ccd-e29d-4434-bfd6-cebf6a9b8413@mail.kernel.org/T/
-
-v1:
-https://lore.kernel.org/all/98467e25-6e27-41d8-94d9-5367714ce9b0@mail.kernel.org/T/
----
-diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
-index 65ef045b7..9e1101830 100644
---- a/drivers/media/usb/dvb-usb-v2/az6007.c
-+++ b/drivers/media/usb/dvb-usb-v2/az6007.c
-@@ -694,8 +694,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
- 	pr_debug("%s()\n", __func__);
+diff --git a/drivers/md/dm-snap-persistent.c b/drivers/md/dm-snap-persistent.c
+index b587ee733..2187d0a80 100644
+--- a/drivers/md/dm-snap-persistent.c
++++ b/drivers/md/dm-snap-persistent.c
+@@ -171,6 +171,7 @@ static int alloc_area(struct pstore *ps)
+ {
+ 	int r = -ENOMEM;
+ 	size_t len;
++	void *area, *zero_area, *header_area;
  
- 	if (!state->warm) {
--		mutex_init(&state->mutex);
--
- 		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
- 		if (ret < 0)
- 			return ret;
-@@ -770,14 +768,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			if (az6007_xfer_debug)
- 				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
- 				       addr, msgs[i].len, msgs[i + 1].len);
-+			if (msgs[i + 1].len < 1) {
-+				ret = -EIO;
-+				goto err;
-+			}
- 			req = AZ6007_I2C_RD;
- 			index = msgs[i].buf[0];
- 			value = addr | (1 << 8);
- 			length = 6 + msgs[i + 1].len;
- 			len = msgs[i + 1].len;
-+			if (length > sizeof(st->data)) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			ret = __az6007_read(d->udev, req, value, index,
- 					    st->data, length);
--			if (ret >= len) {
-+			if (ret >= 5 + len) {
- 				for (j = 0; j < len; j++)
- 					msgs[i + 1].buf[j] = st->data[j + 5];
- 			} else
-@@ -797,6 +803,10 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			value = addr | (1 << 8);
- 			length = msgs[i].len - 1;
- 			len = msgs[i].len - 1;
-+			if (length > 64) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			for (j = 0; j < len; j++)
- 				st->data[j] = msgs[i].buf[j + 1];
- 			ret =  __az6007_write(d->udev, req, value, index,
-@@ -815,10 +825,18 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			value = addr;
- 			length = msgs[i].len + 6;
- 			len = msgs[i].len;
-+			if (length > sizeof(st->data)) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			ret = __az6007_read(d->udev, req, value, index,
- 					    st->data, length);
--			for (j = 0; j < len; j++)
--				msgs[i].buf[j] = st->data[j + 5];
-+			if (ret >= 5 + len) {
-+				for (j = 0; j < len; j++)
-+					msgs[i].buf[j] = st->data[j + 5];
-+			} else {
-+				ret = -EIO;
-+			}
- 		}
- 		if (ret < 0)
- 			goto err;
-@@ -889,6 +907,15 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
- 	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
- }
+ 	len = ps->store->chunk_size << SECTOR_SHIFT;
  
-+static int az6007_probe(struct dvb_usb_device *d)
-+{
-+	struct az6007_device_state *state = d_to_priv(d);
+@@ -178,25 +179,29 @@ static int alloc_area(struct pstore *ps)
+ 	 * Allocate the chunk_size block of memory that will hold
+ 	 * a single metadata area.
+ 	 */
+-	ps->area = vmalloc(len);
+-	if (!ps->area)
++	area = vmalloc(len);
++	if (!area)
+ 		goto err_area;
+ 
+-	ps->zero_area = vzalloc(len);
+-	if (!ps->zero_area)
++	zero_area = vzalloc(len);
++	if (!zero_area)
+ 		goto err_zero_area;
+ 
+-	ps->header_area = vmalloc(len);
+-	if (!ps->header_area)
++	header_area = vmalloc(len);
++	if (!header_area)
+ 		goto err_header_area;
+ 
++	ps->area = area;
++	ps->zero_area = zero_area;
++	ps->header_area = header_area;
 +
-+	mutex_init(&state->mutex);
-+
-+	return 0;
-+}
-+
- /* DVB USB Driver stuff */
- static struct dvb_usb_device_properties az6007_props = {
- 	.driver_name         = KBUILD_MODNAME,
-@@ -897,6 +924,7 @@ static struct dvb_usb_device_properties az6007_props = {
+ 	return 0;
  
- 	.adapter_nr          = adapter_nr,
- 	.size_of_priv        = sizeof(struct az6007_device_state),
-+	.probe               = az6007_probe,
- 	.i2c_algo            = &az6007_i2c_algo,
- 	.tuner_attach        = az6007_tuner_attach,
- 	.frontend_attach     = az6007_frontend_attach,
-@@ -919,6 +947,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
+ err_header_area:
+-	vfree(ps->zero_area);
++	vfree(zero_area);
  
- 	.adapter_nr          = adapter_nr,
- 	.size_of_priv        = sizeof(struct az6007_device_state),
-+	.probe               = az6007_probe,
- 	.i2c_algo            = &az6007_i2c_algo,
- 	.tuner_attach        = az6007_tuner_attach,
- 	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
+ err_zero_area:
+-	vfree(ps->area);
++	vfree(area);
+ 
+ err_area:
+ 	return r;
 
 
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 This is an AI-generated patch subject to moderation.
 Reply with '#syz upstream' to Sign-off the patch as a human author
