@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499209;
-	b=AOkVPlZr1ZrKtmHP4PUR41EI0x7xtcpdHoOA1oM2zymfqSsCHw7opYGs/OBsaTqpMYQr
-	 Fvg4M0bOqwSMrbes4/h/LZ3FViG5pyeHi0CreBGpAAfNJR7WSFdtv/+rs/Pp/dTF7zvEP
-	 rVGq0oYeQwpqMDljRKUlF6j3iP/YFIm4CqBwCXW/XYACV5nytpWVN3D5DBH6VSNiRrqhj
-	 qxH4SU6PuGQogZTs6AGtzYSubnZ9uodFHtUcrNmgj7glHN7i+Q916CPtiIuWMrp7Gr3Q5
-	 mb0mriEsS6Y7d4k0YpBEZwgKD9I3JwTna0h4gr5VWt8v2SMwkED89PTyiPr/V262OQA==
+	t=1797502114;
+	b=23X/EjJ0YRW28TRymShI6x+LbWm/xtPptoL8psVkgovdog9OF/J+jon7vQO1wUlkbDD4
+	 2fXg2bOXZHgYNH//u9Jq3dhtiQ7eaoQs7kLsN0wr6PFSGTTjrN1lcJp9Dgva4Eq54Tg7P
+	 bSlNNckqRA3Ua+Inlzkx7ownH5sjRCJbi6cfldqZnJvrNqQCecr4DQL1udNf+0F0Eosry
+	 i/JH4AWO/quGqk6/k5pMpMQB08Bj/kgx3oRwD2zuLw5DEzDLgeJshMXKLUYxhURpgUKvF
+	 fJcbTjy7Skl4f3Ta5/g6kVe/z6GzV+JUWksQyZ0iQMCrgDpJBbPeBLZxV+p6uZb3ecw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499209;
-	h=Received:Delivered-To:Received:DKIM-Signature:Message-ID:From:
-	 Subject:Reply-To:To:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:Date;
-	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
-	b=y66gM4BERYN+x/Z0YqAdV/++Yxr8K9Y/5/4rd8fHwH0GVXA5n92uuvl9JpMJlns1YrHN
-	 SqU2IiLHKRVNcuWOdoJZi1Fd9UEr2OBZ9VvGSk+ew55ZbE+f/lcnb04OTc2B7xs2gqhMn
-	 K0vxRy+Ht1L5kv5DfEaFnQ65R88G7fyYT+LXfm/DbOJIdEyk2VwK2gZy4MFDAqnu6ZQ+J
-	 8Y0ibWrY85n1uZsdUBb92q1ZKbNG8CwsfQz+EsFyEHgE9ufPy1VDo8nfrwqdj3xY07oLC
-	 J3MYtCFDG8cY+O7jEF486dV6R4vuF/YQPsJnYzJOUKMDhfLEpJrm6WPpYvB6Gy+EHnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+	b=VUSXkFrSiBKNXZ9J85vKx0PDBg2kjIxqWYKodNtk5IAKRYDuiA4Pkmap/Wf+SWBPuf1d
+	 7r+XmS6PHvlk6UDbyzLtkXBtswYXCN3HcpJc1oCk6wxmLaupFEjTvSpw3LmgEAoPmuWr5
+	 qCuIwMXYzub0D2CbrjpZ7UJv3OmfjUKYYgnYwQ1az5BIuJB01v8nZ4ypjXrAbeL/72jCx
+	 wFBsE+qORNr+TOYEQYOJVa3AGJqpo5Mk/x3iOLgg+g044uEvgYIjFLJ0l31gOISlnn1y+
+	 oXhVAeaQEfSKVtexoUF63Gd07DIdQuocdVsSp2smEGtB5kMiFW3zGyI3zNJ4rFVUsvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMkd4ZTC;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D233F606A329
-	for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE64606A32D
+	for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 10:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE64606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q
-Received: by smtp.kernel.org (Postfix)
-	id AD2A81F01564; Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831541F00936;
-	Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499209;
-	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=O9zaAS9Qpc+WjtJZ6kbw+lL0KH+Cc43itU9bwT0/WVY20sJqLksS9zQrbcwFzqSCH
-	 7IjiZOwwmVVgUFZLf/IQlinduxCf1VvVEXTT5uPiCwcEqUeV9PCPghkFaK7YzrnLgX
-	 vP3Nho8XWbLNAre2BySwYg7+5kRqrDrca8xdxMxuOKHaSmM8B5qUPPLD/IkzWbPOu2
-	 /Yo/izZF25JWaj/TuCjVyDWtxABzK9PqoLjiDthlbo67LxzFtwzSqaarCDf2UWY9S0
-	 0wyNwohEP62jIT/wyqOe/y13AY44pLA5K/ZQwVKRMG77Q0swn4j1DUxqClNTAKraLU
-	 YJOcX3AmmWDYg==
-Message-ID: <sashiko-outbox-274879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: syzbot <syzbot@kernel.org>, linux-usb@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hMkd4ZTC
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55ee895fc8so92238066b.0
+        for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 02:08:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797502112; x=1798106912; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+        b=hMkd4ZTCAhQ7aVVuM4Cu++CWQ2SJtIbkUyyTCTxh6QrtAjfKR+gMahIq+/WbBZwNRh
+         8BuIUOtAVPEP5t/V/Npi2lPAp360lQnpmMVtCQtX8alpHpJtcd+T/acLEH1enz4Kfr6N
+         z+qLvoSC2x8HCJ4ejyfQAqfowMJIZwE5cSYvjj9HgkKjm2HEKZ6CWnFcc7M5RVD97lmk
+         z6WE7zRZKoC6Y5O4Wv0q6PfD/5HkJNbv6Ph6bN3YzD7dQdy9p4xxITCIbeStfFMQ/s17
+         gToqPgVTYuFXGaHCS5SPZoht7vjlB3QZHUUYCT21iWT3CR+R4pg9w0718fcAb6UMuxdv
+         5JIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797502112; x=1798106912;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x/vrWqklRL4CTArgF+trlLo1qJzC62ff5azSLutD/BA=;
+        b=VfQvhbmlDnxUJBP56CrxCvubjFFKFC3iF0R2dIC0+BZcS1/XSRflJhALHgXFforUVn
+         ieDg0EUGgbOeraaw73ov5AQ+wwQKzwXsSrWP6Pu/syeKWiD2Ato1SIQlHyQCj+hzcIFv
+         POMta8Fv/THMCmWTqaFIHH3407/3XD7VbO973oduF3mFuHNIR5s5Yu7rsRqvoaLw9/pP
+         Vof/On8pUYd0I2TY3fCPtMWWdvAxx/x//tCgLcAjTKBlPASMo7K5ecLluWsp2GyzSnpD
+         ijdUYlRQnvWFuKKj8mF9jmjfa7Z/ZYjuFZPufOjjLcREkgEN5qH9bFl80VHnYxWEk52b
+         nRmw==
+X-Forwarded-Encrypted: i=1; AL+hErGSoxWvAy7tzi+DRUkHc6PT9VLJ5j2pgeErCNvfTIEG8NROL+hKRnljAnoUp2tNlbdXfnT69xs=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHYkHyfQ/BVdCmtDfcvV+v2UUSmfMJjMdfJmGFhJ23+epzMR0bN
+	Pxwf6t+pPYyUw55jWH3Ia809lt8F1mG+iFZY8a8vflQEL4ZX9ZdDFnmRim9MzSrKgUgKUA==
+X-Gm-Gg: AZFdTZe/xmqSOzmRhrSzny9F7WtaqWNe10Vy0Ghnq7WjxNv84+IqaI6UFz4DPF1NkyE
+	ef17b4JB2RZe3Foym0+8FTbndrCCAOFX4YhURIRjNm14sHoAse3LjPySBPzVynyPzfyuEir7FOM
+	RLmVQRQkdqTrMrsexTAm4W/AfJWJRUvVBy1PQED+cSfOiGjUWdJMhPmbOaxjK2fs9hMKSJHhFBd
+	7OQkw3pMhHKV8tudSEzGnvXLdRvjciY0En0nLmsJ1SnmBBS/7kk4WVuK7931bmRpV3gzIzh+oU+
+	KXCy4i0+5Ms8Asef2JaqdgB5f+GSI8F2ZieI4kC4EHqkNPdVquS8cnEYSGmZ6K+B3aHaF9gD5ZK
+	23Td1n2xh8m2ItSHir5/MraLldeBKE2p1UZXpzvHiqbr4cZpuzOYtd+AvG2gMT284zBi5hLi7RB
+	vV7XUWiIU17loy4UL1YThqrOR02kzeGRj/a+QXjLhPo980v8zAheI8b6e6onIBTgGXeTSwCy8US
+	ZPkEWUVzhffWYw5co6rfXDcVMEZw3NRg/fTNBhcG0Q6h/vAhUkzwTYEOGoQFfKpY16ZxZZe1CpI
+	gFlkUg9p/guwRwUzxoDCCMVzSfGhhUp8Y4mFtlWi19WCkHUtU+GlFJhlAu2+I7lBDUw0bz9vS6p
+	f2sDeL+2S+n6D35YpT8Hwvjl7Dpk6hH9FU3QfYYko3JRSkjVSLrwATMUcJ9KFFlw/OlCsvH/Jto
+	Cu5nzWQ8baV1oKvAdgt0hPk2yKOLUqN5V2tbyhf2O1DyF40rtYOqsbBkkcb3xq8bh91GhySwv5X
+	xwgYkvcvFFzaCvfk0SzM5ga
+X-Received: by 2002:a17:907:d16:b0:c56:8a24:7b8e with SMTP id a640c23a62f3a-c56a379e580mr90604466b.49.1797502111899;
+        Thu, 17 Dec 2026 02:08:31 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cada2esm159715766b.1.2026.12.17.02.08.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:08:31 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
+	Christian Brauner <brauner@kernel.org>,
+	syzbot <syzbot@kernel.org>,
+	linux-usb@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Date: Thu, 17 Dec 2026 11:08:28 +0100
+Message-ID: <20261217100828.64336-1-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
 In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
 References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -61,108 +107,74 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:20:09 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] usb: gadget: fsg_lun_open() still opens configfs/sysfs files
-  and deadlocks
---
+Hi,
 
-commit 56ec609832115fe197c55b66e043219834766efa
-Author: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+I reviewed and tested this version. Adding Neill, who maintains the
+gadget code now, and Christian and linux-fsdevel for the VFS side.
 
-usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+The fix looks right to me, and the syzbot reproducer no longer gives
+the lockdep report with it. Opening a resolved path with
+file_open_root(&path, "", ...) is what open_by_handle_at() and nsfs
+already do, and Runyu Xiao's nvmet series [1] uses the same kern_path()
+and file_open_root() sequence against the same configfs recursion.
+Xue Lei's earlier attempt [2] stalled after Alan Stern asked for VFS
+input.
 
-This commit resolves the backing file path in fsg_lun_open() with
-kern_path(), checks that the inode is a regular file or block device,
-and opens it with file_open_root() instead of filp_open().
+Two things to know before applying it.
 
-Link: https://syzkaller.appspot.com/ai_job?id=3D51bc4b0c-018c-49b6-ba27-c5a=
-411bdae5b
+It conflicts with 897b6ce67386 ("usb: gadget: f_mass_storage: refuse
+files on pseudo filesystems") in vfs.all and linux-next. The merge has
+to keep an error value in rc for the file_check_backing() failure, for
+example:
 
-> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/g=
-adget/function/storage_common.c
-> index 75831f2c7abeb..aa0b70f7fa32a 100644
-> --- a/drivers/usb/gadget/function/storage_common.c
-> +++ b/drivers/usb/gadget/function/storage_common.c
+	rc = file_check_backing(filp, FMODE_READ, S_IFBLK);
+	if (rc) {
+		LINFO(curlun, "invalid backing file: %s\n", filename);
+		goto out;
+	}
 
-[ ... ]
+Taking the vfs side of the hunk alone leaves rc at 0 from kern_path(),
+so a refused file would be reported as success.
 
-> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char=
- *filename)
->  {
->  	int				ro;
->  	struct file			*filp =3D NULL;
-> -	int				rc =3D -EINVAL;
-> +	int				rc;
->  	struct inode			*inode =3D NULL;
-> +	struct path			path;
->  	loff_t				size;
->  	loff_t				num_sectors;
->  	loff_t				min_sectors;
->  	unsigned int			blkbits;
->  	unsigned int			blksize;
-> =20
-> +	rc =3D kern_path(filename, LOOKUP_FOLLOW, &path);
-> +	if (rc) {
-> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
-> +		return rc;
-> +	}
-> +
-> +	inode =3D d_backing_inode(path.dentry);
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-> +		LINFO(curlun, "invalid file type: %s\n", filename);
-> +		path_put(&path);
-> +		return -EINVAL;
-> +	}
-> +
->  	/* R/W if we can, R/O if we must */
->  	ro =3D curlun->initially_ro;
->  	if (!ro) {
-> -		filp =3D filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-> +		filp =3D file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
->  		if (PTR_ERR(filp) =3D=3D -EROFS || PTR_ERR(filp) =3D=3D -EACCES)
->  			ro =3D 1;
->  	}
->  	if (ro)
-> -		filp =3D filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-> +		filp =3D file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-> +	path_put(&path);
+Sashiko's review [4] says that a configfs or sysfs attribute given as
+the backing file is still opened synchronously, so the configfs
+frag_sem or the kernfs active reference is taken a second time. That
+is right, but the base kernel does the same, because filp_open() opens
+the name before any type check runs. This patch neither adds nor
+removes it. With 897b6ce67386 such files are refused only after the
+open. vfs.all marks configfs and kernfs with SB_I_PSEUDO, and ecryptfs
+and overlayfs already test that flag on a resolved path. The same test
+right after kern_path() would refuse these names before the open,
+either in the merge or as a follow-up. Its remark about the empty name
+is answered above: open_by_handle_at() and nsfs rely on the same
+behavior.
 
-[Severity: Medium]
-Can fsg_lun_open() still open configfs attributes and deadlock on
-frag->frag_sem?
+A store of a name that is not in the dcache no longer waits for a
+frozen backing filesystem. The wait came from the write access that
+path_openat() takes for lookup_open() and drops before ->open(). An
+open by an empty name never reaches lookup_open(). Neither does an
+open of a cached name, which is why a cached name never waited.
 
-Configfs attribute inodes are created as S_IFREG with i_size set to
-PAGE_SIZE, so they pass the S_ISREG() check and are opened synchronously
-by file_open_root().
+On ext4 with quota this exposes an existing ext4 problem in one more
+case. A writable open of a file whose user or group dquot is not
+active starts a journal handle in ext4_acquire_dquot() even on a
+frozen filesystem and hits the WARN_ON in ext4_journal_check_start().
+In a QEMU test with such a file on a frozen ext4, the base kernel
+blocked the store of an uncached name until the thaw. With the patch
+the store returns at once and ext4 warns, once for each quota type.
+With panic_on_warn=1 the first warning panics. A writable open(2) of
+a cached name gives the same warnings on the base kernel.
 
-CPU0                                CPU1
-flush_write_buffer()
-  down_read(&frag->frag_sem)
-                                    configfs_unregister_group()
-                                      down_write(&frag->frag_sem)
-  fsg_store_file()
-    fsg_lun_open()
-      file_open_root()
-        __configfs_open_file()
-          down_read(&frag->frag_sem)  <-- deadlocks behind writer
+Ye Bin's ext4 series [3] makes quota acquisition wait for the thaw. A
+deadlock reported against v3 is still open, and there is no newer
+version yet.
 
-Because rw_semaphore read locks are non-recursive and all configfs
-fragments share one lockdep class, writing a configfs attribute path to
-lun.0/file triggers a lockdep warning immediately and deadlocks against a
-concurrent configfs_rmdir() or configfs_unregister_group().
+[1] https://lore.kernel.org/all/20260927082011.638723-1-runyu.xiao@seu.edu.cn/
+[2] https://lore.kernel.org/all/20260729103245.3744500-1-Xue.Lei@windriver.com/
+[3] https://lore.kernel.org/all/20261126123611.2517017-1-yebin@huaweicloud.com/
+[4] https://lore.kernel.org/all/sashiko-outbox-274879@kernel.org/
 
-The same recursion happens on sysfs, where kernfs_fop_write_iter() holds
-kernfs_get_active_of() while kernfs_fop_open() calls kernfs_get_active().
-When no writer races, fsg_lun_open() attaches the virtual attribute file
-as curlun->filp, pinning the owning module via try_module_get().
-
-Passing an empty filename to file_open_root() also relies on an
-undocumented VFS LAST_ROOT short-circuit in open_last_lookups() to skip
-mnt_want_write().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/f403ecb8-069a-4a9a-=
-b676-70d8f92c872e@mail.kernel.org?part=3D1
+Thanks,
+Krystian
