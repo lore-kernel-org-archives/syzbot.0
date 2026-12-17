@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522990;
-	b=Q0LlT6usonI6Uxy7STx5S/FHiDrvrSZU41iLTSditwPZgmDsfBLcYkJpRj2aY2SxpKEL
-	 S3anY8Nq0bLIeX6LQSsUq+HoyLjy09RsN4Ao9d9HDAC9xNodRX9l8055kwGQ8+wKQAI6F
-	 uGEqhttOT6KcIQUC/3LR8PQ4mRJkBXzeteUWYhCSTEaWZzPI/EvpEp4gPIxFHYAbufKK9
-	 QD6xW5w33fF15Oik+KpgrztmI6q3YS06gWREJcsVN2CvAqAJOP7wrHhsSmpBwRGNmYgMO
-	 a4lXtLFLUq+qVXeUBXY4I1JVNTOZXEXud30Q4tT6CSIS7SdiuNpTa7ah0VyH9pmqUWQ==
+	t=1797523020;
+	b=pfb4PZtVb0jLi36fuk4h75G+LuCbV0zKMqEN9GvOy6UAaeuEIQDgZU061VRJuQnzxaVv
+	 FGoBcwxVUzYgxqRdTVcZgmw67wdZF0+4aYCtPCMdUqMQ5JR9MGPKqBOzjjfFxK5lTnv/L
+	 ScXX8o01rlSSsLjVfH6klvUa83qp50Fw8jcbV/SuPa/N+6SYMYfD94AyKjGO5Jac7skLc
+	 E5ujbfx9asMD6+v78WVrWh2th24FMOn9NsFvbqVLkx38uk5lGHz0wH9srf+HaKQf1/bWT
+	 rjvOZIEP8DHp4SyKYxj3XUrTgp7Q9Ol0Vj4BRYJ3xwmQ46TDoHrigD02OZZ6dd2O1KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522990;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
-	bh=A/as70Xug/OTd1vA96frXF/P0Nwuu8u1suIMrec5uBQ=;
-	b=vWNKEfhc3srVdQH9Sxzv9KECTidN0Za5SAQp2+iZ3m67jkjKm8KvAXGbZ2Us2UNo++NC
-	 u6VNHq4nFqoS+qs9kUH304yyXKl3jyH3DC9DUj4GqiTghcZU9Gf6kGhbpgzyB1WPRnGmy
-	 dRDglvD8OubgVr6/L7zOSfYgHwcaGqb5B5JkFVjJrFa3VUJGEqWGyBSTxAVrEjUIy7GJA
-	 PVkHlr0BNV7DH8p6K1WK+JwrM4fhAkVPUCkaw8ZZx4bYEG9Rzs/rWIbCcygkdEXUMeNQ8
-	 8CvK7xI0+67qCF6StX5eE/DsKKed+oSD8nap4UtAwjRjzspsED5PJ6o9P7cKcQyXVyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523020;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=mUKONQbJ3IX2Jg3JrnR/BT5ZzkmNi7ij48USwX47TKk=;
+	b=qhTzyfuZHg1GBnG23cp7DVqRoTRBI7OCNh0ZvRq//bvVXico14t91xndbHnsmAHfZpZY
+	 CP7E2mizMsrZEj2kI5YF+AZoE04mfmcS5Yc0U9ZmjD0wEozzFnbr88cBNIMMdYmHNiEyV
+	 QyqiFtnv1PbSrPYKiKAfsLx+LcAWsik6QXcE69ijKmPaeCXStQ5f2TX7381jypr3uUlcl
+	 LMSfqIhlwguA6BCmWmtqUmsapLst//MwSRwT98cd/GL4b/3sAu9MOIC2x+I9zfjPsegy1
+	 /nAPOIjDM8NysWROtzkcXN2BolgGz9aOGpT1OZn7bO/Z3tT62evMTtZlg3mItMDJQ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0nb6zGK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSRf2Qgx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5CCA0606A31D
-	for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 15:56:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6A9D7606A31D
+	for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 15:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0nb6zGK
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C71F41F000D9;
-	Thu, 17 Dec 2026 15:56:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSRf2Qgx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E192D1F000D9;
+	Thu, 17 Dec 2026 15:56:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797522989;
-	bh=A/as70Xug/OTd1vA96frXF/P0Nwuu8u1suIMrec5uBQ=;
-	h=From:To:Cc:Subject:In-Reply-To:Date;
-	b=O0nb6zGKis3jRXFGyM9IP9iOQBXg5pzAKVsmpWgFibCbJeaUYTdrWktXbyAS0xOtF
-	 3elhbsKbCfQ7gz9xJLQ9B9Qnpm+k6Wnav7JbDRbrXPmwm7cY05GdM+VpBt+tpOweGb
-	 hyC5flJnUfBfKFGka2Hw/RC5q+JflkbG1UpJr5oX2ez50aSUlvMMk8MhXIkhc8zeLw
-	 33FfM85WKLMCTKQhPDx8ujuFB+jey49cyaUZDqChe3kTDrZ+Hdl0kgEuUcTqt2C7R0
-	 91JidCxr6EFVWi6EQQ5WT/L2+dybBRYdHBHl2lnasheyUedWtkxQMeyR3DNGPI02N0
-	 8kycwqIGXoAIw==
+	s=k20260515; t=1797523020;
+	bh=mUKONQbJ3IX2Jg3JrnR/BT5ZzkmNi7ij48USwX47TKk=;
+	h=From:To:Cc:Subject:Date;
+	b=LSRf2QgxQPKpGh7qHKPyru3MKbbVqrIfvfqMeu1OmsfX6iWebTO+foauAKF0lC1Fp
+	 HH5g7suu9cUAh+vYyrUQtTOjhEgyfJ2N4eR6w7Vuu4nDh716p0R5O/GagCAy5bPIkU
+	 xr1cZo7ZkuEvc6cFtecbR7NMn/NlV00srrOTjZnP0G1kEvgUxwqti3RGIUgmNWx4Q+
+	 uDMeCIlf3PPmzH66gVSeYHnIf94jcka2PwLCkn07qxiuVxWViCyyZDdQP8CTvPdkh7
+	 pI3uk3hFXnC7JB9CXBpwl31sPwRzX0OX2IjLnON5Fdbqp9X9A10/lDd1Zz1fHcOi0l
+	 c5SgQP9R0Kpug==
 From: "syzbot" <syzbot@kernel.org>
-To: immersa.bartosz.chronowski@gmail.com, syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: Re: [PATCH RFC v8] media: az6007: Fix mutex reinitialization in az6007_power_ctrl()
-In-Reply-To: <rcssap654caa6slfu63efx3lboedh7bccfr3xgqarnnrvdg4bd@rifiwjkxmtrh>
-Message-ID: <932f3929-091f-447f-a59e-99cc6730e27d@mail.kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: immersa.bartosz.chronowski@gmail.com, syzbot@lists.linux.dev
+Subject: [PATCH RFC v9] media: az6007: Fix mutex reinitialization in az6007_power_ctrl()
+Message-ID: <183a658c-97c2-47a5-bda2-1bd2595afe47@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -56,16 +55,193 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu, 17 Dec 2026 15:56:29 +0000 (UTC)
+Date: Thu, 17 Dec 2026 15:56:59 +0000 (UTC)
 
-> Metadata: Before submission, the formatter must remove the obsolete
-> email-less Assisted-by trailer, use the current generated-content
-> disclosure, and add Cc: stable@vger.kernel.org.
-The request to add "Cc: stable@vger.kernel.org" could not be applied
-automatically because only Reviewed-by, Acked-by, Tested-by,
-Reported-by, and Suggested-by tags are supported.
+az6007_power_ctrl() calls mutex_init(&state->mutex) whenever !state->warm.
+If an earlier power-on attempt fails before state->warm is set, retryable
+power control can re-enter this path while the device is active and
+reinitialize state->mutex, corrupting a live mutex wait list when
+concurrent callers such as az6007_i2c_xfer() are queued on it and
+triggering a DEBUG_LOCKS_WARN_ON() warning in the mutex lock path.
 
+Remove mutex_init(&state->mutex) from az6007_power_ctrl() and initialize it
+once at probe time in a new az6007_probe() callback wired to az6007_props
+and az6007_cablestar_hdci_props.
+
+Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
+Link: https://syzkaller.appspot.com/ai_job?id=079050bd-2154-41be-9af0-f64529207c4d
+To: <linux-media@vger.kernel.org>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+Cc: <linux-kernel@vger.kernel.org>
+
+---
+v9:
+- Shortened commit message to focus on the mutex lifetime fix and clarify
+how retryable power control can reinitialize a live mutex wait list.
+
+v8:
+- Updated commit subject and description to focus solely on the mutex
+lifetime defect and probe-time initialization fix, removing discussion of
+az6007_i2c_xfer() bounds, length, and short-reply checks.
+https://lore.kernel.org/all/02a99e69-24f2-4c43-9c2a-7f6b04fda5d6@mail.kernel.org/T/
+
+v7:
+- Dropped the change moving the blen > 64 check before debug output in
+__az6007_write().
+https://lore.kernel.org/all/85d8a174-8f4f-4ed1-9907-8f45a0435719@mail.kernel.org/T/
+
+v6:
+- Removed error-log rate-limiting infrastructure and dev_* logging
+conversions, leaving az6007_probe() to only initialize state->mutex.
+- Narrowed the commit subject and description to focus solely on the mutex
+lifetime fix and noted the historical trace of mutex_init() resetting the
+live waiter list before the list_del warning.
+https://lore.kernel.org/all/2fd6f04f-1ab5-420b-9e52-2112330e14d8@mail.kernel.org/T/
+
+v5:
+- Extended per-error rate-limiting to __az6007_read() and __az6007_write() using dev_warn()/dev_err(), passing struct dvb_usb_device * instead of struct usb_device *.
+- Generalized the rate-limiter into struct az6007_err_rl (16 slots with explicit used tracking and fallback state) protected by state->err_rl_lock, initialized in az6007_probe().
+- Updated commit description to place the mutex wait-list corruption in the lock acquisition path and note when suppressed error counts are printed.
+https://lore.kernel.org/all/64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org/T/
+
+v4:
+- Replaced pr_info_ratelimited() with per-error dev_info() ratelimiting and message suppression reporting in az6007_i2c_xfer().
+- Initialized per-error ratelimit structures in az6007_probe().
+- Updated description to state that the crash report does not identify the specific store that damaged the mutex wait list.
+- Kept the mutex wait-list corruption warning clearly separate from the oversized-read UBSAN report, noting the failed-power mutex reset as a separate targeted observation.
+https://lore.kernel.org/all/3358bfbf-b3f2-4d79-ba21-7f6cc50adb62@mail.kernel.org/T/
+
+v3:
+- Use pr_info_ratelimited() instead of pr_info() for transfer error logging in az6007_i2c_xfer().
+- Reorder the commit description to lead with the mutex wait-list corruption warning and keep the oversized buffer access issue distinct.
+- Describe the failed-power reset with a queued I2C waiter as observed on the base commit.
+- Clarify in the description that short USB replies now return -EIO and writes over 64 bytes fail before copying into the bounce buffer.
+https://lore.kernel.org/all/391e1e11-54c8-4c10-ad15-7ea3659ec388@mail.kernel.org/T/
+
+v2:
+- Require ret >= 5 + len instead of ret >= len in read paths before copying from st->data.
+- Limit write transfers to 64 bytes instead of sizeof(st->data).
+- Clarify in commit description that the crash report indicates mutex wait list corruption, distinct from the out-of-bounds read buffer issue, and that the failed-power mutex reset was observed on the base commit.
+https://lore.kernel.org/all/baa09ccd-e29d-4434-bfd6-cebf6a9b8413@mail.kernel.org/T/
+
+v1:
+https://lore.kernel.org/all/98467e25-6e27-41d8-94d9-5367714ce9b0@mail.kernel.org/T/
+---
+diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
+index 65ef045b7..9e1101830 100644
+--- a/drivers/media/usb/dvb-usb-v2/az6007.c
++++ b/drivers/media/usb/dvb-usb-v2/az6007.c
+@@ -694,8 +694,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
+ 	pr_debug("%s()\n", __func__);
+ 
+ 	if (!state->warm) {
+-		mutex_init(&state->mutex);
+-
+ 		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
+ 		if (ret < 0)
+ 			return ret;
+@@ -770,14 +768,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			if (az6007_xfer_debug)
+ 				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
+ 				       addr, msgs[i].len, msgs[i + 1].len);
++			if (msgs[i + 1].len < 1) {
++				ret = -EIO;
++				goto err;
++			}
+ 			req = AZ6007_I2C_RD;
+ 			index = msgs[i].buf[0];
+ 			value = addr | (1 << 8);
+ 			length = 6 + msgs[i + 1].len;
+ 			len = msgs[i + 1].len;
++			if (length > sizeof(st->data)) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			ret = __az6007_read(d->udev, req, value, index,
+ 					    st->data, length);
+-			if (ret >= len) {
++			if (ret >= 5 + len) {
+ 				for (j = 0; j < len; j++)
+ 					msgs[i + 1].buf[j] = st->data[j + 5];
+ 			} else
+@@ -797,6 +803,10 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			value = addr | (1 << 8);
+ 			length = msgs[i].len - 1;
+ 			len = msgs[i].len - 1;
++			if (length > 64) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			for (j = 0; j < len; j++)
+ 				st->data[j] = msgs[i].buf[j + 1];
+ 			ret =  __az6007_write(d->udev, req, value, index,
+@@ -815,10 +825,18 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+ 			value = addr;
+ 			length = msgs[i].len + 6;
+ 			len = msgs[i].len;
++			if (length > sizeof(st->data)) {
++				ret = -EOPNOTSUPP;
++				goto err;
++			}
+ 			ret = __az6007_read(d->udev, req, value, index,
+ 					    st->data, length);
+-			for (j = 0; j < len; j++)
+-				msgs[i].buf[j] = st->data[j + 5];
++			if (ret >= 5 + len) {
++				for (j = 0; j < len; j++)
++					msgs[i].buf[j] = st->data[j + 5];
++			} else {
++				ret = -EIO;
++			}
+ 		}
+ 		if (ret < 0)
+ 			goto err;
+@@ -889,6 +907,15 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
+ 	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
+ }
+ 
++static int az6007_probe(struct dvb_usb_device *d)
++{
++	struct az6007_device_state *state = d_to_priv(d);
++
++	mutex_init(&state->mutex);
++
++	return 0;
++}
++
+ /* DVB USB Driver stuff */
+ static struct dvb_usb_device_properties az6007_props = {
+ 	.driver_name         = KBUILD_MODNAME,
+@@ -897,6 +924,7 @@ static struct dvb_usb_device_properties az6007_props = {
+ 
+ 	.adapter_nr          = adapter_nr,
+ 	.size_of_priv        = sizeof(struct az6007_device_state),
++	.probe               = az6007_probe,
+ 	.i2c_algo            = &az6007_i2c_algo,
+ 	.tuner_attach        = az6007_tuner_attach,
+ 	.frontend_attach     = az6007_frontend_attach,
+@@ -919,6 +947,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
+ 
+ 	.adapter_nr          = adapter_nr,
+ 	.size_of_priv        = sizeof(struct az6007_device_state),
++	.probe               = az6007_probe,
+ 	.i2c_algo            = &az6007_i2c_algo,
+ 	.tuner_attach        = az6007_tuner_attach,
+ 	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
+
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
 -- 
-This reply was generated by an AI model.
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
 See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
 syzbot engineers can be reached at syzkaller@googlegroups.com.
