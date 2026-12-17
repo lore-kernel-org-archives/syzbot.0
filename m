@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498311;
-	b=d4rykJIQKbNJm3Qrt3fbuOzUwqtcZ9J61SPC7d77lO0DFLB48qz3T9wJKMIoxqv10XtA
-	 d5IwtwcI0HlDcKCYqPfuFmJj8A8Uq0s880ADFh3FcpANzg2ZRxOSetT+zRXAg4AErJjZr
-	 yizQSDx3XWt42G7q3YKzsY7QyuDtHMZTi4bYvHS28GY3UEzUCYrCbvOJnNNXSY6v3NEjW
-	 bGGvPhhX4HSHVBYFRiP8zyw4KF3ZYF/mb9KY3HzftplCaBA3DcxD7hHxFuNDSum106dYY
-	 lzx1cK3KJ8iqXmcDL3oQxABhPVNavRT7Q4qwEGIGnD4uvZpgUhMyzpwKQrrSvlRGIzg==
+	t=1797499209;
+	b=AOkVPlZr1ZrKtmHP4PUR41EI0x7xtcpdHoOA1oM2zymfqSsCHw7opYGs/OBsaTqpMYQr
+	 Fvg4M0bOqwSMrbes4/h/LZ3FViG5pyeHi0CreBGpAAfNJR7WSFdtv/+rs/Pp/dTF7zvEP
+	 rVGq0oYeQwpqMDljRKUlF6j3iP/YFIm4CqBwCXW/XYACV5nytpWVN3D5DBH6VSNiRrqhj
+	 qxH4SU6PuGQogZTs6AGtzYSubnZ9uodFHtUcrNmgj7glHN7i+Q916CPtiIuWMrp7Gr3Q5
+	 mb0mriEsS6Y7d4k0YpBEZwgKD9I3JwTna0h4gr5VWt8v2SMwkED89PTyiPr/V262OQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498311;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
-	b=YMJTrgcLWS7WfeOn+fVTVjqDeNoZx9dvNq0AbXTkJrxhobS25zOGpoDJ7i41Kg9EMlsp
-	 VKHkoQ9BlmjIz2DehbGD1Gf99Z2tK8ZBtHpeS+TeIEmnQO6cQ765aKChd7uAMWEJsazaf
-	 683taYQd34NGQtL5qZygoFHt63LA9paRyRqS5D1xK0pmO8veDq/uVdDzN9zemowt2OUls
-	 m5TGOQwryz5A7EHDZZNwHCkqkYtjsIZxY84l/HiJmTc9wV8vubUvq5mpY44Tv1ZNsuFpL
-	 aCM7KYFB1d9LQbYdVbQdsH4Tnj1XA6hUqxLyVmq8hKd81HuNOW+C8KO6Foi5tGmgmsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499209;
+	h=Received:Delivered-To:Received:DKIM-Signature:Message-ID:From:
+	 Subject:Reply-To:To:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:Date;
+	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
+	b=y66gM4BERYN+x/Z0YqAdV/++Yxr8K9Y/5/4rd8fHwH0GVXA5n92uuvl9JpMJlns1YrHN
+	 SqU2IiLHKRVNcuWOdoJZi1Fd9UEr2OBZ9VvGSk+ew55ZbE+f/lcnb04OTc2B7xs2gqhMn
+	 K0vxRy+Ht1L5kv5DfEaFnQ65R88G7fyYT+LXfm/DbOJIdEyk2VwK2gZy4MFDAqnu6ZQ+J
+	 8Y0ibWrY85n1uZsdUBb92q1ZKbNG8CwsfQz+EsFyEHgE9ufPy1VDo8nfrwqdj3xY07oLC
+	 J3MYtCFDG8cY+O7jEF486dV6R4vuF/YQPsJnYzJOUKMDhfLEpJrm6WPpYvB6Gy+EHnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AACE9606A329;
-	Thu, 17 Dec 2026 09:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D233F606A329
+	for <syzbot@lists.linux.dev>; Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3PDdiiE
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E82CD1F00936;
-	Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9zaAS9Q
+Received: by smtp.kernel.org (Postfix)
+	id AD2A81F01564; Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831541F00936;
+	Thu, 17 Dec 2026 09:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498311;
-	bh=Ka69Up4AzJSvLX5vd1BQemIHUJfFsEPjHtysrSoHtGY=;
-	h=From:To:Cc:Subject:Date;
-	b=k3PDdiiEwFaG8b+V/IZUa3JKrUA/SGanzXl7ODmXZxt+lc+U+FVg0i6ZSuAcM++2A
-	 STbjKE6eq7IbuhOqGwCzilTrkvcyItSo7AbxJg//4g7nR416p4Dp4CVsfyJJSxhGxe
-	 9LtBrB3sU8GFgOq1GNX/uCu2O3tQe4rPRxMbg8jqYOnLizqJ/GZbtc2ybuvNj6Zv2k
-	 Y7YXtUFO+SXPumluH9xfBHHzZOwIqrSXkFbfDvpJAqfsZQdZLkgdiTghWZ6m7Lr4Lf
-	 tq2SXbsv2zOD85qJQcNxG5RAiNhSNZack1kCThjkyr5lbhO3tnWik+OHZKici0ux8b
-	 hTnj1zhGwintQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Krystian Kaniewski <krystianmkaniewski@gmail.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>, "Andrzej Pietrasiewicz" <andrzej.p@samsung.com>
-Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
-Subject: [PATCH] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-Message-ID: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+	s=k20260515; t=1797499209;
+	bh=MBypinN69PxVd1HduAa2B/zzxknC48lrvUEl0st2Ewc=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=O9zaAS9Qpc+WjtJZ6kbw+lL0KH+Cc43itU9bwT0/WVY20sJqLksS9zQrbcwFzqSCH
+	 7IjiZOwwmVVgUFZLf/IQlinduxCf1VvVEXTT5uPiCwcEqUeV9PCPghkFaK7YzrnLgX
+	 vP3Nho8XWbLNAre2BySwYg7+5kRqrDrca8xdxMxuOKHaSmM8B5qUPPLD/IkzWbPOu2
+	 /Yo/izZF25JWaj/TuCjVyDWtxABzK9PqoLjiDthlbo67LxzFtwzSqaarCDf2UWY9S0
+	 0wyNwohEP62jIT/wyqOe/y13AY44pLA5K/ZQwVKRMG77Q0swn4j1DUxqClNTAKraLU
+	 YJOcX3AmmWDYg==
+Message-ID: <sashiko-outbox-274879@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] usb: gadget: f_mass_storage: use kern_path() and
+ file_open_root()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: syzbot <syzbot@kernel.org>, linux-usb@vger.kernel.org
+In-Reply-To: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+References: <f403ecb8-069a-4a9a-b676-70d8f92c872e@mail.kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,115 +61,108 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu, 17 Dec 2026 09:05:10 +0000 (UTC)
+Date: Thu, 17 Dec 2026 09:20:09 +0000
 
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: gadget: fsg_lun_open() still opens configfs/sysfs files
+  and deadlocks
+--
 
-When a user writes a file path to a configfs attribute (such as the
-lun.0/file attribute of the USB mass storage gadget) and the path resolves
-to the same configfs filesystem, lockdep reports a recursive acquisition of
-the sb_writers lock on the same superblock. Because configfs attributes are
-regular files, vfs_write() acquires sb_writers via file_start_write() for
-the configfs superblock before invoking the store handler. The call chain
-vfs_write() into configfs_write_iter(), fsg_store_file(), fsg_lun_open(),
-filp_open(), and mnt_want_write() then attempts to acquire sb_writers again
-on the same superblock. Because configfs and sysfs cannot be frozen, this
-report is a lockdep violation rather than an actual hang.
+commit 56ec609832115fe197c55b66e043219834766efa
+Author: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
-Fix this in fsg_lun_open() by resolving the filename up front with
-kern_path() and validating that the target inode is a regular file or block
-device before opening it. The resolved path is then opened with
-file_open_root() instead of filp_open() and released with path_put(), and
-rc is explicitly set to -EINVAL if the opened file is not readable.
+usb: gadget: f_mass_storage: use kern_path() and file_open_root()
 
-Fixes: ef0aa4b92cf1 ("usb: gadget: f_mass_storage: add configfs support")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=da381387152f0dd8bedf
-Link: https://syzkaller.appspot.com/ai_job?id=51bc4b0c-018c-49b6-ba27-c5a411bdae5b
-Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+This commit resolves the backing file path in fsg_lun_open() with
+kern_path(), checks that the inode is a regular file or block device,
+and opens it with file_open_root() instead of filp_open().
 
----
-diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-index 75831f2c7..aa0b70f7f 100644
---- a/drivers/usb/gadget/function/storage_common.c
-+++ b/drivers/usb/gadget/function/storage_common.c
-@@ -24,6 +24,7 @@
- #include <linux/file.h>
- #include <linux/fs.h>
- #include <linux/kstrtox.h>
-+#include <linux/namei.h>
- #include <linux/usb/composite.h>
- 
- #include "storage_common.h"
-@@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- {
- 	int				ro;
- 	struct file			*filp = NULL;
--	int				rc = -EINVAL;
-+	int				rc;
- 	struct inode			*inode = NULL;
-+	struct path			path;
- 	loff_t				size;
- 	loff_t				num_sectors;
- 	loff_t				min_sectors;
- 	unsigned int			blkbits;
- 	unsigned int			blksize;
- 
-+	rc = kern_path(filename, LOOKUP_FOLLOW, &path);
-+	if (rc) {
-+		LINFO(curlun, "unable to open backing file: %s\n", filename);
-+		return rc;
-+	}
-+
-+	inode = d_backing_inode(path.dentry);
-+	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
-+		LINFO(curlun, "invalid file type: %s\n", filename);
-+		path_put(&path);
-+		return -EINVAL;
-+	}
-+
- 	/* R/W if we can, R/O if we must */
- 	ro = curlun->initially_ro;
- 	if (!ro) {
--		filp = filp_open(filename, O_RDWR | O_LARGEFILE, 0);
-+		filp = file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
- 		if (PTR_ERR(filp) == -EROFS || PTR_ERR(filp) == -EACCES)
- 			ro = 1;
- 	}
- 	if (ro)
--		filp = filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
-+		filp = file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
-+	path_put(&path);
- 	if (IS_ERR(filp)) {
- 		LINFO(curlun, "unable to open backing file: %s\n", filename);
- 		return PTR_ERR(filp);
-@@ -206,10 +222,6 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- 		ro = 1;
- 
- 	inode = filp->f_mapping->host;
--	if ((!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))) {
--		LINFO(curlun, "invalid file type: %s\n", filename);
--		goto out;
--	}
- 
- 	/*
- 	 * If we can't read the file, it's no good.
-@@ -217,6 +229,7 @@ int fsg_lun_open(struct fsg_lun *curlun, const char *filename)
- 	 */
- 	if (!(filp->f_mode & FMODE_CAN_READ)) {
- 		LINFO(curlun, "file not readable: %s\n", filename);
-+		rc = -EINVAL;
- 		goto out;
- 	}
- 	if (!(filp->f_mode & FMODE_CAN_WRITE))
+Link: https://syzkaller.appspot.com/ai_job?id=3D51bc4b0c-018c-49b6-ba27-c5a=
+411bdae5b
 
+> diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/g=
+adget/function/storage_common.c
+> index 75831f2c7abeb..aa0b70f7fa32a 100644
+> --- a/drivers/usb/gadget/function/storage_common.c
+> +++ b/drivers/usb/gadget/function/storage_common.c
 
-base-commit: 075b74841bd0065a3bda3440873c747938e69b68
--- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+[ ... ]
+
+> @@ -180,23 +181,38 @@ int fsg_lun_open(struct fsg_lun *curlun, const char=
+ *filename)
+>  {
+>  	int				ro;
+>  	struct file			*filp =3D NULL;
+> -	int				rc =3D -EINVAL;
+> +	int				rc;
+>  	struct inode			*inode =3D NULL;
+> +	struct path			path;
+>  	loff_t				size;
+>  	loff_t				num_sectors;
+>  	loff_t				min_sectors;
+>  	unsigned int			blkbits;
+>  	unsigned int			blksize;
+> =20
+> +	rc =3D kern_path(filename, LOOKUP_FOLLOW, &path);
+> +	if (rc) {
+> +		LINFO(curlun, "unable to open backing file: %s\n", filename);
+> +		return rc;
+> +	}
+> +
+> +	inode =3D d_backing_inode(path.dentry);
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode)) {
+> +		LINFO(curlun, "invalid file type: %s\n", filename);
+> +		path_put(&path);
+> +		return -EINVAL;
+> +	}
+> +
+>  	/* R/W if we can, R/O if we must */
+>  	ro =3D curlun->initially_ro;
+>  	if (!ro) {
+> -		filp =3D filp_open(filename, O_RDWR | O_LARGEFILE, 0);
+> +		filp =3D file_open_root(&path, "", O_RDWR | O_LARGEFILE, 0);
+>  		if (PTR_ERR(filp) =3D=3D -EROFS || PTR_ERR(filp) =3D=3D -EACCES)
+>  			ro =3D 1;
+>  	}
+>  	if (ro)
+> -		filp =3D filp_open(filename, O_RDONLY | O_LARGEFILE, 0);
+> +		filp =3D file_open_root(&path, "", O_RDONLY | O_LARGEFILE, 0);
+> +	path_put(&path);
+
+[Severity: Medium]
+Can fsg_lun_open() still open configfs attributes and deadlock on
+frag->frag_sem?
+
+Configfs attribute inodes are created as S_IFREG with i_size set to
+PAGE_SIZE, so they pass the S_ISREG() check and are opened synchronously
+by file_open_root().
+
+CPU0                                CPU1
+flush_write_buffer()
+  down_read(&frag->frag_sem)
+                                    configfs_unregister_group()
+                                      down_write(&frag->frag_sem)
+  fsg_store_file()
+    fsg_lun_open()
+      file_open_root()
+        __configfs_open_file()
+          down_read(&frag->frag_sem)  <-- deadlocks behind writer
+
+Because rw_semaphore read locks are non-recursive and all configfs
+fragments share one lockdep class, writing a configfs attribute path to
+lun.0/file triggers a lockdep warning immediately and deadlocks against a
+concurrent configfs_rmdir() or configfs_unregister_group().
+
+The same recursion happens on sysfs, where kernfs_fop_write_iter() holds
+kernfs_get_active_of() while kernfs_fop_open() calls kernfs_get_active().
+When no writer races, fsg_lun_open() attaches the virtual attribute file
+as curlun->filp, pinning the owning module via try_module_get().
+
+Passing an empty filename to file_open_root() also relies on an
+undocumented VFS LAST_ROOT short-circuit in open_last_lookups() to skip
+mnt_want_write().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/f403ecb8-069a-4a9a-=
+b676-70d8f92c872e@mail.kernel.org?part=3D1
