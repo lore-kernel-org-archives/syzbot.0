@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797556410;
-	b=S1/g62S717btyxnhvhyCpHX8eyu6nB0QwSJ7U52fAq1qH5TJ+lUobW98fjOIQ5jlVm7J
-	 YADcWZiXP5j6sdKy88KkT/QyFkAhgyEkM2gTCBzDxceO2UxLxptJWHdadwtFDmCRQmep3
-	 FLuTR4wG0dN5djHAgJLDuY1iZhb+VawGyueFbkjhIdqRE0appDgRLneA0ONi3je1ywhMs
-	 yGuovT40bH2Lka4XMdJjEo9pnlBcR9l54+6B6lalwN1RTC7xKGCB/9LaPjV3TlXCoHJF7
-	 aXxikgDl6oN7sxxin4fRMJSIBArzHhB2Qn5Ba/Rq32YFW1QRk/nGB1LAIloyP+Nbowg==
+	t=1797586620;
+	b=h5/vuzVP+WFT6t02p2p/9FP2awtTf/HRTGD0UlpCRHchYfQv+NhzDD3pAwsR+Gxn2Ba7
+	 E86fIUq4I0tQKHIs1OZ0itbIuADj2riS09N3aU9gHYdcyD5Y6bP3VgwATY+BrVqC5MHPK
+	 A7Xa6tGZoW+XdHPZTxD+DjUrkYennjHOUfdgYxFTwSgN89kkTcPKv6MthwD9xTqs+yO+V
+	 XptxB567Gf8/GMebBnhP+Sf7Rs/G4J6cPsDF45VCxk9IfkHf6wNjT+YefQxWBlEe9aqzu
+	 Knok1OgROapjqWItnmBgiL5DQx/dBuq5zMNYXqxyB92D+LHIwZqtBKV58Qm5eDq8D/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797556410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=ky2Umu3rtQLm/tC8oVmP4einVA7ZAoVTO9WCk/4cH1s=;
-	b=KsLRXc8miLr5GeZ38R435D+Xpucj5OH6nTi29Mz9axKLBi9KGpQwZQb3Ay/4Atk6ySed
-	 SbY5dp5CYgmecJILN6TZ/HOGD9Mo+vkYwq9Ybt+tshG9JxLrdbBzQatQCiEZa48y0eK77
-	 IMY4Du/FNTCl7sF1gLm0WU6yR18z5pNMegE5ptRmaIf5keMzRYCtczTzGTKY4+Bz14JRy
-	 hvVEXEO/HdxHR0Z1ytdO1ze/hVfI8noGaIZV95PPX+8sSUGFKz0oyzt4pV7/83869MZ4e
-	 BrYXmOHX4w4NstNvNcOLzWjtVPA6jqSO99bK19BVUyq4c0E5AYxeXrd7x5lx7Ov62/Q==
+	bh=7qiSx0eUqQzDoraxK/FqnLCLX4CDdZFtrGNqQbrmucY=;
+	b=aUBbUCIZNHV29ADkRq71/GWdGKi1KN8rB4aYEaWLR07BLzPsZOBm5hXixLlumi64E2ki
+	 rL+Zqfc2x2IyuPJdwkS4O8Oj3JqfFBpo0Yvlyt3x+e1QYBe0JyHy2eos0TWaiaiLQLRLl
+	 9pNNSwS+qdtEd9ISqWZX97AGhiz32unGPzEuuJV48vUWpsdbYOGXn2aG2TPWDoDg6DEm0
+	 u0JCYm5787AP/I8yV7gRJyeamT+zqbmkXvOy/kKWbXm/rhR86RFEoUrEnaY+Sz6DFj+gD
+	 8Sbcq5/HJh5Bi1hoXxOoURlvOV3VTmpXBcFx5a9DEk2skxF7/vX00SQqmD0RGqmE15A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYgOWYiv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khs328BW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5775F606A333
-	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 01:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4DAE3606A32D
+	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 09:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYgOWYiv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C51D41F000D9;
-	Fri, 18 Dec 2026 01:13:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khs328BW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D32091F000D9;
+	Fri, 18 Dec 2026 09:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797556409;
-	bh=ky2Umu3rtQLm/tC8oVmP4einVA7ZAoVTO9WCk/4cH1s=;
+	s=k20260515; t=1797586619;
+	bh=7qiSx0eUqQzDoraxK/FqnLCLX4CDdZFtrGNqQbrmucY=;
 	h=From:To:Cc:Subject:Date;
-	b=NYgOWYivilz/Vf+2wex+NCnEECWhgcAhRUvpyrQCQ8+1eBFw/ogC4wfZcJd+MCIUJ
-	 1hDBYK8AIGL+9FMNaWU9l11Tm3lg7LSyTCfvaAwvoF/HxG5OnnTRkq27pUbPMjrqmm
-	 IIR2yf8Z6DlOQ8Z2uUMYO1utxir/tknBgVO/OOu4SePvnpnM8z2qEEQxMAXZ4WMeWc
-	 hNBBZIX6etd871XCMZrB/ywokNl1AeWYZeAtQXuhWijnLMpjfxygOT1gQxs5rKEvla
-	 RgCKvKdghlfnbRIoCP6vfBnxaXRMfiwTss8F2FUu3aTl5UUxb6lPKWDhbTaNGoyZJq
-	 Cv4hjyWC86z0g==
+	b=Khs328BWORzRuFM1JrnFxS36Fn3OStNUVUf4PhDCsPZefXzV8q++AzPvKbC38posh
+	 vJlM8GoKKohGU4ngaPKs46fOkZcSvwS7byJzeUZRZnmr6+P9hF+kB0pmgWqkb0de/V
+	 3t/b5H00vIQ3+J5YbLNWaYPKO1CqFj+t1E/x/KGXsUypzXmuxuxdY+s4A3bw+ycLrO
+	 kCrLD8IVrfIRYD2eurWiu1Ayh02YRpsDNXxIz+YcAsdiw6V9PJ1dM7Ii91qRi0SrpL
+	 Bo03RKxLvd+57cHl2SspAw4/N9wN/7aPNhYu0QkXAIvQFzVVlD6304veTTtg+FUmmM
+	 drVx1gNL3wWWQ==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] jffs2: handle INO_STATE_CLEARING in GC and inode reading
-Message-ID: <3e093b09-af19-465e-b517-1a459f09e30d@mail.kernel.org>
+Subject: [PATCH RFC] btrfs: verify device bytes_used matches dev extents at mount
+Message-ID: <c52f388b-6ed9-4a32-8fc4-6edf4573bbe3@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,128 +55,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Fri, 18 Dec 2026 01:13:29 +0000 (UTC)
+Date: Fri, 18 Dec 2026 09:36:59 +0000 (UTC)
 
-Commit 67e345d17ff8 ("[JFFS2] Prevent ino cache removal for inodes in use")
-introduced INO_STATE_CLEARING to protect struct jffs2_inode_cache while
-jffs2_do_clear_inode() tears down an inode before setting
-INO_STATE_CHECKEDABSENT and waking c->inocache_wq. However,
-INO_STATE_CLEARING was omitted from the inocache state switch statements in
-jffs2_garbage_collect_pass() and jffs2_do_read_inode(). During the
-post-mount CRC-checking phase when c->unchecked_size is non-zero,
-jffs2_garbage_collect_pass() can encounter an inocache in
-INO_STATE_CLEARING from a concurrent inode eviction and hit default: BUG()
-(kernel BUG at fs/jffs2/gc.c:226). In addition, the normal GC path in
-jffs2_garbage_collect_pass() silently falls through the switch on
-INO_STATE_CLEARING, jffs2_do_read_inode() hits BUG() if a concurrent lookup
-finds an inocache still clearing after iget_failed(), and checking
-!ic->pino_nlink before switching on ic->state in the CRC-check loop could
-pass an inocache to jffs2_xattr_delete_inode() while jffs2_do_clear_inode()
-frees it.
+At mount time, btrfs reads each device's bytes_used from its device item in
+the chunk tree and only checks in check_dev_item() that it does not exceed
+total_bytes. Although btrfs_verify_dev_extents() validates that device
+extents in the device tree do not overlap and map one-to-one with chunk
+stripes, it never checks that the sum of device extent lengths equals
+bytes_used. On a corrupted image whose device item understates bytes_used
+while device extents cover all physical space, free_chunk_space and
+btrfs_update_per_profile_avail() overestimate unallocated device space.
+That allows metadata reservations to overcommit beyond the real physical
+capacity, so a subsequent tree block allocation inside a dirtied
+transaction (such as inserting the inline extent in btrfs_symlink()) fails
+with -ENOSPC and triggers a transaction abort WARNING via
+btrfs_abort_should_print_stack().
 
-Handle INO_STATE_CLEARING in both switch statements of
-jffs2_garbage_collect_pass() alongside INO_STATE_READING by dropping
-c->alloc_sem, waiting on c->inocache_wq via sleep_on_spinunlock(), and
-returning 0 to restart without touching ic after releasing c->inocache_lock
-(preserving c->check_ino during the CRC-check phase). Also add a default
-case to the normal GC switch so unexpected states hit BUG() rather than
-falling through, and move the !ic->pino_nlink check in the CRC-check phase
-after the state switch so jffs2_xattr_delete_inode() is only called for
-INO_STATE_UNCHECKED entries. Finally, handle INO_STATE_CLEARING in
-jffs2_do_read_inode() alongside INO_STATE_CHECKING and INO_STATE_GC by
-waiting on c->inocache_wq and retrying the inocache lookup.
+Track the total verified extent length per btrfs_device in a new
+verified_bytes_used field, initialized in fill_device_from_item() and
+cleared across all active and seed devices at the start of
+btrfs_verify_dev_extents(). In verify_one_dev_extent(), exit on unmapped
+extents, guard the physical_offset + physical_len boundary check with
+check_add_overflow(), and accumulate physical_len into
+dev->verified_bytes_used; also skip over non-extent keys during the device
+tree scan and release the path after the loop. Before calling
+btrfs_update_per_profile_avail(), invoke verify_devices_bytes_used() to
+compare bytes_used against verified_bytes_used for every device (including
+seed devices, while skipping BTRFS_DEV_REPLACE_DEVID) and fail the mount
+with -EUCLEAN on any mismatch.
 
-Fixes: 67e345d17ff8 ("[JFFS2] Prevent ino cache removal for inodes in use")
+Skipping BTRFS_DEV_REPLACE_DEVID is safe because a dev-replace target
+device has no device item in the chunk tree and its bytes_used is populated
+later by btrfs_init_dev_replace() from the already-verified source device.
+
 Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+c36da061157cec1e6d9f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c36da061157cec1e6d9f
-Link: https://syzkaller.appspot.com/ai_job?id=dd0f6ad0-99a7-4f7f-a83e-8be90f14f286
-To: "David Woodhouse" <dwmw2@infradead.org>
-To: <linux-mtd@lists.infradead.org>
-To: "Richard Weinberger" <richard@nod.at>
+Reported-by: syzbot+78ace53764f833cb2f8e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=78ace53764f833cb2f8e
+Link: https://syzkaller.appspot.com/ai_job?id=db3a618f-7fcf-4654-b61d-7d7704e771b0
+To: "David Sterba" <dsterba@suse.com>
+To: <linux-btrfs@vger.kernel.org>
+Cc: "Chris Mason" <mason@kernel.org>
 
 ---
-diff --git a/fs/jffs2/gc.c b/fs/jffs2/gc.c
-index 1b833bbff..7a088b015 100644
---- a/fs/jffs2/gc.c
-+++ b/fs/jffs2/gc.c
-@@ -188,13 +188,6 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info *c)
- 		 * buckets rather than doing it sequentially, it's: */
- 		c->check_ino = ic->ino + c->inocache_hashsize;
+diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
+index 919c74c90..2f5eb3856 100644
+--- a/fs/btrfs/volumes.c
++++ b/fs/btrfs/volumes.c
+@@ -7833,6 +7833,7 @@ static void fill_device_from_item(struct extent_buffer *leaf,
+ 	device->commit_total_bytes = device->disk_total_bytes;
+ 	device->bytes_used = btrfs_device_bytes_used(leaf, dev_item);
+ 	device->commit_bytes_used = device->bytes_used;
++	device->verified_bytes_used = 0;
+ 	device->type = btrfs_device_type(leaf, dev_item);
+ 	device->io_align = btrfs_device_io_align(leaf, dev_item);
+ 	device->io_width = btrfs_device_io_width(leaf, dev_item);
+@@ -8670,6 +8671,21 @@ int btrfs_bg_type_to_factor(u64 flags)
+ 	return btrfs_raid_array[index].ncopies;
+ }
  
--		if (!ic->pino_nlink) {
--			jffs2_dbg(1, "Skipping check of ino #%d with nlink/pino zero\n",
--				  ic->ino);
--			spin_unlock(&c->inocache_lock);
--			jffs2_xattr_delete_inode(c, ic);
--			continue;
--		}
- 		switch(ic->state) {
- 		case INO_STATE_CHECKEDABSENT:
- 		case INO_STATE_PRESENT:
-@@ -209,11 +202,12 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info *c)
- 			BUG();
++static void clear_devices_verified_bytes_used(struct btrfs_fs_info *fs_info)
++{
++	struct btrfs_fs_devices *seed_devs;
++	struct btrfs_device *dev;
++
++	mutex_lock(&uuid_mutex);
++	list_for_each_entry(dev, &fs_info->fs_devices->devices, dev_list)
++		dev->verified_bytes_used = 0;
++	list_for_each_entry(seed_devs, &fs_info->fs_devices->seed_list, seed_list) {
++		list_for_each_entry(dev, &seed_devs->devices, dev_list)
++			dev->verified_bytes_used = 0;
++	}
++	mutex_unlock(&uuid_mutex);
++}
++
+ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
+ 				 u64 chunk_offset, u64 devid,
+ 				 u64 physical_offset, u64 physical_len)
+@@ -8677,6 +8693,7 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
+ 	struct btrfs_dev_lookup_args args = { .devid = devid };
+ 	struct btrfs_chunk_map *map;
+ 	struct btrfs_device *dev;
++	u64 physical_end;
+ 	u64 stripe_len;
+ 	bool found = false;
+ 	int ret = 0;
+@@ -8731,6 +8748,7 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
+ 	"dev extent physical offset %llu devid %llu has no corresponding chunk",
+ 			physical_offset, devid);
+ 		ret = -EUCLEAN;
++		goto out;
+ 	}
  
- 		case INO_STATE_READING:
-+		case INO_STATE_CLEARING:
- 			/* We need to wait for it to finish, lest we move on
- 			   and trigger the BUG() above while we haven't yet
- 			   finished checking all its nodes */
--			jffs2_dbg(1, "Waiting for ino #%u to finish reading\n",
--				  ic->ino);
-+			jffs2_dbg(1, "Waiting for ino #%u in state %d\n",
-+				  ic->ino, ic->state);
- 			/* We need to come back again for the _same_ inode. We've
- 			 made no progress in this case, but that should be OK */
- 			c->check_ino = ic->ino;
-@@ -228,6 +222,13 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info *c)
- 		case INO_STATE_UNCHECKED:
- 			;
+ 	/* Make sure no dev extent is beyond device boundary */
+@@ -8741,7 +8759,8 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
+ 		goto out;
+ 	}
+ 
+-	if (unlikely(physical_offset + physical_len > dev->disk_total_bytes)) {
++	if (unlikely(check_add_overflow(physical_offset, physical_len, &physical_end) ||
++		     physical_end > dev->disk_total_bytes)) {
+ 		btrfs_err(fs_info,
+ "dev extent devid %llu physical offset %llu len %llu is beyond device boundary %llu",
+ 			  devid, physical_offset, physical_len,
+@@ -8763,6 +8782,8 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
  		}
-+		if (!ic->pino_nlink) {
-+			jffs2_dbg(1, "Skipping check of ino #%d with nlink/pino zero\n",
-+				  ic->ino);
-+			spin_unlock(&c->inocache_lock);
-+			jffs2_xattr_delete_inode(c, ic);
+ 	}
+ 
++	dev->verified_bytes_used += physical_len;
++
+ out:
+ 	btrfs_free_chunk_map(map);
+ 	return ret;
+@@ -8791,6 +8812,42 @@ static int verify_chunk_dev_extent_mapping(struct btrfs_fs_info *fs_info)
+ 	return ret;
+ }
+ 
++static int verify_devices_bytes_used(const struct btrfs_fs_info *fs_info)
++{
++	struct btrfs_fs_devices *seed_devs;
++	struct btrfs_device *dev;
++	int ret = 0;
++
++	mutex_lock(&uuid_mutex);
++	list_for_each_entry(dev, &fs_info->fs_devices->devices, dev_list) {
++		if (dev->devid == BTRFS_DEV_REPLACE_DEVID)
 +			continue;
++		if (unlikely(dev->bytes_used != dev->verified_bytes_used)) {
++			btrfs_err(fs_info,
++			"devid %llu bytes used mismatch, have %llu expect %llu",
++				  dev->devid, dev->bytes_used,
++				  dev->verified_bytes_used);
++			ret = -EUCLEAN;
++			goto out;
 +		}
- 		ic->state = INO_STATE_CHECKING;
- 		spin_unlock(&c->inocache_lock);
++	}
++	list_for_each_entry(seed_devs, &fs_info->fs_devices->seed_list, seed_list) {
++		list_for_each_entry(dev, &seed_devs->devices, dev_list) {
++			if (unlikely(dev->bytes_used != dev->verified_bytes_used)) {
++				btrfs_err(fs_info,
++			"devid %llu bytes used mismatch, have %llu expect %llu",
++					  dev->devid, dev->bytes_used,
++					  dev->verified_bytes_used);
++				ret = -EUCLEAN;
++				goto out;
++			}
++		}
++	}
++out:
++	mutex_unlock(&uuid_mutex);
++	return ret;
++}
++
+ /*
+  * Ensure that all dev extents are mapped to correct chunk, otherwise
+  * later chunk allocation/free would cause unexpected behavior.
+@@ -8820,6 +8877,8 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
+ 	if (btrfs_test_opt(fs_info, IGNOREBADROOTS))
+ 		return 0;
  
-@@ -383,6 +384,7 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info *c)
- 	case INO_STATE_UNCHECKED:
- 	case INO_STATE_CHECKING:
- 	case INO_STATE_GC:
-+	default:
- 		/* Should never happen. We should have finished checking
- 		   by the time we actually start doing any GC, and since
- 		   we're holding the alloc_sem, no other garbage collection
-@@ -395,8 +397,9 @@ int jffs2_garbage_collect_pass(struct jffs2_sb_info *c)
- 		BUG();
++	clear_devices_verified_bytes_used(fs_info);
++
+ 	key.objectid = 1;
+ 	key.type = BTRFS_DEV_EXTENT_KEY;
+ 	key.offset = 0;
+@@ -8852,7 +8911,7 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
  
- 	case INO_STATE_READING:
--		/* Someone's currently trying to read it. We must wait for
--		   them to finish and then go through the full iget() route
-+	case INO_STATE_CLEARING:
-+		/* Someone's currently trying to read or clear it. We must wait
-+		   for them to finish and then go through the full iget() route
- 		   to do the GC. However, sometimes read_inode() needs to get
- 		   the alloc_sem() (for marking nodes invalid) so we must
- 		   drop the alloc_sem before sleeping. */
-diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-index 1caabff9d..70df02478 100644
---- a/fs/jffs2/readinode.c
-+++ b/fs/jffs2/readinode.c
-@@ -1344,7 +1344,8 @@ int jffs2_do_read_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f,
+ 		btrfs_item_key_to_cpu(leaf, &key, slot);
+ 		if (key.type != BTRFS_DEV_EXTENT_KEY)
+-			break;
++			goto next;
+ 		devid = key.objectid;
+ 		physical_offset = key.offset;
  
- 		case INO_STATE_CHECKING:
- 		case INO_STATE_GC:
--			/* If it's in either of these states, we need
-+		case INO_STATE_CLEARING:
-+			/* If it's in any of these states, we need
- 			   to wait for whoever's got it to finish and
- 			   put it back. */
- 			dbg_readinode("waiting for ino #%u in state %d\n", ino, f->inocache->state);
+@@ -8875,6 +8934,7 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
+ 		prev_devid = devid;
+ 		prev_dev_ext_end = physical_offset + physical_len;
+ 
++next:
+ 		ret = btrfs_next_item(root, path);
+ 		if (ret < 0)
+ 			return ret;
+@@ -8883,12 +8943,17 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
+ 			break;
+ 		}
+ 	}
++	btrfs_release_path(path);
+ 
+ 	/* Ensure all chunks have corresponding dev extents */
+ 	ret = verify_chunk_dev_extent_mapping(fs_info);
+ 	if (ret < 0)
+ 		return ret;
+ 
++	ret = verify_devices_bytes_used(fs_info);
++	if (ret < 0)
++		return ret;
++
+ 	mutex_lock(&fs_info->chunk_mutex);
+ 	btrfs_update_per_profile_avail(fs_info);
+ 	mutex_unlock(&fs_info->chunk_mutex);
+diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
+index 1c4cfb21a..49368b0f2 100644
+--- a/fs/btrfs/volumes.h
++++ b/fs/btrfs/volumes.h
+@@ -217,6 +217,9 @@ struct btrfs_device {
+ 	 * available space calculation.
+ 	 */
+ 	u64 per_profile_allocated;
++
++	/* For mount time dev extent verification. */
++	u64 verified_bytes_used;
+ };
+ 
+ /*
 
 
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
