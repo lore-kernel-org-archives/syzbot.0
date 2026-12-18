@@ -1,49 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586620;
-	b=h5/vuzVP+WFT6t02p2p/9FP2awtTf/HRTGD0UlpCRHchYfQv+NhzDD3pAwsR+Gxn2Ba7
-	 E86fIUq4I0tQKHIs1OZ0itbIuADj2riS09N3aU9gHYdcyD5Y6bP3VgwATY+BrVqC5MHPK
-	 A7Xa6tGZoW+XdHPZTxD+DjUrkYennjHOUfdgYxFTwSgN89kkTcPKv6MthwD9xTqs+yO+V
-	 XptxB567Gf8/GMebBnhP+Sf7Rs/G4J6cPsDF45VCxk9IfkHf6wNjT+YefQxWBlEe9aqzu
-	 Knok1OgROapjqWItnmBgiL5DQx/dBuq5zMNYXqxyB92D+LHIwZqtBKV58Qm5eDq8D/A==
+	t=1797589544;
+	b=s8vZPVhkJ9QpqrWBZHdtBDtkz/lYpcNZpw5M/d/r9C9P8Krh+t3YTy0i3sItudebTy8k
+	 nDlNgtieibxZvc2M1VEPNdnQ9NOfkj03oKpKP8DLQ87NeSoHmCBw0rvtmdyFwUPJ4uD2Q
+	 SabzZzvvxAzjg5mMZSjyNKF61dptzGmxoKyG+vZo+S5bwUkLEZG4ZSfY5niT2tM8FG1FB
+	 1XbcwOqUvE+NnhgCLKhWHiD3IEMjlQsKjOyayS8awbsjqFG+aR3sQSTzmNsuqKtm1Vapi
+	 1NvO0rvW3X/4KWFY7F6cj/SjKBG+yrEq5gtNj0qsuu7tq95+MCSZz9hRnMzjJdHBzAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586620;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=7qiSx0eUqQzDoraxK/FqnLCLX4CDdZFtrGNqQbrmucY=;
-	b=aUBbUCIZNHV29ADkRq71/GWdGKi1KN8rB4aYEaWLR07BLzPsZOBm5hXixLlumi64E2ki
-	 rL+Zqfc2x2IyuPJdwkS4O8Oj3JqfFBpo0Yvlyt3x+e1QYBe0JyHy2eos0TWaiaiLQLRLl
-	 9pNNSwS+qdtEd9ISqWZX97AGhiz32unGPzEuuJV48vUWpsdbYOGXn2aG2TPWDoDg6DEm0
-	 u0JCYm5787AP/I8yV7gRJyeamT+zqbmkXvOy/kKWbXm/rhR86RFEoUrEnaY+Sz6DFj+gD
-	 8Sbcq5/HJh5Bi1hoXxOoURlvOV3VTmpXBcFx5a9DEk2skxF7/vX00SQqmD0RGqmE15A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589544;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 DKIM-Signature;
+	bh=tbnP/KM5KTZIXTH5ylQ6hB7S1SuNHU6/BFZf+S/5YD8=;
+	b=0saQFXMqLFUSo+8oMzflXdfCGrstgXv86MHK+ft5Oj+KZapqMqpm8GumjIan1k5qjqMl
+	 1Z8eQ03O15jZmPgDCGZeXsEVsErbkDD95+jda9cgRjvoOzhoU7ml28uUPJgHct8HFuE4h
+	 LemRyaRC89qAlS9AdWfMFJsNvShwUKP7095xbzc6j0xNLhnaJxwkgS7wNRbbiBbip+LAU
+	 6CHBA5T4A5aaeqA1VzhJ0ncAeWpEj3gN1xDMjpEwKIZ6PV4PK0scP9V8LlmpBjYYkcFl8
+	 ZqxaJmTmVkhx1o9lxOXjkHSD8uMQGRcGHQWgJxsYo1s13O8PY6+n4VlEd9CoeQ98TLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khs328BW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=CUU2nN1Q;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4DAE3606A32D
-	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 09:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CC6606A32D
+	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 10:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0CC6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khs328BW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D32091F000D9;
-	Fri, 18 Dec 2026 09:36:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586619;
-	bh=7qiSx0eUqQzDoraxK/FqnLCLX4CDdZFtrGNqQbrmucY=;
-	h=From:To:Cc:Subject:Date;
-	b=Khs328BWORzRuFM1JrnFxS36Fn3OStNUVUf4PhDCsPZefXzV8q++AzPvKbC38posh
-	 vJlM8GoKKohGU4ngaPKs46fOkZcSvwS7byJzeUZRZnmr6+P9hF+kB0pmgWqkb0de/V
-	 3t/b5H00vIQ3+J5YbLNWaYPKO1CqFj+t1E/x/KGXsUypzXmuxuxdY+s4A3bw+ycLrO
-	 kCrLD8IVrfIRYD2eurWiu1Ayh02YRpsDNXxIz+YcAsdiw6V9PJ1dM7Ii91qRi0SrpL
-	 Bo03RKxLvd+57cHl2SspAw4/N9wN/7aPNhYu0QkXAIvQFzVVlD6304veTTtg+FUmmM
-	 drVx1gNL3wWWQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] btrfs: verify device bytes_used matches dev extents at mount
-Message-ID: <c52f388b-6ed9-4a32-8fc4-6edf4573bbe3@mail.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=CUU2nN1Q
+Received: from nr200 (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Fri, 18 Dec 2026 11:25:33 +0100 (CET)
+Date: Fri, 18 Dec 2026 11:25:30 +0100
+From: Slawomir Stepien <sst@poczta.fm>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC] ppp: serialize channel connect, disconnect, and
+ unregister
+Message-ID: <ayUKGjJi1pEFNGLQ@nr200>
+References: <d92935b7-56aa-42ba-8cbd-c7dbae653474@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,231 +55,203 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Fri, 18 Dec 2026 09:36:59 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d92935b7-56aa-42ba-8cbd-c7dbae653474@mail.kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797589534; bh=tbnP/KM5KTZIXTH5ylQ6hB7S1SuNHU6/BFZf+S/5YD8=;
+	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	b=CUU2nN1QU8UejP9g6S7b/roXOgjvPkWUneH79ybSvAuv3OZMJOOKVC2YrZGrkOhbi
+	 Qpw5ZHwMPdYUzPzpNLxBuiL7oXeSaAiOZ137u2AurobVDSwbjEMNnad41k10WN7/J8
+	 Mruy5yPRQsnx1Il5i3TF44n2zMW/H69W8unHCO8c=
 
-At mount time, btrfs reads each device's bytes_used from its device item in
-the chunk tree and only checks in check_dev_item() that it does not exceed
-total_bytes. Although btrfs_verify_dev_extents() validates that device
-extents in the device tree do not overlap and map one-to-one with chunk
-stripes, it never checks that the sum of device extent lengths equals
-bytes_used. On a corrupted image whose device item understates bytes_used
-while device extents cover all physical space, free_chunk_space and
-btrfs_update_per_profile_avail() overestimate unallocated device space.
-That allows metadata reservations to overcommit beyond the real physical
-capacity, so a subsequent tree block allocation inside a dirtied
-transaction (such as inserting the inline extent in btrfs_symlink()) fails
-with -ENOSPC and triggers a transaction abort WARNING via
-btrfs_abort_should_print_stack().
+I think, the approach presented by Birin in
+https://lore.kernel.org/all/20261213-ppp-fix-unregister-connect-race-v1-1-448e1738143b@yandex.ru/ is
+better (simpler).  First of all, it does not add a new locking scheme as this patch does (chan_sem).
+It just moves the set of file.dead early, adds additional check "dead channel cannot be connected"
+and makes the critical section bigger, so list update is serialized. I think this is simpler than
+serializing everything with locks.
 
-Track the total verified extent length per btrfs_device in a new
-verified_bytes_used field, initialized in fill_device_from_item() and
-cleared across all active and seed devices at the start of
-btrfs_verify_dev_extents(). In verify_one_dev_extent(), exit on unmapped
-extents, guard the physical_offset + physical_len boundary check with
-check_add_overflow(), and accumulate physical_len into
-dev->verified_bytes_used; also skip over non-extent keys during the device
-tree scan and release the path after the loop. Before calling
-btrfs_update_per_profile_avail(), invoke verify_devices_bytes_used() to
-compare bytes_used against verified_bytes_used for every device (including
-seed devices, while skipping BTRFS_DEV_REPLACE_DEVID) and fail the mount
-with -EUCLEAN on any mismatch.
+So, for now:
 
-Skipping BTRFS_DEV_REPLACE_DEVID is safe because a dev-replace target
-device has no device item in the chunk tree and its bytes_used is populated
-later by btrfs_init_dev_replace() from the already-verified source device.
+#syz reject
 
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+78ace53764f833cb2f8e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=78ace53764f833cb2f8e
-Link: https://syzkaller.appspot.com/ai_job?id=db3a618f-7fcf-4654-b61d-7d7704e771b0
-To: "David Sterba" <dsterba@suse.com>
-To: <linux-btrfs@vger.kernel.org>
-Cc: "Chris Mason" <mason@kernel.org>
+On gru 11, 2026 17:36, 'syzbot' via syzkaller-upstream-moderation wrote:
+> Commit 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
+> and commit febe8012458f ("ppp: remove pch->chan NULL checks from tx path")
+> rely on the invariant that every channel on ppp->channels has a non-NULL
+> pch->chan. However, PPPIOCCONNECT and PPPIOCDISCONN in ppp_ioctl() only
+> serialize with each other via ppp_mutex, while channel drivers invoke
+> ppp_unregister_channel() without ppp_mutex. Because
+> ppp_unregister_channel() called ppp_disconnect_channel() before acquiring
+> pch->chan_sem and pch->downl to clear pch->chan, a concurrent
+> ppp_connect_channel() could see pch->ppp == NULL and pch->chan != NULL
+> while unregistration was in progress (during synchronize_net(), between
+> clearing pch->ppp and unlinking pch->clist, or after ppp_connect_channel()
+> dropped pch->downl before adding pch->clist) and attach the channel to
+> ppp->channels just before pch->chan became NULL. Concurrent PPPIOCDISCONN
+> and ppp_unregister_channel() could also allow unregistration to skip
+> waiting for list_del_rcu() and synchronize_net(). Subsequent transmit or
+> forwarding paths such as ppp_push(), ppp_mp_explode(), and
+> ppp_fill_forward_path() then dereference a NULL pch->chan, causing a kernel
+> oops (KASAN: null-ptr-deref in ppp_push).
+> 
+> Serialize channel connection, disconnection, and unregistration using the
+> per-channel mutex pch->chan_sem. Factor out __ppp_disconnect_channel()
+> requiring pch->chan_sem to be held, acquire pch->chan_sem in
+> ppp_disconnect_channel(), and hold pch->chan_sem continuously across both
+> __ppp_disconnect_channel() and setting pch->chan = NULL in
+> ppp_unregister_channel(). In ppp_connect_channel(), acquire pch->chan_sem
+> inside pn->all_ppp_mutex around the pch->upl critical section, check
+> !pch->chan before taking ppp_lock(ppp), and remove the inner pch->downl
+> lock/unlock since pch->chan cannot be cleared while pch->chan_sem is held.
+> 
+> Using pch->chan_sem avoids acquiring ppp_mutex in ppp_unregister_channel(),
+> which would cause an AB-BA deadlock with rtnl_lock in PPPoX teardown paths,
+> and preserves the lock ordering channel.chan_sem -> channel.upl ->
+> ppp.wlock -> ppp.rlock -> channel.downl. Keeping pch->downl around setting
+> pch->chan = NULL in ppp_unregister_channel() maintains synchronization with
+> BH/softirq readers that do not take pch->chan_sem.
+> 
+> Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+3b775de8f788645b9a61@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3b775de8f788645b9a61
+> Link: https://syzkaller.appspot.com/ai_job?id=6543247a-7eff-458b-887c-400f72c9aff6
+> To: "Andrew Lunn" <andrew+netdev@lunn.ch>
+> To: "David S. Miller" <davem@davemloft.net>
+> To: "Eric Dumazet" <edumazet@kernel.org>
+> To: "Jakub Kicinski" <kuba@kernel.org>
+> To: <linux-ppp@vger.kernel.org>
+> To: <netdev@vger.kernel.org>
+> To: "Paolo Abeni" <pabeni@redhat.com>
+> To: "Qingfang Deng" <dqfext@gmail.com>
+> Cc: "Qingfang Deng" <qingfang.deng@linux.dev>
+> 
+> ---
+> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+> index 29847dc4b..09d428cc3 100644
+> --- a/drivers/net/ppp/ppp_generic.c
+> +++ b/drivers/net/ppp/ppp_generic.c
+> @@ -175,7 +175,7 @@ struct channel {
+>  	struct ppp_file	file;		/* stuff for read/write/poll */
+>  	struct list_head list;		/* link in all/new_channels list */
+>  	struct ppp_channel *chan;	/* public channel data structure */
+> -	struct mutex chan_sem;		/* protects `chan' during chan ioctl */
+> +	struct mutex chan_sem;		/* protects `chan' and serializes connect/disconnect */
+>  	spinlock_t	downl;		/* protects `chan', file.xq dequeue */
+>  	struct ppp __rcu *ppp;		/* ppp unit we're connected to */
+>  	struct net	*chan_net;	/* the net channel belongs to */
+> @@ -203,8 +203,8 @@ struct ppp_config {
+>   * Both the ppp.rlock and ppp.wlock locks protect the ppp.channels
+>   * list and the ppp.n_channels field, you need to take both locks
+>   * before you modify them.
+> - * The lock ordering is: channel.upl -> ppp.wlock -> ppp.rlock ->
+> - * channel.downl.
+> + * The lock ordering is: channel.chan_sem -> channel.upl -> ppp.wlock ->
+> + * ppp.rlock -> channel.downl.
+>   */
+>  
+>  static DEFINE_MUTEX(ppp_mutex);
+> @@ -290,6 +290,7 @@ static void ppp_release_interface(struct ppp *ppp);
+>  static struct ppp *ppp_find_unit(struct ppp_net *pn, int unit);
+>  static struct channel *ppp_find_channel(struct ppp_net *pn, int unit);
+>  static int ppp_connect_channel(struct channel *pch, int unit);
+> +static int __ppp_disconnect_channel(struct channel *pch);
+>  static int ppp_disconnect_channel(struct channel *pch);
+>  static void ppp_release_channel(struct channel *pch);
+>  static int unit_get(struct idr *p, void *ptr, int min);
+> @@ -3093,11 +3094,12 @@ ppp_unregister_channel(struct ppp_channel *chan)
+>  	chan->ppp = NULL;
+>  
+>  	/*
+> -	 * This ensures that we have returned from any calls into
+> -	 * the channel's start_xmit or ioctl routine before we proceed.
+> +	 * Hold chan_sem across disconnect and clearing pch->chan so the
+> +	 * channel cannot be reconnected while unregistering and any active
+> +	 * start_xmit or channel ioctl call has finished before we proceed.
+>  	 */
+> -	ppp_disconnect_channel(pch);
+>  	mutex_lock(&pch->chan_sem);
+> +	__ppp_disconnect_channel(pch);
+>  	spin_lock_bh(&pch->downl);
+>  	pch->chan = NULL;
+>  	spin_unlock_bh(&pch->downl);
+> @@ -3602,26 +3604,25 @@ ppp_connect_channel(struct channel *pch, int unit)
+>  	if (!ppp)
+>  		goto out;
+>  	dev = netdev_from_priv(ppp);
+> +
+> +	mutex_lock(&pch->chan_sem);
+>  	spin_lock(&pch->upl);
+>  	ret = -EINVAL;
+>  	if (rcu_dereference_protected(pch->ppp, lockdep_is_held(&pch->upl)) ||
+>  	    rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl)))
+>  		goto outl;
+>  
+> -	ppp_lock(ppp);
+> -	spin_lock_bh(&pch->downl);
+>  	if (!pch->chan) {
+>  		/* Don't connect unregistered channels */
+> -		spin_unlock_bh(&pch->downl);
+> -		ppp_unlock(ppp);
+>  		ret = -ENOTCONN;
+>  		goto outl;
+>  	}
+> +
+> +	ppp_lock(ppp);
+>  	if (pch->chan->direct_xmit)
+>  		dev->priv_flags |= IFF_NO_QUEUE;
+>  	else
+>  		dev->priv_flags &= ~IFF_NO_QUEUE;
+> -	spin_unlock_bh(&pch->downl);
+>  	if (pch->file.hdrlen > ppp->file.hdrlen)
+>  		ppp->file.hdrlen = pch->file.hdrlen;
+>  	hdrlen = pch->file.hdrlen + 2;	/* for protocol bytes */
+> @@ -3636,6 +3637,7 @@ ppp_connect_channel(struct channel *pch, int unit)
+>  
+>   outl:
+>  	spin_unlock(&pch->upl);
+> +	mutex_unlock(&pch->chan_sem);
+>   out:
+>  	mutex_unlock(&pn->all_ppp_mutex);
+>  	return ret;
+> @@ -3645,11 +3647,13 @@ ppp_connect_channel(struct channel *pch, int unit)
+>   * Disconnect a channel from its ppp unit.
+>   */
+>  static int
+> -ppp_disconnect_channel(struct channel *pch)
+> +__ppp_disconnect_channel(struct channel *pch)
+>  {
+>  	struct ppp *ppp;
+>  	int err = -EINVAL;
+>  
+> +	lockdep_assert_held(&pch->chan_sem);
+> +
+>  	spin_lock(&pch->upl);
+>  	ppp = rcu_replace_pointer(pch->ppp, NULL, lockdep_is_held(&pch->upl));
+>  	spin_unlock(&pch->upl);
+> @@ -3667,6 +3671,17 @@ ppp_disconnect_channel(struct channel *pch)
+>  	return err;
+>  }
+>  
+> +static int
+> +ppp_disconnect_channel(struct channel *pch)
+> +{
+> +	int err;
+> +
+> +	mutex_lock(&pch->chan_sem);
+> +	err = __ppp_disconnect_channel(pch);
+> +	mutex_unlock(&pch->chan_sem);
+> +	return err;
+> +}
+> +
+>  /* Purge after the grace period: a late ppp_input() may still queue an
+>   * skb on pch->file.rq before the last RCU reader drains.
+>   */
+> 
+> 
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 
----
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 919c74c90..2f5eb3856 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -7833,6 +7833,7 @@ static void fill_device_from_item(struct extent_buffer *leaf,
- 	device->commit_total_bytes = device->disk_total_bytes;
- 	device->bytes_used = btrfs_device_bytes_used(leaf, dev_item);
- 	device->commit_bytes_used = device->bytes_used;
-+	device->verified_bytes_used = 0;
- 	device->type = btrfs_device_type(leaf, dev_item);
- 	device->io_align = btrfs_device_io_align(leaf, dev_item);
- 	device->io_width = btrfs_device_io_width(leaf, dev_item);
-@@ -8670,6 +8671,21 @@ int btrfs_bg_type_to_factor(u64 flags)
- 	return btrfs_raid_array[index].ncopies;
- }
- 
-+static void clear_devices_verified_bytes_used(struct btrfs_fs_info *fs_info)
-+{
-+	struct btrfs_fs_devices *seed_devs;
-+	struct btrfs_device *dev;
-+
-+	mutex_lock(&uuid_mutex);
-+	list_for_each_entry(dev, &fs_info->fs_devices->devices, dev_list)
-+		dev->verified_bytes_used = 0;
-+	list_for_each_entry(seed_devs, &fs_info->fs_devices->seed_list, seed_list) {
-+		list_for_each_entry(dev, &seed_devs->devices, dev_list)
-+			dev->verified_bytes_used = 0;
-+	}
-+	mutex_unlock(&uuid_mutex);
-+}
-+
- static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
- 				 u64 chunk_offset, u64 devid,
- 				 u64 physical_offset, u64 physical_len)
-@@ -8677,6 +8693,7 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
- 	struct btrfs_dev_lookup_args args = { .devid = devid };
- 	struct btrfs_chunk_map *map;
- 	struct btrfs_device *dev;
-+	u64 physical_end;
- 	u64 stripe_len;
- 	bool found = false;
- 	int ret = 0;
-@@ -8731,6 +8748,7 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
- 	"dev extent physical offset %llu devid %llu has no corresponding chunk",
- 			physical_offset, devid);
- 		ret = -EUCLEAN;
-+		goto out;
- 	}
- 
- 	/* Make sure no dev extent is beyond device boundary */
-@@ -8741,7 +8759,8 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
- 		goto out;
- 	}
- 
--	if (unlikely(physical_offset + physical_len > dev->disk_total_bytes)) {
-+	if (unlikely(check_add_overflow(physical_offset, physical_len, &physical_end) ||
-+		     physical_end > dev->disk_total_bytes)) {
- 		btrfs_err(fs_info,
- "dev extent devid %llu physical offset %llu len %llu is beyond device boundary %llu",
- 			  devid, physical_offset, physical_len,
-@@ -8763,6 +8782,8 @@ static int verify_one_dev_extent(struct btrfs_fs_info *fs_info,
- 		}
- 	}
- 
-+	dev->verified_bytes_used += physical_len;
-+
- out:
- 	btrfs_free_chunk_map(map);
- 	return ret;
-@@ -8791,6 +8812,42 @@ static int verify_chunk_dev_extent_mapping(struct btrfs_fs_info *fs_info)
- 	return ret;
- }
- 
-+static int verify_devices_bytes_used(const struct btrfs_fs_info *fs_info)
-+{
-+	struct btrfs_fs_devices *seed_devs;
-+	struct btrfs_device *dev;
-+	int ret = 0;
-+
-+	mutex_lock(&uuid_mutex);
-+	list_for_each_entry(dev, &fs_info->fs_devices->devices, dev_list) {
-+		if (dev->devid == BTRFS_DEV_REPLACE_DEVID)
-+			continue;
-+		if (unlikely(dev->bytes_used != dev->verified_bytes_used)) {
-+			btrfs_err(fs_info,
-+			"devid %llu bytes used mismatch, have %llu expect %llu",
-+				  dev->devid, dev->bytes_used,
-+				  dev->verified_bytes_used);
-+			ret = -EUCLEAN;
-+			goto out;
-+		}
-+	}
-+	list_for_each_entry(seed_devs, &fs_info->fs_devices->seed_list, seed_list) {
-+		list_for_each_entry(dev, &seed_devs->devices, dev_list) {
-+			if (unlikely(dev->bytes_used != dev->verified_bytes_used)) {
-+				btrfs_err(fs_info,
-+			"devid %llu bytes used mismatch, have %llu expect %llu",
-+					  dev->devid, dev->bytes_used,
-+					  dev->verified_bytes_used);
-+				ret = -EUCLEAN;
-+				goto out;
-+			}
-+		}
-+	}
-+out:
-+	mutex_unlock(&uuid_mutex);
-+	return ret;
-+}
-+
- /*
-  * Ensure that all dev extents are mapped to correct chunk, otherwise
-  * later chunk allocation/free would cause unexpected behavior.
-@@ -8820,6 +8877,8 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
- 	if (btrfs_test_opt(fs_info, IGNOREBADROOTS))
- 		return 0;
- 
-+	clear_devices_verified_bytes_used(fs_info);
-+
- 	key.objectid = 1;
- 	key.type = BTRFS_DEV_EXTENT_KEY;
- 	key.offset = 0;
-@@ -8852,7 +8911,7 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
- 
- 		btrfs_item_key_to_cpu(leaf, &key, slot);
- 		if (key.type != BTRFS_DEV_EXTENT_KEY)
--			break;
-+			goto next;
- 		devid = key.objectid;
- 		physical_offset = key.offset;
- 
-@@ -8875,6 +8934,7 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
- 		prev_devid = devid;
- 		prev_dev_ext_end = physical_offset + physical_len;
- 
-+next:
- 		ret = btrfs_next_item(root, path);
- 		if (ret < 0)
- 			return ret;
-@@ -8883,12 +8943,17 @@ int btrfs_verify_dev_extents(struct btrfs_fs_info *fs_info)
- 			break;
- 		}
- 	}
-+	btrfs_release_path(path);
- 
- 	/* Ensure all chunks have corresponding dev extents */
- 	ret = verify_chunk_dev_extent_mapping(fs_info);
- 	if (ret < 0)
- 		return ret;
- 
-+	ret = verify_devices_bytes_used(fs_info);
-+	if (ret < 0)
-+		return ret;
-+
- 	mutex_lock(&fs_info->chunk_mutex);
- 	btrfs_update_per_profile_avail(fs_info);
- 	mutex_unlock(&fs_info->chunk_mutex);
-diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
-index 1c4cfb21a..49368b0f2 100644
---- a/fs/btrfs/volumes.h
-+++ b/fs/btrfs/volumes.h
-@@ -217,6 +217,9 @@ struct btrfs_device {
- 	 * available space calculation.
- 	 */
- 	u64 per_profile_allocated;
-+
-+	/* For mount time dev extent verification. */
-+	u64 verified_bytes_used;
- };
- 
- /*
-
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Slawomir Stepien
