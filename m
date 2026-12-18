@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600241;
-	b=mhJjJm/R8ukKgLW48GbKmJE9kcsGo+KzPd6bBRTc2sBwAuG/HfMf1CLbtz67Qw+hmoHC
-	 ewzoRuJXHIyIQGA49qFNR2e2aiFGcbEXJoaNWX/UW16tRRc1EFSqF2m0isfcQTIQVITET
-	 AZl4UA/tk8Zny5JRBIO0efvGSr7o8tHnBpkvtWRZcqRx/KP4/0io5RdmzZfCYdECU/TTH
-	 7ayh5RZM29q8PUDDucL/7GYs7eZpAidBCNL9U6NzQzyRfraODZD0OuDQvFgp8lgkiIsrY
-	 U6e9uPG5Dr/ZRe9PpzymgEXAxS5q79k5PQTeG7txuJYhi9rm4tM/bOFe9VJfbT6qWFQ==
+	t=1797603758;
+	b=kM8ZboVJFL+cvkkwxrNpSyvy1dR6cCQUg3DZO3dQB2uK0x7coKKL2Jmneu279/Sl2VEU
+	 l4EiCu2zMJnGCi8F/NVb14+39M08pacs+ADAyIdP5RxwdUj4mRCXAgb7r85dVszzojw+D
+	 3M4euB4MCnl67xGGxvdnvpvrPYHC/5cy5q6/Qc4BbFkGPgE4t1CnMNsiGHBLxuO2b27R8
+	 XR+4ZDHAkWXAYLYe/t9lCR+nn0ngM9xMCtXzxx4RAjnPvQcvGxxSzZEQRAXqU33Z+V3Xo
+	 pdS/WepJnJatCG6Dwhup+Um9ZJyoX2DDhBxZJHTaPbCNgzCoF3aWgg9q8wiSFwYjtPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600241;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=nr9hmPQZhRNocYALEGce/mGCdOXs/Q80v0BOBKbdGaE=;
-	b=wHKhKfUUBLfFm005+jtvNDXwQqX7Q1WK9NyudGxCKSyJG2GYz7VoiVxq6HWLhnz/bL6C
-	 HzC5jxcjldDcia7D87K6Pu2HysJ/1zn6ZGCHDZ4SbAw5E0eAMZSTDZMyPWWbiMGn34a16
-	 /OBTD9uiL7KyKvFdMxfW5mDaTGr409m6ihEaJQ51S5uBtz4pAHLONYukmUIsZenJhb6Ba
-	 xQ0/IcAHGYnZpxPt6T+jaKkIvrfJ45XBdG5+X/9ihz3+6PWQHRn4W7eqaxAxhWdnBvDha
-	 JBi25hcQMLksHZ3zm8WrTb5vkjjqubdtkA9zu95B6xo2PBQBgTBhCL0FT5tQk5kd6bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=MrXBDHeYxavUHwxMAzpXjzDVqcvhnS2VVJu7RF3nEDg=;
+	b=VSpiNADGtjhHkD6y47H8MOhg9IgZ+iBICK8i8BIxCltEHZ7uJBz18HeKrlEJinWEeuzi
+	 52CCht98beVIyvrf3kIyKFMzTG2f/r8pCsXiZ34rqscA2ViKbBB7mBtnZrpHvPLYMaoqk
+	 n2QF95MNOXbq7ekX/Bs44WBJZb8PW4krbsiv+893Rg4hdCwjj88ekCukpVmDedVm5WvEC
+	 rovwrkULcKt+ZnHgcUryAAWS2LlN22+1wKV4wKBsyo6JWPov9Z2I0U+mRZj+CnpI1zRxk
+	 gfRDi4KsBJpwJ4cWIb080RYPsmN9QxoQrJkt5Vde2Th80jtkH67z/0DSt1d9aqDTADA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDkuZFiS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDJO+SYm;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 69000606A32D
-	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 13:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761FD606A336
+	for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 14:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761FD606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDkuZFiS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DD73B1F000DB;
-	Fri, 18 Dec 2026 13:24:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600241;
-	bh=nr9hmPQZhRNocYALEGce/mGCdOXs/Q80v0BOBKbdGaE=;
-	h=From:To:Cc:Subject:Date;
-	b=ZDkuZFiSjoLQQGuhgjOnNDzK++H7gOmNewcP9pTQt6OEEkEiOqQ2Tu3hkaY3P3i9x
-	 h15xWg//pF6a0CNJaUmyGkQtzAA0lh6nIWTvYy13dkgjuOv94fsPUsPzeAoDL16/k6
-	 /jQvDiXtpBOt8R+4fP3pbKnPbQdJKQRkjAVv4NaqUDlYtuuP2UN6XUGjqrjVCS9I1i
-	 cp6OQNzNJiZrmQyN97s1NSoBTgSSdp3E/hHy7e35BklyUwDD6dCLi81rRtZ3uEvCNq
-	 dhjLNAnJpe9dGQzyD+t1MyMaChEMGec4PsDqrqq5XLSTwoPmYhP67v41HKEYGCxklu
-	 p2ndPZ7u2M5dg==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: immersa.bartosz.chronowski@gmail.com, syzbot@lists.linux.dev
-Subject: [PATCH RFC v11] media: az6007: Fix mutex initialization in az6007_power_ctrl()
-Message-ID: <1d0992ee-e940-4cbb-a3af-5a42194b915b@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDJO+SYm
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so295174266b.0
+        for <syzbot@lists.linux.dev>; Fri, 18 Dec 2026 06:22:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797603757; x=1798208557; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MrXBDHeYxavUHwxMAzpXjzDVqcvhnS2VVJu7RF3nEDg=;
+        b=HDJO+SYmo7idnPjrhWst9es9noDl22hhQIcypHydjvXWSbSs+2sVOzd4qxFD8Q2cGZ
+         aRA5k2fDEB2EcaL3LaE4tkqbOHApG6yrJ7tUhd8wJqvvme2SD1DTEe7+9mTqXW4Sh6Vr
+         IqqXJTy0JdS3UVAYI0zP/YyXDnVcQrqB06iQMk0mEQBanyYgyuOC3oaVp+9SSZmajohO
+         KpZ803DWHDN3zJeMXvxGE8yLBvq1W7t9qbYyT9kt2W6+PKHe9qzKXyMQoGr3O8L3EUDY
+         eGnkUhIv26iEeyh25NWHfGnm89n2k0LlINejk6Y+hB/uClkPz4cOY05Af9XrL/+R8pF3
+         LrIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797603757; x=1798208557;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MrXBDHeYxavUHwxMAzpXjzDVqcvhnS2VVJu7RF3nEDg=;
+        b=FXeZGW4BzpuXVqJOgr0YVS9TnQfJLm20bvuBXxU+q4PAH8GNSJ6uU6f6wjHZBzcBPR
+         krCh8BypivLUl3umP1Ps/6+4kXXTQp5bgxz6uTUuo6/e5kHOxFepR8qk8LJVQv6G7Z/w
+         68iEjLxmtHMsW2eXwIjRyA7VeCMBa26dG2lvRBWl20fgIrIRywoa/qSdDynrVzXGiT5/
+         Ce2uwDpMCb34elBeps1lTjo7UuY2KVlaS2NhoW+Yejj+4Pmb6umR2WWR9sLCgVHcUU5i
+         P0dUqvl9iFurhM6BmJ619VBO6B5deHvNMf/u0D0kSs7sL7KFMygKa1bMah7wJ0kfPkX7
+         ULgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPix8TJZiEcbBZGvoQIut/8C1UmpG2IzSxbl2pQ4ab6TLkvPlyytGPW6qVGaat81o7DzsPtmE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGUMxMwQAZJdJqmTAqpFcg2zOwhbwFTwrphQvrz0CCr1Y4lyk4M
+	w0b5Ze/DzrBGEepqJkQxb5sG7+xjNZlMht15unkJ3GrGcCvBaJVQiyus
+X-Gm-Gg: AZFdTZcEt2ObC7+7jgHPYmqJqWwGz2vAqu1wWgIGDydczjDZDC8geS1WHx6EafNMYWv
+	aa8FyEY0U+2K13z2OGEi7QBFZ7b4GQhOTNaVF2XPZWKkAYHWoMlmj1KmslN3Au9OPkYwaQthxTJ
+	ENBHKrv69VATXCJbijvFqjSdwkyrWImB+2DiI+7ZWwuVSmecta0K5iQsc1icXFxr9NebJ/PfJSq
+	BViDailNOyuOCiwgjZ7kLbJglNHwKlBVfpBjzwRcHjhKV/075dgVFbfAhu7YfToJe+zu/84uwqc
+	77Wk/azdrybjg3GpBWKLjc4OfPNlIYlA1qyAskzXe2XWWEMgw1BJkj1Nokwy6g1Vt2w5a/+J9+n
+	l9in8CsbnZ7L96jggTutjGtND68GxjS6suHQP3fs2T8wHuVAx+XNj8ZRVFB0ysdoUrL5Zjk2G4H
+	KUec6jHagDrR0QqpUj2XtM5A3Jv/jbxQpAEsHzdvcz5fy/kiZJJJBse6vvdO3EfNXiS+yp01lqA
+	rNGRHVLuxOrz2qdjrHa0fC8pAQ5y8QZAq/HOKt4JyRCK1DmZ/QIM1U1CaPgxYIdNGfxkELSVRNs
+	pzAxurv3glVrcwLpo3hlXEtO0fmUcccBk1Cf1mubg4vk8C6pumNKnfkbhBU1h4c2d5qzRO27zNJ
+	3ws6vdg==
+X-Received: by 2002:a17:907:2d91:b0:c55:854c:3742 with SMTP id a640c23a62f3a-c56a3700bc2mr392972266b.22.1797603756605;
+        Fri, 18 Dec 2026 06:22:36 -0800 (PST)
+Received: from localhost ([188.146.170.172])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567078191fsm269713666b.0.2026.12.18.06.22.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:22:36 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:22:34 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC v3] drm/lease: Use kvmalloc and bound object_count in
+ create lease ioctl
+Message-ID: <u5b5oyykzcd4uqisucke7weccmxp7bw5brgq63fbn7hpz37gvi@ziwwd7nbvhu7>
+References: <35ebff09-f171-48d9-8f54-8184e1a9756b@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,210 +98,229 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Fri, 18 Dec 2026 13:24:00 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <35ebff09-f171-48d9-8f54-8184e1a9756b@mail.kernel.org>
 
-In az6007_power_ctrl(), mutex_init(&state->mutex) is called whenever
-!state->warm. If an earlier power-on attempt fails before state->warm is
-set, retryable power control can re-enter this path while the device is
-active and reinitialize state->mutex, corrupting a live mutex wait list
-when concurrent callers such as az6007_i2c_xfer() are queued on it and
-triggering a DEBUG_LOCKS_WARN_ON() warning in the mutex lock path.
+V3 correctly distinguishes the original allocation from the later warning
+trace. The 1024-object limit rejects the reported request before either
+allocation, so drop the allocator changes requested in the v1 review.
 
-Remove mutex_init(&state->mutex) from az6007_power_ctrl() and initialize it
-once at probe time in a new az6007_probe() callback wired to az6007_props
-and az6007_cablestar_hdci_props.
+With that limit, the ID array is at most 4096 bytes. On a 4 KiB kernel,
+kvmalloc() does not fall back to vmalloc() for an allocation of that
+size or less. Switching to vmemdup_array_user() also drops the
+__GFP_NOWARN used by memdup_array_user(). A valid lease can name at
+most 96 distinct objects today, so its pointer array fits in a page too.
 
-Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
-Link: https://syzkaller.appspot.com/ai_job?id=b7cc6a0b-3833-44a6-9f76-4c2bd148904d
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-Cc: <linux-kernel@vger.kernel.org>
-Cc: <stable@vger.kernel.org>
+Required changes:
+- Code: In drm_mode_create_lease_ioctl(), check cl->object_count against
+  DRM_MAX_LEASE_OBJECTS once, after validating the flags and before
+  drm_file_get_master(). Return -EINVAL above 1024. Drop the separate
+  INT_MAX check since 1024 fits in an int. Use memdup_array_user() for
+  the IDs and kzalloc_objs() for the zeroed pointer array. Free both
+  with kfree().
 
----
-v11:
-- Updated commit subject and description to cover only the mutex
-initialization fix (the az6007_i2c_xfer() changes from v1 remain in the
-diff)
+- Commit message: Use the title
+  "drm/lease: Limit the number of objects in a lease request".
+  Explain that rejecting the count before copying the IDs prevents the
+  allocation warning. Drop the claim that the vmalloc fallback fixes it.
 
-v10:
-- Updated the commit summary and description to match the full diff,
-covering the az6007_i2c_xfer() length and short-read checks in addition to
-the state->mutex initialization fix.
-- No code changes from the previous version (the az6007_i2c_xfer() hunks
-remain in the patch).
-https://lore.kernel.org/all/78c750f1-5e5a-493b-a63e-b2f0ffeff7b5@mail.kernel.org/T/
+Kind Regards,
+BART CHRONOWSKI
 
-v9:
-- Shortened commit message to focus on the mutex lifetime fix and clarify
-how retryable power control can reinitialize a live mutex wait list.
-https://lore.kernel.org/all/183a658c-97c2-47a5-bda2-1bd2595afe47@mail.kernel.org/T/
-
-v8:
-- Updated commit subject and description to focus solely on the mutex
-lifetime defect and probe-time initialization fix, removing discussion of
-az6007_i2c_xfer() bounds, length, and short-reply checks.
-https://lore.kernel.org/all/02a99e69-24f2-4c43-9c2a-7f6b04fda5d6@mail.kernel.org/T/
-
-v7:
-- Dropped the change moving the blen > 64 check before debug output in
-__az6007_write().
-https://lore.kernel.org/all/85d8a174-8f4f-4ed1-9907-8f45a0435719@mail.kernel.org/T/
-
-v6:
-- Removed error-log rate-limiting infrastructure and dev_* logging
-conversions, leaving az6007_probe() to only initialize state->mutex.
-- Narrowed the commit subject and description to focus solely on the mutex
-lifetime fix and noted the historical trace of mutex_init() resetting the
-live waiter list before the list_del warning.
-https://lore.kernel.org/all/2fd6f04f-1ab5-420b-9e52-2112330e14d8@mail.kernel.org/T/
-
-v5:
-- Extended per-error rate-limiting to __az6007_read() and __az6007_write() using dev_warn()/dev_err(), passing struct dvb_usb_device * instead of struct usb_device *.
-- Generalized the rate-limiter into struct az6007_err_rl (16 slots with explicit used tracking and fallback state) protected by state->err_rl_lock, initialized in az6007_probe().
-- Updated commit description to place the mutex wait-list corruption in the lock acquisition path and note when suppressed error counts are printed.
-https://lore.kernel.org/all/64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org/T/
-
-v4:
-- Replaced pr_info_ratelimited() with per-error dev_info() ratelimiting and message suppression reporting in az6007_i2c_xfer().
-- Initialized per-error ratelimit structures in az6007_probe().
-- Updated description to state that the crash report does not identify the specific store that damaged the mutex wait list.
-- Kept the mutex wait-list corruption warning clearly separate from the oversized-read UBSAN report, noting the failed-power mutex reset as a separate targeted observation.
-https://lore.kernel.org/all/3358bfbf-b3f2-4d79-ba21-7f6cc50adb62@mail.kernel.org/T/
-
-v3:
-- Use pr_info_ratelimited() instead of pr_info() for transfer error logging in az6007_i2c_xfer().
-- Reorder the commit description to lead with the mutex wait-list corruption warning and keep the oversized buffer access issue distinct.
-- Describe the failed-power reset with a queued I2C waiter as observed on the base commit.
-- Clarify in the description that short USB replies now return -EIO and writes over 64 bytes fail before copying into the bounce buffer.
-https://lore.kernel.org/all/391e1e11-54c8-4c10-ad15-7ea3659ec388@mail.kernel.org/T/
-
-v2:
-- Require ret >= 5 + len instead of ret >= len in read paths before copying from st->data.
-- Limit write transfers to 64 bytes instead of sizeof(st->data).
-- Clarify in commit description that the crash report indicates mutex wait list corruption, distinct from the out-of-bounds read buffer issue, and that the failed-power mutex reset was observed on the base commit.
-https://lore.kernel.org/all/baa09ccd-e29d-4434-bfd6-cebf6a9b8413@mail.kernel.org/T/
-
-v1:
-https://lore.kernel.org/all/98467e25-6e27-41d8-94d9-5367714ce9b0@mail.kernel.org/T/
----
-diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
-index 65ef045b7..9e1101830 100644
---- a/drivers/media/usb/dvb-usb-v2/az6007.c
-+++ b/drivers/media/usb/dvb-usb-v2/az6007.c
-@@ -694,8 +694,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
- 	pr_debug("%s()\n", __func__);
- 
- 	if (!state->warm) {
--		mutex_init(&state->mutex);
--
- 		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
- 		if (ret < 0)
- 			return ret;
-@@ -770,14 +768,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			if (az6007_xfer_debug)
- 				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
- 				       addr, msgs[i].len, msgs[i + 1].len);
-+			if (msgs[i + 1].len < 1) {
-+				ret = -EIO;
-+				goto err;
-+			}
- 			req = AZ6007_I2C_RD;
- 			index = msgs[i].buf[0];
- 			value = addr | (1 << 8);
- 			length = 6 + msgs[i + 1].len;
- 			len = msgs[i + 1].len;
-+			if (length > sizeof(st->data)) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			ret = __az6007_read(d->udev, req, value, index,
- 					    st->data, length);
--			if (ret >= len) {
-+			if (ret >= 5 + len) {
- 				for (j = 0; j < len; j++)
- 					msgs[i + 1].buf[j] = st->data[j + 5];
- 			} else
-@@ -797,6 +803,10 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			value = addr | (1 << 8);
- 			length = msgs[i].len - 1;
- 			len = msgs[i].len - 1;
-+			if (length > 64) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			for (j = 0; j < len; j++)
- 				st->data[j] = msgs[i].buf[j + 1];
- 			ret =  __az6007_write(d->udev, req, value, index,
-@@ -815,10 +825,18 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
- 			value = addr;
- 			length = msgs[i].len + 6;
- 			len = msgs[i].len;
-+			if (length > sizeof(st->data)) {
-+				ret = -EOPNOTSUPP;
-+				goto err;
-+			}
- 			ret = __az6007_read(d->udev, req, value, index,
- 					    st->data, length);
--			for (j = 0; j < len; j++)
--				msgs[i].buf[j] = st->data[j + 5];
-+			if (ret >= 5 + len) {
-+				for (j = 0; j < len; j++)
-+					msgs[i].buf[j] = st->data[j + 5];
-+			} else {
-+				ret = -EIO;
-+			}
- 		}
- 		if (ret < 0)
- 			goto err;
-@@ -889,6 +907,15 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
- 	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
- }
- 
-+static int az6007_probe(struct dvb_usb_device *d)
-+{
-+	struct az6007_device_state *state = d_to_priv(d);
-+
-+	mutex_init(&state->mutex);
-+
-+	return 0;
-+}
-+
- /* DVB USB Driver stuff */
- static struct dvb_usb_device_properties az6007_props = {
- 	.driver_name         = KBUILD_MODNAME,
-@@ -897,6 +924,7 @@ static struct dvb_usb_device_properties az6007_props = {
- 
- 	.adapter_nr          = adapter_nr,
- 	.size_of_priv        = sizeof(struct az6007_device_state),
-+	.probe               = az6007_probe,
- 	.i2c_algo            = &az6007_i2c_algo,
- 	.tuner_attach        = az6007_tuner_attach,
- 	.frontend_attach     = az6007_frontend_attach,
-@@ -919,6 +947,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
- 
- 	.adapter_nr          = adapter_nr,
- 	.size_of_priv        = sizeof(struct az6007_device_state),
-+	.probe               = az6007_probe,
- 	.i2c_algo            = &az6007_i2c_algo,
- 	.tuner_attach        = az6007_tuner_attach,
- 	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
-
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+On Fri, Nov 13, 2026 at 01:42:37PM +0000, syzbot wrote:
+> In drm_mode_create_lease_ioctl(), user space supplies an object_count and
+> an array of object_ids to be leased. The kernel copies the IDs from user
+> space using memdup_array_user(), and then fill_object_idr() allocates a
+> temporary array of pointers using kcalloc() (at
+> drivers/gpu/drm/drm_lease.c:389 in the reported tree).
+>=20
+> Because kcalloc() performs a kmalloc-family allocation with GFP_KERNEL
+> (which lacks __GFP_NOWARN), if user space requests a sufficiently large
+> object_count (for example, 1,000,000 mode objects), the allocation for the
+> pointer array (1,000,000 * 8 =3D 8,000,000 bytes on 64-bit systems) requi=
+res
+> order 11 pages. This exceeds MAX_PAGE_ORDER and triggers a warning in the
+> page allocator (stack trace from a later source revision):
+>=20
+> WARNING: mm/page_alloc.c:5340 at alloc_order_allowed mm/page_alloc.c:5340
+> [inline]
+> WARNING: mm/page_alloc.c:5340 at __alloc_frozen_pages_noprof+0xe4/0x640
+> mm/page_alloc.c:5397
+> Call trace:
+>  alloc_order_allowed mm/page_alloc.c:5340 [inline]
+>  __alloc_frozen_pages_noprof+0xe4/0x640 mm/page_alloc.c:5397
+>  alloc_pages_mpol+0x1fc/0x3d0 mm/mempolicy.c:2486
+>  alloc_frozen_pages_noprof+0xe0/0x214 mm/mempolicy.c:2557
+>  ___kmalloc_large_node+0xf0/0x160 mm/slub.c:5353
+>  __kmalloc_large_node_noprof+0x2c/0x8c mm/slub.c:5385
+>  fill_object_idr drivers/gpu/drm/drm_lease.c:389 [inline]
+>  drm_mode_create_lease_ioctl+0x45c/0x15c8 drivers/gpu/drm/drm_lease.c:521
+>  drm_ioctl_kernel+0x250/0x328 drivers/gpu/drm/drm_ioctl.c:817
+>  drm_ioctl+0x65c/0xa58 drivers/gpu/drm/drm_ioctl.c:914
+>  vfs_ioctl fs/ioctl.c:51 [inline]
+>  __do_sys_ioctl fs/ioctl.c:597 [inline]
+>=20
+> Furthermore, cl->object_count is an unbounded __u32, whereas helper
+> functions such as fill_object_idr() take object_count as a signed integer.
+> A value of cl->object_count greater than INT_MAX is converted to a signed
+> parameter (becoming negative) rather than causing signed arithmetic
+> overflow. In addition, an allocation size exceeding INT_MAX would trigger=
+ a
+> WARN_ON_ONCE inside __kvmalloc_node_noprof().
+>=20
+> Fix these issues by validating cl->object_count early in
+> drm_mode_create_lease_ioctl() so that values exceeding INT_MAX are reject=
+ed
+> with -EINVAL. In addition, cap object_count to DRM_MAX_LEASE_OBJECTS
+> (1024). In DRM, only CRTCs, connectors, and planes are leaseable, and DRM
+> core bounds each to 32 objects via 32-bit index bitmasks (totaling at most
+> 96 leaseable objects). A limit of 1024 covers all supported leaseable
+> objects while staying within a reasonable allocation budget. Additionally,
+> switch the object_ids allocation to vmemdup_array_user() and the objects
+> pointer array allocation to kvzalloc_objs(), freeing both with kvfree().
+> The vmalloc fallback eliminates the high-order allocation warning, while
+> the count limit controls resource usage.
+>=20
+> Fixes: 62884cd386b8 ("drm: Add four ioctls for managing drm mode object l=
+eases [v7]")
+> Assisted-by: Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+6754751ad05524dae739@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D6754751ad05524dae739
+> Link: https://syzkaller.appspot.com/ai_job?id=3D0997bcbd-3b20-4d02-8e3b-6=
+b65df7f4a0e
+> To: "David Airlie" <airlied@gmail.com>
+> To: <dri-devel@lists.freedesktop.org>
+> To: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>
+> To: "Maxime Ripard" <mripard@kernel.org>
+> To: "Simona Vetter" <simona@ffwll.ch>
+> To: "Thomas Zimmermann" <tzimmermann@suse.de>
+> To: "Keith Packard" <keithp@keithp.com>
+> Cc: <linux-kernel@vger.kernel.org>
+>=20
+> ---
+> v3:
+> - Correct the description of the reported-tree allocation to kcalloc() in=
+stead of kzalloc_objs().
+> - Label the quoted warning stack trace as coming from a later source revi=
+sion.
+>=20
+> v2:
+> - Define DRM_MAX_LEASE_OBJECTS (1024) and cap object_count to it to bound=
+ per-request resource usage based on supported leaseable DRM objects.
+> - Validate cl->object_count > INT_MAX directly in early checks.
+> - Update commit description to clarify conversion to signed parameter, al=
+location budget rationale, and historical warning site line in reported tre=
+e.
+> https://lore.kernel.org/all/c18e659d-1e93-4309-8c28-d9fa96827675@mail.ker=
+nel.org/T/
+>=20
+> v1:
+> https://lore.kernel.org/all/4c497e30-fff3-4ef0-81f9-b9b47ca9e22f@mail.ker=
+nel.org/T/
+> ---
+> diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
+> index 5d2cf724c..6f05dde38 100644
+> --- a/drivers/gpu/drm/drm_lease.c
+> +++ b/drivers/gpu/drm/drm_lease.c
+> @@ -3,6 +3,9 @@
+>   * Copyright =C2=A9 2017 Keith Packard <keithp@keithp.com>
+>   */
+>  #include <linux/file.h>
+> +#include <linux/limits.h>
+> +#include <linux/slab.h>
+> +#include <linux/string.h>
+>  #include <linux/uaccess.h>
+> =20
+>  #include <drm/drm_auth.h>
+> @@ -69,6 +72,14 @@
+>  #define drm_for_each_lessee(lessee, lessor) \
+>  	list_for_each_entry((lessee), &(lessor)->lessees, lessee_list)
+> =20
+> +/*
+> + * Only CRTCs, connectors, and planes are leaseable, and DRM core bounds
+> + * each to 32 objects (32-bit index bitmasks). Cap per-request object_co=
+unt
+> + * to a small finite limit that covers all supported leaseable objects
+> + * within a reasonable allocation budget.
+> + */
+> +#define DRM_MAX_LEASE_OBJECTS 1024
+> +
+>  static uint64_t drm_lease_idr_object;
+> =20
+>  struct drm_master *drm_lease_owner(struct drm_master *master)
+> @@ -386,7 +397,7 @@ static int fill_object_idr(struct drm_device *dev,
+>  	int ret;
+>  	bool universal_planes =3D READ_ONCE(lessor_priv->universal_planes);
+> =20
+> -	objects =3D kzalloc_objs(struct drm_mode_object *, object_count);
+> +	objects =3D kvzalloc_objs(struct drm_mode_object *, object_count);
+>  	if (!objects)
+>  		return -ENOMEM;
+> =20
+> @@ -462,7 +473,7 @@ static int fill_object_idr(struct drm_device *dev,
+>  		if (objects[o])
+>  			drm_mode_object_put(objects[o]);
+>  	}
+> -	kfree(objects);
+> +	kvfree(objects);
+>  	return ret;
+>  }
+> =20
+> @@ -496,6 +507,11 @@ int drm_mode_create_lease_ioctl(struct drm_device *d=
+ev,
+>  		return -EINVAL;
+>  	}
+> =20
+> +	if (cl->object_count > INT_MAX) {
+> +		drm_dbg_lease(dev, "too many objects: %u\n", cl->object_count);
+> +		return -EINVAL;
+> +	}
+> +
+>  	lessor =3D drm_file_get_master(lessor_priv);
+>  	/* Do not allow sub-leases */
+>  	if (lessor->lessor) {
+> @@ -509,8 +525,15 @@ int drm_mode_create_lease_ioctl(struct drm_device *d=
+ev,
+>  	/* Handle leased objects, if any */
+>  	idr_init(&leases);
+>  	if (object_count !=3D 0) {
+> -		object_ids =3D memdup_array_user(u64_to_user_ptr(cl->object_ids),
+> -					       object_count, sizeof(__u32));
+> +		if (object_count > DRM_MAX_LEASE_OBJECTS) {
+> +			drm_dbg_lease(dev, "too many objects: %zu\n", object_count);
+> +			ret =3D -EINVAL;
+> +			idr_destroy(&leases);
+> +			goto out_lessor;
+> +		}
+> +
+> +		object_ids =3D vmemdup_array_user(u64_to_user_ptr(cl->object_ids),
+> +						object_count, sizeof(__u32));
+>  		if (IS_ERR(object_ids)) {
+>  			ret =3D PTR_ERR(object_ids);
+>  			idr_destroy(&leases);
+> @@ -520,7 +543,7 @@ int drm_mode_create_lease_ioctl(struct drm_device *de=
+v,
+>  		/* fill and validate the object idr */
+>  		ret =3D fill_object_idr(dev, lessor_priv, &leases,
+>  				      object_count, object_ids);
+> -		kfree(object_ids);
+> +		kvfree(object_ids);
+>  		if (ret) {
+>  			drm_dbg_lease(dev, "lease object lookup failed: %i\n", ret);
+>  			idr_destroy(&leases);
+>=20
+>=20
+> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+> --=20
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+>=20
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated =
+patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
