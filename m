@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797719267;
-	b=Mgqq0F47XFho/U9oF7l5psBKt0Kf1EesfFJRVTDW8UXV9GTu7DdGhvZVwhXCJpWWoOjo
-	 fX4Z9d8vYSOmyZ5WPfjvHRPhOijQSQdofsRNKyaM7d3Bt5GFZKTkkKYL1d0okLu8VqHAY
-	 zGdGmjxUo+nOURU9tRma5JeA1PtoVrPk1BsMf6+4+xMO9K8Rgw1qsDEMN/bRmZ35k8F/o
-	 rh0u9Gt5CFwQ/Q1Jc5773tLjK9jKEtnTkMh2mVTVVhfm3mMVvVew4uRdGH+AQVP6i1KQm
-	 rXjKqMPagGjAhHzer+DTHrkwfK0FJWUXbt1zj5yWAXwLDttgxT0kq67u5cMVTvUeqNQ==
+	t=1797807507;
+	b=sf0dSTHBiJpBH9pIW9Ild1R5YOKCcwUtIdASsg55v4g92/YPherX6rIf0pxIosIEuuI3
+	 BR0tRFMHwuVyKDLGo/vtdxiJ+WKiwgQ6LVUt9Ow3NUC3UzvFV/1QUw6PDvU4tMLJlJ43Q
+	 yiyZ33szLwJxBcKv0Ibq3XBVN1MhE4nwvUr+d0iprJslgdTIZ04oBSLDZoFgUOtN93Ijq
+	 YDg/KlP8l3dTYILm4/9QQJDAKmXxDQVCuISKLNILYUcNd75UEVmVRxmJkIZY2UDLnt7mL
+	 M7tPx8pyiEKRNZL4xV2CaN3g+OFuvc3RQAByehriI1NaojNyLujVwZ8fUJCw1x/vd7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719267;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=v0u8R5NXOumWlxlwhRRveIb4j8b6J4IA8e1XtT36Alw=;
-	b=ryoVVWlHtgeZvF35nU9FcggjOGkSa7DvNcIXvnInYWb+9tN3s65FMlxVfmIeq4zqknFH
-	 7w55qw4CrVIBF18KOaqNhPnW9FNS+5H5tswlWKdMTvLYMbV3fS3pSE+hroD6rrTHGgoQf
-	 bSgbXD77dqgOMYp4Dqn8UJJ0+M49LeZyylw73Z1WcVi5MhMrCWBiK2R/0uq8EFO8l0+YN
-	 rk6DYb/FjDQgc0Aslg6H6xou1Tfn0mVcou9MJh3YH9fLTOZ3X947NjEE2QB54egXG3kkL
-	 PcOFEwR/+DB7Asew11/ixaGYTMAoHP+xEKW4OLscxRGG2cuhXwjUXt+AenEcbdUG8gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807507;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=nRKxEjk8zuci8vI6xggt4Jhyah3LWpLAUkEa6lzfEIs=;
+	b=lm40MV/6zWogPyh42libZ5/hEBFQmLq2V+btP6Bn0rngbP19TMDEjnsOKxLYUnBwinxR
+	 p9nBORE+IyIUkdLfBHODxtTz8OmNm5/UP0cwNZPxlmS6cfijRMvsxnDjCQiV0U0som5YJ
+	 EJk+NvXGQk2fakz2EJ6Xic+x3gZ+gwcsbfovUIG9B9SGB9f3IUDSOk5f0PONrNIeM3iWc
+	 Z64+VVksJobHlK/wZ07Tp5LT58mnuO5IM+MdCKFNU2vy0jZc/wvAlvLmxbTnFGBnHl0Zs
+	 KUhTHNs6OFdesVmrxvPSPnZLK+epCvhhFrJQ8/9fO0n3qMMC4UQ74ZQ5IFRYwIXSrRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.128
-Received: from mail-oo2-f0.google.com (mail-oo2-f0.google.com [74.125.231.128])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hUcmz8B/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABEA606A32F
-	for <syzbot@lists.linux.dev>; Sat, 19 Dec 2026 22:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AABEA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f0.google.com with SMTP id 006d021491bc7-71b2862dbeeso891329eaf.1
-        for <syzbot@lists.linux.dev>; Sat, 19 Dec 2026 14:27:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797719266; x=1798324066;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=v0u8R5NXOumWlxlwhRRveIb4j8b6J4IA8e1XtT36Alw=;
-        b=kCANXrSdVxGjY3IbrV5haWsjmkn7tVmIo/VQEhoK7+9wHXjTPs+bpdRRbNhm5Ms553
-         1jwANuHAdxtHk6CdGxLQF0zx3h0xw6L27DNyJ6aJaVf/IJRVkeDGuNJLRDICjd7m+ZiE
-         HiYbb9UybqQuuufdxVVPX8ovCPSvXaVZ0pk+E33IFILYmW81QuynmQrZv2gZRq3/Cc8F
-         sKDRqAZygBqccF16O3k5ETzerWe/QpqRxbVrliov24E5e1o6s5dFMBQGQJC0pjvvAEtA
-         9LBNTYgpz97MirSJOV5upzcVBgGnYhk2ltPbWFkaoahec9F3cMNuabzN7DZMMgRMRAmv
-         RQNw==
-X-Forwarded-Encrypted: i=1; AL+hErGqn4YVAXqayCCeEJFg+PHSRYNw4AwrBwW0kFtlgMJHzJjQCz2bRp/WyUZH9X4XmUin0HnpyMg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEDgjtDktvQdIpSXV3SRaNGTG6Qmfj+E7utUaOYmcYpEssO/ItK
-	QR5iK9yNpNwfmaEaGpjqvXQcDZngolfjAChBgHu1ldu6CO/caUHK4CHlIVW4wojz8h6za0f8MYQ
-	c4AglIL+p3qbF1mZVvFW3x6Yao/nEOMw6gJREb09LBZmqn56RUJJ0oHNRbbM=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8575F606A31A
+	for <syzbot@lists.linux.dev>; Sun, 20 Dec 2026 22:58:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUcmz8B/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2187F1F000D9;
+	Sun, 20 Dec 2026 22:58:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797807507;
+	bh=nRKxEjk8zuci8vI6xggt4Jhyah3LWpLAUkEa6lzfEIs=;
+	h=From:To:Cc:Subject:Date;
+	b=hUcmz8B/lkrnGV2SAaq9ThV5Cz9n6jVM91zPwZGUg77Rk+4SzovrvwDteaX0tMW41
+	 Z6Ck6gVu4OTCRBHByAyP8L8P2UlM0QOkjGQUoIYUfq8TAyAVmqnd7dNPtXhyDU+zBW
+	 ZVx4e0TnidnU914C8bn+HpzaW/X04zEaSEoN3cGTTPbab6afFWek2+m0IGX0I0Jr4q
+	 qMBxTGfXdo2Jn07e5e50Pa7wO60jhdvI1DeMrg5O1ovGjp90uF3kfUP6bXybq+Ll/w
+	 D49Uh+LPrZm/0BdUEqgFATWoxv5UsJ0rO6NVJ/6RjMgtCQ5F72gDrfQOoLmFdM24B/
+	 eea5N6kiaRfMg==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] bpf: Keep strided bounds consistent in reg_bounds_sync()
+Message-ID: <6831584b-e422-483f-a194-97718c1c7f86@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -58,301 +53,305 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:162a:b0:721:6505:26dd with SMTP id
- 006d021491bc7-72ee1d4b585mr1703919eaf.75.1797719265784; Sat, 19 Dec 2026
- 14:27:45 -0800 (PST)
-Date: Sat, 19 Dec 2026 14:27:45 -0800
-In-Reply-To: <6ae67a19.6552420f.2a0efc.001e.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2704e1.32eedea3.a494a.0002.GAE@google.com>
-Subject: Re: [syzbot] [block?] possible deadlock in wbt_init_enable_default
-From: syzbot <syzbot+e2e1def00b1be94f0a22@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, syzbot@kernel.org, syzbot@lists.linux.dev, 
-	syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 22:58:27 +0000 (UTC)
 
-syzbot has found a reproducer for the following issue on:
+The BPF verifier tracks linear congruence bounds (base and step) on scalar
+registers alongside 64-bit intervals (r64), 32-bit intervals (r32), and
+known bits (var_off). Previously, reg_bounds_sync() called
+__update_bounds_from_step() only once at the end, after synchronizing r64,
+r32, and var_off. When a conditional jump such as a 32-bit refinement
+across multiple 2^32 windows or a BPF_JSET refinement leaves r32 or var_off
+disjoint from base + step * k while r64 remains wider than U32_MAX or not
+re-synced against var_off, simulate_both_branches_taken() fails to detect
+the empty intersection and does not prune the dead branch. Exploring that
+dead branch through a subsequent ALU instruction can shrink r64 or re-sync
+bounds and collapse r64 or r32 to an empty interval, triggering a "verifier
+bug: REG INVARIANTS VIOLATION (alu): range bounds violation" warning in
+reg_bounds_sanity_check().
 
-HEAD commit:    015013480955 Merge tag 'riscv-for-linus-7.4-rc8' of git://..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12ccfb73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=abbfde96b0c1bdc5
-dashboard link: https://syzkaller.appspot.com/bug?extid=e2e1def00b1be94f0a22
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=16fe664b580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11fe664b580000
+Factor the three-domain synchronization into __reg_bounds_sync() with early
+range_bounds_violation() checks, and guard __update_reg64_bounds() against
+an empty r64 before querying reg_umin() and reg_umax() so empty bounds are
+never overwritten by ___mark_reg_known(). Update reg_bounds_sync() to
+alternate __update_bounds_from_step() and __reg_bounds_sync() for up to two
+iterations when step > 1, propagating step-snapped r64 bounds back into r32
+and var_off so inconsistent branches are pruned immediately. If
+__reg_bounds_sync() collapses the register to a constant, intersect it with
+the incoming base and step so an off-stride singleton collapses r64.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-01501348.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/17813d01e0fe/vmlinux-01501348.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/2b787c6fc939/bzImage-01501348.xz
+If the bounds do not converge within two iterations or none of the
+candidate values (r64.base, r64.base + r64.size, or base) simultaneously
+satisfies r64, r32, var_off, and base + step * k, reset the stride with
+reg_step_reset() so an undetected wide-range dead branch cannot later
+collapse r64 or r32 in check_alu_op(). Add regression tests in
+tools/testing/selftests/bpf/progs/verifier_bounds_step.c for multi-window
+JMP32 and JSET refinements on strided registers.
 
-The issue was bisected by AI to:
+Fixes: 0892ef2a7ef3 ("bpf: Representation for intervals with steps")
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+0b46b371ad54412a6e9a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0b46b371ad54412a6e9a
+Link: https://syzkaller.appspot.com/ai_job?id=d6a7270e-db96-418f-adcb-bc3295b1124d
+To: "Andrii Nakryiko" <andrii@kernel.org>
+To: "Alexei Starovoitov" <ast@kernel.org>
+To: <bpf@vger.kernel.org>
+To: "Daniel Borkmann" <daniel@iogearbox.net>
+To: "Eduard Zingerman" <eddyz87@gmail.com>
+To: <linux-kselftest@vger.kernel.org>
+To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+To: "Shuah Khan" <shuah@kernel.org>
+Cc: "Emil Tsalapatis" <emil@etsalapatis.com>
+Cc: "Ihor Solodrai" <ihor.solodrai@linux.dev>
+Cc: "John Fastabend" <john.fastabend@gmail.com>
+Cc: "Jiri Olsa" <jolsa@kernel.org>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>
+Cc: "Song Liu" <song@kernel.org>
+Cc: "Yonghong Song" <yonghong.song@linux.dev>
 
-commit 6f491a8d4b92d1a840fd9209cba783c84437d0b7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:28 2024 +0000
+---
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 85fec1f38..856cf05ea 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -2290,6 +2290,8 @@ static void __update_reg64_bounds(struct bpf_reg_state *reg)
+ 	bool umin_in_tnum;
+ 
+ 	cnum64_intersect_with(&reg->r64, cnum64_from_tnum(reg->var_off));
++	if (cnum64_is_empty(reg->r64))
++		return;
+ 
+ 	/* Check if u64 and tnum overlap in a single value */
+ 	tnum_next = tnum_step(reg->var_off, reg_umin(reg));
+@@ -2372,16 +2374,17 @@ static void __update_bounds_from_step(struct bpf_reg_state *reg)
+ 
+ static bool range_bounds_violation(struct bpf_reg_state *reg);
+ 
+-static void reg_bounds_sync(struct bpf_reg_state *reg)
++static void __reg_bounds_sync(struct bpf_reg_state *reg)
+ {
+-	/* If the input reg_state is invalid, we can exit early */
+-	if (range_bounds_violation(reg))
+-		return;
+ 	/* We might have learned new bounds from the var_off. */
+ 	__update_reg_bounds(reg);
++	if (range_bounds_violation(reg))
++		return;
+ 	/* We might have learned something about the sign bit. */
+ 	__reg_deduce_bounds(reg);
+ 	__reg_deduce_bounds(reg);
++	if (range_bounds_violation(reg))
++		return;
+ 	/* We might have learned some bits from the bounds. */
+ 	__reg_bound_offset(reg);
+ 	/* Intersecting with the old var_off might have improved our bounds
+@@ -2389,15 +2392,89 @@ static void reg_bounds_sync(struct bpf_reg_state *reg)
+ 	 * then new var_off is (0; 0x7f...fc) which improves our umax.
+ 	 */
+ 	__update_reg_bounds(reg);
++}
++
++static bool cnum64_eq(struct cnum64 a, struct cnum64 b)
++{
++	return a.base == b.base && a.size == b.size;
++}
++
++static bool cnum32_eq(struct cnum32 a, struct cnum32 b)
++{
++	return a.base == b.base && a.size == b.size;
++}
++
++static bool reg_is_step_witness(const struct bpf_reg_state *reg, u64 val)
++{
++	return cnum64_contains(reg->r64, val) &&
++	       cnum32_contains(reg->r32, (u32)val) &&
++	       (val & ~reg->var_off.mask) == reg->var_off.value &&
++	       imod((s64)val, reg->step) == reg->base;
++}
++
++static bool reg_has_step_witness(const struct bpf_reg_state *reg)
++{
++	return reg_is_step_witness(reg, reg->r64.base) ||
++	       reg_is_step_witness(reg, reg->r64.base + reg->r64.size) ||
++	       reg_is_step_witness(reg, reg->base);
++}
++
++static void reg_bounds_sync(struct bpf_reg_state *reg)
++{
++	struct cnum64 prev_r64;
++	struct cnum32 prev_r32;
++	u16 base = reg->base;
++	u16 step = reg->step;
++	int i;
++
++	/* If the input reg_state is invalid, we can exit early */
++	if (range_bounds_violation(reg))
++		return;
++
++	__reg_bounds_sync(reg);
++
++	for (i = 0; i < 2; i++) {
++		if (range_bounds_violation(reg))
++			return;
++		if (reg->step <= 1) {
++			if (step > 1)
++				reg->r64 = cnum64_intersect_linear(reg->r64, base, step);
++			return;
++		}
++		prev_r64 = reg->r64;
++		prev_r32 = reg->r32;
++		__update_bounds_from_step(reg);
++		if (range_bounds_violation(reg))
++			return;
++		if (cnum64_eq(reg->r64, prev_r64) && cnum32_eq(reg->r32, prev_r32))
++			break;
++		prev_r64 = reg->r64;
++		prev_r32 = reg->r32;
++		__reg_bounds_sync(reg);
++		if (cnum64_eq(reg->r64, prev_r64) && cnum32_eq(reg->r32, prev_r32))
++			break;
++	}
++
++	if (range_bounds_violation(reg))
++		return;
++	if (reg->step <= 1) {
++		if (step > 1)
++			reg->r64 = cnum64_intersect_linear(reg->r64, base, step);
++		return;
++	}
++
+ 	/*
+-	 * Both tnum and base+step define a sequence of points,
+-	 * potentially w/o intersection, or intersecting after N
+-	 * tnum_step()'s, where N can be large. On the other hand,
+-	 * step+base *must* be in sync with r64 in order for
+-	 * array traversal logic starting at reg_smin() to be sound.
+-	 * Hence, place this as a final step in the reg_bounds_sync().
++	 * Both tnum/r32 and base+step define sequences of points that may
++	 * intersect only after arbitrarily many steps, or have an empty
++	 * intersection when r64 spans multiple 2^32 windows. Keep base+step
++	 * only if bounds converged (so reg_smin() stays on base + step * k
++	 * for btf_struct_access()) and at least one candidate value is a
++	 * concrete witness in all four domains (r64, r32, var_off, base+step);
++	 * otherwise drop the stride so an undetected dead branch cannot later
++	 * collapse r64 or r32 during check_alu_op().
+ 	 */
+-	__update_bounds_from_step(reg);
++	if (i == 2 || !reg_has_step_witness(reg))
++		reg_step_reset(reg);
+ }
+ 
+ static bool const_tnum_range_mismatch(struct bpf_reg_state *reg)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_bounds_step.c b/tools/testing/selftests/bpf/progs/verifier_bounds_step.c
+index d824a5d48..05de400cb 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_bounds_step.c
++++ b/tools/testing/selftests/bpf/progs/verifier_bounds_step.c
+@@ -541,4 +541,93 @@ l_out_%=:						\
+ 	: __clobber_all);
+ }
+ 
++/*
++ * Multi-2^32 JMP32 equality refinement with a non-power-of-two stride
++ * (step=426+513) where no value in the range satisfies both w0 == 0x76
++ * and x == 426 (mod 513). Must prune the dead branch (or reset step for
++ * wider ranges) rather than triggering REG INVARIANTS VIOLATION on ALU64.
++ */
++SEC("socket")
++__success __log_level(2)
++__naked void step_jmp32_multi_window_non_pow2(void)
++{
++	asm volatile ("					\
++	call %[bpf_get_prandom_u32];			\
++	r0 &= 0xffffff;					\
++	r0 *= 513;					\
++	r0 += -87;					\
++	if w0 != 0x76 goto l_wide_%=;			\
++	r0 += -513;					\
++l_wide_%=:						\
++	call %[bpf_get_prandom_u32];			\
++	r0 &= 0x3ffffff;				\
++	r0 *= 513;					\
++	r0 += -87;					\
++	if w0 != 0x76 goto l_out_%=;			\
++	r0 += -513;					\
++l_out_%=:						\
++	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
++/*
++ * Multi-2^32 JMP32 equality refinement with a power-of-two stride and
++ * non-zero base (step=4+16). __reg_bound_offset() only captures the low
++ * 2 zero bits in var_off, so w0 == 8 is not ruled out by tnum alone.
++ */
++SEC("socket")
++__success __log_level(2)
++__naked void step_jmp32_multi_window_pow2_nonzero_base(void)
++{
++	asm volatile ("					\
++	call %[bpf_get_prandom_u32];			\
++	r0 &= 0x3fffffff;				\
++	r0 *= 16;					\
++	r0 += 4;					\
++	if w0 != 8 goto l_wide_%=;			\
++	r0 += -16;					\
++l_wide_%=:						\
++	call %[bpf_get_prandom_u32];			\
++	r0 &= 0x7fffffff;				\
++	r0 *= 16;					\
++	r0 += 4;					\
++	if w0 != 8 goto l_out_%=;			\
++	r0 += -16;					\
++l_out_%=:						\
++	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
++/*
++ * 64-bit JSET single-bit refinement narrows var_off to bit 1 == 1 on a
++ * register with {0, 513} (step=0+513). Must detect the empty intersection
++ * with var_off immediately instead of leaving r64=[513, 513] with bit 1
++ * set in var_off and crashing on the subsequent ALU64 op.
++ */
++SEC("socket")
++__success __log_level(2)
++__naked void step_jset_disjoint_from_line(void)
++{
++	asm volatile ("					\
++	call %[bpf_get_prandom_u32];			\
++	r0 &= 1;					\
++	r0 *= 513;					\
++	if r0 & 2 goto l_dead_%=;			\
++	goto l_out_%=;					\
++l_dead_%=:						\
++	r0 += 0;					\
++l_out_%=:						\
++	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_get_prandom_u32)
++	: __clobber_all);
++}
++
+ char _license[] SEC("license") = "GPL";
 
-    block: track disk DEAD state automatically for modeling queue freeze lockdep
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=82d66a5a-e099-47cc-8ecb-fc6839973677
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
 
-AI-generated root cause summary:
-A race between disk registration in dm_setup_md_queue() and concurrent device
-removal (dm_destroy() -> blk_mark_disk_dead()) causes the queue freeze lockdep
-state tracking in block/blk-mq.c and block/blk.h to become inconsistent.
-Although rq_qos_add() freezes and subsequently unfreezes the queue during
-wbt_init_enable_default(), blk_unfreeze_release_lock() skips releasing
-q->io_lockdep_map because the disk was concurrently marked dead/dying. When
-wbt_init_enable_default() immediately proceeds to acquire q->debugfs_mutex,
-lockdep detects an apparent circular locking dependency against the leaked
-lockdep map. In production kernels without CONFIG_LOCKDEP, the queue is properly
-unfrozen and no deadlock or memory corruption occurs.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e2e1def00b1be94f0a22
-
-AI patch candidate, your feedback is welcome:
-block: fix race in queue freeze lockdep tracking
-https://lore.kernel.org/all/26b8e0d5-ee3e-4c15-8a1b-0e76ccecc501@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e2e1def00b1be94f0a22@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6f491a8d4b92 ("block: track disk DEAD state automatically for modeling queue freeze lockdep")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz.1.521/8161 is trying to acquire lock:
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: blk_debugfs_lock block/blk.h:830 [inline]
-ffff888028426f18 (&q->debugfs_mutex){+.+.}-{4:4}, at: wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
-
-but task is already holding lock:
-ffff8880284266d0 (&q->q_usage_counter(io)#565){++++}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #3 (&q->q_usage_counter(io)#565){++++}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       blk_alloc_queue+0x610/0x790 block/blk-core.c:503
-       __blk_alloc_disk+0xa0/0x170 block/genhd.c:1527
-       alloc_dev drivers/md/dm.c:2354 [inline]
-       dm_create+0x5e8/0x1530 drivers/md/dm.c:2568
-       dev_create+0x121/0x2a0 drivers/md/dm-ioctl.c:977
-       ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
-       dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
-       dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
-       __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
-       __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
-       __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
--> #2 (fs_reclaim){+.+.}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
-       fs_reclaim_acquire+0xc4/0x100 mm/page_alloc.c:4402
-       might_alloc include/linux/sched/mm.h:316 [inline]
-       slab_pre_alloc_hook mm/slub.c:4673 [inline]
-       slab_alloc_node mm/slub.c:5011 [inline]
-       kmem_cache_alloc_lru_noprof+0x5f/0x6a0 mm/slub.c:5066
-       __d_alloc+0x34/0xad0 fs/dcache.c:1966
-       d_alloc+0x4a/0x1e0 fs/dcache.c:2052
-       lookup_one_qstr_excl+0x171/0x250 fs/namei.c:1817
-       __start_dirop fs/namei.c:2937 [inline]
-       start_dirop+0x59/0xb0 fs/namei.c:2959
-       simple_start_creating+0xf9/0x110 fs/libfs.c:2281
-       debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:397
-       debugfs_start_creating fs/debugfs/inode.c:371 [inline]
-       debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:575
-       regulator_init+0x97/0x180 drivers/regulator/core.c:6787
-       do_one_initcall+0x11c/0x6f0 init/main.c:1432
-       do_initcall_level init/main.c:1494 [inline]
-       do_initcalls init/main.c:1510 [inline]
-       do_basic_setup init/main.c:1530 [inline]
-       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
-       kernel_init+0x21/0x1e0 init/main.c:1635
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #1 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_write_nested+0x8f/0x1f0 kernel/locking/rwsem.c:1757
-       inode_lock_nested include/linux/fs.h:1074 [inline]
-       __start_dirop fs/namei.c:2935 [inline]
-       start_dirop+0x4b/0xb0 fs/namei.c:2959
-       simple_start_creating+0xf9/0x110 fs/libfs.c:2281
-       debugfs_start_creating.part.0+0x7b/0x150 fs/debugfs/inode.c:397
-       debugfs_start_creating fs/debugfs/inode.c:371 [inline]
-       debugfs_create_dir+0x6c/0x440 fs/debugfs/inode.c:575
-       blk_register_queue+0x199/0x640 block/blk-sysfs.c:968
-       __add_disk+0x7dd/0xf10 block/genhd.c:531
-       add_disk_fwnode+0x279/0x480 block/genhd.c:604
-       add_disk include/linux/blkdev.h:799 [inline]
-       brd_alloc.isra.0+0x5ab/0x820 drivers/block/brd.c:340
-       brd_init+0x167/0x190 drivers/block/brd.c:420
-       do_one_initcall+0x11c/0x6f0 init/main.c:1432
-       do_initcall_level init/main.c:1494 [inline]
-       do_initcalls init/main.c:1510 [inline]
-       do_basic_setup init/main.c:1530 [inline]
-       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
-       kernel_init+0x21/0x1e0 init/main.c:1635
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (&q->debugfs_mutex){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
-       blk_debugfs_lock block/blk.h:830 [inline]
-       wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
-       blk_register_queue+0x4b8/0x640 block/blk-sysfs.c:995
-       __add_disk+0x7dd/0xf10 block/genhd.c:531
-       add_disk_fwnode+0x118/0x480 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       dm_setup_md_queue+0x288/0x640 drivers/md/dm.c:2641
-       table_load+0x4e8/0x7b0 drivers/md/dm-ioctl.c:1661
-       ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
-       dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
-       dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
-       __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
-       __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
-       __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
-       do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
-       __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
-       do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
-       entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-other info that might help us debug this:
-
-Chain exists of:
-  &q->debugfs_mutex --> fs_reclaim --> &q->q_usage_counter(io)#565
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&q->q_usage_counter(io)#565);
-                               lock(fs_reclaim);
-                               lock(&q->q_usage_counter(io)#565);
-  lock(&q->debugfs_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz.1.521/8161: 6, on CPU#0:
- #0: ffff8880152a2190 (&md->type_lock){+.+.}-{4:4}, at: table_load+0x22d/0x7b0 drivers/md/dm-ioctl.c:1644
- #1: ffff8880152a20e8 (&md->table_devices_lock){+.+.}-{4:4}, at: dm_setup_md_queue+0x25b/0x640 drivers/md/dm.c:2640
- #2: ffff8880151a5dc0 (&set->update_nr_hwq_lock){++++}-{4:4}, at: add_disk_fwnode+0x107/0x480 block/genhd.c:599
- #3: ffff888028426c80 (&q->sysfs_lock){+.+.}-{4:4}, at: blk_register_queue+0x10a/0x640 block/blk-sysfs.c:965
- #4: ffff8880284266d0 (&q->q_usage_counter(io)#565){++++}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
- #5: ffff888028426708 (&q->q_usage_counter(queue)#59){+.+.}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 8161 Comm: syz.1.521 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- blk_debugfs_lock_nomemsave block/blk.h:816 [inline]
- blk_debugfs_lock block/blk.h:830 [inline]
- wbt_init_enable_default+0xf6/0x170 block/blk-wbt.c:794
- blk_register_queue+0x4b8/0x640 block/blk-sysfs.c:995
- __add_disk+0x7dd/0xf10 block/genhd.c:531
- add_disk_fwnode+0x118/0x480 block/genhd.c:600
- add_disk include/linux/blkdev.h:799 [inline]
- dm_setup_md_queue+0x288/0x640 drivers/md/dm.c:2641
- table_load+0x4e8/0x7b0 drivers/md/dm-ioctl.c:1661
- ctl_ioctl+0x4d2/0xcc0 drivers/md/dm-ioctl.c:2221
- dm_ctl_ioctl drivers/md/dm-ioctl.c:2243 [inline]
- dm_compat_ctl_ioctl+0x23/0x30 drivers/md/dm-ioctl.c:2249
- __do_compat_sys_ioctl fs/ioctl.c:696 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:639 [inline]
- __ia32_compat_sys_ioctl+0x2cf/0x360 fs/ioctl.c:639
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf703efbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000f683550c EFLAGS: 00000292 ORIG_RAX: 0000000000000036
-RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00000000c138fd09
-RDX: 0000000080000900 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000292 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-device-mapper: ioctl: device has been removed from the dev hash table.
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
