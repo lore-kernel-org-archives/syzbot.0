@@ -1,49 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886238;
-	b=Mr9aQ7Ry4HumK1Ivy/YEdZpy1FkCTHVfIzetOz8rExT0QSDIHi97fANazQnG2pf8TqvN
-	 OvYnt0WcwXOTfdZVmA4wBOHWui6aSZIani6Vb8y+je/Wve1HWVSj0Zg4dX4vfzTAytyd9
-	 xTha69S7IaOMQQdpxlLVtIGC6nV/HHPcue+fUfTYiGB2MTwdeGgDwElUba3udQPrLMiJq
-	 F0df3Jf6gqaI5uP+YD41ksZEhImnfxShO1QjGleUkjY8QgJm7gqq05/K1gXxltRwbyjQj
-	 ANr5K5rkeFQprHiMPmwQjfDVbxzh1yNk1MlnE4lXAwXdUJ1dRwZxCdXNcnnm0rywN7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886238;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ie0aRHh9Pw9F6yo3Jb8EerLBLXXfZUqYjSqgLa8haoA=;
-	b=fEeoWhYQUn8dM9XggvpVSHrHiOyNjJwfrtrrTP264W4yXlOpa/lho8kXuOZNaO0AchKn
-	 I0NB8pzbjW/rlyHuQpUtWMngZOVr4+RmHbsyqG42EAV8fk/fLlQZKTU81W658m/glgzCe
-	 8rJ/nEudJm0/dbkGFbgFRZ6nvb8Kf0zcCKMC49QI9f3BOv8Jp2ShiBGc5kcSg0PtukM3v
-	 P3GqkdvqQdjIwgUF0XUtOH08WT47jezEk2Az3Dei+BTCe39hJRL1HJ1jBJddZlJAdsllB
-	 vI5dTYAenlfk6ZwT+H9oaQP6LcofW/udaqP+oORSPYAVGLpfXqgrMYcP4JBT0RBu5yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2GdnuuB;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797887353;
+	b=hJSHPRV1ChnKl1o0CFvEuTd7s7GPNHtJAq03Inzj7RNe2wXxA1rnbfJae5qtlO2xrcMY
+	 mSItftHbAEhQJBojocew5QaSu3Zzi7sw9PQpHBNP8rvSCzbcDEF5/IHxGCVSy0EsYgR9a
+	 sFYjLOZ1y54DLLSlfwb4d1c9KfPmMCUYRGDCL74jEd4qLmKuWtguj7MHdy//69J1Pd2YU
+	 Nt06pMGS0uWrlhrEvIIvqoykWG8MveIeUkFCr7NMtmFzIKPYdDteLlFLp30k/Cu7ZsdJ2
+	 tO4LGv7R+Y/zJnh9yNk6GtjF2/XBMnoV5umQbP/uKWBWmaGpRZFjtAHjBfeqsX7gOCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887353;
+	h=Received:Delivered-To:Received:DMARC-Filter:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 Received:Message-ID:Date:Subject:From:To:Reply-To:Cc:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=EYcgRZtRip8Yo014rAJ1AzZ4xcPo/09IpgJ2uQXQn2s=;
+	b=2P9hAQ04XvR38L1cYvzlNEzXNHlMSehYsIxZKXcxgxM2qfGRMdCLDGnQo7wxyzunoi+m
+	 e/eo19POLrGOVoyXXwW7qmao4WM/j1SiijXkJpqtLm70KvLod+dW1O5fuSF7wGSxM+8PF
+	 AyZL9fDz7u0d5cmiaGxH0u3hWUiQkx163HGYe+dWB2vPR/TznEGrm4bvV4+pusKrjAY7H
+	 XbCAo2910/noX9kuDjf1Sfr11Yup9r0lnjlcl7lZfT+tHSe52z4pnTtVr0pPwCqndABVr
+	 ZCdPvenzcn2VU58VFQS0bFV66f4DV2U8npyr+2lHi8rI/h45OU78/c/YavsLj56UukA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=ribalda-com.20260707.gappssmtp.com header.i=@ribalda-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eztUHXGC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DF41606A31A
-	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F05606A31A
+	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 21:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2GdnuuB
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 46F651F000D9;
-	Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797886238;
-	bh=Ie0aRHh9Pw9F6yo3Jb8EerLBLXXfZUqYjSqgLa8haoA=;
-	h=From:To:Cc:Subject:Date;
-	b=M2GdnuuBs2K/yv4GdBEcBbKyFnORZi5s8bRlQPh8XyD/ioyAXW+T3k+nIWkiOoTT5
-	 s6Pgj9vq9RmXkKCXANB+dt6tW8E9CORxg/iHfDpsPFsz1DgxZzIO09vUw3coT+7CTM
-	 iCb0dcNY2Hkk7Xv4bTsX7L61OoHePRX1/IkzTWWCc43Dr8CpcWxDwFrg/kDDRZtOGF
-	 208Uw885YT3q0qKBwKmXHN5fxhoOrjnt9qgC8i303kIivJye2jjf6USjo0q8kzcQfA
-	 VSJDEHaZFGYw7TF0QnGvhHS6x/k+EhydXRqWk3ZGLKnD8bk2ZAT4BfoNFfXpcp65vo
-	 u0N/94Sk+SKLA==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] mm/mglru: serialize capability updates in enabled_store()
-Message-ID: <b26918fa-7319-44e0-b776-82f5e259611c@mail.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ribalda-com.20260707.gappssmtp.com header.i=@ribalda-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eztUHXGC
+Received: by smtp.kernel.org (Postfix)
+	id B89E51F000DB; Mon, 21 Dec 2026 21:09:12 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797887352;
+	b=fpIGef4GSqjQbS0EbedmmBjixM2p2eRiIIpkWak2IHCo8yNFGodPFskrUNCXAwM08GGZ
+	 PheErd708koKe2hemwFt7jj+q8zRTiqSiz0/Wt7ToC1QDcKy0iYLynXd1aQDvbR6Mgg+X
+	 /+3pfslO7Vi92IajSzmKLCH5uyh+t/a9hbbXiFQvM+qN7de9d2Zhk4lJ/j64dkCAYRa5u
+	 IaTeiOa7/mRTVCCiNRj7Qm+XrjnutOuiNnK/PZSKos/AfJA1S7CSnsfAoaUB0xN6HYDKS
+	 qaipdMrpyZQD9fMMhtUj+cyNHl3emX9FYo+DDpvtXP6X7XrBEht4cu7toxF1uhRShZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797887352;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 Subject:From:To:Reply-To:Cc:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EYcgRZtRip8Yo014rAJ1AzZ4xcPo/09IpgJ2uQXQn2s=;
+	b=LyNkPPpK92FnVJUCeN4Jv188EO1k9XR0WzDig2TiJKgnounvDlO4+B0fJ49EwxKSJ5i1
+	 9+gDwWCkaRN6EYzW8YZYjoZGfMOD4hMQaPpJ6V27/5MI6yOFZi3XN1SFr8NJRoRMIbUVb
+	 lW03VB9249xaFqHWVZqgEsS5BsOD5CzJ9KBjZMq2I/VPiDtAOe520z2apw6QTf+grR0DF
+	 TTnKUs9tng8w7X5PHdxEOjMXgx6eUtA1lWSwFzL1xDoJ5gXitZ+ar/3ByH5eVZ0ztyrPH
+	 OYqaD4laNz9Ml5nZdRAdp3eRQnhaGu/2qcYK7mMysdpmiwkWhCSMjXVSqHsC7Gs579A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	dkim=pass header.d=ribalda-com.20260707.gappssmtp.com header.i=@ribalda-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eztUHXGC;
+	dmarc=none header.from=media-ci.org;
+	spf=none smtp.mailfrom=ribalda.com;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3079E1F000D9
+	for <syzbot@kernel.org>; Mon, 21 Dec 2026 21:09:12 +0000 (UTC)
+Authentication-Results: smtp.kernel.org;
+	dkim=pass (2048-bit key) header.d=ribalda-com.20260707.gappssmtp.com header.i=@ribalda-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=eztUHXGC
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.kernel.org 3079E1F000D9
+Authentication-Results: smtp.kernel.org; dmarc=none (p=none dis=none) header.from=media-ci.org
+Authentication-Results: smtp.kernel.org; spf=none smtp.mailfrom=ribalda.com
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-7324cbf4783so126858eaf.2
+        for <syzbot@kernel.org>; Mon, 21 Dec 2026 13:09:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ribalda-com.20260707.gappssmtp.com; s=20260707; t=1797887351; x=1798492151; darn=kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:cc:reply-to:to:from:subject:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EYcgRZtRip8Yo014rAJ1AzZ4xcPo/09IpgJ2uQXQn2s=;
+        b=eztUHXGC/f27djncE1MA6vIJ2h0wF0z51bJ5a+4gC1T7Di9ULdCI3kr/IdBQEvrc4u
+         4mPuoErh9UNZdGIAMk6H7C7R0SlDLmCQTQNw5ud4OH1v7NHJLPUKc9WOlvIzAw7la1Z9
+         gnQQR9g4HOcFpWN+bpn25+SKeCUxterAg/kIbpbqYSGzVU7CXJ65aDTH0F0BFX08enmY
+         +a/apIRHP6cQ46rQ1Nfe/63FD0tgxfvQEOneHxuJqWx0+re46cZnHnRLuOnC9BgkQppY
+         PZZXJletSn8v111UcK9/9b+dGLrSL5JoGYc0psUCKdi6IVxdrIAbBwY0lmI/7xVUmnwR
+         Qsmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797887351; x=1798492151;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:cc:reply-to:to:from:subject:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EYcgRZtRip8Yo014rAJ1AzZ4xcPo/09IpgJ2uQXQn2s=;
+        b=W75QNu7rUuPCRAfWKe/SRWIOjvGQXwjWAqFn09qekMT6Gzoa0XmjVcR/tVDPzxV/bD
+         9ZcbJsi62zOdcAhNYZ+QcZiDUPuW6NEzlQ2uvnV8xWyOxPGOIYGHUsv5WVmdMVEnv2T1
+         MHOWnDa2PBsKZAj0ZQGOZmCofdhuqweColRSfHCKrsTy46vxgLlwR6T/6UdcEx0Qn5DP
+         EAUeILCwN+31zM6eCQYfiX5ZDoblHEKxondC1rXi9c1k5WP7oxjBXPkP1ut+mW52jqvF
+         QBrJ/ls9hj7+RaO1YaK3rN9oLOrJIe613eP8HdkvvQ7pzte4NE9neH+JJ7QDlRyAAyJ2
+         OEkA==
+X-Gm-Message-State: AB4q+uGsz1VvJhyQATG7qKHJbmYF4Ad/75PQw646l4L1P0oVrB+pi8jH
+	JsSw1TMywANUBR4f1uu8/cycRMvTvcDLcBhvAs93mjRCWRmA+X9Wse4xHngyHTq+XrLcrmZ0rkd
+	dPRUI
+X-Gm-Gg: AZFdTZd4ew3bDavR8k4gI8hQ6lhMShw2QWQAWvWyY3l1xdf6bXtqhbODs0EI7gXQHpf
+	fE0rJ1unj41zTZVKDP59GNd3/cBT+XC4U/zg1tZOdvBpceCMPtS2cMYbIyHS8AYMDHkm4ql0P2x
+	tX3RknpaSBlWRNx9lTZYivC+kY5Ur/nbr3lFgkDL2Y99qjx5hrmAmLYwynBLPEpTC6c/l7Hvmjw
+	ElI+eXzZiU4sieLi6433TlOpW/h2rT1TC8XXAeCrDHEmsknLNGv7DVlrKmz9GMZjU+H8xj4ynOy
+	2y6oUubllolHeltLazg1gFHlkAql8iOuQMDumzT7uB711TDoVhKCpDN331HtnvWyo74cxb5K/75
+	EmFGrVuk5ccxeIGSIz1LOBBgO1bEj8fW4xDyflY0yyWXKFBRLZiznEL4ZZQcGhVgEUW9W2fWoQ1
+	mSoUahF1vOWXvO7Nt7GibDEg7LcYkOP32f8SbfF02snNjT/iDYWqFraQWPqPVA07GBdP9lGMyYi
+	+/72nIDz70fxsU++LJvOZOCVs3vCP9j5HxZMHKQ8vptzZtvMoRaZnqiaRP5fEUyQ+MSbMT+9YxA
+	j5laqvA4/e7zD9pZ0ZESlDMefXsMgvFKTtklDFyEKVB8f7PXm4UseHmPQDvcelYGBsJuT3bdtHV
+	9ay2kpKsPWsLCdsckNg/YvaJbTyNa
+X-Received: by 2002:a05:6820:4a14:b0:725:ffb1:facf with SMTP id 006d021491bc7-72ecea2ba9amr4808022eaf.90.1797887351081;
+        Mon, 21 Dec 2026 13:09:11 -0800 (PST)
+Received: from gitlab-scheduler.us-central1-a.c.linux-media-ci.internal (172.60.173.34.bc.googleusercontent.com. [34.173.60.172])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm6449994eaf.5.2026.12.21.13.09.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 13:09:10 -0800 (PST)
+Message-ID: <6b299576.df2dc1bf.326944.d672@mx.google.com>
+Date: Mon, 21 Dec 2026 13:09:10 -0800 (PST)
+Subject: Re: media: az6007: Fix mutex lifetime and validate I2C transfers
+From: Patchwork Integration <patchwork@media-ci.org>
+To: syzbot <syzbot@kernel.org>
+Reply-To: linux-media@vger.kernel.org
+Cc: Linux Media CI <media-ci@linuxtv.org>
+In-Reply-To: <4a48a439-1b2a-4d2f-83de-5a36a280c100@mail.kernel.org>
+References: <4a48a439-1b2a-4d2f-83de-5a36a280c100@mail.kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,133 +133,65 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
 
-Concurrent writes to /sys/kernel/mm/lru_gen/enabled through separate open
-file descriptors can run enabled_store() simultaneously because
-kernfs_fop_write_iter() only serializes writes per open file via of->mutex.
-In enabled_store(), only updates to lru_gen_caps[LRU_GEN_CORE] are
-protected by state_mutex inside lru_gen_change_state(), while
-lru_gen_caps[LRU_GEN_MM_WALK] and lru_gen_caps[LRU_GEN_NONLEAF_YOUNG] are
-toggled with static_branch_enable() and static_branch_disable() without any
-common lock. Both static_key_enable() and static_key_disable() only acquire
-cpus_read_lock(), so an enable and a disable call on the same key can race.
-While static_key_enable_cpuslocked() holds jump_label_lock() and runs
-jump_label_update(), it temporarily sets key->enabled to -1; a concurrent
-static_key_disable_cpuslocked() reads that -1 before taking
-jump_label_lock(), triggers the WARNING at kernel/jump_label.c:234
-("atomic_read(&key->enabled) != 0"), and returns early without disabling
-the key. Concurrent writers can also interleave across the loop and leave
-lru_gen_caps[] in a state matching neither write.
+Dear syzbot:
 
-Move state_mutex out of lru_gen_change_state() to file scope as
-lru_gen_state_mutex, include linux/cleanup.h, and hold
-guard(mutex)(&lru_gen_state_mutex) in enabled_store() after input parsing
-across the entire NR_LRU_GEN_CAPS loop. In lru_gen_change_state(), replace
-the inner lock and unlock calls with
-lockdep_assert_held(&lru_gen_state_mutex), and move the enabled ==
-lru_gen_enabled() early return ahead of cgroup_lock(), cpus_read_lock(),
-and get_online_mems() so those locks are skipped when LRU_GEN_CORE is
-unchanged.
+Thanks for your patches! Unfortunately the Media CI robot detected some
+issues:
 
-Removing the inner lock from lru_gen_change_state() ensures
-lru_gen_state_mutex always nests outside cgroup_lock(), cpus_read_lock(),
-and get_online_mems(), avoiding a lock-ordering inversion with the static
-branch helpers that acquire cpus_read_lock() and jump_label_lock().
-enabled_store() is the only caller of lru_gen_change_state(), and no other
-code modifies lru_gen_caps[].
+# Test media-patchstyle:./0001-media-az6007-Fix-mutex-lifetime-and-validate-I=
+2C-tra.patch media style
+/media-ci/test-media-patchstyle.sh: 49: rev: not found
+/media-ci/test-media-patchstyle.sh: 49: rev: not found
+/media-ci/test-media-patchstyle.sh: 56: rev: not found
+/media-ci/test-media-patchstyle.sh: 56: rev: not found
+ERROR: Commit a2c35d346d9e9555db930f9035d0e628bf7f3393 found in the stable tr=
+ee, but stable@vger.kernel.org not in Cc:
+WARNING: Non-standard signature: Assisted-by:
+#30:=20
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
 
-Fixes: 354ed5974429 ("mm: multi-gen LRU: kill switch")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+01c0f0a7b806c3afd3c2@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=01c0f0a7b806c3afd3c2
-Link: https://syzkaller.appspot.com/ai_job?id=25412355-e61d-429f-8f51-8754aec100a9
-To: "Andrew Morton" <akpm@linux-foundation.org>
-To: "Johannes Weiner" <hannes@cmpxchg.org>
-To: "Kairui Song" <kasong@tencent.com>
-To: <linux-mm@kvack.org>
-To: "Yu Zhao" <yuzhao@google.com>
-Cc: "Axel Rasmussen" <axelrasmussen@google.com>
-Cc: "Barry Song" <baohua@kernel.org>
-Cc: "Baolin Wang" <baolin.wang@linux.alibaba.com>
-Cc: "Baoquan He" <baoquan.he@linux.dev>
-Cc: "Michal Hocko" <mhocko@kernel.org>
-Cc: "Qi Zheng" <qi.zheng@linux.dev>
-Cc: "Shakeel Butt" <shakeel.butt@linux.dev>
-Cc: "Wei Xu" <weixugc@google.com>
-Cc: "Yuanchu Xie" <yuanchu@google.com>
+ERROR: Unrecognized email address: 'Gemini:gemini-4-hydrogen Gemini:gemini-3.=
+8-flash syzbot'
+#30:=20
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+
+total: 1 errors, 1 warnings, 90 lines checked
+
+ERROR: Fails one or more mandatory checkpatch tests
+
+# Test checkpatch:./0001-media-az6007-Fix-mutex-lifetime-and-validate-I2C-tra=
+.patch checkpatch
+WARNING: Non-standard signature: Assisted-by:
+#30:=20
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+
+ERROR: Unrecognized email address: 'Gemini:gemini-4-hydrogen Gemini:gemini-3.=
+8-flash syzbot'
+#30:=20
+Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+
+total: 1 errors, 1 warnings, 0 checks, 90 lines checked
+
+
+
+Please fix your series, and upload a new version. If you have a patchwork
+account, do not forget to mark the current series as Superseded.
+
+For more details, check the full report at:
+https://linux-media.pages.freedesktop.org/-/users/patchwork/-/jobs/119952176/=
+artifacts/report.htm .
+
+
+
+Best regards, and Happy Hacking!
+Media CI robot on behalf of the linux-media community.
 
 ---
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index a44cdbb30..ca2860ccb 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -59,6 +59,7 @@
- #include <linux/mmu_notifier.h>
- #include <linux/parser.h>
- #include <linux/swap_ops.h>
-+#include <linux/cleanup.h>
- 
- #include <asm/tlbflush.h>
- #include <asm/div64.h>
-@@ -5577,19 +5578,20 @@ static bool drain_evictable(struct lruvec *lruvec)
- 	return true;
- }
- 
-+static DEFINE_MUTEX(lru_gen_state_mutex);
-+
- static void lru_gen_change_state(bool enabled)
- {
--	static DEFINE_MUTEX(state_mutex);
--
- 	struct mem_cgroup *memcg;
- 
-+	lockdep_assert_held(&lru_gen_state_mutex);
-+
-+	if (enabled == lru_gen_enabled())
-+		return;
-+
- 	cgroup_lock();
- 	cpus_read_lock();
- 	get_online_mems();
--	mutex_lock(&state_mutex);
--
--	if (enabled == lru_gen_enabled())
--		goto unlock;
- 
- 	static_branch_enable_cpuslocked(&lru_switch);
- 
-@@ -5626,8 +5628,6 @@ static void lru_gen_change_state(bool enabled)
- 
- 	static_branch_disable_cpuslocked(&lru_switch);
- 
--unlock:
--	mutex_unlock(&state_mutex);
- 	put_online_mems();
- 	cpus_read_unlock();
- 	cgroup_unlock();
-@@ -5688,6 +5688,8 @@ static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
- 	else if (kstrtouint(buf, 0, &caps))
- 		return -EINVAL;
- 
-+	guard(mutex)(&lru_gen_state_mutex);
-+
- 	for (i = 0; i < NR_LRU_GEN_CAPS; i++) {
- 		bool enabled = caps & BIT(i);
- 
+Check the latest rules for contributing your patches at:
+https://docs.kernel.org/driver-api/media/maintainer-entry-profile.html
 
+If you believe that the CI is wrong, kindly open an issue at
+https://gitlab.freedesktop.org/linux-media/media-ci/-/issues or reply-all
+to this message.
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
