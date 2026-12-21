@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872740;
-	b=o5/07mzYodfrrRZWRkW7/Q1Sv1U7ttiiN0+kVY3jyeIlMiP51HOsnbFk5H6PO8Eb50vX
-	 SxTai6Hw/6J5vPBJiZYGkvvH6O2a6cm9M/Oo6oimlcRRpSJ0q06N1aTk7TJQfddRuGL4m
-	 +UHX821DQ1z6bmOq9jBuzFf+lKZlSFYwopVa+Zfo+8+wOz0wMEyeqzkSnCM8bFV3LvK0g
-	 lSUnxajBZrQhq1ru86xrr8J91t8SlKUxd6ljlSbjF87FlHGsHkqBKo7qoUBlSBTQ1uEiO
-	 fKIn8bNj5xVGkMxyjSj70P4V6mPOhMGI1d83Nm572lUpA4SHfXVukDhQs8a6v2RPJtw==
+	t=1797886238;
+	b=Mr9aQ7Ry4HumK1Ivy/YEdZpy1FkCTHVfIzetOz8rExT0QSDIHi97fANazQnG2pf8TqvN
+	 OvYnt0WcwXOTfdZVmA4wBOHWui6aSZIani6Vb8y+je/Wve1HWVSj0Zg4dX4vfzTAytyd9
+	 xTha69S7IaOMQQdpxlLVtIGC6nV/HHPcue+fUfTYiGB2MTwdeGgDwElUba3udQPrLMiJq
+	 F0df3Jf6gqaI5uP+YD41ksZEhImnfxShO1QjGleUkjY8QgJm7gqq05/K1gXxltRwbyjQj
+	 ANr5K5rkeFQprHiMPmwQjfDVbxzh1yNk1MlnE4lXAwXdUJ1dRwZxCdXNcnnm0rywN7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872740;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=9yjew4talXb0n+//CqpwHrZNCzUXj4OWJPA/jBdPxwA=;
-	b=2mxck5jub63malkudtIL4crcLqcy5cVTS5HhJEyZtg5x1nW6uAANIdPvMydS9+yo2fZT
-	 7JywVvbJhGvS9kCxLUxFsuDAHilatqimI4zISmjGgbO6gcymXIo6AGUn2ezam1p79MMgq
-	 pSyRGEY/CpKR73cqVfTwopOL4eULw4jtD7D8NO34hhei7odR/lSGqwsfCneDVrbrgaFaK
-	 z3UnwXjNO9yW4+krzl4yo9zGpXYJBDh+dRmwZgJjZuddNrdC1tk3ou+hLKhCwIJMIAHOv
-	 XNG+cXyaILNhKcXShaG1v8Z8CfCfyLsyR34h4yQq9Wv86wdEQgETn3h5zkRoNypZqjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886238;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ie0aRHh9Pw9F6yo3Jb8EerLBLXXfZUqYjSqgLa8haoA=;
+	b=fEeoWhYQUn8dM9XggvpVSHrHiOyNjJwfrtrrTP264W4yXlOpa/lho8kXuOZNaO0AchKn
+	 I0NB8pzbjW/rlyHuQpUtWMngZOVr4+RmHbsyqG42EAV8fk/fLlQZKTU81W658m/glgzCe
+	 8rJ/nEudJm0/dbkGFbgFRZ6nvb8Kf0zcCKMC49QI9f3BOv8Jp2ShiBGc5kcSg0PtukM3v
+	 P3GqkdvqQdjIwgUF0XUtOH08WT47jezEk2Az3Dei+BTCe39hJRL1HJ1jBJddZlJAdsllB
+	 vI5dTYAenlfk6ZwT+H9oaQP6LcofW/udaqP+oORSPYAVGLpfXqgrMYcP4JBT0RBu5yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2GdnuuB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1B0606A333
-	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 17:05:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1B0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5804fb82ddeso5640548b6e.2
-        for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 09:05:40 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872739; x=1798477539;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9yjew4talXb0n+//CqpwHrZNCzUXj4OWJPA/jBdPxwA=;
-        b=W9faBrI9q1qis1xSWZmhIOUamT/NRW42IZXYqwVg7yaprG6ugchlKA989iphyaetXa
-         4EPPf/VlfWUl4pUWLjz0wX+vOTEo09VOOQrOAMobTqu6Xuqman14chsRfGpvDW7MKW/2
-         ijYMNs8jsm7l3NlfoV3g03ZGflMFwoBl3JEeTF1WA+i/0mcHgrSnEbCakdPBna0zxkGU
-         6vN8/NfewRkxB70uAwj7G/cuxEl5lNcbFgKbB6iSz7ziPdjgZlDkLx3YItMwhCrlFagJ
-         4/99gdJWCR8pK5N2Wka2isATvjUax41ilE1Z2i/4XRXW4Ea4+j16qsg9EJBXSUMHGCiS
-         pxNQ==
-X-Gm-Message-State: AB4q+uGDOZt1vIg351xXuJmywWcBugmXZoS50uRlBnqwrS4ZzyUf/gLj
-	5kLn5h0p+1oFLywWS29D7ZZz0DWRije+bhjr100z/Tv2bAQH9FXJWxZNtSe+7va8MdAKBrG7iGn
-	4k506/zKrJNMbWEGdnJvaLNuvSpp6uCl59Mo1/NPjeZjJYUI6f2YJ5ALSi50=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DF41606A31A
+	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2GdnuuB
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 46F651F000D9;
+	Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797886238;
+	bh=Ie0aRHh9Pw9F6yo3Jb8EerLBLXXfZUqYjSqgLa8haoA=;
+	h=From:To:Cc:Subject:Date;
+	b=M2GdnuuBs2K/yv4GdBEcBbKyFnORZi5s8bRlQPh8XyD/ioyAXW+T3k+nIWkiOoTT5
+	 s6Pgj9vq9RmXkKCXANB+dt6tW8E9CORxg/iHfDpsPFsz1DgxZzIO09vUw3coT+7CTM
+	 iCb0dcNY2Hkk7Xv4bTsX7L61OoHePRX1/IkzTWWCc43Dr8CpcWxDwFrg/kDDRZtOGF
+	 208Uw885YT3q0qKBwKmXHN5fxhoOrjnt9qgC8i303kIivJye2jjf6USjo0q8kzcQfA
+	 VSJDEHaZFGYw7TF0QnGvhHS6x/k+EhydXRqWk3ZGLKnD8bk2ZAT4BfoNFfXpcp65vo
+	 u0N/94Sk+SKLA==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] mm/mglru: serialize capability updates in enabled_store()
+Message-ID: <b26918fa-7319-44e0-b776-82f5e259611c@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,37 +53,133 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:f13:b0:578:c3ab:6abc with SMTP id
- 5614622812f47-58541fa2c8dmr7040424b6e.32.1797872739443; Mon, 21 Dec 2026
- 09:05:39 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:05:39 -0800
-In-Reply-To: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b295c63.17e21be8.380889.029e.GAE@google.com>
-Subject: [syzbot ci] Re: usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-From: syzbot ci <syzbot+ci207844767dd4a46b@syzkaller.appspotmail.com>
-To: krystianmkaniewski@gmail.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 20:50:38 +0000 (UTC)
 
-syzbot ci has tested the following series
+Concurrent writes to /sys/kernel/mm/lru_gen/enabled through separate open
+file descriptors can run enabled_store() simultaneously because
+kernfs_fop_write_iter() only serializes writes per open file via of->mutex.
+In enabled_store(), only updates to lru_gen_caps[LRU_GEN_CORE] are
+protected by state_mutex inside lru_gen_change_state(), while
+lru_gen_caps[LRU_GEN_MM_WALK] and lru_gen_caps[LRU_GEN_NONLEAF_YOUNG] are
+toggled with static_branch_enable() and static_branch_disable() without any
+common lock. Both static_key_enable() and static_key_disable() only acquire
+cpus_read_lock(), so an enable and a disable call on the same key can race.
+While static_key_enable_cpuslocked() holds jump_label_lock() and runs
+jump_label_update(), it temporarily sets key->enabled to -1; a concurrent
+static_key_disable_cpuslocked() reads that -1 before taking
+jump_label_lock(), triggers the WARNING at kernel/jump_label.c:234
+("atomic_read(&key->enabled) != 0"), and returns early without disabling
+the key. Concurrent writers can also interleave across the loop and leave
+lru_gen_caps[] in a state matching neither write.
 
-[v2] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-https://lore.kernel.org/all/20261221145516.1166281-2-krystianmkaniewski@gmail.com
-* [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Move state_mutex out of lru_gen_change_state() to file scope as
+lru_gen_state_mutex, include linux/cleanup.h, and hold
+guard(mutex)(&lru_gen_state_mutex) in enabled_store() after input parsing
+across the entire NR_LRU_GEN_CAPS loop. In lru_gen_change_state(), replace
+the inner lock and unlock calls with
+lockdep_assert_held(&lru_gen_state_mutex), and move the enabled ==
+lru_gen_enabled() early return ahead of cgroup_lock(), cpus_read_lock(),
+and get_online_mems() so those locks are skipped when LRU_GEN_CORE is
+unchanged.
 
-and found no issues.
+Removing the inner lock from lru_gen_change_state() ensures
+lru_gen_state_mutex always nests outside cgroup_lock(), cpus_read_lock(),
+and get_online_mems(), avoiding a lock-ordering inversion with the static
+branch helpers that acquire cpus_read_lock() and jump_label_lock().
+enabled_store() is the only caller of lru_gen_change_state(), and no other
+code modifies lru_gen_caps[].
 
-Full report is available here:
-https://ci.syzbot.org/series/a93ac6e3-4dc0-44ec-848f-ee198b0dce36
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+Fixes: 354ed5974429 ("mm: multi-gen LRU: kill switch")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
+Reported-by: syzbot+01c0f0a7b806c3afd3c2@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=01c0f0a7b806c3afd3c2
+Link: https://syzkaller.appspot.com/ai_job?id=25412355-e61d-429f-8f51-8754aec100a9
+To: "Andrew Morton" <akpm@linux-foundation.org>
+To: "Johannes Weiner" <hannes@cmpxchg.org>
+To: "Kairui Song" <kasong@tencent.com>
+To: <linux-mm@kvack.org>
+To: "Yu Zhao" <yuzhao@google.com>
+Cc: "Axel Rasmussen" <axelrasmussen@google.com>
+Cc: "Barry Song" <baohua@kernel.org>
+Cc: "Baolin Wang" <baolin.wang@linux.alibaba.com>
+Cc: "Baoquan He" <baoquan.he@linux.dev>
+Cc: "Michal Hocko" <mhocko@kernel.org>
+Cc: "Qi Zheng" <qi.zheng@linux.dev>
+Cc: "Shakeel Butt" <shakeel.butt@linux.dev>
+Cc: "Wei Xu" <weixugc@google.com>
+Cc: "Yuanchu Xie" <yuanchu@google.com>
 
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index a44cdbb30..ca2860ccb 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -59,6 +59,7 @@
+ #include <linux/mmu_notifier.h>
+ #include <linux/parser.h>
+ #include <linux/swap_ops.h>
++#include <linux/cleanup.h>
+ 
+ #include <asm/tlbflush.h>
+ #include <asm/div64.h>
+@@ -5577,19 +5578,20 @@ static bool drain_evictable(struct lruvec *lruvec)
+ 	return true;
+ }
+ 
++static DEFINE_MUTEX(lru_gen_state_mutex);
++
+ static void lru_gen_change_state(bool enabled)
+ {
+-	static DEFINE_MUTEX(state_mutex);
+-
+ 	struct mem_cgroup *memcg;
+ 
++	lockdep_assert_held(&lru_gen_state_mutex);
++
++	if (enabled == lru_gen_enabled())
++		return;
++
+ 	cgroup_lock();
+ 	cpus_read_lock();
+ 	get_online_mems();
+-	mutex_lock(&state_mutex);
+-
+-	if (enabled == lru_gen_enabled())
+-		goto unlock;
+ 
+ 	static_branch_enable_cpuslocked(&lru_switch);
+ 
+@@ -5626,8 +5628,6 @@ static void lru_gen_change_state(bool enabled)
+ 
+ 	static_branch_disable_cpuslocked(&lru_switch);
+ 
+-unlock:
+-	mutex_unlock(&state_mutex);
+ 	put_online_mems();
+ 	cpus_read_unlock();
+ 	cgroup_unlock();
+@@ -5688,6 +5688,8 @@ static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
+ 	else if (kstrtouint(buf, 0, &caps))
+ 		return -EINVAL;
+ 
++	guard(mutex)(&lru_gen_state_mutex);
++
+ 	for (i = 0; i < NR_LRU_GEN_CAPS; i++) {
+ 		bool enabled = caps & BIT(i);
+ 
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
