@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797847221;
-	b=SOJ4pVu0rKE+UAYLxZRDglQ4+p0KCon1mq5bIWGHIUC+PrlbMu///cn+aEm4Kq87A2n9
-	 Tx1cDJzcHHPvAI0f5OirlHdne2rBdNeQ+rCnk/STGX50DqEsChDAQ7jrhF8tBoIoPA+mW
-	 f/d4GNRgavNxnCKixjIwlFfHj3kdCHpvHfBhZAqg0Q6d3ES0p9VtNiDL0+E5/WXzNb/Zc
-	 ttV4F8Go+Sy+iQSsJf3NaQnoD+rtcdzO6czGLolYI7LZ8PqQZ1mcqa0mxnJ7rdQYE89lU
-	 Zqq0APklKDDbGenT/62SY4+y5kUzvvE1PuiuHL6KnvBVXv7sbSsp5RGRDB0e+J6nttw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847221;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797861031;
+	b=Apxr0AWL/41i4NJxq9wJYnplDhNGhRy5EUmEkqCHjT/eiM38a4XPlwTzP8O+wdJE2piI
+	 84PCWhfGu0KVOfh/Q5FQr20D8ePb60OVBE1lO+mu2f/q0awhRKmkoBzOTxDrRmSs6M1dJ
+	 C1CzRul8MnwRT5dzrpt+0jNDOESYXSRe0zkw3xgp9OVX8OMPgjIdw7LprIW9/Y1LgHspk
+	 3ls7gfHPIM2qMlDCZjfGGBsvrlCobTAiMA/GXY8pnf/XMNcb2eZs1Ygo4NIEk3RvkwMdF
+	 EpZfnhKfOPF9ZNQMjZ8g7rRWRcOjLRzceJ2YYIToFNuGWTow31Fv3eW8jWBJeM2iv7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HnNr4bZHf5f0hd6wJSrxYA4L+RPYvxcze3rrNV1cmrI=;
-	b=vjsQWEnJkuRPtuzUxcn2zfGd38j/Ft1CxTVr0fbiO7/nDZr2kZYKKDGS3G+KtIZnkjbj
-	 WG16aEndbBtDqCxBW4ySnZPaHue2KMQfxhC1hFusjSkN7arADzhxMur3BGg8jOpNjMv1R
-	 3lpTVo2gTwWafQqEEIbS1b+x0p+kLpA1Jwen7J4z+nThsA2ZwaU+Akrrsd4UCnZrPRfhQ
-	 j7nj5wJ7O6b2ulJ5bsj6JP0ExU0sBHeBoUMoJ5FG9REjXPE/3IWRc2BO1gfk7RfGrdgw2
-	 Y9BLwnk/kZlIg6grEIcjIbczd2OJlvJ0LXxL8bDr9ElchH3s11x4vS8mHyeenC/wWMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qm3h9lBg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oB3725tquf8te4tWU0jAn83vRkFv0fdHc0bTnt/+Njw=;
+	b=ZC9OR/HufKlRciHhwNTCiKlaOd0Tit+1nIlyO5z5f4CT3XnxqTjvofpBD1/FBF5vGtXj
+	 Wj0U3Qoa75AomVtNE3gh3JdOswVyYdhUOcwMTxRrD0Xq8Mnoox2wpz7dMq6UAYb40EG1m
+	 1scCEvdxNqq/Twv/Xq8gb4Eb8ozKnR0FFPbc5JyURywQ9IHlblDeIdmVDCEIfR/VtxP5t
+	 O35alLVuvrk+4Pg9+oYY8gbpCnBIJmxz7tUpF1uaS7oCQPE0jtHgRv5ib2JcpqG+fDIr6
+	 BG4wx4aj8AeySDnax4QYO3bcm0gN88Uhx/hjHq3rfYHikgRkzBIL6hHYsRpkIxN+OxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgJuWeLI;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C8A606A31A
-	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 10:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C8A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B07606A333
+	for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 13:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B07606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qm3h9lBg
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86653b3fa1aso515438a34.2
-        for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 02:00:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797847220; cv=none;
-        d=google.com; s=arc-20260327;
-        b=muaI3OInX53kNmnGtrV3woSpK7mCWJ2u8wkBpJkJkW0xfSpQK+rTJzoQDR08kFoFkP
-         cxUPvLCVrtYLoxY32nvyCpH/W3abizOexCsRlqUKSNEIWgLQFvdI92XrnZF34zziCru+
-         qefJkDj0lhZuU6gaGkSiyaDyAKPROf/baVhfK+5C5B1UV2p/aGCvHfZYztBqeYym9WKW
-         mf8a29/vAfBkFKV+8lsDENBQGBYB5PZ0JwNbn6E7zsC44VuuwNPSwxOwTrXzZseGRLM+
-         BrDIVHpomITmRPCHUuERTgLBoPnZJOPtSRD7OeSbsnJ1E7+i2fyHq/7wIcfZZyM2ZmAz
-         VnSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HnNr4bZHf5f0hd6wJSrxYA4L+RPYvxcze3rrNV1cmrI=;
-        fh=SThg5B0gL8RsFfHUDfgxco4x+LKN6KbjzvmI0jw+YSo=;
-        b=YQfsYObaq1uQI4luz9j/yDIwCLRaVy5GuNiSOJMuobw7dygt643tG9+zgw35Gc3ZNW
-         URPSUbsUOBrkUm/yWZE7k/pCdj1wwp9aYf7S/qCfpqlZymCYlqplPaHH57Gq1jXFcQYU
-         fkMjMFPWaqWo1PBIfUN/cLp3KjldVsyUyFnadMPjPr8ce+AAE96tSDm0rXVd5xy8/OGH
-         BwOMJOAnZrNlPnZQxfLBqAkgK/FpLwdy88BT/XDztb46uMIuj9OsW2moqSVUjqggqe5h
-         0jWhQDRTEZqqX69F2UrAaSZ1jADNtkUo3Q1nNq36XShPFbWV32qulCA6bh26GQHF7Nwi
-         U+cA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CgJuWeLI
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5690bc00e9so735279066b.3
+        for <syzbot@lists.linux.dev>; Mon, 21 Dec 2026 05:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797847220; x=1798452020; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797861029; x=1798465829; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HnNr4bZHf5f0hd6wJSrxYA4L+RPYvxcze3rrNV1cmrI=;
-        b=Qm3h9lBgQM1pptYeCApfBVmVrQ1Rl9PKXwYvmEXT7HS7O8Yz5pJW8swtHlryPTJVTG
-         HxbokjuKJmdBFGMz8TOnVVwPY3T9gg7j39BN+6yEONZHkuI9WEFeWFipr4k2OVaT9ySN
-         MMDOPZvqy6lJG996VaSjTHFmxSWK73oUFkXR2Cc4nm7WatPoZcS+DPmMSZ6MsJtQk56e
-         uAJiyVRyXdUxbIV677hQAX8eDANHdMVwKs7mlCD85gL/xvLA2wyFs3uVWlW0rcxLmZYb
-         9NqStLDp1QHGvbnffPYtQi1ss4J/Wu4MIGpaiwKKXWWNj9njv8q1JZg7PL8vqJlkem4c
-         dJqA==
+        bh=oB3725tquf8te4tWU0jAn83vRkFv0fdHc0bTnt/+Njw=;
+        b=CgJuWeLIGN2x4Dxd2XPcDn+Ahy5ChBMZSIkAqPZsPY5Ir48pGQJs67JoV83lOl2JNc
+         MkxO5wuWcQkfoMBWSuzB2k6+LMEegX6rpb4XmatEKlKxm5Dzz+IOyzeruoFfI2P/BnlV
+         uwf/fRXarbpRa9XDmWtl/CZ0nDIg3VUlk1O7A0ICA8P2nBhZkLNUnXk3FDNRWOjTwhUO
+         Z+t2E7YN7n6rt06fqkxFNt1WIgeeF/8wXxTeaQncmxwaM7vt/88RKLTQEsgkeOPDhINb
+         JJP25BgLasRks/VeF/J24ivQqb1DajWfUQ/w4OdiwhE9J1UXpHPzv5Fu4Eh7GdQtROIY
+         UGpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797847220; x=1798452020;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797861029; x=1798465829;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HnNr4bZHf5f0hd6wJSrxYA4L+RPYvxcze3rrNV1cmrI=;
-        b=Qu2iGYF8L8ZTNd3bHQRIijVPOn51E8b442y6n1p0qAMIg47doYXRnA4AVxih2OEatI
-         18wcIL0pQfIbfn54Xo+BibbJz/ndAp+thb9MIREfzzp1LGr5XpJ5+pJ/5bfmUSUs5h0A
-         J8iq1rjo/9hV4CcXngDVKDz+tYqMkmC+Y9vb6S5JonM3NfVW4WzAToTZvfUuwrjt81Or
-         czdIBei5GLAqaFW36FLvbemPAeI5mPXzhWzJvpQ2xI+1KvMzr+EIZHHzWwJf9yplLMYf
-         4kw2uKJ2dzS+3v2t2O88B5Cn5ic2cboGSvQtZSOAfJZC3tDLVlaQKJsD/0vVEO4nf7aK
-         maKA==
-X-Forwarded-Encrypted: i=1; AL+hErFJQr2PRWlNT7SnFTC/YCR2SSOyDh9fXcFqvlsesX7/HZNrmwEtTu+psksniYv+zXv2B+ylTvw=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHRQznQZqdYlRomtrUOQrTMmU+1cXRmiI/g1AU+OKe/RYQ/xP6A
-	Ws1z7NWErFYiHyieeC/wPCMSqdymDf75AlPXx199PbuY0k2rf2R7LataLe7AnuN5qmKS4aqWaKc
-	qspjpO/kAQfh2D2Am3vwGF/LMMgdMalQFRJ0leSpR
-X-Gm-Gg: AZFdTZejIPHYiS+ZSv9RTqhBpjU01Sk5P/ikGRK+RICCESDSM9KkyfHZjLgPes+rQ/N
-	eP/nlt4o404ZhX9POX2Z8u+9QY6ATdyKtdNWNwC5+Cr8P1OdrUxkYroLCHxV5Keqj4VR0LyEyN0
-	7SicgP++HBl8Yx81vEq8abtzppCvei6iW0VuTJfSrb8qiYwGRfoElj8ucyehRedgjTIHdqcKOGy
-	ngcFNUko+u2TLtudhX95oXTkYAs4rGsD8Wfnpm/jfWZd4b9rSlV3lJ+NNF6I0AlcpYKvWnJhmVJ
-	lPkLXoVFBWKk+1fQmqtbtImDMZRS7YrpHePSydafJMOdEpKT30h8motd2sBYol5tNlDwYMeoHQ4
-	vBq0zwAXpbHGU/Mm2zc3LF7ZY3asVhcLFtZ7vp3LPlof5VJaod1suS1XISiefHFqXnybWglZSfB
-	AUg6z1uDDWJ3KhTua9NL5A8GhXx7Pq/iPgCZ5tTqDWPIBwhormvR3LedywZugRSBEOzCpvzvQ=
-X-Received: by 2002:a05:6830:4391:b0:81e:b1d2:95f with SMTP id
- 46e09a7af769-8664e8f4f4emr4990862a34.28.1797847219389; Mon, 21 Dec 2026
- 02:00:19 -0800 (PST)
+        bh=oB3725tquf8te4tWU0jAn83vRkFv0fdHc0bTnt/+Njw=;
+        b=1OJ641DtOgakoikKLNUj7SEOCg2bu19+4zcRmclY7VPTfznEf13y+A1hiym50tUf9P
+         YHfBMx/3YRSbLO/pLPsHVQkMrjULY0mqIZmo3qxySGus6tICAGi9KHrgYDcsWBZhWpQX
+         4KLv3/gSp1eeqjT5hYSiKsepLgivgz4Vx2TGxmt7j+pxcYTdTY/T/Yfb+GiaplPLUjbm
+         Ap2wcXUc0SDZ3YZVCNCXea7//mgpP4h23X6Sdih6neKo5Dy+UFcwCU2IwweSGrNrWLgl
+         nFGZai4SMDkIfNhquobvuIEZCgbKSjoze00jaTPmi8K6bzlhvGTY8YAYvB7NepXsp2Qx
+         gFSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFX69afKNiuYZqw3jAf0MqAPN6RtppEhEJYo4KYE7ZzdKwM0SbwFi3BrGshl5q0Oifd09DmAN8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHt5IyhbF9zNeZZCy8BNmdmabkt9F9+nqaa70AorWdQLEKENdVX
+	Qlh+5B+5xcilTtc9JKIAJ/mZv9HSquEDfEgCQ6R6mi3W5JghK4Mnljge+0snUQ==
+X-Gm-Gg: AZFdTZcV3p5Uv9hUhlOXxsGZJCdFJ1Ld9G/lpzUm25N2nsvtGS26xYZ1DGXgdj6j6tS
+	EiQltDEFkP/TYqa+76pmkL/X75Wqhox2XuLw+9+BGOcdKWiCeYmaw4dnRjnWasM8Ek5ZU9lU/wj
+	H3S7qqjHZC8bPDQcMAgVCngiFRNLN5f6THIxwUY9yseV8vfYqZR5vsQEmeBFOeZy/cKsMsHBizc
+	9t5bIf87DkFOYByIPXD1YVSknr6ynKAK3thFIB5zOQFcaNh5gCssRw+hpKiaDxyiLkSAYHFpZrw
+	URFuehWPD/7JDQ5ZDZzAixH9SnbL7CJ6NDutJuMVBU/UVp6TpWm5Lm6K+0d9sNzvF40Q33pG2Bb
+	/p4FbP5CAtQ+SaPwYq9oJdv51nRB2pPy1MMKZ3jp2Tw+YETEV34tluHbHKoCkEiZRkohxlrFHJr
+	nS4XiXnycD3Icml4CIPnanT1QXRPjYA5eV8RZYd7y1fzdSyk4B9szPO9UyPJNaW0lNB+Ebx1Uh6
+	Hr7ykL+K5vt4QVn2EuShH3jpmi580lPULFpYmaPIPavemxgKbKCHUiebVZca/QudKbunp3CWCUT
+	7Tr66vNMUgAZbKVfYpSQcVHUM+38XKoU105UisTKQNxEn8rhSvRRdcyUT4Ub9QzMws79x6gCU/i
+	C35tdEECimKP4ChsyHy+7dTaDHA==
+X-Received: by 2002:a17:907:2da2:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c599c683901mr409032366b.14.1797861028395;
+        Mon, 21 Dec 2026 05:50:28 -0800 (PST)
+Received: from localhost ([188.146.170.172])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ebeasm170121866b.78.2026.12.21.05.50.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:50:27 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:50:27 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC v12] media: az6007: Fix mutex lifetime and validate
+ I2C transfers
+Message-ID: <m5gc3tbniywvr7re6nokbztznoptvd3mmjuzwxpchg4otszs4l@73xo4ahunw7i>
+References: <78c562b9-80ef-413b-bbcd-2ecc39f739c7@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -105,367 +97,237 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <6831584b-e422-483f-a194-97718c1c7f86@mail.kernel.org>
-In-Reply-To: <6831584b-e422-483f-a194-97718c1c7f86@mail.kernel.org>
-From: Aleksandr Nogikh <nogikh@google.com>
-Date: Mon, 21 Dec 2026 11:00:08 +0100
-X-Gm-Features: Aa3M54p_ZP0U0V3bscbk5Zgqu_V76RCoMue_YFWfgmAjtB7Qh2DbRqJG0wKx7qA
-Message-ID: <CANp29Y4kA15vFT-m0xYpFkYCyvEq7x7GRiAa8YeSugae7juR+g@mail.gmail.com>
-Subject: Re: [PATCH RFC] bpf: Keep strided bounds consistent in reg_bounds_sync()
-To: syzbot <syzbot@kernel.org>
-Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <78c562b9-80ef-413b-bbcd-2ecc39f739c7@mail.kernel.org>
 
-#syz reject
+Set fixes tag to 
+"Fixes: a2c35d346d9e ("[media] az6007: Protect read/write calls with a mutex")"
+as double commit tag was not done.
 
-On Sun, Dec 20, 2026 at 11:58=E2=80=AFPM 'syzbot' via
-syzkaller-upstream-moderation
-<syzkaller-upstream-moderation@googlegroups.com> wrote:
->
-> The BPF verifier tracks linear congruence bounds (base and step) on scala=
-r
-> registers alongside 64-bit intervals (r64), 32-bit intervals (r32), and
-> known bits (var_off). Previously, reg_bounds_sync() called
-> __update_bounds_from_step() only once at the end, after synchronizing r64=
-,
-> r32, and var_off. When a conditional jump such as a 32-bit refinement
-> across multiple 2^32 windows or a BPF_JSET refinement leaves r32 or var_o=
-ff
-> disjoint from base + step * k while r64 remains wider than U32_MAX or not
-> re-synced against var_off, simulate_both_branches_taken() fails to detect
-> the empty intersection and does not prune the dead branch. Exploring that
-> dead branch through a subsequent ALU instruction can shrink r64 or re-syn=
-c
-> bounds and collapse r64 or r32 to an empty interval, triggering a "verifi=
-er
-> bug: REG INVARIANTS VIOLATION (alu): range bounds violation" warning in
-> reg_bounds_sanity_check().
->
-> Factor the three-domain synchronization into __reg_bounds_sync() with ear=
-ly
-> range_bounds_violation() checks, and guard __update_reg64_bounds() agains=
-t
-> an empty r64 before querying reg_umin() and reg_umax() so empty bounds ar=
-e
-> never overwritten by ___mark_reg_known(). Update reg_bounds_sync() to
-> alternate __update_bounds_from_step() and __reg_bounds_sync() for up to t=
-wo
-> iterations when step > 1, propagating step-snapped r64 bounds back into r=
-32
-> and var_off so inconsistent branches are pruned immediately. If
-> __reg_bounds_sync() collapses the register to a constant, intersect it wi=
-th
-> the incoming base and step so an off-stride singleton collapses r64.
->
-> If the bounds do not converge within two iterations or none of the
-> candidate values (r64.base, r64.base + r64.size, or base) simultaneously
-> satisfies r64, r32, var_off, and base + step * k, reset the stride with
-> reg_step_reset() so an undetected wide-range dead branch cannot later
-> collapse r64 or r32 in check_alu_op(). Add regression tests in
-> tools/testing/selftests/bpf/progs/verifier_bounds_step.c for multi-window
-> JMP32 and JSET refinements on strided registers.
->
-> Fixes: 0892ef2a7ef3 ("bpf: Representation for intervals with steps")
-> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemin=
-i-3.8-flash syzbot
-> Reported-by: syzbot+0b46b371ad54412a6e9a@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D0b46b371ad54412a6e9a
-> Link: https://syzkaller.appspot.com/ai_job?id=3Dd6a7270e-db96-418f-adcb-b=
-c3295b1124d
-> To: "Andrii Nakryiko" <andrii@kernel.org>
-> To: "Alexei Starovoitov" <ast@kernel.org>
-> To: <bpf@vger.kernel.org>
-> To: "Daniel Borkmann" <daniel@iogearbox.net>
-> To: "Eduard Zingerman" <eddyz87@gmail.com>
-> To: <linux-kselftest@vger.kernel.org>
-> To: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-> To: "Shuah Khan" <shuah@kernel.org>
-> Cc: "Emil Tsalapatis" <emil@etsalapatis.com>
-> Cc: "Ihor Solodrai" <ihor.solodrai@linux.dev>
-> Cc: "John Fastabend" <john.fastabend@gmail.com>
-> Cc: "Jiri Olsa" <jolsa@kernel.org>
-> Cc: "Martin KaFai Lau" <martin.lau@linux.dev>
-> Cc: "Song Liu" <song@kernel.org>
-> Cc: "Yonghong Song" <yonghong.song@linux.dev>
->
+Kind Regards,
+BART CHRONOWSKI
+
+On Fri, Dec 18, 2026 at 08:00:03PM +0000, syzbot wrote:
+> In az6007_power_ctrl(), mutex_init(&state->mutex) is called whenever
+> !state->warm. If an earlier power-on attempt fails before state->warm is
+> set, retryable power control can re-enter this path while the device is
+> active and reinitialize state->mutex, corrupting a live mutex wait list
+> when concurrent callers such as az6007_i2c_xfer() are queued on it and
+> triggering a DEBUG_LOCKS_WARN_ON() warning in the mutex lock path.
+> 
+> In addition, az6007_i2c_xfer() does not validate transfer lengths against
+> st->data or verify that __az6007_read() returns enough bytes for the 5-byte
+> response header and payload. Large transfers can index past the 4096-byte
+> st->data buffer, triggering a UBSAN array-index-out-of-bounds error when
+> reading st->data[j + 5], and short or zero-length reads can copy
+> uninitialized data.
+> 
+> Remove mutex_init(&state->mutex) from az6007_power_ctrl() and initialize it
+> once at probe time in a new az6007_probe() callback wired to az6007_props
+> and az6007_cablestar_hdci_props. In az6007_i2c_xfer(), reject joined reads
+> with msgs[i + 1].len < 1 with -EIO, reject joined-read and single-read
+> transfers exceeding sizeof(st->data) and writes with payload length
+> exceeding 64 bytes with -EOPNOTSUPP, and check that __az6007_read() returns
+> at least 5 + len bytes in both read paths before reading from st->data,
+> returning -EIO otherwise.
+> 
+> Fixes: caa1a700ed2a ("[media] az6007: Fix it to allow loading it without crash")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+0192952caa411a3be209@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=0192952caa411a3be209
+> Link: https://syzkaller.appspot.com/ai_job?id=65e470f5-d0b2-4e1e-b273-d008e05ea2b6
+> To: <linux-media@vger.kernel.org>
+> To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+> Cc: <linux-kernel@vger.kernel.org>
+> Cc: <stable@vger.kernel.org>
+> 
 > ---
-> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-> index 85fec1f38..856cf05ea 100644
-> --- a/kernel/bpf/verifier.c
-> +++ b/kernel/bpf/verifier.c
-> @@ -2290,6 +2290,8 @@ static void __update_reg64_bounds(struct bpf_reg_st=
-ate *reg)
->         bool umin_in_tnum;
->
->         cnum64_intersect_with(&reg->r64, cnum64_from_tnum(reg->var_off));
-> +       if (cnum64_is_empty(reg->r64))
-> +               return;
->
->         /* Check if u64 and tnum overlap in a single value */
->         tnum_next =3D tnum_step(reg->var_off, reg_umin(reg));
-> @@ -2372,16 +2374,17 @@ static void __update_bounds_from_step(struct bpf_=
-reg_state *reg)
->
->  static bool range_bounds_violation(struct bpf_reg_state *reg);
->
-> -static void reg_bounds_sync(struct bpf_reg_state *reg)
-> +static void __reg_bounds_sync(struct bpf_reg_state *reg)
->  {
-> -       /* If the input reg_state is invalid, we can exit early */
-> -       if (range_bounds_violation(reg))
-> -               return;
->         /* We might have learned new bounds from the var_off. */
->         __update_reg_bounds(reg);
-> +       if (range_bounds_violation(reg))
-> +               return;
->         /* We might have learned something about the sign bit. */
->         __reg_deduce_bounds(reg);
->         __reg_deduce_bounds(reg);
-> +       if (range_bounds_violation(reg))
-> +               return;
->         /* We might have learned some bits from the bounds. */
->         __reg_bound_offset(reg);
->         /* Intersecting with the old var_off might have improved our boun=
-ds
-> @@ -2389,15 +2392,89 @@ static void reg_bounds_sync(struct bpf_reg_state =
-*reg)
->          * then new var_off is (0; 0x7f...fc) which improves our umax.
->          */
->         __update_reg_bounds(reg);
-> +}
-> +
-> +static bool cnum64_eq(struct cnum64 a, struct cnum64 b)
-> +{
-> +       return a.base =3D=3D b.base && a.size =3D=3D b.size;
-> +}
-> +
-> +static bool cnum32_eq(struct cnum32 a, struct cnum32 b)
-> +{
-> +       return a.base =3D=3D b.base && a.size =3D=3D b.size;
-> +}
-> +
-> +static bool reg_is_step_witness(const struct bpf_reg_state *reg, u64 val=
-)
-> +{
-> +       return cnum64_contains(reg->r64, val) &&
-> +              cnum32_contains(reg->r32, (u32)val) &&
-> +              (val & ~reg->var_off.mask) =3D=3D reg->var_off.value &&
-> +              imod((s64)val, reg->step) =3D=3D reg->base;
-> +}
-> +
-> +static bool reg_has_step_witness(const struct bpf_reg_state *reg)
-> +{
-> +       return reg_is_step_witness(reg, reg->r64.base) ||
-> +              reg_is_step_witness(reg, reg->r64.base + reg->r64.size) ||
-> +              reg_is_step_witness(reg, reg->base);
-> +}
-> +
-> +static void reg_bounds_sync(struct bpf_reg_state *reg)
-> +{
-> +       struct cnum64 prev_r64;
-> +       struct cnum32 prev_r32;
-> +       u16 base =3D reg->base;
-> +       u16 step =3D reg->step;
-> +       int i;
-> +
-> +       /* If the input reg_state is invalid, we can exit early */
-> +       if (range_bounds_violation(reg))
-> +               return;
-> +
-> +       __reg_bounds_sync(reg);
-> +
-> +       for (i =3D 0; i < 2; i++) {
-> +               if (range_bounds_violation(reg))
-> +                       return;
-> +               if (reg->step <=3D 1) {
-> +                       if (step > 1)
-> +                               reg->r64 =3D cnum64_intersect_linear(reg-=
->r64, base, step);
-> +                       return;
-> +               }
-> +               prev_r64 =3D reg->r64;
-> +               prev_r32 =3D reg->r32;
-> +               __update_bounds_from_step(reg);
-> +               if (range_bounds_violation(reg))
-> +                       return;
-> +               if (cnum64_eq(reg->r64, prev_r64) && cnum32_eq(reg->r32, =
-prev_r32))
-> +                       break;
-> +               prev_r64 =3D reg->r64;
-> +               prev_r32 =3D reg->r32;
-> +               __reg_bounds_sync(reg);
-> +               if (cnum64_eq(reg->r64, prev_r64) && cnum32_eq(reg->r32, =
-prev_r32))
-> +                       break;
-> +       }
-> +
-> +       if (range_bounds_violation(reg))
-> +               return;
-> +       if (reg->step <=3D 1) {
-> +               if (step > 1)
-> +                       reg->r64 =3D cnum64_intersect_linear(reg->r64, ba=
-se, step);
-> +               return;
-> +       }
-> +
->         /*
-> -        * Both tnum and base+step define a sequence of points,
-> -        * potentially w/o intersection, or intersecting after N
-> -        * tnum_step()'s, where N can be large. On the other hand,
-> -        * step+base *must* be in sync with r64 in order for
-> -        * array traversal logic starting at reg_smin() to be sound.
-> -        * Hence, place this as a final step in the reg_bounds_sync().
-> +        * Both tnum/r32 and base+step define sequences of points that ma=
-y
-> +        * intersect only after arbitrarily many steps, or have an empty
-> +        * intersection when r64 spans multiple 2^32 windows. Keep base+s=
-tep
-> +        * only if bounds converged (so reg_smin() stays on base + step *=
- k
-> +        * for btf_struct_access()) and at least one candidate value is a
-> +        * concrete witness in all four domains (r64, r32, var_off, base+=
-step);
-> +        * otherwise drop the stride so an undetected dead branch cannot =
-later
-> +        * collapse r64 or r32 during check_alu_op().
->          */
-> -       __update_bounds_from_step(reg);
-> +       if (i =3D=3D 2 || !reg_has_step_witness(reg))
-> +               reg_step_reset(reg);
+> v12:
+> - Updated commit subject and description to cover both the mutex
+> initialization fix and the joined-read, write, and single-read length and
+> short-reply checks in az6007_i2c_xfer() (no code changes).
+> - Removed the non-standard Assisted-by trailer.
+> 
+> v11:
+> - Updated commit subject and description to cover only the mutex
+> initialization fix (the az6007_i2c_xfer() changes from v1 remain in the
+> diff)
+> https://lore.kernel.org/all/1d0992ee-e940-4cbb-a3af-5a42194b915b@mail.kernel.org/T/
+> 
+> v10:
+> - Updated the commit summary and description to match the full diff,
+> covering the az6007_i2c_xfer() length and short-read checks in addition to
+> the state->mutex initialization fix.
+> - No code changes from the previous version (the az6007_i2c_xfer() hunks
+> remain in the patch).
+> https://lore.kernel.org/all/78c750f1-5e5a-493b-a63e-b2f0ffeff7b5@mail.kernel.org/T/
+> 
+> v9:
+> - Shortened commit message to focus on the mutex lifetime fix and clarify
+> how retryable power control can reinitialize a live mutex wait list.
+> https://lore.kernel.org/all/183a658c-97c2-47a5-bda2-1bd2595afe47@mail.kernel.org/T/
+> 
+> v8:
+> - Updated commit subject and description to focus solely on the mutex
+> lifetime defect and probe-time initialization fix, removing discussion of
+> az6007_i2c_xfer() bounds, length, and short-reply checks.
+> https://lore.kernel.org/all/02a99e69-24f2-4c43-9c2a-7f6b04fda5d6@mail.kernel.org/T/
+> 
+> v7:
+> - Dropped the change moving the blen > 64 check before debug output in
+> __az6007_write().
+> https://lore.kernel.org/all/85d8a174-8f4f-4ed1-9907-8f45a0435719@mail.kernel.org/T/
+> 
+> v6:
+> - Removed error-log rate-limiting infrastructure and dev_* logging
+> conversions, leaving az6007_probe() to only initialize state->mutex.
+> - Narrowed the commit subject and description to focus solely on the mutex
+> lifetime fix and noted the historical trace of mutex_init() resetting the
+> live waiter list before the list_del warning.
+> https://lore.kernel.org/all/2fd6f04f-1ab5-420b-9e52-2112330e14d8@mail.kernel.org/T/
+> 
+> v5:
+> - Extended per-error rate-limiting to __az6007_read() and __az6007_write() using dev_warn()/dev_err(), passing struct dvb_usb_device * instead of struct usb_device *.
+> - Generalized the rate-limiter into struct az6007_err_rl (16 slots with explicit used tracking and fallback state) protected by state->err_rl_lock, initialized in az6007_probe().
+> - Updated commit description to place the mutex wait-list corruption in the lock acquisition path and note when suppressed error counts are printed.
+> https://lore.kernel.org/all/64766062-48c3-4eef-b90b-1f507657bea4@mail.kernel.org/T/
+> 
+> v4:
+> - Replaced pr_info_ratelimited() with per-error dev_info() ratelimiting and message suppression reporting in az6007_i2c_xfer().
+> - Initialized per-error ratelimit structures in az6007_probe().
+> - Updated description to state that the crash report does not identify the specific store that damaged the mutex wait list.
+> - Kept the mutex wait-list corruption warning clearly separate from the oversized-read UBSAN report, noting the failed-power mutex reset as a separate targeted observation.
+> https://lore.kernel.org/all/3358bfbf-b3f2-4d79-ba21-7f6cc50adb62@mail.kernel.org/T/
+> 
+> v3:
+> - Use pr_info_ratelimited() instead of pr_info() for transfer error logging in az6007_i2c_xfer().
+> - Reorder the commit description to lead with the mutex wait-list corruption warning and keep the oversized buffer access issue distinct.
+> - Describe the failed-power reset with a queued I2C waiter as observed on the base commit.
+> - Clarify in the description that short USB replies now return -EIO and writes over 64 bytes fail before copying into the bounce buffer.
+> https://lore.kernel.org/all/391e1e11-54c8-4c10-ad15-7ea3659ec388@mail.kernel.org/T/
+> 
+> v2:
+> - Require ret >= 5 + len instead of ret >= len in read paths before copying from st->data.
+> - Limit write transfers to 64 bytes instead of sizeof(st->data).
+> - Clarify in commit description that the crash report indicates mutex wait list corruption, distinct from the out-of-bounds read buffer issue, and that the failed-power mutex reset was observed on the base commit.
+> https://lore.kernel.org/all/baa09ccd-e29d-4434-bfd6-cebf6a9b8413@mail.kernel.org/T/
+> 
+> v1:
+> https://lore.kernel.org/all/98467e25-6e27-41d8-94d9-5367714ce9b0@mail.kernel.org/T/
+> ---
+> diff --git a/drivers/media/usb/dvb-usb-v2/az6007.c b/drivers/media/usb/dvb-usb-v2/az6007.c
+> index 65ef045b7..9e1101830 100644
+> --- a/drivers/media/usb/dvb-usb-v2/az6007.c
+> +++ b/drivers/media/usb/dvb-usb-v2/az6007.c
+> @@ -694,8 +694,6 @@ static int az6007_power_ctrl(struct dvb_usb_device *d, int onoff)
+>  	pr_debug("%s()\n", __func__);
+>  
+>  	if (!state->warm) {
+> -		mutex_init(&state->mutex);
+> -
+>  		ret = az6007_write(d, AZ6007_POWER, 0, 2, NULL, 0);
+>  		if (ret < 0)
+>  			return ret;
+> @@ -770,14 +768,22 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			if (az6007_xfer_debug)
+>  				printk(KERN_DEBUG "az6007: I2C W/R addr=0x%x len=%d/%d\n",
+>  				       addr, msgs[i].len, msgs[i + 1].len);
+> +			if (msgs[i + 1].len < 1) {
+> +				ret = -EIO;
+> +				goto err;
+> +			}
+>  			req = AZ6007_I2C_RD;
+>  			index = msgs[i].buf[0];
+>  			value = addr | (1 << 8);
+>  			length = 6 + msgs[i + 1].len;
+>  			len = msgs[i + 1].len;
+> +			if (length > sizeof(st->data)) {
+> +				ret = -EOPNOTSUPP;
+> +				goto err;
+> +			}
+>  			ret = __az6007_read(d->udev, req, value, index,
+>  					    st->data, length);
+> -			if (ret >= len) {
+> +			if (ret >= 5 + len) {
+>  				for (j = 0; j < len; j++)
+>  					msgs[i + 1].buf[j] = st->data[j + 5];
+>  			} else
+> @@ -797,6 +803,10 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			value = addr | (1 << 8);
+>  			length = msgs[i].len - 1;
+>  			len = msgs[i].len - 1;
+> +			if (length > 64) {
+> +				ret = -EOPNOTSUPP;
+> +				goto err;
+> +			}
+>  			for (j = 0; j < len; j++)
+>  				st->data[j] = msgs[i].buf[j + 1];
+>  			ret =  __az6007_write(d->udev, req, value, index,
+> @@ -815,10 +825,18 @@ static int az6007_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg msgs[],
+>  			value = addr;
+>  			length = msgs[i].len + 6;
+>  			len = msgs[i].len;
+> +			if (length > sizeof(st->data)) {
+> +				ret = -EOPNOTSUPP;
+> +				goto err;
+> +			}
+>  			ret = __az6007_read(d->udev, req, value, index,
+>  					    st->data, length);
+> -			for (j = 0; j < len; j++)
+> -				msgs[i].buf[j] = st->data[j + 5];
+> +			if (ret >= 5 + len) {
+> +				for (j = 0; j < len; j++)
+> +					msgs[i].buf[j] = st->data[j + 5];
+> +			} else {
+> +				ret = -EIO;
+> +			}
+>  		}
+>  		if (ret < 0)
+>  			goto err;
+> @@ -889,6 +907,15 @@ static int az6007_download_firmware(struct dvb_usb_device *d,
+>  	return cypress_load_firmware(d->udev, fw, CYPRESS_FX2);
 >  }
->
->  static bool const_tnum_range_mismatch(struct bpf_reg_state *reg)
-> diff --git a/tools/testing/selftests/bpf/progs/verifier_bounds_step.c b/t=
-ools/testing/selftests/bpf/progs/verifier_bounds_step.c
-> index d824a5d48..05de400cb 100644
-> --- a/tools/testing/selftests/bpf/progs/verifier_bounds_step.c
-> +++ b/tools/testing/selftests/bpf/progs/verifier_bounds_step.c
-> @@ -541,4 +541,93 @@ l_out_%=3D:                                         =
- \
->         : __clobber_all);
->  }
->
-> +/*
-> + * Multi-2^32 JMP32 equality refinement with a non-power-of-two stride
-> + * (step=3D426+513) where no value in the range satisfies both w0 =3D=3D=
- 0x76
-> + * and x =3D=3D 426 (mod 513). Must prune the dead branch (or reset step=
- for
-> + * wider ranges) rather than triggering REG INVARIANTS VIOLATION on ALU6=
-4.
-> + */
-> +SEC("socket")
-> +__success __log_level(2)
-> +__naked void step_jmp32_multi_window_non_pow2(void)
+>  
+> +static int az6007_probe(struct dvb_usb_device *d)
 > +{
-> +       asm volatile ("                                 \
-> +       call %[bpf_get_prandom_u32];                    \
-> +       r0 &=3D 0xffffff;                                 \
-> +       r0 *=3D 513;                                      \
-> +       r0 +=3D -87;                                      \
-> +       if w0 !=3D 0x76 goto l_wide_%=3D;                   \
-> +       r0 +=3D -513;                                     \
-> +l_wide_%=3D:                                             \
-> +       call %[bpf_get_prandom_u32];                    \
-> +       r0 &=3D 0x3ffffff;                                \
-> +       r0 *=3D 513;                                      \
-> +       r0 +=3D -87;                                      \
-> +       if w0 !=3D 0x76 goto l_out_%=3D;                    \
-> +       r0 +=3D -513;                                     \
-> +l_out_%=3D:                                              \
-> +       r0 =3D 0;                                         \
-> +       exit;                                           \
-> +"      :
-> +       : __imm(bpf_get_prandom_u32)
-> +       : __clobber_all);
+> +	struct az6007_device_state *state = d_to_priv(d);
+> +
+> +	mutex_init(&state->mutex);
+> +
+> +	return 0;
 > +}
 > +
-> +/*
-> + * Multi-2^32 JMP32 equality refinement with a power-of-two stride and
-> + * non-zero base (step=3D4+16). __reg_bound_offset() only captures the l=
-ow
-> + * 2 zero bits in var_off, so w0 =3D=3D 8 is not ruled out by tnum alone=
-.
-> + */
-> +SEC("socket")
-> +__success __log_level(2)
-> +__naked void step_jmp32_multi_window_pow2_nonzero_base(void)
-> +{
-> +       asm volatile ("                                 \
-> +       call %[bpf_get_prandom_u32];                    \
-> +       r0 &=3D 0x3fffffff;                               \
-> +       r0 *=3D 16;                                       \
-> +       r0 +=3D 4;                                        \
-> +       if w0 !=3D 8 goto l_wide_%=3D;                      \
-> +       r0 +=3D -16;                                      \
-> +l_wide_%=3D:                                             \
-> +       call %[bpf_get_prandom_u32];                    \
-> +       r0 &=3D 0x7fffffff;                               \
-> +       r0 *=3D 16;                                       \
-> +       r0 +=3D 4;                                        \
-> +       if w0 !=3D 8 goto l_out_%=3D;                       \
-> +       r0 +=3D -16;                                      \
-> +l_out_%=3D:                                              \
-> +       r0 =3D 0;                                         \
-> +       exit;                                           \
-> +"      :
-> +       : __imm(bpf_get_prandom_u32)
-> +       : __clobber_all);
-> +}
-> +
-> +/*
-> + * 64-bit JSET single-bit refinement narrows var_off to bit 1 =3D=3D 1 o=
-n a
-> + * register with {0, 513} (step=3D0+513). Must detect the empty intersec=
-tion
-> + * with var_off immediately instead of leaving r64=3D[513, 513] with bit=
- 1
-> + * set in var_off and crashing on the subsequent ALU64 op.
-> + */
-> +SEC("socket")
-> +__success __log_level(2)
-> +__naked void step_jset_disjoint_from_line(void)
-> +{
-> +       asm volatile ("                                 \
-> +       call %[bpf_get_prandom_u32];                    \
-> +       r0 &=3D 1;                                        \
-> +       r0 *=3D 513;                                      \
-> +       if r0 & 2 goto l_dead_%=3D;                       \
-> +       goto l_out_%=3D;                                  \
-> +l_dead_%=3D:                                             \
-> +       r0 +=3D 0;                                        \
-> +l_out_%=3D:                                              \
-> +       r0 =3D 0;                                         \
-> +       exit;                                           \
-> +"      :
-> +       : __imm(bpf_get_prandom_u32)
-> +       : __clobber_all);
-> +}
-> +
->  char _license[] SEC("license") =3D "GPL";
->
->
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> --
+>  /* DVB USB Driver stuff */
+>  static struct dvb_usb_device_properties az6007_props = {
+>  	.driver_name         = KBUILD_MODNAME,
+> @@ -897,6 +924,7 @@ static struct dvb_usb_device_properties az6007_props = {
+>  
+>  	.adapter_nr          = adapter_nr,
+>  	.size_of_priv        = sizeof(struct az6007_device_state),
+> +	.probe               = az6007_probe,
+>  	.i2c_algo            = &az6007_i2c_algo,
+>  	.tuner_attach        = az6007_tuner_attach,
+>  	.frontend_attach     = az6007_frontend_attach,
+> @@ -919,6 +947,7 @@ static struct dvb_usb_device_properties az6007_cablestar_hdci_props = {
+>  
+>  	.adapter_nr          = adapter_nr,
+>  	.size_of_priv        = sizeof(struct az6007_device_state),
+> +	.probe               = az6007_probe,
+>  	.i2c_algo            = &az6007_i2c_algo,
+>  	.tuner_attach        = az6007_tuner_attach,
+>  	.frontend_attach     = az6007_cablestar_hdci_frontend_attach,
+> 
+> 
+> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+> -- 
 > This is an AI-generated patch subject to moderation.
 > Reply with '#syz upstream' to Sign-off the patch as a human author
 > and send it to the upstream kernel mailing lists.
 > Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' t=
-o undo).
->
-> See https://goo.gle/syzbot-ai-patches for information about AI-generated =
-patches.
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+> 
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
 > You can comment on the patch as usual, syzbot will try to address
 > the comments and send a new version of the patch if necessary.
 > syzbot engineers can be reached at syzkaller@googlegroups.com.
->
-> --
-> You received this message because you are subscribed to the Google Groups=
- "syzkaller-upstream-moderation" group.
-> To unsubscribe from this group and stop receiving emails from it, send an=
- email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
-> To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
--upstream-moderation/6831584b-e422-483f-a194-97718c1c7f86%40mail.kernel.org=
-.
