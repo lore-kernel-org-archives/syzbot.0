@@ -1,53 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.74.67.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797929821;
-	b=WfN8sbrqGpM2DoHE1otsWU1WKNRi4An8FOk+9BU4GQaZwCmT3PaoNVxIFpVQGP1RmrgW
-	 mQEFuGMDelkX+uK/Yrf6X6ux2/kRmZxwLhSk9d5vW4kEsHFtilcdrW4zg4yz/1O1/aI5R
-	 aoAiWSu3OnqXo4N4dM5JHMQ5FJFKzd7ggwArs+8K0GoO+9RNStZfl5eB251GQVLfHiHYn
-	 k1ywTtaLrIrkw6RdQKBoJsdMAK+BPxh+Zcfgej67D/VCUmrXmJm6S1ZZYZGVtA0ZtctYa
-	 JGf6rjt0+eIeQWffXOfhhgNzrk+JmXiZkvqJT3Tm9LftGV6mGlgXVq3BqB3kxEqlekw==
+	t=1797935141;
+	b=k+ll9Hik2Buuyjpg+iaySQg1uDc5XHmAvSzhMf+cUWo4A9wl7FNk1MWk74wk6JYtUKnu
+	 +C8VawV1KYmyc8FnXznfjavfCiRNVPVXoullqitKIuKqDhn4CVzWw98FSrltjvxJc/kYs
+	 KkEN0x7BahAXzH6VtgdnxrmD0MgOrMEJq0z91sB1Ly10ndKpjpIrIDuMbCMlB1NWOEaXe
+	 +gv3S1JZ6AYaqKlvlR9jhC5XC2GTB0wIB5q5dnFC18iMkesFP2lopKD93BaUnyB2cRw/t
+	 KeFio5i7smxmiJjKAgLJkPwBnnDti1SkQT8u6u44VegY7m1qmtRxOA1pLKr/DbylclA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929821;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YLJLE3+2kykBEYwuXyvR6jAnGbfPLVnqDxu02W6Igag=;
-	b=PwChHzDYIbo2uut4SlpB8/YDy5zos38i3DeTmHNy1VZkLrNuHENMS88aC6DE3vrw2Ail
-	 y0oHI2lmDOMjsGp691hgfEhZsPrk9rQG+V20LCOG6xY9FGB59/WXebYQWS3w2HzBfagAO
-	 MI3mxYn4xs8O9NOZeqxr9pQG3igNyJIkH5njzYLUNj7JmE2Aw6wvovL3bk7fRgS/XGKWa
-	 x5CMq847+h3eyv6QD16CF381clKsi9cE7iKA/gyXLC4D0HuPqWomsPxtt5Mpz768fSykk
-	 TjU7IOkA7LeHzEkOym5F+72ZZeX6HA/uiOTCeBdj+kHJsXApq5iNwWpByVEorpF9XGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797935141;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 DKIM-Signature;
+	bh=FTfSDiYNb5Ahed3uTiYr77locx8sEe4Ei8nkCLl0TnU=;
+	b=mLKtK6rI6IO4fTTr6+qBGqx4BV9uAbRuaNkTJwTpHxNN7d3WCm5TczYz+xwWOtie96rm
+	 vbudm7WlOA0MEV2Qc/XYFf7kIQYLfj2hc5K61MM2I2lxbNkQi3bmRM7l9s4czPcwmdDoS
+	 OU/Yt3HlU8w9RuVeSoDAh6YNrPt0xgBTtvqfbqCZVdjFN20Y/mciqfXeTG0CUOb9QHdCN
+	 h2iQI2/Llr/tLb8z8zmzzb+uU98DIEAvQgWL3XvmRX2AgW2U1Zpjs5Y48uz5ilCExdYH7
+	 U/yoLNxci6kOyFyKtNsvreZddfsR8jKTlDc4sbKn1Qg4c5F8ABvm6L6l2zn4WWBMoJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=poczta.fm;
+	spf=pass smtp.mailfrom=poczta.fm;
+	dkim=pass header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=hLuN4ADB;
+	arc=none smtp.remote-ip=217.74.67.63
+Received: from smtpo63.interia.pl (smtpo63.interia.pl [217.74.67.63])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B089F606A31A
-	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 08:57:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B089F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-722196b4357so742862eaf.3
-        for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 00:57:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797929819; x=1798534619;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YLJLE3+2kykBEYwuXyvR6jAnGbfPLVnqDxu02W6Igag=;
-        b=C4R1EMfj5/ACyglC+SVNJLdeS6tJWthqKQ9VbhokLEDXmf0fzIHwu1Ckz0vcLOYQO3
-         Zj9eAaT3A5YrYn4JM9gfXa8ZUOI8iA1E/9yIe5bV/3zUPi/TrUybS9OKpWSbaCas8z1s
-         kih9LGOA7TjUnPfoi69b0YTAA5YRFZRZzJ38o+lBtL1sYx7GrBv8lV+X476hm64qfZoH
-         Xw3NvcmpnnXYKmq6OaBz3DH2ALh0/xnFLdc8wBMPjN7Mgx42rUZFGePr4T44lH+8LpgW
-         +35K5mqLj8PrM9tPuisvQrUNeXSwpPRxfcpzoKaaJrmPlkEhkNb66vWk/MvW+yr1JyHq
-         nozA==
-X-Gm-Message-State: AB4q+uE7SOQ6aVQZQLI9QguHiZKTYfjQ2HclluU69gem+BPDtZUcwO2O
-	W1ow5ouQEyWFsSEth3icJgi+IoJZ87w8uuCaKNrLuQhMSGZL/mF4rwqf5xPlt+/h+s7oeaf9Rm7
-	0/mXL7ukXK9WbYgckleg+pkXe2GG4i4kBfaNQ1Z4r5oJFmShwO6R3hiQsgqA=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA42606A68B
+	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 10:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CA42606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=poczta.fm
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=poczta.fm header.i=@poczta.fm header.a=rsa-sha256 header.s=dk header.b=hLuN4ADB
+Received: from nr200 (unknown [80.68.231.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by poczta.interia.pl (INTERIA.PL) with ESMTPSA;
+	Tue, 22 Dec 2026 11:25:31 +0100 (CET)
+Date: Tue, 22 Dec 2026 11:25:28 +0100
+From: Slawomir Stepien <sst@poczta.fm>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC] driver core: bind pre-assigned drivers regardless of
+ drivers_autoprobe
+Message-ID: <aypQGBk_wQhkEFFc@nr200>
+References: <b73ae1ce-daa0-46ac-a67d-300916f56d9e@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,71 +55,111 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:c5d2:20b0:71a:ef28:e45d with SMTP id
- 006d021491bc7-73ac68661e5mr710756eaf.59.1797929819744; Tue, 22 Dec 2026
- 00:56:59 -0800 (PST)
-Date: Tue, 22 Dec 2026 00:56:59 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2a3b5b.730ae3bf.1c51ce.0025.GAE@google.com>
-Subject: [moderation/CI] Re: Host support for SMT and Enhanced SMT Protection
-From: syzbot ci <syzbot+ci25b9e9143c37cd75@syzkaller.appspotmail.com>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b73ae1ce-daa0-46ac-a67d-300916f56d9e@mail.kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=poczta.fm; s=dk;
+	t=1797935132; bh=FTfSDiYNb5Ahed3uTiYr77locx8sEe4Ei8nkCLl0TnU=;
+	h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	b=hLuN4ADBRITsYSm8/OIZFxGn+fuaEwN8LDiWXn2rTJF0zYBZeWgugQrnavWjGKnwh
+	 DRjvciCxIXcvvYhOK5/aoBf5EpBUXjFUyZl1QiF3EJ0N1lEvWXwqjOkJsU1yZ1uPU2
+	 2FtTpstrZS6S+RCr0h9e+/JJXgsLrnr/s+8IWroU=
 
-syzbot ci has tested the following series
+Basically the same PATCH has been sent by Vineet Thakran:
+https://lore.kernel.org/all/20261220083029.57763-1-vineet789thakran@gmail.com/T/
+and has been reviewd by Greg.
 
-[v7] Host support for SMT and Enhanced SMT Protection
-https://lore.kernel.org/all/cover.1797289143.git.prsampat@amd.com
-* [Patch v7 1/3] KVM: SVM: Re-queue events that were never injected
-* [Patch v7 2/3] KVM: SVM: Add host support for SMT Protection
-* [Patch v7 3/3] KVM: SVM: Add host support for Enhanced SMT Protection
+One small thing this AI PACTH is doing better is with handling ACPI bus. After commit 57c59c0bda8b
+no_drivers can be use to skip ACPI bus, since nothing on it would attach.
 
-and found the following issue:
-kernel build error
+so for now:
+#syz reject
 
-Full report is available here:
-https://ci.syzbot.org/series/bb33533f-4ab7-4de7-9372-b3d41a26db5d
+On gru 18, 2026 17:00, 'syzbot' via syzkaller-upstream-moderation wrote:
+> A subsystem can assign dev->driver before registering the device with
+> device_add(), as usb_driver_claim_interface() does for secondary USB
+> interfaces. Because the device is not yet registered, driver-core binding
+> is deferred to device_add(), which calls device_initial_probe() ->
+> __device_attach() to invoke device_bind_driver() and attach
+> dev->p->knode_driver to the driver's device list.
+> 
+> Previously, device_initial_probe() gated the entire __device_attach() call
+> on sp->drivers_autoprobe. If drivers_autoprobe was disabled on the bus
+> before device_add() ran on a device with a pre-assigned dev->driver,
+> device_bind_driver() was skipped. That left a registered device with a
+> non-NULL dev->driver whose knode_driver remained unattached (n_klist ==
+> NULL). On subsequent unbind or device removal, __device_release_driver()
+> sees dev->driver and calls klist_remove(&dev->p->knode_driver), causing a
+> NULL pointer dereference in klist_put().
+> 
+> Move the autoprobe check into __device_attach() by adding an autoprobe
+> parameter so it only gates bus-driver scanning via bus_for_each_drv(),
+> while the pre-assigned dev->driver branch still runs under device_lock(dev)
+> to bind the driver or clear dev->driver on failure. Update device_attach()
+> to pass true for autoprobe, and change device_initial_probe() to check
+> !sp->no_drivers and pass sp->drivers_autoprobe into __device_attach().
+> 
+> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
+> Link: https://syzkaller.appspot.com/ai_job?id=8dc1725b-171c-4a85-89bb-c31bcc7cf860
+> To: "Danilo Krummrich" <dakr@kernel.org>
+> To: <driver-core@lists.linux.dev>
+> To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+> To: "Johan Hovold" <johan@kernel.org>
+> To: "Rafael J. Wysocki" <rafael@kernel.org>
+> To: "Kay Sievers" <kay.sievers@vrfy.org>
+> 
+> ---
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 521232519..a8d1d9665 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
+> @@ -1098,7 +1098,7 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+>  	put_device(dev);
+>  }
+>  
+> -static int __device_attach(struct device *dev, bool allow_async)
+> +static int __device_attach(struct device *dev, bool allow_async, bool autoprobe)
+>  {
+>  	int ret = 0;
+>  	bool async = false;
+> @@ -1118,7 +1118,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+>  			device_set_driver(dev, NULL);
+>  			ret = 0;
+>  		}
+> -	} else {
+> +	} else if (autoprobe) {
+>  		struct device_attach_data data = {
+>  			.dev = dev,
+>  			.check_async = allow_async,
+> @@ -1174,7 +1174,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+>   */
+>  int device_attach(struct device *dev)
+>  {
+> -	return __device_attach(dev, false);
+> +	return __device_attach(dev, false, true);
+>  }
+>  EXPORT_SYMBOL_GPL(device_attach);
+>  
+> @@ -1186,10 +1186,10 @@ void device_initial_probe(struct device *dev)
+>  	if (!sp)
+>  		return;
+>  
+> -	if (sp->drivers_autoprobe) {
+> -		ret = __device_attach(dev, true);
+> +	if (!sp->no_drivers) {
+> +		ret = __device_attach(dev, true, sp->drivers_autoprobe);
+>  		if (ret == 2)
+> -			__device_attach(dev, false);
+> +			__device_attach(dev, false, sp->drivers_autoprobe);
+>  	}
+>  
+>  	subsys_put(sp);
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
-***
-
-kernel build error
-
-tree:      kvm-next
-URL:       https://kernel.googlesource.com/pub/scm/virt/kvm/kvm/
-base:      dac9b004693f68b02a2848ead4a70c190233fdb2
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/a191376e-0a0f-434d-9524-fbe19e9fb23=
-2/config
-
-arch/x86/kvm/svm/sev.c:1050:9: error: no member named 'vcpu_id' in 'struct =
-sev_es_save_area'
-arch/x86/kvm/svm/sev.c:1055:9: error: no member named 'vcpu_sibling_mask' i=
-n 'struct sev_es_save_area'
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
-
-The email will later be sent to:
-[ashish.kalra@amd.com bp@alien8.de dave.hansen@linux.intel.com haiyangz@mic=
-rosoft.com kim.phillips@amd.com kvm@vger.kernel.org linux-doc@vger.kernel.o=
-rg linux-kernel@vger.kernel.org michael.roth@amd.com mingo@redhat.com nikun=
-j@amd.com pbonzini@redhat.com prsampat@amd.com seanjc@google.com tglx@kerne=
-l.org thomas.lendacky@amd.com wei.liu@kernel.org x86@kernel.org]
-
-If the report looks fine to you, reply with:
-#syz upstream
-
-If the report is a false positive, reply with
-#syz invalid
-
+-- 
+Slawomir Stepien
