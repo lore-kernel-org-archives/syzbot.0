@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953769;
-	b=v2EartbkoSzQPB0HxCe6dgzd/hQgIoGVlzTSc2n55DFfUo+5hMTOyDTyuXWoke2JVNlP
-	 aVfeM0lPMizeqH0tU7nQIBCLcC3yedZ8c323FrowbJ0lS/ZQw7ZR/1lZhjifAM2/5Q/LO
-	 vqdzR5kU5YukuWFi8W8P4ZFosyvm5iLvYpHR33RT0qum8ILUKygy2y7oD7etQeQmrWek1
-	 Q51/C0ZZz84PBlaqVh/ifxiaqF59T56IQZ8t8CcMrDWVmlSbexQij6TTOng9lcIWFL1jm
-	 JUoa3fXOlh50uRnogiMyTuUs8ZpmHff8Z00n/V3FIy0YTZ69Fc+mcXauZhmGwBm+sRw==
+	t=1797965228;
+	b=OvWVJnKsnT+cPeAzZ9hJjlZfwsZ+1FEWO4XFmUZiUTY6dgtMeguss8iWRQwcsqP99+GO
+	 eeGjC8NFqIS07ZzTfcCRLqQj5YFqUvZnLMiq2XhQXLW9DSMixQbkKPf6QVka0D5xOKnPF
+	 IeNiwhqnE8ULkFeuyqqF98oi8RmgKZ0hQHdFEGm4c/BMqr0CaVFSUTf7B8cRe7Uc2YiHJ
+	 XlhS4g9CNGL92Sn+xJ9dVKqAaHLbPMbfyhv8qkaboZ/RowOv9erMSNOeLGSHh4wrXysWO
+	 GZU8RrojlT2XGT3WxCA/UAJXTxPQD2+UNsmQqRQnZQ0eSqrBMBGEntLc8N8v8Z9Sc/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-	b=PBjD/r8QWA4xS91QKvQb6YMrR2bSzI4MfgVLoArRYLRXaKdxRGD+Nu4hHwlKcV652Mpw
-	 eyvGs0DSqiYpZjGmLASTbYO+cx2oWimpWTpUFBy5TujqSkHqrRWU3NvQr+vWanmsVzt8v
-	 KJ9OUQq5PVziZbkFFIYa9ggLG97O195Wn+6HaZa7oDtEjI/b4XZhHSDdYirjlRkoTmIVf
-	 gzPSNMAL01dwQw7oyxbQc4VNpwIpbDaS45LyytLHP/GwlYcl6hVhsK9+RCgjkLO7DRRfn
-	 dKNRvEYw28/uOitThJ+PzmY5W2puK1gwlOWQZuCq9jTwpiXvaMJvLM/bEEjirdeNwfQ==
+	bh=ORP4dtlnDctM5wmoxulZ51zhvE48CkxUlAzMIyaPrss=;
+	b=Q2slozRCVxUj0vXOaK/eCYcarSFVMX5EbnjZ62R5iaJ9YjF/chIHYLnMrJHS+weI1DIJ
+	 cEIdtQC/SBzoztTpbBBGcWQT445jLbb+rvvhTANhiZkOU4MGk1GeH2kESIyBjpKustcrb
+	 +oiUpj5HEorTS087blJsEgrB8aPfoIOQRbBftEN2x8DCu+MplBYMzeoYSSby0HRtVPlid
+	 +xMq5P6u1Co39DBOjNBoqnNqWrzotokcGAi2Nj4wgO0oASDYN265lEmxrUdbD/5MIVlCr
+	 k4O9SSyU/VHjotrNSZunNhZ6b9mFCM/OkLOr+rSiB1OWVeFEvaltLnrnmXl145ujSVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DLZqTpj2;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3Aj5llZ;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721AD606A333
-	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 15:36:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721AD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E86606A31A
+	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 18:47:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E86606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=DLZqTpj2
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-95157d59e0cso91990985a.2
-        for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 07:36:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3Aj5llZ
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c56ac34384bso194163766b.0
+        for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 10:47:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1797953768; x=1798558568; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797965226; x=1798570026; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-        b=DLZqTpj2noKphotU1KzUDP/EyxkGTfKak8VfCH20SGlgeofkDqM0k/P/K7X9lMiTd/
-         chS2nKxx7UfmGtwTEzaTfOOBPB68CuxgeoPTZGIFMVZYHNqIFLnK6kV/t9Ha0YzQ1CGf
-         mh91/bzhpkyu1EbpeEkd0hzIhtklH7rNDsXvO4bNxgVD6sGhWvLw674BA/fxc8uN+GlJ
-         Y+d6TTx8S5Swe2kAJqTj3Z4bgjcS+x+sEACgeDA0OvrlVGR/5Fo1QlXHqrnsUFdrHSvE
-         M9yTp/SI4iIsYBG0N4gZVqd+RMIEmagZTKU/jBKYqt4OUm1jazH6374J5idyifuV5+WQ
-         ISHg==
+        bh=ORP4dtlnDctM5wmoxulZ51zhvE48CkxUlAzMIyaPrss=;
+        b=y3Aj5llZUtIQwCozlpigeyqdfg10U9RrdlG9Kjz9AnXYApxxreKwEzzc28lXOE0lzx
+         KAaDvo8PPLSONXz36iNVdCG0YGa8Jycn9KiIoyWspYrcPzrRrWiXJv4y+9XhbaFE+yMv
+         IXvmF/bwaG+94XIMlMykG4ZvtEtwSTekRvkvenbrnODthsSiyWvebQSZ8P+0OZbAXLMu
+         oIf+Vct9VGiQHbxEB7IQVlBxkyfrK4k8l0vw8qUy5LlyybFfSJ7HjYOf0GTNoHeSLbuU
+         +PLwzDWPcjUpph4Dy0A537IEvM39IxhFJ0cKmNkR6O1CTF9mM4jzdRHSDBng0fI3+a8H
+         I2nQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953768; x=1798558568;
+        d=1e100.net; s=20260707; t=1797965226; x=1798570026;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Q6jOIz5TOi2zK6KGlo4H4khyrhYnu9aEIxDSJnTgV+A=;
-        b=wpj2pn5asV039jZbASHdK87nroKNjS/XsfyJAKf6u5gUA4pxULKwYHWlpKti11vcvJ
-         UwKrmNW/QtocfqBw8LOmsxXEij1u8A3sP0klNEREVuypv3KG6Cg6otsqahVMiC1THEqx
-         8rPW7Ieci35obV22eeu9xb1zmoSW2Zx06YSRHQyGhc802U+Lv/uAku48K72TngwUFOza
-         t5ZjpeGUNeDlngqV2idTkcEZyZtcZqro5LOD9WeW2gslMKIMOqfWK00g0J1/LLq2Gm6c
-         FaEfb5UOB92wO257UUHt+9A9EHrEK0dz1J2XvcKXir5Tbh5iyKc7yehY1KGxhA4iA+Qq
-         1A7A==
-X-Forwarded-Encrypted: i=1; AL+hErE7Jg20hZp16oRzR8PPEQovBkzpZ+5MP7NWuZrRtgwXGR4wGGu69YZoG5eV9Q1prErg3JF3Ass=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFJDAxE7mVT9Gqg01iqZIPfi1zbf+GoQ+7TTS66vR7S3s+TZbf0
-	P4FrXazs+caZEvL3k7W5HqWm7mTXHdMuqAKa/LoGV0QFDJbqlJjTw8R8YMFifeyH9Q==
-X-Gm-Gg: AZFdTZcmsPMnhNlVDNLZf42cuyY0D2hi+cis8AiVwPO1vEJuVxWcRdTM8U46RDyUelz
-	fOY4qgcDm7oGo8+quTsHy9Sdn1e5gRa+3ON091xggMD62YQP7NucBkQjS3djhx7pDLfs5RRIChB
-	jE+A+zTteesyIFZ0xJvWPDiUYqcup3UvWMFPOtGcA1MTi3O2M/rwFKMYQ5sc9BmG7oqSUHmrguS
-	v8IcFTmNZy8ZV1CwTlEKdhyVYBKf8B1D0qvhbV7j0M6Cwn6MRp8mPBEL40YVKff2VfDiYQlRW/4
-	RRNa9kqxj1TbWwCSLxcOhKrZhjwTBPfztBgGqbKXAs0yXBYht+t4AsF+EdJv5hImT40XT7AxFny
-	vvxM9wf/yliEaUtwRR+iBxviM0PX8KC4MMH9/8yuBgnO5rDt5kSYsfj0Y0dpKbS/I9Kdst6bX7d
-	E5R2oG4BvOELBqFGdZs1pajXt1/TJV6kACZxDAFzdNKeNBhZlv/kjmIZhLDhF5JsRuvQmBAeDV8
-	SkK1twGEmS716oEPdbD9pzd2ylFNB0RiBi+Jno/KnWlBDuWK8Bb+5iioQHa/niQjZ+Tpo7yeB88
-	oxzefkXeE4wJAp/a6TsX7MD7YRYjS0wvkXOoZzdB0s6N5fGjhp0=
-X-Received: by 2002:a05:620a:410c:b0:947:9410:f076 with SMTP id af79cd13be357-9562be1223cmr436522885a.55.1797953768270;
-        Tue, 22 Dec 2026 07:36:08 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::9a34])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm732919885a.33.2026.12.22.07.36.07
+        bh=ORP4dtlnDctM5wmoxulZ51zhvE48CkxUlAzMIyaPrss=;
+        b=IkYhfp99LWU7DS5v5fnijNR1ETR45qsb7v4dj5YYtNmieWgn5YivbJTetXlM8QIbPB
+         GBjSUE9rBt2jAcohFab0JCP8wHqeuSYkfLvM0ATG9zOiDRD7iMQgPSMHY+Vx9ijV/92o
+         8yYv6MeIcN1CfFb3WWuTPGrb1CrdLl16iRVhYlw2t3ktwJHHOszhQi50tOhULCqhUMbK
+         yCsahXiXWeOGJOKj/8FBHnkI7U7o/MXjoXWoK6s0m3XLwOgQ8N3Hkx1k/E45spa1pOQe
+         WRtkyUXGYMykJlDa3mzdYs5/uoiWP+DT6zJNpm0LNME9ZukndUqD9uo4gFPk7edl952R
+         iE1g==
+X-Forwarded-Encrypted: i=1; AL+hErEBSabjZJQzFT/gA2o4LW6Yk/TGKeWAxqkqo8Nx20ofMP+SYqX6iebZj8uZFbR8kGWOuxDpmuM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG/sdVZrRt+ny2z8W7qvO07TKjl8knBLC/z4/FKTU2yimwWSs69
+	O/RYyz3LCHVg4z7uS96u/hBMwPwEgg8GjJkkjeI2TA0IOM/6478VewZi9okotw==
+X-Gm-Gg: AZFdTZdsPBjUDNscCuDhcc0ptCKaWd5iMgiQ6jDZH4poQxXk916Qgi5KK9LVO2wX2iw
+	wkuqH8FthMMcHrOAfWwnhNcbZ/ICPxg2/gx9bpTIi2z4CuUJp9F8PrM7+YPVJhcCd/9hej0uamC
+	9X6XD+KPwaaTW7IjLZ2lfFu/x2UUX5p7q5Ov8Sf6YGWleC8VZif7OUeC5bMnHKfuyI+UvgR6qLs
+	Iar4qNfZmi4rLg1e2q2Z5DAX6f4H0a0HsBThrcPHpPP+dvYgFQlmj9SY5+4RVQv3CbJ9ZebuPeU
+	rBk/aYrmPLVqGpxHI42T1Y34i+nUxLL5Gw1XXpCPeGyvcnR9NDplymcHppcJA3PCbfi83GPlhPb
+	6/G8YPRnYB/MX5CDHtv6QgQ7HqUcdFzycGM9/VyPcEc+7B90sjTSF4tIm3OPHJrT6033TwHHItT
+	7HQdpTysfi94LtNaBMMIZJ+wQN6fYGoHg+C56yWbb923Lx3xTnKsj4gdtqSNZ8tOyIJkUYjOHBl
+	sklGaVcny4dovROIUtS5MuYhhVOV3L1Juf7xHTs29JBLN1/5sexfNu4w6SrbH7IgztoK7w5vkpd
+	d8FlLmhULkngZ5YFqcNXsGkOIlTn7y6VM7q1u/yqiVlcaB0wEn3DYSiHGnjo1rflWFVgS83UsS9
+	il39HIt9PgeiFN4tQmss9PIan
+X-Received: by 2002:a17:907:928b:b0:c55:5357:606e with SMTP id a640c23a62f3a-c59ea8264bdmr209991866b.32.1797965225876;
+        Tue, 22 Dec 2026 10:47:05 -0800 (PST)
+Received: from localhost ([188.146.172.28])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3168sm268477166b.35.2026.12.22.10.47.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:36:07 -0800 (PST)
-Date: Tue, 22 Dec 2026 10:36:05 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
-	Andrzej Pietrasiewicz <andrzej.p@samsung.com>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev
-Subject: Re: [PATCH v2] usb: gadget: f_mass_storage: use kern_path() and
- file_open_root()
-Message-ID: <b2f6dc55-7c79-4d46-8c1a-e94c41cca331@rowland.harvard.edu>
-References: <20261221145516.1166281-2-krystianmkaniewski@gmail.com>
- <b7c77bd2-766c-4535-976b-08fa08af6c1c@rowland.harvard.edu>
- <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
+        Tue, 22 Dec 2026 10:47:05 -0800 (PST)
+Date: Tue, 22 Dec 2026 19:47:04 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC] dm: reject empty request-based tables on bio-based
+ devices
+Message-ID: <g47uiyzaokll7r7rsgbzdqup7ovn66xfgleitjdyqkkokf7ooo@uvrirbpoman3>
+References: <68b311bf-3ee8-468c-948b-8afecfe64768@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -107,39 +99,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <33ec8288-729a-4251-aac1-b55d6ebe2b52@gmail.com>
+In-Reply-To: <68b311bf-3ee8-468c-948b-8afecfe64768@mail.kernel.org>
 
-On Tue, Dec 22, 2026 at 01:47:07PM +0100, Krystian Kaniewski wrote:
-> On 12/21/26 17:26, Alan Stern wrote:
-> > Why doesn't the new code also require the sb_writers lock, given that 
-> > it's doing basically the same thing as the old code?
-> The extra sb_writers lock comes from looking up the last component of
-> the path, not from opening the file itself. When filp_open() opens a
-> file with O_RDWR and the last component is not cached, the slow lookup
-> calls mnt_want_write(). This is the recursive lock in the report.
+The dm-table.c hunk is the right fix for this report. Keep it unchanged and
+drop the complete dm-mpath.c hunk; that hunk changes no-path timeout behavior
+which the selected reproducer does not exercise. The assembled v1 patch is not
+ready, and no runtime result is claimed for those complete v1 bytes.
+
+An empty multipath table retains request-mode private state. Inheriting the
+live bio table's public type hides that mismatch from table_load(), allowing
+suspend to reach blk-mq requeue work on a bio queue where that work was never
+initialized. Keeping the table request-based lets the existing compatibility
+check reject the request-on-bio load.
+
+Required changes:
+
+- Code: Remove the complete dm-mpath.c change, including the relocation of
+  enable_nopath_timeout() and the new timer_pending() guard. Keep the
+  dm-table.c hunk unchanged.
+
+- Commit message: Remove the no-path timer rationale and describe only the
+  empty request-table admission defect. Keep generated-content disclosure as
+  ordinary changelog prose, not as an Assisted-by trailer.
+
+Formatter-owned metadata:
+
+- Remove the malformed email-less Assisted-by trailer.
+- Drop the obsolete Mike Snitzer <snitzer@redhat.com> duplicate while keeping
+  Mike Snitzer <snitzer@kernel.org>.
+- Add Cc: stable@vger.kernel.org as a commit trailer and a prospective
+  moderation recipient.
+
+Kind Regards,
+BART CHRONOWSKI
+
+On Wed, Dec 16, 2026 at 06:59:40PM +0000, 'syzbot' via syzkaller-upstream-moderation wrote:
+> In dm_table_determine_type(), the request-based verification path
+> overwrites t->type with the live table's type when the new table's device
+> list is empty. If a bio-based mapped_device is active and userspace loads
+> an empty request-based table such as a multipath target with zero priority
+> groups, t->type is overwritten from DM_TYPE_REQUEST_BASED to
+> DM_TYPE_BIO_BASED (or DM_TYPE_DAX_BIO_BASED). This bypasses the
+> is_valid_type() check in table_load() and binds a request-based target onto
+> a bio-based device whose md->queue->requeue_work was never initialized and
+> whose bio mempools lack struct dm_bio_details padding. Subsequent suspend
+> or path-failure handling calls dm_mq_kick_requeue_list(), triggering
+> debugobjects and workqueue warnings on the uninitialized requeue_work (such
+> as "ODEBUG: assert_init not available" and warnings in
+> __queue_delayed_work() and __queue_work()). In addition, multipath_ctr()
+> arms m->nopath_timer via enable_nopath_timeout() before table_load()
+> validates the table type or initializes the device queue, allowing
+> queue_if_no_path_timeout_work() to run on an unvalidated or rejected table
+> when queue_if_no_path_timeout_secs is non-zero.
 > 
-> kern_path() resolves the path without taking that write lock. Then
-> file_open_root(&path, "", ...) opens the path returned by kern_path().
-> The empty name means there is no last component to look up, so the
-> mnt_want_write() call is skipped.
-
-I have to wonder why the lookups in filp_open() and kern_path() behave 
-so differently, even though they do pretty much the same thing.  This 
-seems like something that should be fixed in the VFS subsystem (although 
-I don't know anything about how it works so my feeling doesn't count for 
-much).
-
-> The same empty-name file_open_root() pattern is already used by the
-> open_by_handle_at() code in fs/fhandle.c and by namespacefs in
-> fs/nsfs.c.
+> Remove the live_table type inheritance from the request-based path in
+> dm_table_determine_type() while keeping the early return when the device
+> list is empty, since DM_TYPE_REQUEST_BASED is the only request-based mode
+> and preserving it ensures table_load() rejects incompatible bio-based
+> devices while still allowing valid empty request-based tables. Also move
+> the initial enable_nopath_timeout() call from multipath_ctr() to
+> multipath_resume(), guarded by !timer_pending(&m->nopath_timer) under
+> m->lock, so the timeout timer is only armed once the table has been
+> validated and activated and existing timer progress is preserved across
+> suspend and resume cycles.
 > 
-> The permission checks and the actual file open still happen. Only the
-> lookup step that caused the recursive sb_writers lock is avoided.
-
-Okay, that's fine.  Please resubmit the patch, including this 
-explanation of how it works in the patch description.  Also, add a very 
-brief comment in the code, explaining why the two-step lookup and open 
-is needed (i.e., to avoid locking problems if the file being opened is 
-in the same configfs filesystem as the parameter file).
-
-Alan Stern
+> Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+> Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
+> Link: https://syzkaller.appspot.com/ai_job?id=b3bc5962-a8f3-4ff0-9b30-914550b98722
+> To: "Alasdair Kergon" <agk@redhat.com>
+> To: "Benjamin Marzinski" <bmarzins@redhat.com>
+> To: <dm-devel@lists.linux.dev>
+> To: "Mikulas Patocka" <mpatocka@redhat.com>
+> To: "Mike Snitzer" <snitzer@kernel.org>
+> To: "Mike Snitzer" <snitzer@redhat.com>
+> 
+> ---
+> diff --git a/drivers/md/dm-mpath.c b/drivers/md/dm-mpath.c
+> index d2e94b96d..4113e2072 100644
+> --- a/drivers/md/dm-mpath.c
+> +++ b/drivers/md/dm-mpath.c
+> @@ -1259,10 +1259,6 @@ static int multipath_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+>  		goto bad;
+>  	}
+>  
+> -	spin_lock_irq(&m->lock);
+> -	enable_nopath_timeout(m);
+> -	spin_unlock_irq(&m->lock);
+> -
+>  	ti->num_flush_bios = 1;
+>  	ti->num_discard_bios = 1;
+>  	ti->num_write_zeroes_bios = 1;
+> @@ -1773,6 +1769,8 @@ static void multipath_resume(struct dm_target *ti)
+>  		set_bit(MPATHF_QUEUE_IF_NO_PATH, &m->flags);
+>  		clear_bit(MPATHF_SAVED_QUEUE_IF_NO_PATH, &m->flags);
+>  	}
+> +	if (!timer_pending(&m->nopath_timer))
+> +		enable_nopath_timeout(m);
+>  
+>  	DMDEBUG("%s: %s finished; QIFNP = %d; SQIFNP = %d",
+>  		dm_table_device_name(m->ti->table), __func__,
+> diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+> index 48f25ab6b..a95a0ecc0 100644
+> --- a/drivers/md/dm-table.c
+> +++ b/drivers/md/dm-table.c
+> @@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (list_empty(devices)) {
+> -		int srcu_idx;
+> -		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
+> -
+> -		/* inherit live table's type */
+> -		if (live_table)
+> -			t->type = live_table->type;
+> -		dm_put_live_table(t->md, srcu_idx);
+> +	if (list_empty(devices))
+>  		return 0;
+> -	}
+>  
+>  	ti = dm_table_get_immutable_target(t);
+>  	if (!ti) {
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+> 
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
+> 
+> -- 
+> You received this message because you are subscribed to the Google Groups "syzkaller-upstream-moderation" group.
+> To unsubscribe from this group and stop receiving emails from it, send an email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
+> To view this discussion visit https://groups.google.com/d/msgid/syzkaller-upstream-moderation/68b311bf-3ee8-468c-948b-8afecfe64768%40mail.kernel.org.
