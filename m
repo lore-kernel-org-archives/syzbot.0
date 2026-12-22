@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797911198;
-	b=URa0Xf/Ctbb47hhoGk2un4KQikARd0XIkxJKY6eEHg7YvuM+dJM2hUCU+6TrqYzDRsK6
-	 UzsditPueMVrp2prM2drOUxyj4cgJYD2OsYBqZKZUmcP15aysJjnOn34cFGjxCMS2wOtx
-	 R0MO0+SonOj+syZiFj4u90wLfCxQWV8hCaYJdS2Xex7QWVMhjhZwrrkO5TdGMeS/mXOod
-	 uhDjdOTAyvxkmi9DS/YxtQzeKP8xcIvRLjtl05Oe7zJJRs42c9oun30r276jznQZKArLg
-	 0AaRDuDtmoxYsZfVNcUMScwr8puREVHJda7VP82tbR9CBd8ISCSd/VeWCzUAx/8/zMw==
+	t=1797929821;
+	b=WfN8sbrqGpM2DoHE1otsWU1WKNRi4An8FOk+9BU4GQaZwCmT3PaoNVxIFpVQGP1RmrgW
+	 mQEFuGMDelkX+uK/Yrf6X6ux2/kRmZxwLhSk9d5vW4kEsHFtilcdrW4zg4yz/1O1/aI5R
+	 aoAiWSu3OnqXo4N4dM5JHMQ5FJFKzd7ggwArs+8K0GoO+9RNStZfl5eB251GQVLfHiHYn
+	 k1ywTtaLrIrkw6RdQKBoJsdMAK+BPxh+Zcfgej67D/VCUmrXmJm6S1ZZYZGVtA0ZtctYa
+	 JGf6rjt0+eIeQWffXOfhhgNzrk+JmXiZkvqJT3Tm9LftGV6mGlgXVq3BqB3kxEqlekw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797911198;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=j7qO6Sl7t7LC1FnXT5l7Vs01LW1jvmZT7HEXmYlIrF4=;
-	b=J2Vvvh2aOnlhi2Pvm5+wT51WtVE0WqUdnuu5wMh4UAV7uI/ePB4GWmMLs/YEU5TEaT0F
-	 n+o1N/PGcTo8Mi25DKui408ChN3vYKL5nIoUbpFGFL/O7hRCnOjyB7IW8KSfG0+jlUziZ
-	 WwD86d3/LXsdfIGMjSBipdpEWxvwVFFj4tFYDphUiOxySV1a/KjRZgkVRQhhc982ahzyA
-	 pFPEceLCpEpximhBSRgG4kJKEvjTk4lfhDYq6oy+Nt9zcuuCKLdna4kCfOYP1NjT1Yy0J
-	 bvwunYUlxs+neaUFiHDK0J2VU3V8TGLEjaflXN+M1uylBgQJ25VT9N7oarscUeTmn3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929821;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YLJLE3+2kykBEYwuXyvR6jAnGbfPLVnqDxu02W6Igag=;
+	b=PwChHzDYIbo2uut4SlpB8/YDy5zos38i3DeTmHNy1VZkLrNuHENMS88aC6DE3vrw2Ail
+	 y0oHI2lmDOMjsGp691hgfEhZsPrk9rQG+V20LCOG6xY9FGB59/WXebYQWS3w2HzBfagAO
+	 MI3mxYn4xs8O9NOZeqxr9pQG3igNyJIkH5njzYLUNj7JmE2Aw6wvovL3bk7fRgS/XGKWa
+	 x5CMq847+h3eyv6QD16CF381clKsi9cE7iKA/gyXLC4D0HuPqWomsPxtt5Mpz768fSykk
+	 TjU7IOkA7LeHzEkOym5F+72ZZeX6HA/uiOTCeBdj+kHJsXApq5iNwWpByVEorpF9XGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlzFvPC3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D8C64606A31A
-	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 03:46:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlzFvPC3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 541071F000D9;
-	Tue, 22 Dec 2026 03:46:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797911198;
-	bh=j7qO6Sl7t7LC1FnXT5l7Vs01LW1jvmZT7HEXmYlIrF4=;
-	h=From:To:Cc:Subject:Date;
-	b=XlzFvPC3aZN21XN8P+SbYrayMg0gWzFvKeaJKYrYQ2tIVjPLH9j40g0mk8W1QC+b3
-	 PYnAGcgnHlr+3rbFYmoYQznR7JdwOM5C0GPenaFcUSYL08UrMTkQgffkXk7KMwP/qQ
-	 Qn4xw/181sg+cr+HJGON0zJJk4GzT9LhEWJpmFBgEWQHbvY1Vy0NlWSK7WJR0sLTkQ
-	 ymKsycuUGPNPqvQuIhc7FX/yHeV6GdP6u87SZ5LHlbEBrrR7kroRds3G7uqB4hAxIo
-	 +2+wZCSEUeVKDw/b9mYbI6hO8/NkXHajy/nAGI8AI9Ato3NFwEC1tpByM6qJdhVyFf
-	 Qn1YXLpiBRFnA==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] mtd: phram: Validate physical address range in phram_setup()
-Message-ID: <6da9a113-d64c-4ba0-b8db-f95711dd688a@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B089F606A31A
+	for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 08:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B089F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-722196b4357so742862eaf.3
+        for <syzbot@lists.linux.dev>; Tue, 22 Dec 2026 00:57:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797929819; x=1798534619;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YLJLE3+2kykBEYwuXyvR6jAnGbfPLVnqDxu02W6Igag=;
+        b=C4R1EMfj5/ACyglC+SVNJLdeS6tJWthqKQ9VbhokLEDXmf0fzIHwu1Ckz0vcLOYQO3
+         Zj9eAaT3A5YrYn4JM9gfXa8ZUOI8iA1E/9yIe5bV/3zUPi/TrUybS9OKpWSbaCas8z1s
+         kih9LGOA7TjUnPfoi69b0YTAA5YRFZRZzJ38o+lBtL1sYx7GrBv8lV+X476hm64qfZoH
+         Xw3NvcmpnnXYKmq6OaBz3DH2ALh0/xnFLdc8wBMPjN7Mgx42rUZFGePr4T44lH+8LpgW
+         +35K5mqLj8PrM9tPuisvQrUNeXSwpPRxfcpzoKaaJrmPlkEhkNb66vWk/MvW+yr1JyHq
+         nozA==
+X-Gm-Message-State: AB4q+uE7SOQ6aVQZQLI9QguHiZKTYfjQ2HclluU69gem+BPDtZUcwO2O
+	W1ow5ouQEyWFsSEth3icJgi+IoJZ87w8uuCaKNrLuQhMSGZL/mF4rwqf5xPlt+/h+s7oeaf9Rm7
+	0/mXL7ukXK9WbYgckleg+pkXe2GG4i4kBfaNQ1Z4r5oJFmShwO6R3hiQsgqA=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,220 +57,71 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Tue, 22 Dec 2026 03:46:38 +0000 (UTC)
+X-Received: by 2002:a05:6820:c5d2:20b0:71a:ef28:e45d with SMTP id
+ 006d021491bc7-73ac68661e5mr710756eaf.59.1797929819744; Tue, 22 Dec 2026
+ 00:56:59 -0800 (PST)
+Date: Tue, 22 Dec 2026 00:56:59 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2a3b5b.730ae3bf.1c51ce.0025.GAE@google.com>
+Subject: [moderation/CI] Re: Host support for SMT and Enhanced SMT Protection
+From: syzbot ci <syzbot+ci25b9e9143c37cd75@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-phram_setup() parses the user-supplied start address and length from the
-phram module parameter as 64-bit values via parse_num64() and passes them
-to register_device(), which always maps the region uncached via ioremap()
-in phram_map() because pdev is NULL. Because phram_setup() does not
-validate the start address, address wraparound, size_t truncation, or
-overlap with active System RAM, writing an out-of-range address such as
-0x8000000000000000 to /sys/module/phram/parameters/phram causes
-__ioremap_caller() on x86 to fail phys_addr_valid(), log "ioremap: invalid
-physical address 8000000000000000", and trigger WARN_ON_ONCE(). Similarly,
-an in-bounds address overlapping active System RAM can trigger the RAM
-warning in __ioremap_caller().
+syzbot ci has tested the following series
 
-Two related bugs exist in the same parameter parsing path: parse_num64()
-shifts *num64 even when kstrtou64() fails and does not check for left-shift
-overflow when applying "ki", "Mi", or "Gi" suffixes, and the parse_err()
-macro returns 1 directly, bypassing the error label in phram_setup() so
-that the name allocated by parse_name() is leaked and callers such as
-param_attr_store() and init_phram() receive 1 instead of a negative errno.
+[v7] Host support for SMT and Enhanced SMT Protection
+https://lore.kernel.org/all/cover.1797289143.git.prsampat@amd.com
+* [Patch v7 1/3] KVM: SVM: Re-queue events that were never injected
+* [Patch v7 2/3] KVM: SVM: Add host support for SMT Protection
+* [Patch v7 3/3] KVM: SVM: Add host support for Enhanced SMT Protection
 
-Validate the page-aligned physical address range in phram_setup() before
-calling register_device(): check start + len - 1 for 64-bit overflow with
-check_add_overflow(), round the range outward to PAGE_SIZE boundaries, and
-reject ranges where aligned_end exceeds iomem_resource.end (matching the
-upper bound checked by phys_addr_valid() on x86), where aligned_end -
-aligned_start is at least SIZE_MAX & PAGE_MASK (preventing size_t
-truncation and PAGE_ALIGN() wraparound), or where region_intersects()
-reports overlap with IORESOURCE_SYSTEM_RAM. In parse_num64(), return
-immediately on kstrtou64() failure and replace the unchecked shift with
-check_shl_overflow(), returning -ERANGE on overflow. Remove parse_err() and
-replace its callers with pr_err(), returning -ENOSPC or -EINVAL before name
-is allocated and jumping to the error label afterwards so name is freed and
-a negative error code is returned.
+and found the following issue:
+kernel build error
 
-Performing these checks in phram_setup() leaves device tree reserved-memory
-handling in phram_probe() unchanged.
+Full report is available here:
+https://ci.syzbot.org/series/bb33533f-4ab7-4de7-9372-b3d41a26db5d
 
-Fixes: 2a46f8357038 ("mtd: phram: Make phram 64-bit compatible")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+41f8bfd767f824810adc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=41f8bfd767f824810adc
-Link: https://syzkaller.appspot.com/ai_job?id=1c487787-1263-46f7-8196-0bb4e025470a
-To: "Joern Engel" <joern@lazybastard.org>
-To: <linux-mtd@lists.infradead.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-To: "Richard Weinberger" <richard@nod.at>
-To: "Vignesh Raghavendra" <vigneshr@ti.com>
-To: "Alexander Sverdlin" <alexander.sverdlin@nsn.com>
+***
+
+kernel build error
+
+tree:      kvm-next
+URL:       https://kernel.googlesource.com/pub/scm/virt/kvm/kvm/
+base:      dac9b004693f68b02a2848ead4a70c190233fdb2
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/a191376e-0a0f-434d-9524-fbe19e9fb23=
+2/config
+
+arch/x86/kvm/svm/sev.c:1050:9: error: no member named 'vcpu_id' in 'struct =
+sev_es_save_area'
+arch/x86/kvm/svm/sev.c:1055:9: error: no member named 'vcpu_sibling_mask' i=
+n 'struct sev_es_save_area'
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd7..3666f7584 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -19,11 +19,15 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
- #include <linux/io.h>
-+#include <linux/ioport.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
-+#include <linux/math.h>
-+#include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/moduleparam.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/mtd/mtd.h>
- #include <asm/div64.h>
-@@ -207,9 +211,13 @@ static int parse_num64(uint64_t *num64, char *token)
- 	}
- 
- 	ret = kstrtou64(token, 0, num64);
--	*num64 <<= shift;
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	if (check_shl_overflow(*num64, shift, num64))
-+		return -ERANGE;
-+
-+	return 0;
- }
- 
- static int parse_name(char **pname, const char *token)
-@@ -239,11 +247,6 @@ static inline void kill_final_newline(char *str)
- }
- 
- 
--#define parse_err(fmt, args...) do {	\
--	pr_err(fmt , ## args);	\
--	return 1;		\
--} while (0)
--
- #ifndef MODULE
- static int phram_init_called;
- /*
-@@ -264,12 +267,16 @@ static int phram_setup(const char *val)
- 	char *name;
- 	uint64_t start;
- 	uint64_t len;
-+	uint64_t end, aligned_start, aligned_end;
-+	size_t aligned_len;
- 	uint64_t erasesize = PAGE_SIZE;
- 	uint32_t rem;
- 	int i, ret;
- 
--	if (strnlen(val, sizeof(buf)) >= sizeof(buf))
--		parse_err("parameter too long\n");
-+	if (strnlen(val, sizeof(buf)) >= sizeof(buf)) {
-+		pr_err("parameter too long\n");
-+		return -ENOSPC;
-+	}
- 
- 	strcpy(str, val);
- 	kill_final_newline(str);
-@@ -277,11 +284,15 @@ static int phram_setup(const char *val)
- 	for (i = 0; i < 4; i++)
- 		token[i] = strsep(&str, ",");
- 
--	if (str)
--		parse_err("too many arguments\n");
-+	if (str) {
-+		pr_err("too many arguments\n");
-+		return -EINVAL;
-+	}
- 
--	if (!token[2])
--		parse_err("not enough arguments\n");
-+	if (!token[2]) {
-+		pr_err("not enough arguments\n");
-+		return -EINVAL;
-+	}
- 
- 	ret = parse_name(&name, token[0]);
- 	if (ret)
-@@ -289,34 +300,57 @@ static int phram_setup(const char *val)
- 
- 	ret = parse_num64(&start, token[1]);
- 	if (ret) {
--		parse_err("illegal start address\n");
-+		pr_err("illegal start address\n");
- 		goto error;
- 	}
- 
- 	ret = parse_num64(&len, token[2]);
- 	if (ret) {
--		parse_err("illegal device length\n");
-+		pr_err("illegal device length\n");
- 		goto error;
- 	}
- 
- 	if (token[3]) {
- 		ret = parse_num64(&erasesize, token[3]);
- 		if (ret) {
--			parse_err("illegal erasesize\n");
-+			pr_err("illegal erasesize\n");
- 			goto error;
- 		}
- 	}
- 
- 	if (len == 0 || erasesize == 0 || erasesize > len
- 	    || erasesize > UINT_MAX) {
--		parse_err("illegal erasesize or len\n");
-+		pr_err("illegal erasesize or len\n");
- 		ret = -EINVAL;
- 		goto error;
- 	}
- 
- 	div_u64_rem(len, (uint32_t)erasesize, &rem);
- 	if (rem) {
--		parse_err("len is not multiple of erasesize\n");
-+		pr_err("len is not multiple of erasesize\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	if (check_add_overflow(start, len - 1, &end)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	aligned_start = round_down(start, PAGE_SIZE);
-+	aligned_end = end | (PAGE_SIZE - 1);
-+	if (aligned_end > iomem_resource.end ||
-+	    aligned_end - aligned_start >= (SIZE_MAX & PAGE_MASK)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	aligned_len = aligned_end - aligned_start + 1;
-+	if (region_intersects(aligned_start, aligned_len, IORESOURCE_SYSTEM_RAM,
-+			      IORES_DESC_NONE) != REGION_DISJOINT) {
-+		pr_err("system RAM cannot be mapped\n");
- 		ret = -EINVAL;
- 		goto error;
- 	}
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
+The email will later be sent to:
+[ashish.kalra@amd.com bp@alien8.de dave.hansen@linux.intel.com haiyangz@mic=
+rosoft.com kim.phillips@amd.com kvm@vger.kernel.org linux-doc@vger.kernel.o=
+rg linux-kernel@vger.kernel.org michael.roth@amd.com mingo@redhat.com nikun=
+j@amd.com pbonzini@redhat.com prsampat@amd.com seanjc@google.com tglx@kerne=
+l.org thomas.lendacky@amd.com wei.liu@kernel.org x86@kernel.org]
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+If the report looks fine to you, reply with:
+#syz upstream
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+If the report is a false positive, reply with
+#syz invalid
+
