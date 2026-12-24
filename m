@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051015;
-	b=3Mk/5JVquj3tAFvqEet4vXeBuxYxwLInzgQ11Tb0nyzQu3fdZaA9aHUtcHPEQ0Jk7Mnc
-	 ObF1ix39GamXZ2C0XS/waZQOSzgNXAR9zkIs6tJX4UJ7Y+P3Lm/o89yS6fGK73YtJRHHY
-	 iHPCFeygS4aFomJPLKkeE7cIjr5rRW0rOYbhydZdyTIw2hNRlh/AA9DpwFIJADJLcVVTI
-	 jrJ0gbxA1Nc4k4BI4JioR90/Ux+8HasdWKVSh5UVmnUuYmdW+04nPjTzTVQhYf+UZ+zoa
-	 OhywsiYtBWtkE0VRJzkLNDdDrj813yFiU1B34fnjqCuqwt714zmr7zXuzeQhJly3Www==
+	t=1798074985;
+	b=hZA/a/442DtuHOZCX04Bl/7z6hO99czP8JCY/XTM6byF2MIkg8ZS/x0sCicsdp7Ha+tD
+	 LOYU2TCAYPCq5CGOXe9xtjV8mYoXWO3F7ewlmwIriu6+HRkG/TH5chQb6lKgzxvDSE77P
+	 MKPLFVtpuK0hMY9sA5WFDRCdJEDr9u14LC7CXE5Zi+Kuh7eeOUjV+kRV7ajpm/DsRDQVr
+	 yAiu9RPCAtpAOYnSdnBkIfVR5fEitqHGOz8lrdVj5ExnOYuR8YDySRgjXhXM7f+1GOrr2
+	 Vh1T+43S7+GxDam9CWG5xouEdHV5dJaWCKP2yDiWO6mkk0F7rawoJOgO6zZ6MH/jHlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074985;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=G5wUJBYBx+woaSgxgq/YsNsFC9eFONNmSCjUQllbueU=;
-	b=g9rJcXqhutypz/WCDAbXKbeJAkQ5bA5TJXHLZVXyFy+wx0A3yTJ00RkbS6PpTRjoLIxM
-	 Sru0BiZlDi5Cz+5DfAQXSAbhrAybQIpx9+Yfa2R1I4vsIxdiUmVgSIjNzVqeiNvP/ckSH
-	 MubmII/6MghShHoChUFzG6ZjP8+e/Qs89TA80yRzTSBfTHdXKE4D3ChpdwA22rC6i7+Kk
-	 uc07P0GTm53j/6jUbaCFFnvDzk/oKMMvfounGzbilTYafzfCAom/W1GeCfsQ7VtibPcAl
-	 BmUkV6yKFH2q+KLFDpIu/xm3Aysuel+ogmD+eMD32pjedDDXcRmrof++ZmS09qD3BkA==
+	bh=yJ5bxvZx6YACsdet34VRdf13iRHiL+O0Bxz8t4a+nNE=;
+	b=rs5oRe/pzKBzDSdhNnap74uXZ4lXMQspiPNmqjGdimNLpxMSGIkLEj98gOiWWPoPbChT
+	 jG4Sf8wLUpmC9x5xv2GhQFZwmUp2f/u8B3NV1cNnm5TdPE0sS8GIntq5Qg18eLhz6lC5q
+	 1lNmRcWLxNcB8ogt8JpfxItzpWCP23383IA9gW/jDrFWGWIMv9x/Z6cMOnjy5QnbWZRQG
+	 pkuAOD5oxpBvpnLDM3pTQrw96s+41PrbXrOXjloSxh2W2DK3Bs9xyw9HQ7Q7ay/06L4zo
+	 zfjsyHdqUwxTtkAX820o/dHbEIPif0yNfiRN6NxFnYCFyZtT04ZBprmz+VTi4tZlJmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/y6Dynk";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+mkqodi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B8926606A31A
-	for <syzbot@lists.linux.dev>; Wed, 23 Dec 2026 18:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6E07606A31F
+	for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 01:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/y6Dynk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 46BE21F000D9;
-	Wed, 23 Dec 2026 18:36:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+mkqodi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 446471F000D9;
+	Thu, 24 Dec 2026 01:16:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051015;
-	bh=G5wUJBYBx+woaSgxgq/YsNsFC9eFONNmSCjUQllbueU=;
+	s=k20260515; t=1798074985;
+	bh=yJ5bxvZx6YACsdet34VRdf13iRHiL+O0Bxz8t4a+nNE=;
 	h=From:To:Cc:Subject:Date;
-	b=c/y6DynkXaDBkQGAfSwfXuL/nUtju/PqAhZzMyLsIx/iBCIZD8rYCN5r9SGkhtXA0
-	 s3zrc5TJiYu5chxZJkOUN7bhpqDJuUBLrcRDevyLuURSUyKTlyileHJ1DRHqvPzw1s
-	 u0pGolBd5lwKIRh++W/XFDdKs4l5dLpDSSxQwyPIBm7XFRX/FJoTkbmSEUm2eI1GqF
-	 ukOy75IRr67pe5gzJVw/4Dt0KTri8ZdoO2JcfX/YW1+tYsI2WNMsKwmZbq311SAPkE
-	 gYqHOMMhfXW9oJ418rQj9jUPMZnKbjCqUzSo1EDzRwor2Pd28SRGmIS/0E4KZpkgqJ
-	 mpAOnU4UzkExQ==
+	b=M+mkqodiV22veCncjqfd9GNveO3EYF2jbIzpcPpCbqG5Rm1N1v0+6xGklZfdPd2lw
+	 mAtOvop7CQ1927TGJM4uOh3B2LX3Cx+mxrMaAkfeIXNDqO8gouTPaP1cbb1vkuEINI
+	 9LK9fVE8xto9xE8+X9jTvyfx1S5jcu2TzWlrhVD3IHPhAZxn1MJO/NAQBD+PZ8yUnq
+	 ghAWyOj8hukjN4Kx1+t3TKTP+gzDgboJJ1mWpc6Glo52dCx+hrbYL1FYZ1j5sBBtYw
+	 MOhOZmVlRUTxgLAWfjOqw3iXnSR99/mjZvfIVpFsjM1AK+EZibIDsR73t5VdsRy2zC
+	 GHBXE+XOPwbHA==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] dm-table: do not overwrite t->type for empty request-based tables
-Message-ID: <dafa5c81-f95a-4728-9819-aac273228d70@mail.kernel.org>
+Subject: [PATCH RFC] media: dvb-core: fix OOB read in dtv_property_process_get() debug log
+Message-ID: <ccfa5273-c8d1-4df7-a35c-1fe559a3eb39@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,82 +55,181 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Wed, 23 Dec 2026 18:36:55 +0000 (UTC)
+Date: Thu, 24 Dec 2026 01:16:25 +0000 (UTC)
 
-In dm_table_determine_type(), the verify_rq_based path unconditionally
-overwrites t->type with live_table->type when the table has no underlying
-devices. If an empty request-based table (such as a multipath target with 0
-priority groups and the default request-based queue_mode) is loaded onto a
-mapped_device whose live table is bio-based (DM_TYPE_BIO_BASED or
-DM_TYPE_DAX_BIO_BASED), t->type is silently changed to the bio-based type.
-This bypasses the is_valid_type() check in table_load() and allows a
-request-based target instance to be bound to a bio-based mapped_device
-whose md->queue was never initialized via dm_mq_init_request_queue(),
-leaving md->queue->requeue_work and its embedded timer_list
-zero-initialized.
+Commit 60f0618d157b ("media: dvb-core: frontend: make GET/SET safer")
+unified the dev_dbg() call in dtv_property_process_get() to format
+tvp->u.buffer.data with "%*ph" while passing the unsanitized,
+userspace-controlled tvp->u.buffer.len instead of the bounded local
+variable len. Because dvb_get_property() and
+dvb_frontend_handle_compat_ioctl() allocate the property array with
+memdup_array_user(), scalar property commands leave tvp->u.buffer.len
+holding arbitrary userspace data. When dynamic debug is enabled and a
+scalar property on the last array element has tvp->u.buffer.len larger than
+the bytes remaining from u.buffer.data to the end of the struct (60 bytes
+for struct dtv_property, 56 bytes for struct compat_dtv_property),
+hex_string() caps the width at 64 and causes a KASAN slab-out-of-bounds
+read past the end of the slab object.
 
-When such a mismatched multipath table is suspended with
-dm_noflush_suspending() returning false, multipath_presuspend() calls
-queue_if_no_path() and process_queued_io_list(), which sees m->queue_mode
-== DM_TYPE_REQUEST_BASED and invokes dm_mq_kick_requeue_list(). That
-reaches kblockd_mod_delayed_work_on() -> mod_delayed_work_on() ->
-__timer_delete() on the uninitialized timer_list, triggering an "ODEBUG:
-assert_init not available (active state 0)" warning. The same type mismatch
-also causes dm_table_alloc_md_mempools() to size bio-based bio_set front
-padding using the request-based ti->per_io_data_size instead of
-multipath_per_bio_data_size(), and would allow a pure request-based target
-without a .map callback to be loaded onto a bio-based device.
+Format the debug output in dtv_property_process_get() according to the
+active tvp->u union member so userspace tvp->u.buffer.len is never passed
+as a format width. For DTV_ENUM_DELSYS, add a BUILD_BUG_ON() check that
+MAX_DELSYS fits in tvp->u.buffer.data, log using ncaps directly without
+clamping zero to one, and return early. For the DTV_STAT_* commands, select
+the source struct dtv_fe_stats pointer in the switch, copy it into
+tvp->u.st, clamp tvp->u.st.len to MAX_DTV_STATS instead of modifying
+tvp->u.buffer.len (which overlaps bytes 3..6 of
+tvp->u.st.stat[3].uvalue/svalue), and log tvp->u.st.stat bounded by
+tvp->u.st.len * sizeof(*tvp->u.st.stat). For the remaining scalar commands,
+log tvp->u.data as a 32-bit hex value.
 
-Remove the dm_get_live_table() lookup and t->type = live_table->type
-assignment from the list_empty(devices) branch under verify_rq_based,
-leaving only the early return 0. That inheritance was added by commit
-6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table
-is loaded") to preserve all_blk_mq and distinguish legacy from blk-mq
-request-based types; DM now has only a single request-based mode
-(DM_TYPE_REQUEST_BASED), and every path reaching verify_rq_based already
-has t->type set to DM_TYPE_REQUEST_BASED. Preserving t->type lets
-table_load() reject bio-based to request-based transitions with -EINVAL via
-is_valid_type(), while keeping the early return preserves legitimate empty
-request-based tables that must skip the immutable target and
-iterate_devices checks. Dropping dm_get_live_table() and
-dm_put_live_table() also removes an unnecessary SRCU read-side critical
-section.
+Also fix an off-by-one bug in dtv_cmd_name() by passing
+ARRAY_SIZE(dtv_cmds) instead of DTV_MAX_COMMAND to array_index_nospec(),
+since dtv_cmds has DTV_MAX_COMMAND + 1 elements and
+DTV_SCRAMBLING_SEQUENCE_INDEX (cmd == DTV_MAX_COMMAND) was previously
+masked to index 0.
 
-Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+9cf2323736f7b184d7bd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9cf2323736f7b184d7bd
-Link: https://syzkaller.appspot.com/ai_job?id=de214094-bdf9-42fc-9392-76e1da74c4cc
-To: "Alasdair Kergon" <agk@redhat.com>
-To: "Benjamin Marzinski" <bmarzins@redhat.com>
-To: <dm-devel@lists.linux.dev>
-To: "Mikulas Patocka" <mpatocka@redhat.com>
-To: "Mike Snitzer" <snitzer@kernel.org>
-To: "Mike Snitzer" <snitzer@redhat.com>
+Fixes: 60f0618d157b ("media: dvb-core: frontend: make GET/SET safer")
+
+Fixes: 60f0618d157b ("media: dvb-core: frontend: make GET/SET safer")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+68d67e870f34e6cee72e@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=68d67e870f34e6cee72e
+Link: https://syzkaller.appspot.com/ai_job?id=2c2c43c0-05c0-4554-bcf1-f0ce2372e83e
+To: <linux-media@vger.kernel.org>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
+Cc: "Ricardo Ribalda" <ribalda@chromium.org>
 
 ---
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 48f25ab6b..a95a0ecc0 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
+index 0286da57f..a54d0e6f7 100644
+--- a/drivers/media/dvb-core/dvb_frontend.c
++++ b/drivers/media/dvb-core/dvb_frontend.c
+@@ -1162,7 +1162,7 @@ static char *dtv_cmds[DTV_MAX_COMMAND + 1] = {
+ 
+ static char *dtv_cmd_name(u32 cmd)
+ {
+-	cmd = array_index_nospec(cmd, DTV_MAX_COMMAND);
++	cmd = array_index_nospec(cmd, ARRAY_SIZE(dtv_cmds));
+ 	return dtv_cmds[cmd];
+ }
+ 
+@@ -1348,18 +1348,22 @@ static int dtv_property_process_get(struct dvb_frontend *fe,
+ 				    struct file *file)
+ {
+ 	int ncaps;
+-	unsigned int len = 1;
++	const struct dtv_fe_stats *stats = NULL;
+ 
+ 	switch (tvp->cmd) {
+ 	case DTV_ENUM_DELSYS:
++		BUILD_BUG_ON(MAX_DELSYS > sizeof(tvp->u.buffer.data));
+ 		ncaps = 0;
+ 		while (ncaps < MAX_DELSYS && fe->ops.delsys[ncaps]) {
+ 			tvp->u.buffer.data[ncaps] = fe->ops.delsys[ncaps];
+ 			ncaps++;
+ 		}
+ 		tvp->u.buffer.len = ncaps;
+-		len = ncaps;
+-		break;
++		dev_dbg(fe->dvb->device,
++			"%s: GET cmd 0x%08x (%s) len %u: %*ph\n",
++			__func__, tvp->cmd, dtv_cmd_name(tvp->cmd),
++			tvp->u.buffer.len, ncaps, tvp->u.buffer.data);
++		return 0;
+ 	case DTV_FREQUENCY:
+ 		tvp->u.data = c->frequency;
+ 		break;
+@@ -1535,52 +1539,28 @@ static int dtv_property_process_get(struct dvb_frontend *fe,
+ 
+ 	/* Fill quality measures */
+ 	case DTV_STAT_SIGNAL_STRENGTH:
+-		tvp->u.st = c->strength;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->strength;
+ 		break;
+ 	case DTV_STAT_CNR:
+-		tvp->u.st = c->cnr;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->cnr;
+ 		break;
+ 	case DTV_STAT_PRE_ERROR_BIT_COUNT:
+-		tvp->u.st = c->pre_bit_error;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->pre_bit_error;
+ 		break;
+ 	case DTV_STAT_PRE_TOTAL_BIT_COUNT:
+-		tvp->u.st = c->pre_bit_count;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->pre_bit_count;
+ 		break;
+ 	case DTV_STAT_POST_ERROR_BIT_COUNT:
+-		tvp->u.st = c->post_bit_error;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->post_bit_error;
+ 		break;
+ 	case DTV_STAT_POST_TOTAL_BIT_COUNT:
+-		tvp->u.st = c->post_bit_count;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->post_bit_count;
+ 		break;
+ 	case DTV_STAT_ERROR_BLOCK_COUNT:
+-		tvp->u.st = c->block_error;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->block_error;
+ 		break;
+ 	case DTV_STAT_TOTAL_BLOCK_COUNT:
+-		tvp->u.st = c->block_count;
+-		if (tvp->u.buffer.len > MAX_DTV_STATS * sizeof(u32))
+-			tvp->u.buffer.len = MAX_DTV_STATS * sizeof(u32);
+-		len = tvp->u.buffer.len;
++		stats = &c->block_count;
+ 		break;
+ 	default:
+ 		dev_dbg(fe->dvb->device,
+@@ -1589,13 +1569,23 @@ static int dtv_property_process_get(struct dvb_frontend *fe,
  		return -EINVAL;
  	}
  
--	if (list_empty(devices)) {
--		int srcu_idx;
--		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
--
--		/* inherit live table's type */
--		if (live_table)
--			t->type = live_table->type;
--		dm_put_live_table(t->md, srcu_idx);
-+	if (list_empty(devices))
- 		return 0;
--	}
+-	if (len < 1)
+-		len = 1;
++	if (stats) {
++		tvp->u.st = *stats;
++		if (tvp->u.st.len > MAX_DTV_STATS)
++			tvp->u.st.len = MAX_DTV_STATS;
++		dev_dbg(fe->dvb->device,
++			"%s: GET cmd 0x%08x (%s) len %u: %*ph\n",
++			__func__, tvp->cmd, dtv_cmd_name(tvp->cmd),
++			tvp->u.st.len,
++			(int)(tvp->u.st.len * sizeof(*tvp->u.st.stat)),
++			tvp->u.st.stat);
++		return 0;
++	}
  
- 	ti = dm_table_get_immutable_target(t);
- 	if (!ti) {
+ 	dev_dbg(fe->dvb->device,
+-		"%s: GET cmd 0x%08x (%s) len %d: %*ph\n",
++		"%s: GET cmd 0x%08x (%s) = 0x%08x\n",
+ 		__func__, tvp->cmd, dtv_cmd_name(tvp->cmd),
+-		tvp->u.buffer.len, tvp->u.buffer.len, tvp->u.buffer.data);
++		tvp->u.data);
+ 
+ 	return 0;
+ }
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
