@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130217;
-	b=P6KxRdpgHOWDEjzn9tACTvDzWtj1xMJ7ZUc4n1zdJNhQGrAqKtnwV7aMvTGLyBxz9ywc
-	 3LwA75GHSon/BlCUnwZba9KhhPbGtVllCtwFJyodxGbKhbbfXoP5MLUvreANSi2LmWNYk
-	 mMdnPqSin5q66Yg4aaovlC9keaYeH2Ux66iLAOpLMSRn5cJSQkqfCYdgItUs+ImbUrsPQ
-	 lWb83CYda3OrpsrImX0tbC0/GOXNJt2LxekxLzOe/WVK3MK/9SwfR6DOG5CIINy+tgivI
-	 lddEn14q9ANosC6cWaWpo5v3RJWEB86Abd6gJ5Fic4WaDEd/kMIwANZHjd5YmCQ6CRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130217;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=wqP19Cgppo4Ev5ECmEoRH4JKFuBDmJQNIg9KmQ6vGA8=;
-	b=WtTXtA+esu8bvYb6Ers4amErKY1KP48ee2LC2thtsDwg6IOp9ncs9DtgPSJ42ZG/EVac
-	 k5kJqetOwmRVWDZJw/lc4h3GNn3mOizpnQ50rYSUJdWzEwxTOpinOtyR8kqlUYzdEaNmB
-	 KO/eYdNeDPOati+LB0HtEH2Fs5LcEbAvvrkMiNij9dhc8EPUPAT27EiRDPwYnbopFmjg7
-	 6QVc+DcA2g07L1kLXyYUFT42OV/1qYGqQdFea48+jE6Kjr24M+G0lEWD7Fwz7M9ByK++4
-	 C5NSaFGhcddy06AULclmnEsnXcbV9p6PJqpazD1pPJGfBq7YqpRkMsCu1jQ/In90SJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mRDT1j/G";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798131669;
+	b=HKik7P1nS1pet9PrYyEv49YQw+IpY6FdZPDHE4ME8yo50SpDML76JO4vcktSCBe30IDR
+	 UEBARk6zr50Xj33mdQNdWPoIcZWWcjOBztkWjSxloHQYCwEsQHCXXwCgkhj9V/ZT/QgAN
+	 lgStd5VE4NwNYkBbor6u15LIgB8dKv8nmYIPX14tWjAUCO2MLycGOnz3QXTNXv2Y21RGk
+	 flZlcF1Mevl+gsXzAaWbjK64Fh+nNv/rYKwrWrDCFLoQJthqpUFsJRKPDhgvA8cexd7nS
+	 q1n9v/QA0MY6UtwJKD0KvJVI4M/U9vLXFGeILdskE/IcvKf3CiF4AZChcRhs3cTsw6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CKwAZCp0CuM56a2oAo7vGLBc8aJ8sNKYryMw4CXZ2Ng=;
+	b=a6xwH90vMKQlF/lTa8p8wMgfds2MmBWLB73xZOdgmoKB9V6lyyNbAIgIVE9iCU7Bhkl+
+	 zO3a8WirP6xKjr/G/QdNy/XuwSS2rZvXPiOQ+GMZA2kBL5Q/m7aByP18AeDjDuqnMR7hQ
+	 ByBXPaepTqzffnWR36mVwAnNqa79Fu0Z33mNWoc/uyvN3y7JukZFQLpVHkYlVvRaqidjJ
+	 JOpeMq8DecQJgNGrevuViJr2U0aUZ4rqXxNs04G8Ect7iwuLQnGSgR5lHMxqjxuke08Pe
+	 UuQUHmM+GutkNd3/ZFqEbSDv5JLx84cvMJ3Js01MP+hKnOekSpglH3kbyyCD+h5PE9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YeaNUuBL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 77FDE606A31F
-	for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 16:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F905606A31A
+	for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 17:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F905606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRDT1j/G
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 136911F000DA;
-	Thu, 24 Dec 2026 16:36:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798130217;
-	bh=wqP19Cgppo4Ev5ECmEoRH4JKFuBDmJQNIg9KmQ6vGA8=;
-	h=From:To:Cc:Subject:Date;
-	b=mRDT1j/GShcf8gXjM+LIm2DBLXWWJUfjei9zNGkFmSpAreOW+u5vEOhl6mBpsM4Tx
-	 WrC2eRRn5KyOFweNdzEHIS2miIUffS/XLWGCFANOm8szzw4uJf/eYuf/soZWAHmFII
-	 L6TilAxkjgGNpJjLwAOaga66rwZt8ogRbviPrapcce7Ylk+c2We5S5tfM95+LKGKhO
-	 IfRYQHbFojJJrYmt+wVdHS5eVPsIMoW976xmUU5/PbttHlLwiMOi1RpMVccwv4apPE
-	 KonEiiv1dpZ8gFdfbZELv2zYbQo+bdI3m+x8RavfRQhPHY9pF20SJD4/+gblSy+lsP
-	 uwL53+mzMvGUg==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] xfs: initialize bb_crc in __xfs_btree_init_block()
-Message-ID: <469524f6-1387-4ecb-9c28-5a29bd96fa6e@mail.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YeaNUuBL
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-716b58a4365so1657279eaf.3
+        for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 09:01:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798131667; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mw7dG+UcTFjTfTkWfoX0pH+5G0+3gOjAnoTzW7aOw2cuTdw8T20hWvUYsRnp0Hc/Ld
+         yCAZLx07xylPwM/dJhUfLNl10MdhfSKsehIwer4rE07mq8Vdkooyc+woJ8kUuhNudEPV
+         5ve1PWVVbgl1bMZ3Exq7cTy55fhVfWDzqTAYfnJTb612sEKqfdYq5MSSKjwXp7uvPTSK
+         quHHbLbLV0+sXgEfArYWLyDa1LlkTZwKcDGKrpTUvrGudBeXxjOAAmYYO/9/c7DOzA7U
+         eJL0A1mMHas7VDfKPe/WWmCvFwBhq1lC+SeCd5Ua81haS8v4l/z+B40mNH0bhth/dxsz
+         0iSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CKwAZCp0CuM56a2oAo7vGLBc8aJ8sNKYryMw4CXZ2Ng=;
+        fh=BiNTbbxJugdCt/oul9fi2edBumLoS284bIwhmYliaAQ=;
+        b=XerovRpcDZveltkkqcJMJq7z6YmS3B6HHPoQX37HHAd7WQxam5XPzYQqzUY6w5yFkD
+         MzRHjAX4NR34gl13RWPG+AFqapftrgiEk/bOVpbRr+kRdIPl+wS4ggWS9hD6thia5w2x
+         WZkR0w8CvYBGPUnrNKqoM8E6G0VMXEJY5IepcCJd4uygMGpzbXO7AdYk7nSMBhoIE1J9
+         RmhXBJyPzu62AJVe0LaIYrRN7cxkQ118N8/Du64QOZbfIPMi0lADqa0sEHkxOb17dG6c
+         PIhadLjbaMNhH8wJAoPa2IJuOBWpD8EV8r1xaND1QuBsGBOsEmxBubxoGj7m3dFGkNK2
+         OqzQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798131667; x=1798736467; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CKwAZCp0CuM56a2oAo7vGLBc8aJ8sNKYryMw4CXZ2Ng=;
+        b=YeaNUuBLcIlYet60ICBWtWj7Mwcp4yGT61/JeLwALmGkwtYKpeVfZIUxPCvwOxiRpE
+         uJAK2Vn8Ae/KststGO8JJkOxqj/14XfOLnYTrJ+fvkKFmPjv/EW4xHccUE1jFmKkXwE0
+         wvhKlsIi1y0hgA6xOo58bd4FZAoO+xqXLEND8BmGRksr2QzhZW8buLLJXsOwZ7WAumIR
+         7mLwauDg9vPVAhMJJmUzvT4chVwRgBBCpq3ZbERjwMz8iYeXXDtVUszoD/z04IzE3gfv
+         Tlw01DsdMsGgxQENdHvN4FTlV/Z/NrKY5CJ4LbE/XvRdxinNkGJS//TavO+4F1wo/wSu
+         RZ9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798131667; x=1798736467;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CKwAZCp0CuM56a2oAo7vGLBc8aJ8sNKYryMw4CXZ2Ng=;
+        b=eP16r/Gedv0jdbs/HFbHGQZN6S6N9MU2VmpcoxrTQ3UakkJylwITH82DlNkOW4yRlq
+         AjjVcS6G104zD4Jwr+sBClzzWbcAPqIbUzWfzA5jJgyBKW9NaMidQchyZQTXErHUljht
+         stVHVsfE8mvUlkGOv8GsDr3jBAjhUs2Em+/ID0FIT9jozDQ1AkcvU0rGXt2LBAKvuqvo
+         pMOfC8FJdYJIHfyS9lHdqDFiIfHxS3BELdT4dIoG82O7dQVMThET3lqjODJe5r2dCf8u
+         7wGG4InSe5BDHXkQ5WHTvDpkQM5inK3uN8Q2RIm0KiUcqBHvNkcUjhieExrcY0NgYHhW
+         eQwg==
+X-Forwarded-Encrypted: i=1; AL+hErGxzxG6Ym0jS5HX+zJnZIl2cLlzeGCQP3+7NH2qvOcTEH7wm1U0cAWIMi2V4xAx0gP/Xx8cwbk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH9nADiFe4RgCP0ltUIy9xskv8kZKfUQVQHTxAOL1PNT2PDRVvM
+	j7XKUd50aAUSWmL1f6MUTsSaFJNB+TYaCCumA+uPYmWjfSmLUXr8sPTWqIM1VuhB8TW2GX8C3qM
+	Zxi+WuKaqvx6cm1Wn4QwDE3jNp7GSMTy1ZFgEy8vL
+X-Gm-Gg: AZFdTZfZNNpYtbnLSZPRx+/eENBsPRSrWHdImXFgZR00M1/sZw++KFhVftV3IvacJbS
+	Fmf3LVVZr93Oy70NV4u7ZR5AzaPkrJiYgTklbvqaiMQsxck6uIXMYhgj87AZSBbXF/vPMZipm1A
+	1qwul+ZhvxOyk+/aGMYNU4p2o/bHAxUgvRIz/d4Hm7IpjdsOeZRUa/YJ9HYZkKV/Y5AYX9vk/jn
+	YR8At5ITiw09vHbQ5Dw6UZ0hzZ1l8gyYeN/NtUeTNU9b9Y37bJO7c6tXMawlj1eYhuWQz/cbgKK
+	cbsf3AYUiIBXohnEDaRM1o2VAJIJcd1mOzIOxTH68KG+0zEBwwtPc5erQw4lIW+LAF6euLAv9+x
+	KFN4QtnnLptfwL411zC3sHXJW/+NbmEaDzfSF66/fNvwM50mtzN0lRkkofqV21NG3lYyxy3jL6V
+	3L9fvRhCPqkzXqA4Um/BJkqPSIP0VvfGF1Shd4AyXvVykM1Phi59YvrtoB9f+Ktg/jymVauU4F2
+	GNCfnkt45RHwj7nBWzF9NNLDJX4VaY7
+X-Received: by 2002:a05:6820:c2ce:10b0:715:10ef:578b with SMTP id
+ 006d021491bc7-73ac78c3284mr5775638eaf.62.1798131666898; Thu, 24 Dec 2026
+ 09:01:06 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,76 +106,143 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu, 24 Dec 2026 16:36:57 +0000 (UTC)
+References: <2e7efe0c-44c5-4307-b00c-0db1169d5296@mail.kernel.org>
+In-Reply-To: <2e7efe0c-44c5-4307-b00c-0db1169d5296@mail.kernel.org>
+From: Aleksandr Nogikh <nogikh@google.com>
+Date: Thu, 24 Dec 2026 18:00:55 +0100
+X-Gm-Features: Aa3M54rmALJtuASOvIiCib1elwZ8hAIQFcS6Bh5xDnAUhuGDylQaCsXm56WgKvc
+Message-ID: <CANp29Y5UmR1TBzK2DM7sg_h=f25nZx5KC_4Pyb0U1-Ar2-BrGA@mail.gmail.com>
+Subject: Re: [PATCH RFC v2] dm-table: do not overwrite t->type for empty
+ request-based tables
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-__xfs_btree_init_block() initializes every field of a CRC-enabled struct
-xfs_btree_block header except bb_crc, leaving 4 bytes uninitialized. For
-buffer-backed on-disk btree blocks this is masked because new buffers are
-zeroed and write verifiers compute bb_crc before writeback. However,
-in-core inode fork btree root buffers (ifp->if_broot) are allocated without
-__GFP_ZERO in xfs_broot_alloc() and xfs_broot_realloc() and do not pass
-through a buffer write verifier. When a fork is logged via
-xfs_inode_item_format_attr_fork() or xfs_inode_item_format_data_fork(),
-xlog_format_copy() copies the entire if_broot buffer verbatim into the
-journal, writing those 4 uninitialized bytes to the underlying block device
-and leaking them when userspace reads the device, triggering a KMSAN
-kernel-infoleak.
+#syz upstream
 
-Zero-initialize bb_crc in both the long-pointer and short-pointer CRC
-branches of __xfs_btree_init_block(), matching how bb_lsn and bb_pad are
-already initialized. Because neither struct xfs_btree_block_lhdr nor struct
-xfs_btree_block_shdr has padding holes, this ensures the full header is
-initialized for all callers without risking overwriting adjacent keys or
-records.
-
-Fixes: ee1a47ab0e77 ("xfs: add support for large btree blocks")
-
-Fixes: ee1a47ab0e77 ("xfs: add support for large btree blocks")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+424772d09f97061d5ad4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=424772d09f97061d5ad4
-Link: https://syzkaller.appspot.com/ai_job?id=84bb9efe-6223-46ce-b96f-f19354603169
-To: "Carlos Maiolino" <cem@kernel.org>
-To: <linux-xfs@vger.kernel.org>
-To: "Christoph Hellwig" <hch@lst.de>
-Cc: "Brian Foster" <bfoster@redhat.com>
-Cc: "Darrick J. Wong" <djwong@kernel.org>
-Cc: "Kefeng Wang" <wangkefeng.wang@huawei.com>
-
----
-diff --git a/fs/xfs/libxfs/xfs_btree.c b/fs/xfs/libxfs/xfs_btree.c
-index 5d1d73f99..476f51bf0 100644
---- a/fs/xfs/libxfs/xfs_btree.c
-+++ b/fs/xfs/libxfs/xfs_btree.c
-@@ -1256,6 +1256,7 @@ __xfs_btree_init_block(
- 			uuid_copy(&buf->bb_u.l.bb_uuid, &mp->m_sb.sb_meta_uuid);
- 			buf->bb_u.l.bb_pad = 0;
- 			buf->bb_u.l.bb_lsn = 0;
-+			buf->bb_u.l.bb_crc = 0;
- 		}
- 	} else {
- 		buf->bb_u.s.bb_leftsib = cpu_to_be32(NULLAGBLOCK);
-@@ -1266,6 +1267,7 @@ __xfs_btree_init_block(
- 			buf->bb_u.s.bb_owner = cpu_to_be32((__u32)owner);
- 			uuid_copy(&buf->bb_u.s.bb_uuid, &mp->m_sb.sb_meta_uuid);
- 			buf->bb_u.s.bb_lsn = 0;
-+			buf->bb_u.s.bb_crc = 0;
- 		}
- 	}
- }
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+On Thu, Dec 24, 2026 at 12:47=E2=80=AFPM syzbot <syzbot@kernel.org> wrote:
+>
+> In dm_table_determine_type(), the verify_rq_based path unconditionally
+> overwrites t->type with live_table->type when the table has no underlying
+> devices. If an empty request-based table (such as a multipath target with=
+ 0
+> priority groups and the default request-based queue_mode) is loaded onto =
+a
+> mapped_device whose live table is bio-based (DM_TYPE_BIO_BASED or
+> DM_TYPE_DAX_BIO_BASED), t->type is silently changed to the bio-based type=
+.
+> This bypasses the is_valid_type() check in table_load() and allows a
+> request-based target instance to be bound to a bio-based mapped_device
+> whose md->queue was never initialized via dm_mq_init_request_queue(),
+> leaving md->queue->requeue_work and its embedded timer_list
+> zero-initialized.
+>
+> When such a mismatched multipath table is suspended with
+> dm_noflush_suspending() returning false, multipath_presuspend() calls
+> queue_if_no_path() and process_queued_io_list(), which sees m->queue_mode
+> =3D=3D DM_TYPE_REQUEST_BASED and invokes dm_mq_kick_requeue_list(). That
+> reaches kblockd_mod_delayed_work_on() -> mod_delayed_work_on() ->
+> __timer_delete() on the uninitialized timer_list, triggering an "ODEBUG:
+> assert_init not available (active state 0)" warning. The same type mismat=
+ch
+> also causes memory corruption: dm_table_alloc_md_mempools() sizes the
+> bio-based bio_set front pad from sizeof(struct dm_mpath_io) (the
+> request-based ti->per_io_data_size) instead of
+> multipath_per_bio_data_size(), while multipath_map_bio() uses
+> multipath_per_bio_data_size(), so every mapped bio writes sizeof(struct
+> dm_bio_details) bytes before the bio allocation. It would also allow a pu=
+re
+> request-based target without a .map callback to be loaded onto a bio-base=
+d
+> device.
+>
+> Remove the dm_get_live_table() lookup and t->type =3D live_table->type
+> assignment from the list_empty(devices) branch under verify_rq_based,
+> leaving only the early return 0. That inheritance was added by commit
+> 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty tab=
+le
+> is loaded") to preserve all_blk_mq and distinguish legacy from blk-mq
+> request-based types; DM now has only a single request-based mode
+> (DM_TYPE_REQUEST_BASED), and every path reaching verify_rq_based already
+> has t->type set to DM_TYPE_REQUEST_BASED. Preserving t->type lets
+> table_load() reject bio-based to request-based transitions with -EINVAL v=
+ia
+> is_valid_type(), while keeping the early return preserves legitimate empt=
+y
+> request-based tables using the non-immutable "error" target, which must
+> skip the immutable target check (empty tables pass the iterate_devices
+> check anyway). Dropping dm_get_live_table() and dm_put_live_table() also
+> removes an unnecessary SRCU read-side critical section.
+>
+> Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an em=
+pty table is loaded")
+> Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+9cf2323736f7b184d7bd@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D9cf2323736f7b184d7bd
+> Link: https://syzkaller.appspot.com/ai_job?id=3D67f48265-4d8e-4dff-b64e-1=
+6a4d1432c7f
+> To: "Alasdair Kergon" <agk@redhat.com>
+> To: "Benjamin Marzinski" <bmarzins@redhat.com>
+> To: <dm-devel@lists.linux.dev>
+> To: "Mikulas Patocka" <mpatocka@redhat.com>
+> To: "Mike Snitzer" <snitzer@kernel.org>
+> To: "Mike Snitzer" <snitzer@redhat.com>
+>
+> ---
+> v2:
+> - No code changes.
+> - Commit description: explicitly described the memory corruption where th=
+e
+> bio-based bio_set front pad is sized from sizeof(struct dm_mpath_io) whil=
+e
+> multipath_map_bio() uses multipath_per_bio_data_size(), writing
+> sizeof(struct dm_bio_details) bytes before each mapped bio allocation.
+> - Commit description: clarified that the early return for empty tables is
+> needed for the non-immutable "error" target, not to skip the
+> iterate_devices check.
+>
+> v1:
+> https://lore.kernel.org/all/dafa5c81-f95a-4728-9819-aac273228d70@mail.ker=
+nel.org/T/
+> ---
+> diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+> index 48f25ab6b..a95a0ecc0 100644
+> --- a/drivers/md/dm-table.c
+> +++ b/drivers/md/dm-table.c
+> @@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *=
+t)
+>                 return -EINVAL;
+>         }
+>
+> -       if (list_empty(devices)) {
+> -               int srcu_idx;
+> -               struct dm_table *live_table =3D dm_get_live_table(t->md, =
+&srcu_idx);
+> -
+> -               /* inherit live table's type */
+> -               if (live_table)
+> -                       t->type =3D live_table->type;
+> -               dm_put_live_table(t->md, srcu_idx);
+> +       if (list_empty(devices))
+>                 return 0;
+> -       }
+>
+>         ti =3D dm_table_get_immutable_target(t);
+>         if (!ti) {
+>
+>
+> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> --
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' t=
+o undo).
+>
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated =
+patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
