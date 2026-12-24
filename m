@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798141768;
-	b=gP5yjpmEAX7WvVrYnEcU966pcaAF4Wtlk3HJ7SJERkXXMjMIVQUZkbBSdQmvIUpkKTq0
-	 tSmPmi5Zwo8DIMgfVNy0lS2klDsP/5t86d60V8cqdwgvagacejDmNwwglJA1IaDrsqKwY
-	 ZWeXgcC89V+iw0yTAyqktGmy73ZiQ1YqFBWQ7ESo3R44N2KxHqQ1XTWapGzm81qPwZhZT
-	 zRoNFBXXVJszpO0Raxdhds9TNVwX1sqmc+XtBVd7D7ggBqT/aNC1lrOAXl2ec6H9s9XkI
-	 /J4djZoZg6AVeNVO1ZGyyjwjX9/nk20oyJx1f9HROJ6R04ekX9+iFFQvx8iEr6v0IgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798141768;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=M+ShQcVt0M5LoRORJvX2i+xqeODhlpIlgYssW3TodyI=;
-	b=K6R03F8OZFxo3e17l5HhsEjlfb3KUYqcpJnEJT8/neqI72ywds7Z6MyFNiAmYOHh3AYi
-	 cdi3l0iHT4T11lQ7/hLkGiHBwQhFl6E9NY/herrrz8PxN2zEttWkIFdc65Q0aCrsFqjwY
-	 faJbt5hKUaCP8g+tk9NumZ5SWH3mbozYtRt0s13tQG9Xk9c6U9bz+3nqfbMGTIZ4cNOC9
-	 aGOhAWMpMHXHqizaEhnTs3rPqdyE2apSNXk+f9SXSWN5BO7d2cNVNb7HyOj9kNEInG/pK
-	 GEOmY8Bt5ReDlsv5LbJtcnVVMW/hqmQNZRergGkWY+uNX9iLsg3ajqsfDwOPGa5NFMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pch0jcoS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798142121;
+	b=iQolg7N9z1CNz6ogioaaml/dEKPeWjgLOHEb69Ks6ftYuGE9OG3C28q+v6OzPCC+Gz7m
+	 kY2WzZVCDsSfrKxhU04Llj1j2vsMxoyws/oKHcQWBcA7+KLLDpRwowTrYueV80v48hXcX
+	 Ae02lygY+usOTEAM+uBBj7NrmshlucHbSZwZ3Y/Bl8/CKzt67+MvXgGRvXkqyiNNPKyvL
+	 qf+bhcCaWpHV2puBNKWhTLLOiiSLjdg0y/W8n3t0uhFrGevJshUptPcpkCkS+ceWYX9Ob
+	 6+Pn3JG1FHDWZQ5keIERQcpsWxuK2wGE3/3KWSf6S+8DGO4HIilnOZEieOZMrO7p/ag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798142121;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4a3PK3aYhrm6ZYtbSwSsZHe3xlnSkxGdfoVhyVn53Bg=;
+	b=r1gGb6e6GZfc/okcAbCszmotbfBbyK5ZqenukbRhZnvVp8ZOGQQibDzMkFj70+JocSEC
+	 87M+DLYwDX/Nf/MZabNhmwN39QjBymE6Ae+PudOt2Zuzm5OrC7xA+KTI1mHfzFHIDzU9l
+	 t7FODHZx9vJsOYTCrqOTwFBy3zIqARFs7IEIeTyEIttgvpHjPTi4AQASlJdnxHdeLu7CD
+	 +JxJhs3W/muckX1ab0PgPIEKdG8ROkNWRD2IBjmT7XpGMQ6qD1+I67Gmuo/963BXCzV7c
+	 Py42TjRzMoj3U85B4PUO7OPBHJoz5KAPMjISC+Ccv5Pznb7yIWG0ahQdEOtw80h+v5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcapYDom;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E4AB6606A31F
-	for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 19:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BFF9606A31A
+	for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 19:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BFF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pch0jcoS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5A49D1F000DA;
-	Thu, 24 Dec 2026 19:49:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798141767;
-	bh=M+ShQcVt0M5LoRORJvX2i+xqeODhlpIlgYssW3TodyI=;
-	h=From:To:Cc:Subject:Date;
-	b=Pch0jcoSvZ9dOWwwjV7DLOpe2B/hfNpotCyn5RExfAYJOJt/W6VtQ1IRi3cRL609+
-	 umHj7xOpCOHonDcwG6joZRtDAVSSxSiLt5fW/RdQ9GSVeVyKRnihU4L3wXLJQsb+GA
-	 r0+1drb6jcu7MD1M66lfZ7VdLzRWXrfrj+PRS3m7OMYQpwxQ6Zo5elNEalTeBrB51i
-	 YdE46tinPwXymOMJWSVUw9l8QTOQbABHKvjPb7L2/WsxXEOLARJ2OxZqacyNW/zKQo
-	 l9M6iHRUNXcWi9ylNJ5kdjrZe6dGwrl/ou31Ezfm/vkPUCodvaYKDlWrVNxjtiP6Ij
-	 sRx/nlnFiPNdQ==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: dvb-usb-v2: fix active_fe init order and state races
-Message-ID: <e23894f1-7015-48fa-8d93-5fef907aa7b4@mail.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pcapYDom
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-72fdbc0d8f7so1686364eaf.2
+        for <syzbot@lists.linux.dev>; Thu, 24 Dec 2026 11:55:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798142119; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SW6WtyFnU0Qw/1L6Zzybd0XRQ0piil4IMli9BRZ+5Fno+8V/071YMjLvKpA5G4MGaF
+         jIemj7KZiwJJ4rZ9Fw++vRKJDnwkRxgC89Ui3qSBFJ/iLt0w7OwKI/EYBE+QQu/5EMZ0
+         YaF6DlOh41vn6tE7yG/NstGYbfMGE1XW4xSuK2Z02rrDvzOwNJum2V6w1YLefdHOOzEg
+         KNiTioyYWzXzFtqCGGGv0I6YlAwF35+VumO+aURfL0Bv3EYxxODcKDXGHrWdfKpL7OG6
+         6Wyex6jQgkNz8U44b8+/xKS/C34iWgJPYJKhLZH5jjdywaX5nnXgUcjmB6pbkHJB6udL
+         zNCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4a3PK3aYhrm6ZYtbSwSsZHe3xlnSkxGdfoVhyVn53Bg=;
+        fh=NQ/8JKXJf66ZTXsce8TrA26WWDFN81BV7Q3mcSjvmq4=;
+        b=X2wItQShaSM252XXsN9vxeGIdIevNN5tGCoSvGxQdlolfPUothJDkBp8e53T1F7qk5
+         LvXS6nZcVisoI4az2M/DZA1Cr8/Ll9cWHxt8IMdZmOJqHsCMfWbw2ZZeH07w/9AttZmC
+         /m3yEaV8tvRdPGsU/b1FhWrmBJmfgHxeMNDRGCdx66XHBnoZE09WYrLUG2Gw/Y/Xx71w
+         sE91O5Of8TJxgfyFq/664iDC10Zs+S/RP86jXrQxUOl6C8jqsoD8xrwCnjpCkLL95EwZ
+         +t00OuRFRPz3tM0n7bZlsnCTx2kviepTHhnkUKWx7j+HH7KNg7HStULHH/7ik5XrrZ0s
+         sLpQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798142119; x=1798746919; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4a3PK3aYhrm6ZYtbSwSsZHe3xlnSkxGdfoVhyVn53Bg=;
+        b=pcapYDomINXhGmygknBY+ceKDOT2Bl8DdspGeCy0lt5mo7pQqiwSRo2m0mPxtNWZq0
+         dou5QRvg+/fgQWJCOWNfkk6mGlNKZUnymSimetW5fDD+v4WguJpaEdZ90K9FORbJihv0
+         Hxq15rKNJTUz66k3nZDIA245B4DVjsTJa/t6eyCjxk5WqOWvVk8uJdQ+VtflF5R/oJ2r
+         lfxSqGRb9l1lVsH9XeZdZhrjy2m7iMbW8KNGhS3BvJi0ect0Nn4SjoltV7avs2mO70Bf
+         uHcv0kW8IxDx2Jb1YgGVdaSs5zIWgNimtewheof5sFPCTSdZpCGtAXMUMpB0QWD03mYC
+         W9JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798142119; x=1798746919;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4a3PK3aYhrm6ZYtbSwSsZHe3xlnSkxGdfoVhyVn53Bg=;
+        b=qpbxOMnzy5LsPLPNaeAg8bpq7/7by4Rs11Ka04/pVFK01W71c12+fJDCl59yH5EplB
+         nSPHXbViTHcynERhznkOZqUq6FdP0/bgvKUd5ZiB4XaoR3ed0bC+vtujHFHAD6XronVi
+         82N+qMilW/RvEH/bEKqbQN5ltvhqDmfhaeKHxis0wfYV07C8AeKOVkOJgpp0RUuWRj8k
+         JzZPujDRXVKJaxpv+rBeoqNrMCEDjBAR05tFEXIQUhnnqEK7sXc8aQVcZMj+J6I7gB0t
+         ie0+PxSyLA+B6lGdn5RTbxcH/APiuriAFF90JOWIiFWzq5EMC9PgW2LGlQVn/i5MW1iv
+         JWNw==
+X-Forwarded-Encrypted: i=1; AL+hErHiLShSL6zSZkN5oPB5pi38QXSscdcwb76U9nc0dv3Z5HMt0pGmbde0Ul74L+6eRof3e1tNJX8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF/eAY5t9wr+H3jWnnejYJ0hodT6ICCkLOCdYEUm+TSMw5Nl+Th
+	ZAr0pBXP5RLEIpJ40QcetkRPZjFqM9uCNf8Gtxv6rKHfoOE8IQ6iogpiYg/Fi4cXTTrKSLVOhv8
+	sq2/bEh1eEsPLssYJNJfnXGB/EHg2jASXnu+FBmwi
+X-Gm-Gg: AZFdTZc0fZJxoyaoYGs4logOKqdhm+5FJDAMBCmz/1kIj1Ei5zrRgRD0h8KZKWop47i
+	z2XBLG/uG6Xxf77qHKTNEntc0b0GDabci0IRTI/NMksDx+XLx7nuiDXps0f1afRWKsHb6FblWUp
+	JZEh4ObY7iUzwlX6FaOSbdlKaJAMgFccBkLaI+MRdTk0fxu2Yi1TL3Ny/zJeySiCe4kVA6jL64Y
+	VU+idiUtXJEDXpebhYt5n1N00uPzJuNIR89waSxbfoLkgEC+DdKcs2nRW2MUg01LFYrfzlWW3Uu
+	AT4eeS/y9OECUAhWKpLcreyNtI+bjYFBcPw2cf7o7+9dGcHj6bc4U+TGPFogZXVotlubMWET3Bu
+	Vl7HeX9cHxrWldETqct6WSuuKVXuv0bSektwmXpYKKsN2j7bXL0za5oHaeWfsCVcBHzCFxrkKz/
+	QdX9ScoD7fK99ahXNSeiEAZDcjxmPN5edya4QWdbNozNgVroibWt7NwC6UVQ5/Wj0b0FqdoNpQH
+	BDJTRgtzgHxN6U4HRqZ6OrVsP+KOD9W
+X-Received: by 2002:a05:6820:2d06:b0:71c:5dc6:e36d with SMTP id
+ 006d021491bc7-73ac9795d4emr7514324eaf.86.1798142118873; Thu, 24 Dec 2026
+ 11:55:18 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,540 +106,172 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Thu, 24 Dec 2026 19:49:27 +0000 (UTC)
+References: <6b2d6f39.0ec92fba.aa95.0025.GAE@google.com>
+In-Reply-To: <6b2d6f39.0ec92fba.aa95.0025.GAE@google.com>
+From: Aleksandr Nogikh <nogikh@google.com>
+Date: Thu, 24 Dec 2026 20:55:07 +0100
+X-Gm-Features: Aa3M54pjvKUIZ4sq7LH2IK6LQ6D9-BpT2nAMLIqnjdQqlSjt3wuOCsQ7pUWXZDY
+Message-ID: <CANp29Y7m9jJcs4ryYUGmDFwWvzJ8-fycXVufuowYvVSXu9fGSw@mail.gmail.com>
+Subject: Re: [moderation/CI] Re: md/raid0: support single- and cross-chunk I/O polling
+To: syzbot ci <syzbot+ci9747e21121b903c2@syzkaller.appspotmail.com>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In dvb-usb-v2, dvb_usbv2_adapter_dvb_init() registers the demux device
-before dvb_usbv2_adapter_frontend_init() sets adap->active_fe to -1.
-Because dvb_usbv2_probe() zero-initializes struct dvb_usb_device via
-kzalloc_obj(), adap->active_fe is initially 0 while adap->fe[] entries are
-NULL. If userspace opens the demux device and starts a feed before frontend
-initialization finishes, or when frontend attachment fails,
-dvb_usb_start_feed() sees adap->active_fe != -1 and passes NULL adap->fe[0]
-to driver callbacks such as get_stream_config() or streaming_ctrl(). This
-triggers a KASAN null-ptr-deref in mxl111sf_get_stream_config_mercury()
-when accessing fe->id.
+#syz upstream
 
-In addition, adap->active_fe, adap->feed_count, and adap->state_bits
-(ADAP_INIT, ADAP_SLEEP, ADAP_STREAMING) are accessed without
-synchronization between dvb_usb_start_feed()/dvb_usb_stop_feed() and
-dvb_usb_fe_init()/dvb_usb_fe_sleep(). ADAP_SLEEP is never waited on,
-dvb_usb_start_feed() re-reads adap->active_fe after checking it and can
-index adap->fe[-1] if dvb_usb_fe_sleep() clears active_fe concurrently
-(which can also leave feed_count and ADAP_STREAMING stuck if
-dvb_usb_stop_feed() returns early on active_fe == -1), and
-dvb_usb_fe_init() sets adap->active_fe before setting ADAP_INIT without
-resetting it on failure.
-
-Initialize adap->active_fe to -1 and initialize a new per-adapter
-state_mutex in dvb_usbv2_probe() for all adapter slots before exposing DVB
-devices, and remove the late initialization from
-dvb_usbv2_adapter_frontend_init(). Add dvb_usb_wait_on_bits() to release
-state_mutex while waiting on state bits with wait_on_bit() and recheck them
-after reacquiring the mutex. Because state_mutex is only held for short
-state transitions and never across blocking waits, USB/hardware callbacks,
-or userspace lifetimes, it avoids deadlocking stop_feed or frontend
-transitions.
-
-In dvb_usb_start_feed(), wait for ADAP_INIT and ADAP_SLEEP to clear,
-validate that active_fe is in range and adap->fe[active_fe] is non-NULL,
-cache the frontend pointer, increment feed_count, and set ADAP_STREAMING on
-the first feed; also check usb_urb_submitv2() return value and add
-reverse-order error unwinding that rolls back feed_count and clears
-ADAP_STREAMING with wake_up_bit(). In dvb_usb_stop_feed(), gate entry on
-feed_count instead of active_fe == -1, protect the feed_count decrement and
-ADAP_STREAMING clear with state_mutex, and skip streaming_ctrl() if the
-cached frontend pointer is NULL.
-
-In dvb_usb_fe_init(), wait for ADAP_INIT, ADAP_SLEEP, and (when switching
-from another active frontend) ADAP_STREAMING before setting ADAP_INIT, and
-publish adap->active_fe only on success before clearing ADAP_INIT,
-resetting it to -1 on error if not streaming. In dvb_usb_fe_sleep(), wait
-for ADAP_INIT, ADAP_SLEEP, and ADAP_STREAMING to clear before setting
-ADAP_SLEEP and clearing active_fe for that frontend, then clear ADAP_SLEEP
-and wake waiters under state_mutex on exit. Finally, reset adap->active_fe
-to -1 and clear adap->fe[] under state_mutex during frontend detach and
-exit paths, and set adap->dvb_adap.mfe_shared before registering frontends
-so multi-frontend locking is in place before frontend nodes are exposed.
-
-Fixes: e48b2a68617c ("[media] dvb_usb_v2: frontend switching changes")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+ce4084386254f5aaa9e8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ce4084386254f5aaa9e8
-Link: https://syzkaller.appspot.com/ai_job?id=3fe7175b-3e4e-4397-b9fa-a23441b5829e
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Antti Palosaari" <crope@iki.fi>
-Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
-Cc: "Patrice Chotard" <patrice.chotard@foss.st.com>
-Cc: "Sean Young" <sean@mess.org>
-
----
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb.h b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-index ecdc20d45..ad1927cd2 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb.h
-@@ -11,6 +11,7 @@
- 
- #include <linux/usb/input.h>
- #include <linux/firmware.h>
-+#include <linux/mutex.h>
- #include <media/rc-core.h>
- #include <media/media-device.h>
- 
-@@ -318,6 +319,7 @@ struct usb_data_stream {
-  * @max_feed_count: maimum feed count device can handle
-  * @active_fe: active frontend
-  * @state_bits: status bits
-+ * @state_mutex: protects active_fe, feed_count, and state_bits transitions
-  * @dvb_adap: adapter dvb_adapter
-  * @dmxdev: adapter dmxdev
-  * @demux: adapter software demuxer
-@@ -340,6 +342,7 @@ struct dvb_usb_adapter {
- #define ADAP_SLEEP               1
- #define ADAP_STREAMING           2
- 	unsigned long state_bits;
-+	struct mutex state_mutex;
- 
- 	/* dvb */
- 	struct dvb_adapter   dvb_adap;
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d2504..81d45ec48 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -7,6 +7,9 @@
-  */
- 
- #include "dvb_usb_common.h"
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
-+#include <linux/lockdep.h>
- #include <media/media-device.h>
- 
- static int dvb_usbv2_disable_rc_polling;
-@@ -239,41 +242,67 @@ static int dvb_usbv2_adapter_stream_exit(struct dvb_usb_adapter *adap)
- 	return usb_urb_exitv2(&adap->stream);
- }
- 
-+static void dvb_usb_wait_on_bits(struct dvb_usb_adapter *adap,
-+				 unsigned long mask)
-+{
-+	lockdep_assert_held(&adap->state_mutex);
-+
-+	while (READ_ONCE(adap->state_bits) & mask) {
-+		int bit;
-+
-+		mutex_unlock(&adap->state_mutex);
-+		for_each_set_bit(bit, &mask, BITS_PER_LONG)
-+			wait_on_bit(&adap->state_bits, bit,
-+				    TASK_UNINTERRUPTIBLE);
-+		mutex_lock(&adap->state_mutex);
-+	}
-+}
-+
- static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
- {
- 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
--	int ret = 0;
-+	struct dvb_frontend *fe;
-+	int ret = 0, active_fe;
-+	bool first_feed;
- 	struct usb_data_stream_properties stream_props;
-+
-+	scoped_guard(mutex, &adap->state_mutex) {
-+		dvb_usb_wait_on_bits(adap, BIT(ADAP_INIT) | BIT(ADAP_SLEEP));
-+
-+		active_fe = adap->active_fe;
-+		if (active_fe < 0 || active_fe >= MAX_NO_OF_FE_PER_ADAP ||
-+		    !adap->fe[active_fe])
-+			return -EINVAL;
-+
-+		fe = adap->fe[active_fe];
-+		first_feed = (adap->feed_count++ == 0);
-+		if (first_feed)
-+			set_bit(ADAP_STREAMING, &adap->state_bits);
-+	}
-+
- 	dev_dbg(&d->udev->dev,
- 			"%s: adap=%d active_fe=%d feed_type=%d setting pid [%s]: %04x (%04d) at index %d\n",
--			__func__, adap->id, adap->active_fe, dvbdmxfeed->type,
-+			__func__, adap->id, active_fe, dvbdmxfeed->type,
- 			adap->pid_filtering ? "yes" : "no", dvbdmxfeed->pid,
- 			dvbdmxfeed->pid, dvbdmxfeed->index);
- 
--	/* wait init is done */
--	wait_on_bit(&adap->state_bits, ADAP_INIT, TASK_UNINTERRUPTIBLE);
--
--	if (adap->active_fe == -1)
--		return -EINVAL;
--
- 	/* skip feed setup if we are already feeding */
--	if (adap->feed_count++ > 0)
-+	if (!first_feed)
- 		goto skip_feed_start;
- 
--	/* set 'streaming' status bit */
--	set_bit(ADAP_STREAMING, &adap->state_bits);
--
- 	/* resolve input and output streaming parameters */
- 	if (d->props->get_stream_config) {
- 		memcpy(&stream_props, &adap->props->stream,
- 				sizeof(struct usb_data_stream_properties));
--		ret = d->props->get_stream_config(adap->fe[adap->active_fe],
--				&adap->ts_type, &stream_props);
--		if (ret)
-+		ret = d->props->get_stream_config(fe, &adap->ts_type,
-+				&stream_props);
-+		if (ret) {
- 			dev_err(&d->udev->dev,
- 					"%s: get_stream_config() failed=%d\n",
- 					KBUILD_MODNAME, ret);
-+			goto err_clear_streaming;
-+		}
- 	} else {
- 		stream_props = adap->props->stream;
- 	}
-@@ -292,24 +321,30 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	}
- 
- 	/* submit USB streaming packets */
--	usb_urb_submitv2(&adap->stream, &stream_props);
-+	ret = usb_urb_submitv2(&adap->stream, &stream_props);
-+	if (ret)
-+		goto err_clear_streaming;
- 
- 	/* enable HW PID filter */
- 	if (adap->pid_filtering && adap->props->pid_filter_ctrl) {
- 		ret = adap->props->pid_filter_ctrl(adap, 1);
--		if (ret)
-+		if (ret) {
- 			dev_err(&d->udev->dev,
- 					"%s: pid_filter_ctrl() failed=%d\n",
- 					KBUILD_MODNAME, ret);
-+			goto err_kill_urbs;
-+		}
- 	}
- 
- 	/* ask device to start streaming */
- 	if (d->props->streaming_ctrl) {
--		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 1);
--		if (ret)
-+		ret = d->props->streaming_ctrl(fe, 1);
-+		if (ret) {
- 			dev_err(&d->udev->dev,
- 					"%s: streaming_ctrl() failed=%d\n",
- 					KBUILD_MODNAME, ret);
-+			goto err_pid_filter_ctrl;
-+		}
- 	}
- skip_feed_start:
- 
-@@ -317,30 +352,65 @@ static int dvb_usb_start_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	if (adap->pid_filtering && adap->props->pid_filter) {
- 		ret = adap->props->pid_filter(adap, dvbdmxfeed->index,
- 				dvbdmxfeed->pid, 1);
--		if (ret)
-+		if (ret) {
- 			dev_err(&d->udev->dev, "%s: pid_filter() failed=%d\n",
- 					KBUILD_MODNAME, ret);
-+			if (first_feed)
-+				goto err_streaming_ctrl;
-+			goto err_clear_streaming;
-+		}
- 	}
- 
--	if (ret)
--		dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, ret);
--	return ret;
-+	return 0;
-+
-+err_streaming_ctrl:
-+	if (d->props->streaming_ctrl)
-+		d->props->streaming_ctrl(fe, 0);
-+err_pid_filter_ctrl:
-+	if (adap->pid_filtering && adap->props->pid_filter_ctrl)
-+		adap->props->pid_filter_ctrl(adap, 0);
-+err_kill_urbs:
-+	usb_urb_killv2(&adap->stream);
-+err_clear_streaming:
-+	scoped_guard(mutex, &adap->state_mutex) {
-+		adap->feed_count--;
-+		if (first_feed) {
-+			clear_bit(ADAP_STREAMING, &adap->state_bits);
-+			/*
-+			 * Order clear_bit(ADAP_STREAMING) before
-+			 * wake_up_bit(), pairing with wait_on_bit().
-+			 */
-+			smp_mb__after_atomic();
-+			wake_up_bit(&adap->state_bits, ADAP_STREAMING);
-+		}
-+	}
-+	dev_dbg(&d->udev->dev, "%s: failed=%d\n", __func__, ret);
-+	return ret < 0 ? ret : -EIO;
- }
- 
- static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- {
- 	struct dvb_usb_adapter *adap = dvbdmxfeed->demux->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
--	int ret = 0;
-+	struct dvb_frontend *fe;
-+	int ret = 0, active_fe;
-+	bool last_feed;
-+
-+	scoped_guard(mutex, &adap->state_mutex) {
-+		if (!adap->feed_count)
-+			return -EINVAL;
-+
-+		active_fe = adap->active_fe;
-+		fe = (active_fe >= 0 && active_fe < MAX_NO_OF_FE_PER_ADAP) ?
-+				adap->fe[active_fe] : NULL;
-+	}
-+
- 	dev_dbg(&d->udev->dev,
- 			"%s: adap=%d active_fe=%d feed_type=%d setting pid [%s]: %04x (%04d) at index %d\n",
--			__func__, adap->id, adap->active_fe, dvbdmxfeed->type,
-+			__func__, adap->id, active_fe, dvbdmxfeed->type,
- 			adap->pid_filtering ? "yes" : "no", dvbdmxfeed->pid,
- 			dvbdmxfeed->pid, dvbdmxfeed->index);
- 
--	if (adap->active_fe == -1)
--		return -EINVAL;
--
- 	/* remove PID from device HW PID filter */
- 	if (adap->pid_filtering && adap->props->pid_filter) {
- 		ret = adap->props->pid_filter(adap, dvbdmxfeed->index,
-@@ -351,12 +421,14 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	}
- 
- 	/* we cannot stop streaming until last PID is removed */
--	if (--adap->feed_count > 0)
-+	scoped_guard(mutex, &adap->state_mutex)
-+		last_feed = (--adap->feed_count == 0);
-+	if (!last_feed)
- 		goto skip_feed_stop;
- 
- 	/* ask device to stop streaming */
--	if (d->props->streaming_ctrl) {
--		ret = d->props->streaming_ctrl(adap->fe[adap->active_fe], 0);
-+	if (d->props->streaming_ctrl && fe) {
-+		ret = d->props->streaming_ctrl(fe, 0);
- 		if (ret)
- 			dev_err(&d->udev->dev,
- 					"%s: streaming_ctrl() failed=%d\n",
-@@ -376,9 +448,15 @@ static int dvb_usb_stop_feed(struct dvb_demux_feed *dvbdmxfeed)
- 	usb_urb_killv2(&adap->stream);
- 
- 	/* clear 'streaming' status bit */
--	clear_bit(ADAP_STREAMING, &adap->state_bits);
--	smp_mb__after_atomic();
--	wake_up_bit(&adap->state_bits, ADAP_STREAMING);
-+	scoped_guard(mutex, &adap->state_mutex) {
-+		clear_bit(ADAP_STREAMING, &adap->state_bits);
-+		/*
-+		 * Order clear_bit(ADAP_STREAMING) before wake_up_bit(),
-+		 * pairing with wait_on_bit().
-+		 */
-+		smp_mb__after_atomic();
-+		wake_up_bit(&adap->state_bits, ADAP_STREAMING);
-+	}
- skip_feed_stop:
- 
- 	if (ret)
-@@ -560,8 +638,21 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 			fe->id);
- 
- 	if (!adap->suspend_resume_active) {
--		adap->active_fe = fe->id;
--		set_bit(ADAP_INIT, &adap->state_bits);
-+		scoped_guard(mutex, &adap->state_mutex) {
-+			while ((READ_ONCE(adap->state_bits) &
-+				(BIT(ADAP_INIT) | BIT(ADAP_SLEEP))) ||
-+			       (test_bit(ADAP_STREAMING, &adap->state_bits) &&
-+				adap->active_fe != -1 &&
-+				adap->active_fe != fe->id)) {
-+				unsigned long mask = BIT(ADAP_INIT) |
-+						     BIT(ADAP_SLEEP);
-+				if (adap->active_fe != -1 &&
-+				    adap->active_fe != fe->id)
-+					mask |= BIT(ADAP_STREAMING);
-+				dvb_usb_wait_on_bits(adap, mask);
-+			}
-+			set_bit(ADAP_INIT, &adap->state_bits);
-+		}
- 	}
- 
- 	ret = dvb_usbv2_device_power_ctrl(d, 1);
-@@ -581,9 +672,19 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 	}
- err:
- 	if (!adap->suspend_resume_active) {
--		clear_bit(ADAP_INIT, &adap->state_bits);
--		smp_mb__after_atomic();
--		wake_up_bit(&adap->state_bits, ADAP_INIT);
-+		scoped_guard(mutex, &adap->state_mutex) {
-+			if (!ret)
-+				adap->active_fe = fe->id;
-+			else if (!test_bit(ADAP_STREAMING, &adap->state_bits))
-+				adap->active_fe = -1;
-+			clear_bit(ADAP_INIT, &adap->state_bits);
-+			/*
-+			 * Order clear_bit(ADAP_INIT) before wake_up_bit(),
-+			 * pairing with wait_on_bit().
-+			 */
-+			smp_mb__after_atomic();
-+			wake_up_bit(&adap->state_bits, ADAP_INIT);
-+		}
- 	}
- 
- 	dev_dbg(&d->udev->dev, "%s: ret=%d\n", __func__, ret);
-@@ -592,16 +693,21 @@ static int dvb_usb_fe_init(struct dvb_frontend *fe)
- 
- static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- {
--	int ret;
-+	int ret = 0;
- 	struct dvb_usb_adapter *adap = fe->dvb->priv;
- 	struct dvb_usb_device *d = adap_to_d(adap);
- 	dev_dbg(&d->udev->dev, "%s: adap=%d fe=%d\n", __func__, adap->id,
- 			fe->id);
- 
- 	if (!adap->suspend_resume_active) {
--		set_bit(ADAP_SLEEP, &adap->state_bits);
--		wait_on_bit(&adap->state_bits, ADAP_STREAMING,
--				TASK_UNINTERRUPTIBLE);
-+		scoped_guard(mutex, &adap->state_mutex) {
-+			dvb_usb_wait_on_bits(adap, BIT(ADAP_INIT) |
-+						   BIT(ADAP_SLEEP) |
-+						   BIT(ADAP_STREAMING));
-+			set_bit(ADAP_SLEEP, &adap->state_bits);
-+			if (adap->active_fe == fe->id)
-+				adap->active_fe = -1;
-+		}
- 	}
- 
- 	if (adap->fe_sleep[fe->id]) {
-@@ -620,10 +726,15 @@ static int dvb_usb_fe_sleep(struct dvb_frontend *fe)
- 
- err:
- 	if (!adap->suspend_resume_active) {
--		adap->active_fe = -1;
--		clear_bit(ADAP_SLEEP, &adap->state_bits);
--		smp_mb__after_atomic();
--		wake_up_bit(&adap->state_bits, ADAP_SLEEP);
-+		scoped_guard(mutex, &adap->state_mutex) {
-+			clear_bit(ADAP_SLEEP, &adap->state_bits);
-+			/*
-+			 * Order clear_bit(ADAP_SLEEP) before wake_up_bit(),
-+			 * pairing with wait_on_bit().
-+			 */
-+			smp_mb__after_atomic();
-+			wake_up_bit(&adap->state_bits, ADAP_SLEEP);
-+		}
- 	}
- 
- 	dev_dbg(&d->udev->dev, "%s: ret=%d\n", __func__, ret);
-@@ -636,9 +747,6 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 	struct dvb_usb_device *d = adap_to_d(adap);
- 	dev_dbg(&d->udev->dev, "%s: adap=%d\n", __func__, adap->id);
- 
--	memset(adap->fe, 0, sizeof(adap->fe));
--	adap->active_fe = -1;
--
- 	if (d->props->frontend_attach) {
- 		ret = d->props->frontend_attach(adap);
- 		if (ret < 0) {
-@@ -654,6 +762,10 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 		goto err;
- 	}
- 
-+	/* use exclusive FE lock if there is multiple shared FEs */
-+	if (adap->fe[1])
-+		adap->dvb_adap.mfe_shared = 1;
-+
- 	for (i = 0; i < MAX_NO_OF_FE_PER_ADAP && adap->fe[i]; i++) {
- 		adap->fe[i]->id = i;
- 		/* re-assign sleep and wakeup functions */
-@@ -695,11 +807,17 @@ static int dvb_usbv2_adapter_frontend_init(struct dvb_usb_adapter *adap)
- 		dvb_unregister_frontend(adap->fe[i]);
- 
- err_dvb_frontend_detach:
-+	scoped_guard(mutex, &adap->state_mutex)
-+		adap->active_fe = -1;
- 	for (i = MAX_NO_OF_FE_PER_ADAP - 1; i >= 0; i--) {
--		if (adap->fe[i]) {
--			dvb_frontend_detach(adap->fe[i]);
-+		struct dvb_frontend *fe;
-+
-+		scoped_guard(mutex, &adap->state_mutex) {
-+			fe = adap->fe[i];
- 			adap->fe[i] = NULL;
- 		}
-+		if (fe)
-+			dvb_frontend_detach(fe);
- 	}
- 
- err:
-@@ -714,10 +832,15 @@ static int dvb_usbv2_adapter_frontend_exit(struct dvb_usb_adapter *adap)
- 
- 	dev_dbg(&d->udev->dev, "%s: adap=%d\n", __func__, adap->id);
- 
-+	scoped_guard(mutex, &adap->state_mutex)
-+		adap->active_fe = -1;
-+
- 	for (i = MAX_NO_OF_FE_PER_ADAP - 1; i >= 0; i--) {
- 		if (adap->fe[i]) {
- 			dvb_unregister_frontend(adap->fe[i]);
- 			dvb_frontend_detach(adap->fe[i]);
-+			scoped_guard(mutex, &adap->state_mutex)
-+				adap->fe[i] = NULL;
- 		}
- 	}
- 
-@@ -806,10 +929,6 @@ static int dvb_usbv2_adapter_init(struct dvb_usb_device *d)
- 		ret = dvb_usbv2_adapter_frontend_init(adap);
- 		if (ret)
- 			goto err;
--
--		/* use exclusive FE lock if there is multiple shared FEs */
--		if (adap->fe[1])
--			adap->dvb_adap.mfe_shared = 1;
- 	}
- 
- 	return 0;
-@@ -890,7 +1009,7 @@ static int dvb_usbv2_init(struct dvb_usb_device *d)
- int dvb_usbv2_probe(struct usb_interface *intf,
- 		const struct usb_device_id *id)
- {
--	int ret;
-+	int ret, i;
- 	struct dvb_usb_device *d;
- 	struct usb_device *udev = interface_to_usbdev(intf);
- 	struct dvb_usb_driver_info *driver_info =
-@@ -926,6 +1045,10 @@ int dvb_usbv2_probe(struct usb_interface *intf,
- 
- 	mutex_init(&d->usb_mutex);
- 	mutex_init(&d->i2c_mutex);
-+	for (i = 0; i < MAX_NO_OF_ADAPTER_PER_DEVICE; i++) {
-+		d->adapter[i].active_fe = -1;
-+		mutex_init(&d->adapter[i].state_mutex);
-+	}
- 
- 	if (d->props->size_of_priv) {
- 		d->priv = kzalloc(d->props->size_of_priv, GFP_KERNEL);
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+On Thu, Dec 24, 2026 at 8:15=E2=80=AFPM syzbot ci
+<syzbot+ci9747e21121b903c2@syzkaller.appspotmail.com> wrote:
+>
+> syzbot ci has tested the following series
+>
+> [v2] md/raid0: support single- and cross-chunk I/O polling
+> https://lore.kernel.org/all/20261217065839.3994629-1-changfengnan@bytedan=
+ce.com
+> * [PATCH v2 1/3] block: fall back to IRQ queue when poll tag allocation w=
+ould sleep
+> * [PATCH v2 2/3] md: add polled clone and suspend deferral infrastructure
+> * [PATCH v2 3/3] md/raid0: support single- and cross-chunk I/O polling
+>
+> and found the following issue:
+> WARNING in __alloc_workqueue
+>
+> Full report is available here:
+> https://ci.syzbot.org/series/1c8ed009-a598-4722-8f13-8f861b3ba4e2
+>
+> ***
+>
+> WARNING in __alloc_workqueue
+>
+> tree:      axboe
+> URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe=
+/linux.git
+> base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> arch:      amd64
+> compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> config:    https://ci.syzbot.org/builds/5bda56bb-c236-4f0d-b677-a28bf1cef=
+3c0/config
+>
+> pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI end=
+point
+> pci 0000:00:01.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+> pci 0000:00:01.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+> pci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+> pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000=
+dffff]
+> pci 0000:00:02.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI end=
+point
+> pci 0000:00:02.0: BAR 0 [io  0xc080-0xc09f]
+> pci 0000:00:02.0: BAR 1 [mem 0xfebf1000-0xfebf1fff]
+> pci 0000:00:02.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+> pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI end=
+point
+> pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]
+> pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+> pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+> pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI end=
+point
+> pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TC=
+O
+> pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI end=
+point
+> pci 0000:00:1f.2: BAR 4 [io  0xc0a0-0xc0bf]
+> pci 0000:00:1f.2: BAR 5 [mem 0xfebf2000-0xfebf2fff]
+> pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI end=
+point
+> pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+> ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+> ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+> ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+> ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+> ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+> ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+> ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+> ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+> ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+> ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+> ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+> ACPI: PCI: Interrupt link GSID configured for IRQ 19
+> ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+> ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+> ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+> ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+> iommu: Default domain type: Translated
+> iommu: DMA domain TLB invalidation policy: lazy mode
+> SCSI subsystem initialized
+> ACPI: bus type USB registered
+> usbcore: registered new interface driver usbfs
+> usbcore: registered new interface driver hub
+> usbcore: registered new device driver usb
+> mc: Linux media interface: v0.10
+> videodev: Linux video capture interface: v2.00
+> pps_core: LinuxPPS API ver. 1 registered
+> pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <gio=
+metti@linux.it>
+> PTP clock support registered
+> ------------[ cut here ]------------
+> workqueue: md_defer is using neither WQ_PERCPU or WQ_UNBOUND. Setting WQ_=
+PERCPU.
+> WARNING: kernel/workqueue.c:6151 at __alloc_workqueue+0x1e4b/0x21d0, CPU#=
+0: swapper/0/1
+> Modules linked in:
+> CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted syzkaller #0 PREEMPT(ful=
+l)
+> Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.=
+16.2-1 04/01/2014
+> RIP: 0010:__alloc_workqueue+0x1e4e/0x21d0
+> Code: 58 8d 39 00 90 0f 0b 90 e9 87 fd ff ff e8 4a 8d 39 00 90 0f 0b 90 e=
+9 79 fd ff ff e8 3c 8d 39 00 48 8d 3d 75 61 31 10 4c 89 f6 <67> 48 0f b9 3a=
+ 8b 5c 24 20 81 cb 00 01 00 00 e9 99 e4 ff ff e8 19
+> RSP: 0000:ffffc90000067770 EFLAGS: 00010293
+> RAX: ffffffff818fa3f4 RBX: 0000000000000000 RCX: ffff888102aa5a00
+> RDX: 0000000000000000 RSI: ffff8881088e8d78 RDI: ffffffff91c10570
+> RBP: ffffc900000678c0 R08: ffff888102aa5a00 R09: 0000000000000002
+> R10: 0000000000000102 R11: 0000000000000000 R12: dffffc0000000000
+> R13: ffff8881088e8c00 R14: ffff8881088e8d78 R15: ffff8881088e8d18
+> FS:  0000000000000000(0000) GS:ffff88818bdf9000(0000) knlGS:0000000000000=
+000
+> CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> CR2: ffff88823ffff000 CR3: 000000000ff48000 CR4: 00000000000006f0
+> Call Trace:
+>  <TASK>
+>  alloc_workqueue_noprof+0xe3/0x210
+>  md_init+0x4a/0x160
+>  do_one_initcall+0x250/0x870
+>  do_initcall_level+0x10a/0x1a0
+>  do_initcalls+0x59/0xa0
+>  kernel_init_freeable+0x29d/0x3e0
+>  kernel_init+0x22/0x1d0
+>  ret_from_fork+0x514/0xb70
+>  ret_from_fork_asm+0x1a/0x30
+>  </TASK>
+>
+>
+> ***
+>
+> If these findings have caused you to resend the series or submit a
+> separate fix, please add the following tag to your commit message:
+>   Tested-by: syzbot@syzkaller.appspotmail.com
+>
+> ---
+> This report is generated by a bot. It may contain errors.
+> syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+>
+> The email will later be sent to:
+> [axboe@kernel.dk changfengnan@bytedance.com hch@lst.de linux-block@vger.k=
+ernel.org linux-kernel@vger.kernel.org linux-raid@vger.kernel.org magiclina=
+n@didiglobal.com song@kernel.org xiao@kernel.org yukuai@fygo.io]
+>
+> If the report looks fine to you, reply with:
+> #syz upstream
+>
+> If the report is a false positive, reply with
+> #syz invalid
+>
+> --
+> You received this message because you are subscribed to the Google Groups=
+ "syzkaller-upstream-moderation" group.
+> To unsubscribe from this group and stop receiving emails from it, send an=
+ email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
+> To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
+-upstream-moderation/6b2d6f39.0ec92fba.aa95.0025.GAE%40google.com.
