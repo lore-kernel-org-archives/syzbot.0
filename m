@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199744;
-	b=AER4F3H9LP269x7wrff6hXK4uZrii8Eq1/I0XxEu0OYTp+Iqy5LCrtKGbEE8xgD8urA7
-	 E9zg9FfmWz2/XmYj4e1DRebbO3SrscVppt1aimqiQslwS7J+O36AGjiJ4hpV27MURKXue
-	 rsbVow7lTFhA7NhhCjzChMG8qNM1QyrQ8OkIYb7ldTCdK8/8gRagT54fCrB6RhLV7KqVz
-	 +JieSu4xOVBHyEYHRDL5xrGfEaC0o5Oaca7qgyJuOvpx0Kd9/KVTOaiqRlObtZkXkawZ7
-	 FyLVJw4tN8oIJCvGL5RNmxCTQyAiOeX7Nmd/kQ98Lofoocq3h6xEGhP93ojNPe0VaKA==
+	t=1798207544;
+	b=TyC5ncfLYT5CkUd4BbLZ3Je8v2oKKn+8x1QGzsh2S5tgq7hCNx0S2pF1X/Mo3KTy5fLJ
+	 ZMkpZ3vJT+l6jN0WmVJLQauU4NYMF9ltzdlxWDSNb4PEtLQfk6N0Ilh2XnelRzOshetVd
+	 V82YTaivlm9PP+ao2yxGZ0amTS5KYEBe4q1r28YSCNeQ130ubFiNRMEj2aYe7fzTmNu85
+	 Nzxmgoq112KMCRAOvceUFCoSaGqccjPDuw190d2/91X8fzPNxU6SUJ858fug3Xt8iJqBE
+	 omxAmcFWYKNW7upHuZfE8pRuSN1fspzP8v8wOK5p2bnDe7tqIuUdezp5UOwwKdw5XGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=1jOWPpb7Qxzw55htsptBBpREkTWd6oF6hZs9MV0HaMg=;
-	b=H9kOYiXX2uWmEHva3w+4xMrQtzlBy7a3vyvYekrtMQAq8zJ+Tz3z4jto4ta4ZidhL/5u
-	 hQqR5vMcWvRYRgIChNx337kayNwSNVDr3BndjMj6+qi0qiuHVlQHmSUg9iSSBJB4wSyKK
-	 W3GexWAgKm1ctE36gBn2azVqfqWLXBzcdJxju88CDp4/Eye5jfPwpRKW2+AAiAeaiJtq3
-	 5+m1QANwmmdpwR18bxT9rajV1N4j9vzOTA9ejOHcYeLCbsCcmpfRgWrQMF3+DdfCI+riQ
-	 WPGGwuSOuyhAehUjR2rZm3RmCaInQcbe4fklbWFzyAIqg/OoqpFYUJcQeus8P0kh8bQ==
+	bh=uW6iU6bFrip1B0PeEret8nWLsJM43fks3isy0Erp7JE=;
+	b=gAdjru4P8Ydh4K5bqgSonHdL2t+8Qc0qw+oBtfzoElv9Q0qAA39IsBzZg5Ebh0czvnmu
+	 v0nwQYjDQkZd3Axr+F0boPqojWOOIPL9p7mjZeYo+ZBZxFVEpAd29gVB8W0BbRi/3c+I8
+	 1YAjbFhTkavIixWrHPfYjJimNJ1ss/2qAaBzgX1CIm8Umx6VPQy0hJvn26bUtGtcpr/GU
+	 e7FydKj5yy3u2EunIXDTKlu8DsZQJOawYHXGAFgs++Hp3zEJXBSdm5NayBA9Si+b/BNyG
+	 fcqOaYIIEINbA7bnXuOEKf/7axu1ZvYDWf1y/LxG/FSA3DVUybYOdgjGh6q8RcimGCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAYyly2L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNunj+Wq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B3984606A6B6
-	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 11:55:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D2A6A606A31A
+	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAYyly2L
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7225D1F00AEA;
-	Fri, 25 Dec 2026 11:55:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNunj+Wq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4E2821F000D9;
+	Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798199744;
-	bh=1jOWPpb7Qxzw55htsptBBpREkTWd6oF6hZs9MV0HaMg=;
+	s=k20260515; t=1798207544;
+	bh=uW6iU6bFrip1B0PeEret8nWLsJM43fks3isy0Erp7JE=;
 	h=From:To:Cc:Subject:Date;
-	b=FAYyly2LhPkJywxqKJwozMPTyUQJE474WFuwKQlmd/iOWhBaiPH1jiMPCfSEGVpp0
-	 Y/R7RSYwBglOZGzfRWt8oMgnVYNuorV4smOQaATR/A6eDGigW02I7rCXYwaN/+vxsr
-	 8iSskFYVWZMOUdYDbLyu69vjzPaK6Pvv7ZWCodBUAWJy+ZILy7O6VOGUpC61UIlY9s
-	 MNaUMVVv46XL54G9LzDm9XLGK9rK1urBT9to5k2p7kmi6sjNOSH1tyZJxFHceg4N37
-	 GZFOPxzQORNJR8veqkYSlRZ1GOxcrsjtPSt+JmImEdCDxUESTQvFUwvi4Yru8WYwrg
-	 SdPdZx6OHYf4w==
+	b=bNunj+WqtIvq1n4ovxwX5KHItAaLHHhtEmEozC9tkRd7ppyU7vwX4TxZG7vsK/Wp1
+	 8w9VIigsDpU7ua2ptosNTXfDwYh6gFGp1saOTtg4DvzOIsziGBFHDNNci9lic0KM3x
+	 v4fgShXdxF97gLTcUJlIkNJFigoRwYy5sdvNV9YwZX29Zcl+3OdVYanNLwLb8sMSx4
+	 /V5kMyIjhd4tzAD0gLVkJrawonSKqBysVHrqOd1gUaFj4fgOxXyNJc3QTljm/F/CPU
+	 11tHx3BG91UlknhdfH7+n/Ka5xy9d3rCXZ5MCSHItYMsVVI4ip5j6ypR1TA04MU6/j
+	 YiKPYH2Hu0QFg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: dvb_frontend: fix fe->dvb use-after-free after unregister
-Message-ID: <8268fdf3-a9b6-4b21-8954-b2e76556d2ab@mail.kernel.org>
+Subject: [PATCH RFC] ocfs2/cluster: free default configfs groups on release
+Message-ID: <d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,471 +55,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Fri, 25 Dec 2026 11:55:44 +0000 (UTC)
+Date: Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
 
-struct dvb_adapter is not reference counted, yet dvb_register_frontend()
-stores a raw pointer to it in fe->dvb. Because dvb_unregister_frontend()
-returns immediately without waiting for open frontend file descriptors to
-close, drivers that embed struct dvb_adapter in their device context can
-unregister and free it while userspace still holds an open descriptor. When
-that descriptor is later closed, dvb_frontend_release() dereferences the
-dangling fe->dvb pointer to lock fe->dvb->mdev_lock (and can also access
-fe->dvb->device via dev_dbg() or invoke fe->ops.ts_bus_ctrl() on freed
-driver state), triggering a slab-use-after-free in mutex_lock_nested() /
-dvb_frontend_release(), or under PREEMPT_RT a spinlock bad magic error
-followed by a UBSAN out-of-bounds index in decode_tail(). In addition,
-dvb_frontend_do_ioctl() and dvb_frontend_poll() dereference fe->dvb->device
-before checking exit state, dvb_frontend_compat_ioctl() does not check
-fe->exit, and fe->exit is not reliably set to DVB_FE_DEVICE_REMOVED when no
-tuning thread is running.
+When a cluster directory is created in configfs,
+o2nm_cluster_group_make_group() dynamically allocates both a struct
+o2nm_node_group and a struct o2hb_heartbeat_group (via o2hb_alloc_hb_set())
+and attaches them as default subgroups of cluster->cl_group. When the
+cluster directory is removed, or when configfs_mkdir() unwinds after
+link_group(), o2nm_cluster_group_drop_item() calls
+configfs_remove_default_groups() to drop the default groups' references.
+However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type defines
+ct_item_ops with a release callback, so config_item_cleanup() clears
+ci_name and returns without freeing either object. As a result, both
+allocations are leaked on cluster teardown, triggering kmemleak reports of
+unreferenced objects allocated in o2hb_alloc_hb_set() via
+o2nm_cluster_group_make_group().
 
-Add dvb_deactivate_device() to destroy the device node, clear
-dvb_minors[dvbdev->minor], and drop the minor table reference under
-minor_rwsem, and have dvb_remove_device() reuse it idempotently. Add a
-per-frontend release_mutex in struct dvb_frontend_private (initialized in
-dvb_register_frontend() and destroyed in __dvb_frontend_free()). In
-dvb_unregister_frontend(), deactivate the device first so no
-dvb_frontend_open() call can run concurrently or start afterward. Next,
-under release_mutex, set fe->exit to DVB_FE_DEVICE_REMOVED with a memory
-barrier, wake event waiters, stop the tuning thread, drain in-flight ioctls
-via fepriv->sem, disable any active media source under mdev_lock and
-graph_mutex if fds remain open (while dvbdev->entity and fe->dvb are still
-valid), clear fe->dvb to NULL, and wake fepriv->wait_queue and
-dvbdev->wait_queue. Finally, take frontend_mutex to call
-dvb_remove_device() and drop the registration reference with
-dvb_frontend_put().
+Add static const struct configfs_item_operations tables with release
+callbacks to both default group types. In fs/ocfs2/cluster/heartbeat.c,
+define o2hb_heartbeat_group_release() calling the existing
+o2hb_free_hb_set() helper and assign it via
+o2hb_heartbeat_group_type.ct_item_ops. In fs/ocfs2/cluster/nodemanager.c,
+re-enable to_o2nm_node_group() by removing its #if 0 guard, define
+o2nm_node_group_release() to kfree() the struct o2nm_node_group, and assign
+it via o2nm_node_group_type.ct_item_ops. Also initialize ns->ns_group with
+config_group_init_type_name() before calling configfs_add_default_group()
+in o2nm_cluster_group_make_group().
 
-Ensure DVB_FE_DEVICE_REMOVED cannot be overwritten by introducing
-dvb_frontend_set_exit() using try_cmpxchg() and changing
-dvb_frontend_thread() to set DVB_FE_NORMAL_EXIT instead of
-DVB_FE_DEVICE_REMOVED when kthread_should_stop() is true. In
-dvb_frontend_stop(), drop sema_init(&fepriv->sem, 1) to avoid corrupting
-the semaphore while concurrent waiters contend on it, and clear
-fepriv->thread and release fepriv->sem if kthread_stop() returns -EINTR.
-Update dvb_frontend_get_event() to replace dvb_frontend_test_event() and
-wait_woken() with a wait_event_interruptible() loop that also wakes when
-fe->exit != DVB_FE_NO_EXIT and returns -ENODEV on exit. Serialize
-dvb_generic_release() and final-user cleanup in dvb_frontend_release()
-under release_mutex, skipping mdev_lock/disable_source() and
-ts_bus_ctrl(fe, 0) once DVB_FE_DEVICE_REMOVED is set while keeping
-dvb_frontend_put() outside the lock. Remove the fe->dvb->device debug
-prints from dvb_frontend_release() and dvb_frontend_poll(), return EPOLLERR
-| EPOLLHUP from dvb_frontend_poll() after removal, move the debug print in
-dvb_frontend_do_ioctl() after the fe->exit check, and add the fe->exit
-check to dvb_frontend_compat_ioctl(). Use READ_ONCE() when reading fe->exit
-across these paths.
+Freeing each default group from its own release callback rather than from
+o2nm_cluster_release() ensures each allocation is freed only once its own
+config_item reference count drops to zero, avoiding premature frees if
+another reference outlives the parent cluster. o2hb_free_hb_set() remains
+unchanged because o2nm_cluster_group_make_group() still calls it on its
+pre-registration allocation failure path.
 
-fe->ops.ts_bus_ctrl(fe, 0) is intentionally not called from
-dvb_unregister_frontend() and is skipped on post-unregister release,
-because invoking driver callbacks during disconnect can deadlock on driver
-locks or perform invalid hardware accesses on a removed device.
-
-Fixes: fe35637b0a9f ("[media] dvb_frontend: eliminate blocking wait in dvb_unregister_frontend()")
+Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+a4419849944ef2abbfc4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a4419849944ef2abbfc4
-Link: https://syzkaller.appspot.com/ai_job?id=d0268079-ea4c-4bbd-8efb-855da4a6b616
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Max Kellermann" <max@duempel.org>
-Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
-Cc: "Ricardo Ribalda" <ribalda@chromium.org>
+Reported-by: syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
+Link: https://syzkaller.appspot.com/ai_job?id=1d8c910f-41d0-4ca8-b05a-3e4cb35044a1
+To: "Joel Becker" <jlbec@evilplan.org>
+To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
+To: "Mark Fasheh" <mark@fasheh.com>
+To: <ocfs2-devel@lists.linux.dev>
+To: "Mark Fasheh" <mark.fasheh@oracle.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>
+Cc: "Christophe JAILLET" <christophe.jaillet@wanadoo.fr>
+Cc: "Yufan Chen" <ericterminal@gmail.com>
+Cc: "Heming Zhao" <heming.zhao@suse.com>
+Cc: "Cen Zhang" <zzzccc427@gmail.com>
 
 ---
-diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-core/dvb_frontend.c
-index 0286da57f..fa8366d4b 100644
---- a/drivers/media/dvb-core/dvb_frontend.c
-+++ b/drivers/media/dvb-core/dvb_frontend.c
-@@ -31,6 +31,7 @@
- #include <linux/ktime.h>
- #include <linux/compat.h>
- #include <linux/lockdep.h>
-+#include <linux/cleanup.h>
- #include <asm/processor.h>
+diff --git a/fs/ocfs2/cluster/heartbeat.c b/fs/ocfs2/cluster/heartbeat.c
+index 7a18e71b5..a9eb3c636 100644
+--- a/fs/ocfs2/cluster/heartbeat.c
++++ b/fs/ocfs2/cluster/heartbeat.c
+@@ -2373,7 +2373,17 @@ static const struct configfs_group_operations o2hb_heartbeat_group_group_ops = {
+ 	.drop_item	= o2hb_heartbeat_group_drop_item,
+ };
  
- #include <media/dvb_frontend.h>
-@@ -97,6 +98,7 @@ struct dvb_frontend_private {
- 	struct dvb_frontend_parameters parameters_out;
- 	struct dvb_fe_events events;
- 	struct semaphore sem;
-+	struct mutex release_mutex;
- 	struct list_head list_head;
- 	wait_queue_head_t wait_queue;
- 	struct task_struct *thread;
-@@ -141,6 +143,8 @@ static void __dvb_frontend_free(struct dvb_frontend *fe)
- 
- 	dvb_frontend_invoke_release(fe, fe->ops.release);
- 
-+	if (fepriv)
-+		mutex_destroy(&fepriv->release_mutex);
- 	kfree(fepriv);
- }
- 
-@@ -268,18 +272,6 @@ static void dvb_frontend_add_event(struct dvb_frontend *fe,
- 	wake_up_interruptible(&events->wait_queue);
- }
- 
--static int dvb_frontend_test_event(struct dvb_frontend_private *fepriv,
--				   struct dvb_fe_events *events)
--{
--	int ret;
--
--	up(&fepriv->sem);
--	ret = events->eventw != events->eventr;
--	down(&fepriv->sem);
--
--	return ret;
--}
--
- static int dvb_frontend_get_event(struct dvb_frontend *fe,
- 				  struct dvb_frontend_event *event, int flags)
- {
-@@ -294,26 +286,30 @@ static int dvb_frontend_get_event(struct dvb_frontend *fe,
- 	}
- 
- 	if (events->eventw == events->eventr) {
--		struct wait_queue_entry wait;
--		int ret = 0;
-+		int ret;
- 
- 		if (flags & O_NONBLOCK)
- 			return -EWOULDBLOCK;
- 
--		init_waitqueue_entry(&wait, current);
--		add_wait_queue(&events->wait_queue, &wait);
--		while (!dvb_frontend_test_event(fepriv, events)) {
--			wait_woken(&wait, TASK_INTERRUPTIBLE, 0);
--			if (signal_pending(current)) {
--				ret = -ERESTARTSYS;
--				break;
--			}
-+		while (events->eventw == events->eventr) {
-+			if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT)
-+				return -ENODEV;
-+
-+			up(&fepriv->sem);
-+			ret = wait_event_interruptible(events->wait_queue,
-+						       READ_ONCE(events->eventw) !=
-+						       READ_ONCE(events->eventr) ||
-+						       READ_ONCE(fe->exit) !=
-+						       DVB_FE_NO_EXIT);
-+			down(&fepriv->sem);
-+			if (ret)
-+				return ret;
- 		}
--		remove_wait_queue(&events->wait_queue, &wait);
--		if (ret < 0)
--			return ret;
- 	}
- 
-+	if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT)
-+		return -ENODEV;
-+
- 	mutex_lock(&events->mtx);
- 	*event = events->events[events->eventr];
- 	events->eventr = (events->eventr + 1) % MAX_EVENT;
-@@ -622,11 +618,21 @@ static void dvb_frontend_swzigzag(struct dvb_frontend *fe)
- 	}
- }
- 
-+static void dvb_frontend_set_exit(struct dvb_frontend *fe, unsigned int exit)
++static void o2hb_heartbeat_group_release(struct config_item *item)
 +{
-+	unsigned int old = READ_ONCE(fe->exit);
-+
-+	do {
-+		if (old == DVB_FE_DEVICE_REMOVED)
-+			return;
-+	} while (!try_cmpxchg(&fe->exit, &old, exit));
++	o2hb_free_hb_set(to_config_group(item));
 +}
 +
- static int dvb_frontend_is_exiting(struct dvb_frontend *fe)
++static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
++	.release	= o2hb_heartbeat_group_release,
++};
++
+ static const struct config_item_type o2hb_heartbeat_group_type = {
++	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
+ 	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
+ 	.ct_attrs	= o2hb_heartbeat_group_attrs,
+ 	.ct_owner	= THIS_MODULE,
+diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
+index 91f8fcc61..0389966a6 100644
+--- a/fs/ocfs2/cluster/nodemanager.c
++++ b/fs/ocfs2/cluster/nodemanager.c
+@@ -419,14 +419,12 @@ struct o2nm_node_group {
+ 	/* some stuff? */
+ };
+ 
+-#if 0
+ static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
  {
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 
--	if (fe->exit != DVB_FE_NO_EXIT)
-+	if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT)
- 		return 1;
- 
- 	if (fepriv->dvbdev->writers == 1)
-@@ -689,7 +695,7 @@ static int dvb_frontend_thread(void *data)
- 			/* got signal or quitting */
- 			if (!down_interruptible(&fepriv->sem))
- 				semheld = true;
--			fe->exit = DVB_FE_NORMAL_EXIT;
-+			dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
- 			break;
- 		}
- 
-@@ -796,9 +802,9 @@ static int dvb_frontend_thread(void *data)
- 
- 	fepriv->thread = NULL;
- 	if (kthread_should_stop())
--		fe->exit = DVB_FE_DEVICE_REMOVED;
-+		dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
- 	else
--		fe->exit = DVB_FE_NO_EXIT;
-+		dvb_frontend_set_exit(fe, DVB_FE_NO_EXIT);
- 	mb();
- 
- 	if (semheld)
-@@ -813,16 +819,17 @@ static void dvb_frontend_stop(struct dvb_frontend *fe)
- 
- 	dev_dbg(fe->dvb->device, "%s:\n", __func__);
- 
--	if (fe->exit != DVB_FE_DEVICE_REMOVED)
--		fe->exit = DVB_FE_NORMAL_EXIT;
-+	dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
- 	mb();
- 
- 	if (!fepriv->thread)
- 		return;
- 
--	kthread_stop(fepriv->thread);
-+	if (kthread_stop(fepriv->thread) == -EINTR) {
-+		fepriv->thread = NULL;
-+		up(&fepriv->sem);
-+	}
- 
--	sema_init(&fepriv->sem, 1);
- 	fepriv->state = FESTATE_IDLE;
- 
- 	/* paranoia check in case a signal arrived */
-@@ -2068,15 +2075,16 @@ static int dvb_frontend_do_ioctl(struct file *file, unsigned int cmd,
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 	int err;
- 
--	dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
- 	if (down_interruptible(&fepriv->sem))
- 		return -ERESTARTSYS;
- 
--	if (fe->exit != DVB_FE_NO_EXIT) {
-+	if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT) {
- 		up(&fepriv->sem);
- 		return -ENODEV;
- 	}
- 
-+	dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
-+
- 	/*
- 	 * If the frontend is opened in read-only mode, only the ioctls
- 	 * that don't interfere with the tune logic should be accepted.
-@@ -2246,6 +2254,11 @@ static long dvb_frontend_compat_ioctl(struct file *file, unsigned int cmd,
- 		if (down_interruptible(&fepriv->sem))
- 			return -ERESTARTSYS;
- 
-+		if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT) {
-+			up(&fepriv->sem);
-+			return -ENODEV;
-+		}
-+
- 		err = dvb_frontend_handle_compat_ioctl(file, cmd, arg);
- 
- 		up(&fepriv->sem);
-@@ -2751,10 +2764,11 @@ static __poll_t dvb_frontend_poll(struct file *file, struct poll_table_struct *w
- 	struct dvb_frontend *fe = dvbdev->priv;
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 
--	dev_dbg_ratelimited(fe->dvb->device, "%s:\n", __func__);
--
- 	poll_wait(file, &fepriv->events.wait_queue, wait);
- 
-+	if (READ_ONCE(fe->exit) == DVB_FE_DEVICE_REMOVED)
-+		return EPOLLERR | EPOLLHUP;
-+
- 	if (fepriv->events.eventw != fepriv->events.eventr)
- 		return (EPOLLIN | EPOLLRDNORM | EPOLLPRI);
- 
-@@ -2927,31 +2941,33 @@ static int dvb_frontend_release(struct inode *inode, struct file *file)
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
- 	int ret;
- 
--	dev_dbg(fe->dvb->device, "%s:\n", __func__);
--
- 	if ((file->f_flags & O_ACCMODE) != O_RDONLY) {
- 		fepriv->release_jiffies = jiffies;
- 		mb();
- 	}
- 
--	ret = dvb_generic_release(inode, file);
-+	scoped_guard(mutex, &fepriv->release_mutex) {
-+		ret = dvb_generic_release(inode, file);
- 
--	if (dvbdev->users == -1) {
--		wake_up(&fepriv->wait_queue);
-+		if (dvbdev->users == -1) {
-+			wake_up(&fepriv->wait_queue);
-+			if (READ_ONCE(fe->exit) != DVB_FE_DEVICE_REMOVED) {
- #ifdef CONFIG_MEDIA_CONTROLLER_DVB
--		mutex_lock(&fe->dvb->mdev_lock);
--		if (fe->dvb->mdev) {
--			mutex_lock(&fe->dvb->mdev->graph_mutex);
--			if (fe->dvb->mdev->disable_source)
--				fe->dvb->mdev->disable_source(dvbdev->entity);
--			mutex_unlock(&fe->dvb->mdev->graph_mutex);
--		}
--		mutex_unlock(&fe->dvb->mdev_lock);
-+				mutex_lock(&fe->dvb->mdev_lock);
-+				if (fe->dvb->mdev) {
-+					mutex_lock(&fe->dvb->mdev->graph_mutex);
-+					if (fe->dvb->mdev->disable_source)
-+						fe->dvb->mdev->disable_source(dvbdev->entity);
-+					mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+				}
-+				mutex_unlock(&fe->dvb->mdev_lock);
- #endif
--		if (fe->exit != DVB_FE_NO_EXIT)
--			wake_up(&dvbdev->wait_queue);
--		if (fe->ops.ts_bus_ctrl)
--			fe->ops.ts_bus_ctrl(fe, 0);
-+				if (fe->ops.ts_bus_ctrl)
-+					fe->ops.ts_bus_ctrl(fe, 0);
-+			}
-+			if (READ_ONCE(fe->exit) != DVB_FE_NO_EXIT)
-+				wake_up(&dvbdev->wait_queue);
-+		}
- 	}
- 
- 	dvb_frontend_put(fe);
-@@ -3061,6 +3077,7 @@ int dvb_register_frontend(struct dvb_adapter *dvb,
- 	dvb_frontend_get(fe);
- 
- 	sema_init(&fepriv->sem, 1);
-+	mutex_init(&fepriv->release_mutex);
- 	init_waitqueue_head(&fepriv->wait_queue);
- 	init_waitqueue_head(&fepriv->events.wait_queue);
- 	mutex_init(&fepriv->events.mtx);
-@@ -3095,13 +3112,67 @@ EXPORT_SYMBOL(dvb_register_frontend);
- int dvb_unregister_frontend(struct dvb_frontend *fe)
- {
- 	struct dvb_frontend_private *fepriv = fe->frontend_priv;
-+	struct dvb_device *dvbdev = fepriv->dvbdev;
- 
- 	dev_dbg(fe->dvb->device, "%s:\n", __func__);
- 
--	mutex_lock(&frontend_mutex);
--	dvb_frontend_stop(fe);
--	dvb_remove_device(fepriv->dvbdev);
-+	/*
-+	 * Phase 1: Unpublish and deactivate the minor so no dvb_frontend_open()
-+	 * can be in flight or enter afterwards.
-+	 */
-+	dvb_deactivate_device(dvbdev);
-+
-+	/*
-+	 * Phase 2: Serialize with dvb_frontend_release(), mark the frontend
-+	 * permanently removed, wake event waiters, stop the tuning thread, and
-+	 * drain in-flight ioctls.
-+	 */
-+	scoped_guard(mutex, &fepriv->release_mutex) {
-+		WRITE_ONCE(fe->exit, DVB_FE_DEVICE_REMOVED);
-+		/*
-+		 * Ensure fe->exit is visible before waking event waiters and
-+		 * proceeding with teardown; pairs with the waitqueue ordering
-+		 * before READ_ONCE(fe->exit) in dvb_frontend_get_event() and
-+		 * dvb_frontend_poll().
-+		 */
-+		mb();
-+		wake_up_interruptible(&fepriv->events.wait_queue);
-+
-+		dvb_frontend_stop(fe);
- 
-+		/* Drain any in-flight ioctls before tearing down resources. */
-+		down(&fepriv->sem);
-+		up(&fepriv->sem);
-+
-+		/*
-+		 * Phase 3: While dvbdev->entity and fe->dvb are still alive,
-+		 * tear down active media state if fds remain open, then detach
-+		 * the un-refcounted adapter pointer.
-+		 */
-+#ifdef CONFIG_MEDIA_CONTROLLER_DVB
-+		if (dvbdev->users != -1) {
-+			mutex_lock(&fe->dvb->mdev_lock);
-+			if (fe->dvb->mdev) {
-+				mutex_lock(&fe->dvb->mdev->graph_mutex);
-+				if (fe->dvb->mdev->disable_source)
-+					fe->dvb->mdev->disable_source(dvbdev->entity);
-+				mutex_unlock(&fe->dvb->mdev->graph_mutex);
-+			}
-+			mutex_unlock(&fe->dvb->mdev_lock);
-+		}
-+#endif
-+		fe->dvb = NULL;
-+
-+		wake_up(&fepriv->wait_queue);
-+		wake_up(&dvbdev->wait_queue);
-+	}
-+
-+	/*
-+	 * Phase 4: Remove media entities and device list entry, then drop the
-+	 * registration reference.
-+	 */
-+	mutex_lock(&frontend_mutex);
-+	dvb_remove_device(dvbdev);
- 	/* fe is invalid now */
- 	mutex_unlock(&frontend_mutex);
- 	dvb_frontend_put(fe);
-diff --git a/drivers/media/dvb-core/dvbdev.c b/drivers/media/dvb-core/dvbdev.c
-index d753d3295..f1ee2b4e0 100644
---- a/drivers/media/dvb-core/dvbdev.c
-+++ b/drivers/media/dvb-core/dvbdev.c
-@@ -591,19 +591,28 @@ int dvb_register_device(struct dvb_adapter *adap, struct dvb_device **pdvbdev,
+ 	return group ?
+ 		container_of(group, struct o2nm_node_group, ns_group)
+ 		: NULL;
  }
- EXPORT_SYMBOL(dvb_register_device);
+-#endif
  
--void dvb_remove_device(struct dvb_device *dvbdev)
-+void dvb_deactivate_device(struct dvb_device *dvbdev)
- {
- 	if (!dvbdev)
- 		return;
+ static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
+                                        unsigned int *val)
+@@ -652,7 +650,19 @@ static const struct configfs_group_operations o2nm_node_group_group_ops = {
+ 	.drop_item	= o2nm_node_group_drop_item,
+ };
  
- 	down_write(&minor_rwsem);
--	dvb_minors[dvbdev->minor] = NULL;
--	dvb_device_put(dvbdev);
-+	if (dvb_minors[dvbdev->minor] == dvbdev) {
-+		device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor));
-+		dvb_minors[dvbdev->minor] = NULL;
-+		dvb_device_put(dvbdev);
-+	}
- 	up_write(&minor_rwsem);
-+}
- 
--	dvb_media_device_free(dvbdev);
-+void dvb_remove_device(struct dvb_device *dvbdev)
++static void o2nm_node_group_release(struct config_item *item)
 +{
-+	if (!dvbdev)
-+		return;
- 
--	device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor));
-+	dvb_deactivate_device(dvbdev);
++	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
 +
-+	dvb_media_device_free(dvbdev);
- 
- 	list_del(&dvbdev->list_head);
- }
-diff --git a/include/media/dvbdev.h b/include/media/dvbdev.h
-index e5a00d126..37dc6cd63 100644
---- a/include/media/dvbdev.h
-+++ b/include/media/dvbdev.h
-@@ -263,6 +263,18 @@ int dvb_register_device(struct dvb_adapter *adap,
- 			enum dvb_device_type type,
- 			int demux_sink_pads);
- 
-+/**
-+ * dvb_deactivate_device - Unpublish and deactivate a registered DVB device
-+ *
-+ * @dvbdev:	pointer to struct dvb_device
-+ *
-+ * Destroys the device node, removes @dvbdev from the minor table under
-+ * minor_rwsem to drain in-flight opens and block future opens, and drops the
-+ * minor table reference. Idempotent when called more than once for the same
-+ * @dvbdev.
-+ */
-+void dvb_deactivate_device(struct dvb_device *dvbdev);
++	kfree(ns);
++}
 +
- /**
-  * dvb_remove_device - Remove a registered DVB device
-  *
++static const struct configfs_item_operations o2nm_node_group_item_ops = {
++	.release	= o2nm_node_group_release,
++};
++
+ static const struct config_item_type o2nm_node_group_type = {
++	.ct_item_ops	= &o2nm_node_group_item_ops,
+ 	.ct_group_ops	= &o2nm_node_group_group_ops,
+ 	.ct_owner	= THIS_MODULE,
+ };
+@@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster_group_make_group(struct config_group *g
+ 
+ 	config_group_init_type_name(&cluster->cl_group, name,
+ 				    &o2nm_cluster_type);
+-	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
+-
+ 	config_group_init_type_name(&ns->ns_group, "node",
+ 				    &o2nm_node_group_type);
++
++	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
+ 	configfs_add_default_group(o2hb_group, &cluster->cl_group);
+ 
+ 	rwlock_init(&cluster->cl_nodes_lock);
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
