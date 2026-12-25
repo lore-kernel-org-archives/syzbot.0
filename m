@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798207544;
-	b=TyC5ncfLYT5CkUd4BbLZ3Je8v2oKKn+8x1QGzsh2S5tgq7hCNx0S2pF1X/Mo3KTy5fLJ
-	 ZMkpZ3vJT+l6jN0WmVJLQauU4NYMF9ltzdlxWDSNb4PEtLQfk6N0Ilh2XnelRzOshetVd
-	 V82YTaivlm9PP+ao2yxGZ0amTS5KYEBe4q1r28YSCNeQ130ubFiNRMEj2aYe7fzTmNu85
-	 Nzxmgoq112KMCRAOvceUFCoSaGqccjPDuw190d2/91X8fzPNxU6SUJ858fug3Xt8iJqBE
-	 omxAmcFWYKNW7upHuZfE8pRuSN1fspzP8v8wOK5p2bnDe7tqIuUdezp5UOwwKdw5XGQ==
+	t=1798209609;
+	b=FvR20Mc0A+YKVf2L31tZJDdaiG9p107wQDBZQUDb/U5Iprsgr9oWPXCjBuLGABBktz4S
+	 mz/za8bP3GgWwBq98zUyih1F+oPVKaugjLa1EDzWFTxFC1KW6UUu43XL3zWg0Ga949i5L
+	 Ly4IAmDL/ywh4uDzrPkaDCoV/m93bBHRLEtxAmC5Sxee1awnw2qQDQ4Gsb9KTDWgSWuTp
+	 f9qbl7fgA106rp1vReSNO48WJWWT3I9tnkeeAqiQkRs/d1mYiAbeyK8d5QliktM14lYz8
+	 5l0Hf8adNtnT85atE0lVodP/rFmBYHH1qnh1RfbLH84WNhmPH8Rz+OCLXKnLpOMAQYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207544;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=uW6iU6bFrip1B0PeEret8nWLsJM43fks3isy0Erp7JE=;
-	b=gAdjru4P8Ydh4K5bqgSonHdL2t+8Qc0qw+oBtfzoElv9Q0qAA39IsBzZg5Ebh0czvnmu
-	 v0nwQYjDQkZd3Axr+F0boPqojWOOIPL9p7mjZeYo+ZBZxFVEpAd29gVB8W0BbRi/3c+I8
-	 1YAjbFhTkavIixWrHPfYjJimNJ1ss/2qAaBzgX1CIm8Umx6VPQy0hJvn26bUtGtcpr/GU
-	 e7FydKj5yy3u2EunIXDTKlu8DsZQJOawYHXGAFgs++Hp3zEJXBSdm5NayBA9Si+b/BNyG
-	 fcqOaYIIEINbA7bnXuOEKf/7axu1ZvYDWf1y/LxG/FSA3DVUybYOdgjGh6q8RcimGCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209609;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LvQsNx5PjaH9ugHzFQ4ld7ppE2fQnKLXotDVWsNX0uI=;
+	b=3MGYj0KEufaYPl5qCa3WCwbRrcUU1S/PrYzAlZAaQEB/heTSGEEAmuKo7HGO+BioevxN
+	 DR3wwEqILZDWR8Uay0Wkj9cqF0xbvFESTVTl9chWdrE+9J7HI3ZWB1mfS2zHNs4UgRLcM
+	 gWK+AQI6BQmkJhOX9zvCrS+Zo1loZYHhfoGbPlF0to1drBTUfi4y0iCVYSBusdJWhJGWO
+	 bzOk9lKha6aSD8mshLQWPslruiN00nx5XIyNVSDTEo2NpO+rcWecpLLfpjiMowtNzmTbg
+	 Nkee4nmHKOqZU7HlFf/JonzhSYwcAyJzaEKSOws6co1IdWjTLlnr+X1gCRUJGfX7jkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNunj+Wq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G2y7UA18;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D2A6A606A31A
-	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AED606A31A
+	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 14:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNunj+Wq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4E2821F000D9;
-	Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798207544;
-	bh=uW6iU6bFrip1B0PeEret8nWLsJM43fks3isy0Erp7JE=;
-	h=From:To:Cc:Subject:Date;
-	b=bNunj+WqtIvq1n4ovxwX5KHItAaLHHhtEmEozC9tkRd7ppyU7vwX4TxZG7vsK/Wp1
-	 8w9VIigsDpU7ua2ptosNTXfDwYh6gFGp1saOTtg4DvzOIsziGBFHDNNci9lic0KM3x
-	 v4fgShXdxF97gLTcUJlIkNJFigoRwYy5sdvNV9YwZX29Zcl+3OdVYanNLwLb8sMSx4
-	 /V5kMyIjhd4tzAD0gLVkJrawonSKqBysVHrqOd1gUaFj4fgOxXyNJc3QTljm/F/CPU
-	 11tHx3BG91UlknhdfH7+n/Ka5xy9d3rCXZ5MCSHItYMsVVI4ip5j6ypR1TA04MU6/j
-	 YiKPYH2Hu0QFg==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] ocfs2/cluster: free default configfs groups on release
-Message-ID: <d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G2y7UA18
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566b9e2899so571328466b.0
+        for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 06:40:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798209607; x=1798814407; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LvQsNx5PjaH9ugHzFQ4ld7ppE2fQnKLXotDVWsNX0uI=;
+        b=G2y7UA18qCuhO58rq7WZgCH0d2v8xw2tLDRPR3vl7oRHl/dyLJzdWYd7oRRPygwUcB
+         2Sbyx0GJ8sQzuegL9wVB3chJfDnLC1BUF/f3dPgAZ3/UrC+4b8sHmZrxZpOVj9HFbCEn
+         w17JRMNmG2VDS1bYRGHaFGmpFyA5fmGwdZmWmNHhtQEDJ4DOwbQ13ti2CPJPmksDh/Zz
+         Y/ht0x9cQzQ0GlNOEE0et57PVJ2QYVnmpbW0qy3YWcfVn0zkVNBkylmI+7cKbnJ5PeTs
+         9p4kDIGpYGAlRSPHFFPdeGV5YLbUI/ZdIOR81XpUsBesvyOsd3lWvhzj1NpKxugUJb7k
+         NvHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798209607; x=1798814407;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LvQsNx5PjaH9ugHzFQ4ld7ppE2fQnKLXotDVWsNX0uI=;
+        b=Vd84fHQlICE3bEDdmLQvWC49juIp7Ssc75foRl2yCNvpIYvTM87nqpOdateJdUmxAu
+         5QYPCZCiVPQQhkaKjuNGWHXMNBtaCCnL+l+jrtB7YyWLPF5SkxgOeX6Mm1HOi3eg77Co
+         AU8I94Z3rDmTtENSOWg/GItk1VaFO54IYRl3EYeCdSAhlI1OhKsmjTkXVDwdfNB1ObCF
+         yNgsWvoplDqujn7fNXPJXfGig3evufGAu/+gzFOuPN6mvk80tveMl2A+DkQa3y0ajPQS
+         e9U2E8G9b+dsdQWWv36ewhcmtWS10+s1J2p7wHLI+zhGIa/WN0eWpescSyKrf6oHxmT/
+         +Elw==
+X-Forwarded-Encrypted: i=1; AL+hErHz/BcsJXOMSylYN+g5vOLOEJJ2wqSWnb1nyudQIVfbqVfz9ZQG3wk4ipkraRVxFdKHALVcmQk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFvcRvFyO6vM/EzFFV/m15MKX7NQuhbDfdnwY+4RzFFX5lGQFBe
+	NKxgWD6uKia/JLpPfkNv3YRHzm2DxBQwusjaTBjlH+lKjlTjMicRT6l0
+X-Gm-Gg: AZFdTZfCqoLCwwIynMTwD0qDqq9dIFazIlnlWdsnclp0Mj3nEvIFTMS8tFOWGr1oFgX
+	vc3nAKzLyjdhhE6EsvtGVsphFvKqHlvSoknp6XnUwQwUD2Bvl7YIYFGgmtEYgV5tEVZVWU7eT/0
+	bJi6/A4LUr2uiSrpg5Ea30xQa/u2Sq/dBgAWI8ITj4j8oDEaff2iP7Y3KigVGc5484npUg6Bc/9
+	sAJRedBJWgP/o9M+kvfXkVJr7kEx5wWI/gr1mGt+ZAWAx6bjI0z80mCHNArJA2uc05SDOS93EDk
+	Zv41DWpsThy4d/4jd+bAv0nsW74a1NuKOxlHp4C9j1NC5FmA+odl2W569UdCyrNY83eIqnuqKTV
+	Jte71bL/at+JpviXibDZmfphuYXMcq8WBzfnDZ/8HHgwOrOySnUWJk543mtZt0l0nJdn0R9rTby
+	93/f56AXJpjbAJiMMJFWhMpnjtzrRW/jSs/+M/m/kFOnfl7/cXOh1k0/bhSAU3j59+dFq7NI2N6
+	IiFFRaz8sdUlSKWTZPMqrjKqo7JsleF506PgPY9Em6xIjH4Nvztl9TF9Su+PieP8wL3hBGnHh3J
+	KRIV43+GNns1GnKOwkvWaooVtk+9AzybnpPmBX3az8ffcdULBYlQ9Lj2Ojd4NV4AZDIYRDkDVdS
+	ySK8=
+X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr807422366b.18.1798209606976;
+        Fri, 25 Dec 2026 06:40:06 -0800 (PST)
+Received: from localhost ([188.146.172.28])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f57c5sm520631766b.47.2026.12.25.06.40.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 06:40:06 -0800 (PST)
+Date: Fri, 25 Dec 2026 15:40:05 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, nogikh@google.com, 
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC v2] dm: reject empty request-based tables on
+ bio-based devices
+Message-ID: <4p42n4awoxrduiihgzp7yctn5cadyfsqfpjt2kwjh7sfkwtt4a@xr3iut66t5nk>
+References: <4408819f-d75e-44ca-bae5-8e5b4687d032@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,144 +98,138 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Fri, 25 Dec 2026 14:05:44 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4408819f-d75e-44ca-bae5-8e5b4687d032@mail.kernel.org>
 
-When a cluster directory is created in configfs,
-o2nm_cluster_group_make_group() dynamically allocates both a struct
-o2nm_node_group and a struct o2hb_heartbeat_group (via o2hb_alloc_hb_set())
-and attaches them as default subgroups of cluster->cl_group. When the
-cluster directory is removed, or when configfs_mkdir() unwinds after
-link_group(), o2nm_cluster_group_drop_item() calls
-configfs_remove_default_groups() to drop the default groups' references.
-However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type defines
-ct_item_ops with a release callback, so config_item_cleanup() clears
-ci_name and returns without freeing either object. As a result, both
-allocations are leaked on cluster teardown, triggering kmemleak reports of
-unreferenced objects allocated in o2hb_alloc_hb_set() via
-o2nm_cluster_group_make_group().
+Required changes:
+- Commit message: Keep the existing cause and fix explanation. Add a short
+  history using very simple words and short sentences. Explain these facts:
+  request-only inheritance already existed; 6936c12cf809 moved it to also
+  copy all_blk_mq, but allowed copying a bio-based live type; later removal
+  of legacy request I/O and all_blk_mq left only one request-based type, so
+  compatible empty request tables no longer need to copy the live type.
+  Explain why keeping the selected type rejects incompatible bio devices
+  while preserving valid empty request tables and the empty-device return.
+  Do not describe 6936c12cf809 as introducing inheritance from scratch.
 
-Add static const struct configfs_item_operations tables with release
-callbacks to both default group types. In fs/ocfs2/cluster/heartbeat.c,
-define o2hb_heartbeat_group_release() calling the existing
-o2hb_free_hb_set() helper and assign it via
-o2hb_heartbeat_group_type.ct_item_ops. In fs/ocfs2/cluster/nodemanager.c,
-re-enable to_o2nm_node_group() by removing its #if 0 guard, define
-o2nm_node_group_release() to kfree() the struct o2nm_node_group, and assign
-it via o2nm_node_group_type.ct_item_ops. Also initialize ns->ns_group with
-config_group_init_type_name() before calling configfs_add_default_group()
-in o2nm_cluster_group_make_group().
+  After describing those table-load outcomes, add "This has been confirmed in validation testing."
+  Keep that claim limited to the three table-load cases described below.
 
-Freeing each default group from its own release callback rather than from
-o2nm_cluster_release() ensures each allocation is freed only once its own
-config_item reference count drops to zero, avoiding premature frees if
-another reference outlives the parent cluster. o2hb_free_hb_set() remains
-unchanged because o2nm_cluster_group_make_group() still calls it on its
-pre-registration allocation failure path.
+--
+Why this is needed, details:
 
-Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
-Link: https://syzkaller.appspot.com/ai_job?id=1d8c910f-41d0-4ca8-b05a-3e4cb35044a1
-To: "Joel Becker" <jlbec@evilplan.org>
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
-To: "Mark Fasheh" <mark@fasheh.com>
-To: <ocfs2-devel@lists.linux.dev>
-To: "Mark Fasheh" <mark.fasheh@oracle.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Christophe JAILLET" <christophe.jaillet@wanadoo.fr>
-Cc: "Yufan Chen" <ericterminal@gmail.com>
-Cc: "Heming Zhao" <heming.zhao@suse.com>
-Cc: "Cen Zhang" <zzzccc427@gmail.com>
+Request-based DM used to support both legacy queues and blk-mq queues.
+An empty replacement table has no backing devices to determine the mode,
+so it inherited the live mapping's request subtype. That handling already
+existed before 6936c12cf809 and was restricted to a request-based live device.
 
----
-diff --git a/fs/ocfs2/cluster/heartbeat.c b/fs/ocfs2/cluster/heartbeat.c
-index 7a18e71b5..a9eb3c636 100644
---- a/fs/ocfs2/cluster/heartbeat.c
-+++ b/fs/ocfs2/cluster/heartbeat.c
-@@ -2373,7 +2373,17 @@ static const struct configfs_group_operations o2hb_heartbeat_group_group_ops = {
- 	.drop_item	= o2hb_heartbeat_group_drop_item,
- };
- 
-+static void o2hb_heartbeat_group_release(struct config_item *item)
-+{
-+	o2hb_free_hb_set(to_config_group(item));
-+}
-+
-+static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
-+	.release	= o2hb_heartbeat_group_release,
-+};
-+
- static const struct config_item_type o2hb_heartbeat_group_type = {
-+	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
- 	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
- 	.ct_attrs	= o2hb_heartbeat_group_attrs,
- 	.ct_owner	= THIS_MODULE,
-diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
-index 91f8fcc61..0389966a6 100644
---- a/fs/ocfs2/cluster/nodemanager.c
-+++ b/fs/ocfs2/cluster/nodemanager.c
-@@ -419,14 +419,12 @@ struct o2nm_node_group {
- 	/* some stuff? */
- };
- 
--#if 0
- static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
- {
- 	return group ?
- 		container_of(group, struct o2nm_node_group, ns_group)
- 		: NULL;
- }
--#endif
- 
- static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
-                                        unsigned int *val)
-@@ -652,7 +650,19 @@ static const struct configfs_group_operations o2nm_node_group_group_ops = {
- 	.drop_item	= o2nm_node_group_drop_item,
- };
- 
-+static void o2nm_node_group_release(struct config_item *item)
-+{
-+	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
-+
-+	kfree(ns);
-+}
-+
-+static const struct configfs_item_operations o2nm_node_group_item_ops = {
-+	.release	= o2nm_node_group_release,
-+};
-+
- static const struct config_item_type o2nm_node_group_type = {
-+	.ct_item_ops	= &o2nm_node_group_item_ops,
- 	.ct_group_ops	= &o2nm_node_group_group_ops,
- 	.ct_owner	= THIS_MODULE,
- };
-@@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster_group_make_group(struct config_group *g
- 
- 	config_group_init_type_name(&cluster->cl_group, name,
- 				    &o2nm_cluster_type);
--	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
--
- 	config_group_init_type_name(&ns->ns_group, "node",
- 				    &o2nm_node_group_type);
-+
-+	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
- 	configfs_add_default_group(o2hb_group, &cluster->cl_group);
- 
- 	rwlock_init(&cluster->cl_nodes_lock);
+Commit 6936c12cf809 moved that handling into verify_rq_based() so an empty
+replacement could also keep all_blk_mq, which recorded whether all backing
+devices used blk-mq. That solved a real problem. But the moved code copied
+the type whenever a live table existed, even if it was bio-based. A request
+multipath target could then be labelled bio-based without changing its
+request-mode private state. This hid the mismatch from table_load().
 
+Commit 6a23e05c2fe3 removed the legacy request I/O path and all_blk_mq.
+Commit 953923c09fe8 renamed the remaining mode to DM_TYPE_REQUEST_BASED.
+A new request table now already has the right type for a live request
+device. Copying that same type adds nothing; copying a bio type is wrong.
+Keeping the selected request type lets is_valid_type() reject the mismatch.
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+The v2 patch keeps the empty-device early return and removes only the live
+table lookup and type copy from verify_rq_based(). It does not remove empty
+table support. Hybrid error tables still select the device's type earlier,
+and the separate bio/DAX path is unchanged. No code change is requested.
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Validation testing passed for:
+- live bio plus empty request multipath: rejected with EINVAL;
+- live bio plus explicit queue_mode bio: accepted;
+- live request plus empty request multipath: accepted, including replacement.
+
+Kind Regards,
+BART CHRONOWSKI
+
+On Tue, Dec 22, 2026 at 08:03:22PM +0000, syzbot wrote:
+> In dm_table_determine_type(), the request-based verification path
+> overwrites t->type with the live table's type when the new table's device
+> list is empty. If a bio-based mapped_device is active and userspace loads
+> an empty request-based table such as a multipath target with zero priority
+> groups, the target retains its request-mode private state while t->type is
+> overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
+> DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
+> is_valid_type() check in table_load() and binds a request-based target onto
+> a bio-based device whose md->queue->requeue_work was never initialized.
+> Subsequent suspend calls multipath_presuspend(), which reaches
+> dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
+> debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
+> and warnings in __queue_delayed_work() and __queue_work()).
+> 
+> Remove the live_table type inheritance from the request-based path in
+> dm_table_determine_type() while keeping the early return when the device
+> list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
+> preserving t->type ensures table_load() rejects incompatible bio-based
+> devices while still allowing valid empty request-based tables.
+> 
+> This patch and commit description were prepared with automated assistance.
+> 
+> Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+> Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
+> Link: https://syzkaller.appspot.com/ai_job?id=c0f134f3-ddd1-4b0a-86af-3e6d6aaa2d9e
+> To: "Alasdair Kergon" <agk@redhat.com>
+> To: "Benjamin Marzinski" <bmarzins@redhat.com>
+> To: <dm-devel@lists.linux.dev>
+> To: "Mikulas Patocka" <mpatocka@redhat.com>
+> To: "Mike Snitzer" <snitzer@kernel.org>
+> Cc: <stable@vger.kernel.org>
+> 
+> ---
+> v2:
+> - Removed the drivers/md/dm-mpath.c nopath_timer change and kept only the
+> drivers/md/dm-table.c fix
+> - Updated the commit description to remove the nopath_timer rationale and
+> focus on the empty request-based table admission defect
+> - Expressed generated-content disclosure as ordinary prose instead of using
+> an Assisted-by trailer
+> 
+> v1:
+> https://lore.kernel.org/all/68b311bf-3ee8-468c-948b-8afecfe64768@mail.kernel.org/T/
+> ---
+> diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+> index 48f25ab6b..a95a0ecc0 100644
+> --- a/drivers/md/dm-table.c
+> +++ b/drivers/md/dm-table.c
+> @@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (list_empty(devices)) {
+> -		int srcu_idx;
+> -		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
+> -
+> -		/* inherit live table's type */
+> -		if (live_table)
+> -			t->type = live_table->type;
+> -		dm_put_live_table(t->md, srcu_idx);
+> +	if (list_empty(devices))
+>  		return 0;
+> -	}
+>  
+>  	ti = dm_table_get_immutable_target(t);
+>  	if (!ti) {
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+> 
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
