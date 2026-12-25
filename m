@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180167;
-	b=3vdK2QBIJMCtmN9+wnF8lBIxmGtTmeUb9q+mqMwhthjSVGXWB9eSIvQm0ao1kFMtQjr4
-	 8L2FRaCxHEJkPoENJafU4JzEKnd8yAPEATubsWULbIG2q6B3+oxg0q1EiVp/mRVCFFe7o
-	 w+OJ7aSEsrW4qcmUeRZtvXd2DoIIcY+9ucFgHhabM2yNG1H38J3jjDPNfiH6HDRJ/qa2m
-	 gldt0DhzTQxsHeBIV/+NfwCgZIxIBOG6Dy/WQaFw3hAb6PzxxUyDDpLYAfJTvWOP/5SHd
-	 CRjMOHYLKJbIhcEN6adC6HdftLXs+hp9UJMY/SWV8EsCALDaAIVgUxOH+P401xTEpBw==
+	t=1798193158;
+	b=F79MZj/6YlG9z2bfWQo0oQnehj0N50tWaQTFirl3aTsnAQGbfXvpDhOlUzQdCqJ+kfgw
+	 1LtBL05u/17pPIuSWO0GLavPr4FqJ/dGh9VUpWgvKpRPG31BpUVMeL3TLG9Vth/U1BZi+
+	 tQuGP9iA48UYCiye70zKstmbmENVx3WoCUAUuXVacIrUcjDqtXiarVzALhWOybggaWrP6
+	 fbqr8F7yiX0jSNyR1NcfPCMbxOMRFkje63UUHlKJckKpKEWrt/4J2LI/RB21osFkUW4Z3
+	 6Q80uCApJ2qa0mhIP9pFykB4peI9f6RH1cYrciGVeJUV8MFIPVselX0oBJMHUtDwsfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=pthwTR+UfvB/COudVeT/CDTAHrC3Fzx1MGtIWPN0ID8=;
-	b=p03wUU4tardATceqqk65io51ML9F9TjJXO+gAP+TtYQ861SaiO3sdbhWjKMHcjvogQuU
-	 0t9ScD4QjKJW5qDvt6Z7/vSiinErqzqhNo91UQAcyerbTl88PoikrNNys8MsP65SwFxLE
-	 hn5ra9VduqowbBoBxCZKRZKvPV11/eHPb0jQu3DveNFaZqhY5cvnjDNa5f4u1xuXme8tt
-	 utXNW1FxD0+hvd2SvzvX+wID/lx7Z39m08hiHFAToZzdmcF8RCaqnLETSbJZv1+67eCq8
-	 urV+79gAEQz/Rr1WembZvCof+OjL85TjCeTKTzH+Plpt8FvDBiQsdepbETqqjuikixg==
+	bh=yiKnX3ubO6NmKeFrVKl3vOr3fFpLD/ikuXtVKoThHBQ=;
+	b=sjQtWcCyde5hBCdnjxed4mq/QA00LdC4UknfnA3CNDHPlITZdBIivnmZDXXUIjRucL04
+	 zgBQJhGcMkqnE+Dqq2SL8OqmM50QARhIShGNXvKTk4tpDvCoWkYlDpM95nF5SvWObR1b3
+	 l4peO92RzpRu3Smi+nb64W0gjFTxuC+hHtnrWQoHcyZcgKkJGr+O2O166vVweHcaVlNv5
+	 LzvXZYsWS8rDvPpo0KB3T0/Tvtz2MrLxr31fk5zzAR9ZzjdgnfACa2SZERj9iSOSv4COi
+	 aE6QMRxPfL9FJ2iPhWcTHcYWPKBNlrt0pKBE9zfGhb1tzGfjJ1b4DH8Ugd8F3Y51kyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i47IYiWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZKkjnGF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AD4A4606A31A
-	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 06:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56D53606A31A
+	for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 10:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i47IYiWL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1C70A1F000DA;
-	Fri, 25 Dec 2026 06:29:27 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZKkjnGF
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D11EE1F000D9;
+	Fri, 25 Dec 2026 10:05:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798180167;
-	bh=pthwTR+UfvB/COudVeT/CDTAHrC3Fzx1MGtIWPN0ID8=;
+	s=k20260515; t=1798193157;
+	bh=yiKnX3ubO6NmKeFrVKl3vOr3fFpLD/ikuXtVKoThHBQ=;
 	h=From:To:Cc:Subject:Date;
-	b=i47IYiWLl/yozc+OCFaZ39HNwhVi3dcYwgvh02308pxEI2ZBrtlC8//8cKBwZBC7F
-	 MfpuCbw4o5AO1JeiI8PvsgNwUsrWDhs8shl7MrGs7eMLeps2TxIp0b93aGufvxBvaW
-	 kv+zMPheHl43qw0xl6Ze3bgzcwGBUrHr21zgC/QPxFb0DZ0S4R/csCSZrZRevhtN9D
-	 AJdF4u+7woEb9bx/p9b8TguT0z0l8j/3r+PM1AaVp5GI89a3ep10Y4JG4VIRau9fpA
-	 k4iklfNKReVkWz1l3UesUEgyPjLGueS9advpGhF2bEFVYRMG0UlEhgp0Iw1jdh24S8
-	 64h9f0JmkoV9Q==
+	b=KZKkjnGF90ogvOpzkhXJDQ8UBOvmgeSXQaq+1obIB3kvJydfApBwwIafJkxdW5+6q
+	 dVWtdPCf5bbVS48k9oruViELKB4gJlkOTDCWou6O5AITcGvmK7sUBgjIpnt/OMCn+y
+	 jCtqxHLaAL3skoGXzCyQA3uhaSCCffIbRqNlKloir2aWNC8N8nkROiKO8rLLQoOOzH
+	 6C4sp3lZ1f0lL4uTAaV/5rcugXO27lC9z2F0hRmC1zqm/oYjSbGZq18WwtB0vb+jCl
+	 63Xucq85nsMTcMU3dp0mThF83wiADPkKuRYlqs17k8i8a9ibCteoeTxDDNzB2LpCpb
+	 yjIrwmiyje8ig==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] md: ensure reference rdev has a loaded superblock
-Message-ID: <6f91c741-8967-4012-b925-129adcf84ebb@mail.kernel.org>
+Subject: [PATCH RFC] nbd: stop reclassifying live user-space sockets
+Message-ID: <85a9bb10-cfae-4136-9a18-b008697c7f58@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,161 +55,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Fri, 25 Dec 2026 06:29:27 +0000 (UTC)
+Date: Fri, 25 Dec 2026 10:05:57 +0000 (UTC)
 
-new_dev_store() and the !mddev->raid_disks path in md_add_new_disk()
-unconditionally pick the head entry of mddev->disks and pass it as refdev
-to super_types[mddev->major_version].load_super() without checking
-rdev->sb_loaded. However, devices imported with a negative super_format
-(for example by md_add_new_disk() before the array is started or by
-hot_add_disk() on a running array) have rdev->sb_page allocated via
-alloc_page(GFP_KERNEL) without __GFP_ZERO and rdev->sb_loaded left at 0.
-Because bind_rdev_to_array() prepends new entries to mddev->disks with
-list_add_rcu(), such a device can sit at the head of the list even when
-other member devices already have valid superblocks, or when no superblock
-has been written yet (such as before starting the array, when
-md_update_sb() skips updates on a read-only array, or before the md thread
-updates the superblock after a hot-add).
+nbd_get_socket() obtains a live, user-accessible socket from a
+user-supplied file descriptor via sockfd_lookup(). Both nbd_add_socket()
+and nbd_genl_reconnect_sock_cb() pass that socket to
+nbd_reclassify_socket(), which invokes sock_lock_init_class_and_name()
+after checking sock_allow_reclassification().
 
-When new_dev_store() later imports a device with a valid v0.90 superblock
-on a persistent array and passes that unloaded head entry as refdev to
-super_90_load(), super_90_load() reads uninitialized memory from
-refdev->sb_page in md_uuid_equal() (and potentially md_sb_equal() and
-md_event()), triggering a KMSAN uninit-value report in md_uuid_equal /
-super_90_load. super_1_load() similarly dereferences refdev->sb_page
-without verifying refdev->sb_loaded. Additionally, the !mddev->raid_disks
-branch of md_add_new_disk() did not check mddev->persistent before entering
-the superblock-based assembly path.
+sock_lock_init_class_and_name() is not a lockdep-only annotation: it
+reinitializes sk->sk_lock.owned, sk->sk_lock.wq, and sk->sk_lock.slock,
+calls sk_owner_set(sk, THIS_MODULE), and rewrites both lockdep maps in
+place without synchronization. Because sock_allow_reclassification() is
+only a lockless snapshot check, user space retaining the open fd (or
+softirq packet processing acquiring bh_lock_sock() on a connected TCP
+socket) can race with it. When spin_lock_init(&sk->sk_lock.slock) runs
+concurrently with lock_sock_nested() (for example from sendmsg() ->
+tcp_sendmsg() -> lock_sock()), it resets the held spinlock back to unlocked
+(0), causing the subsequent spin_unlock_bh() to report "BUG: spinlock
+already unlocked" and "pvqspinlock: lock ... has corrupted value 0x0!".
 
-Add find_sb_loaded_rdev() (asserting mddev->reconfig_mutex is held) to scan
-mddev->disks and return the first rdev with rdev->sb_loaded set, or NULL if
-none exists. Update new_dev_store() and the !mddev->raid_disks branch of
-md_add_new_disk() to select refdev with find_sb_loaded_rdev() and skip the
-load_super() comparison call when it returns NULL. Also reject
-non-persistent arrays with -EINVAL in the !mddev->raid_disks branch of
-md_add_new_disk() before calling md_import_device(), since that path
-expects a device with a superblock. Finally, add
-WARN_ON_ONCE(!refdev->sb_loaded) guards in super_90_load() and
-super_1_load() to return -EINVAL instead of dereferencing an uninitialized
-refdev->sb_page.
+The same unsynchronized reinitialization can also clear sk->sk_lock.owned
+(triggering the !sock_owned_by_user_nocheck(sk) warning in
+sock_release_ownership()), wipe sk->sk_lock.wq while tasks wait on it, race
+lockdep map updates with look_up_lock_class() (triggering lock class/key
+mismatch warnings), and leak module references under CONFIG_PROVE_LOCKING
+and CONFIG_MODULES because each call executes __module_get(THIS_MODULE) and
+overwrites sk->sk_owner without balancing previous references.
 
-This avoids reading uninitialized sb_page contents when an unloaded device
-is at the head of mddev->disks, while still comparing against an
-initialized member disk if one exists later in the list.
+Remove nbd_reclassify_socket(), its nbd_key and nbd_slock_key lockdep keys,
+and both call sites in nbd_add_socket() and nbd_genl_reconnect_sock_cb().
+Reclassifying under sk_lock or sk_lock.slock would not fix the issue
+because lock_sock_nested() inspects dep_map via mutex_acquire() before
+taking the spinlock or checking ownership, and
+sock_lock_init_class_and_name() reinitializes the held lock itself.
 
-Fixes: 6d7ff7380b2e ("[PATCH] md: support adding new devices to md arrays via sysfs")
+Removing this reclassification restores the false-positive circular locking
+dependency involving fs_reclaim, q->io_lockdep_map, and sk_lock that commit
+d532cddb6c60 attempted to suppress. Addressing that lockdep report requires
+breaking the dependency directly rather than reinitializing a live
+socket_lock_t.
+
+Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular
+dependency")
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket
+lock")
+Fixes: 553d28925fde ("nbd: Reclassify sockets in the reconnect path")
+
+Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular dependency")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+caf7a1a7979f7aa988b8@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=caf7a1a7979f7aa988b8
-Link: https://syzkaller.appspot.com/ai_job?id=55d413c1-50c2-4640-bd65-f6ddd6b3d40d
-To: <linux-raid@vger.kernel.org>
-To: "Song Liu" <song@kernel.org>
-To: "Yu Kuai" <yukuai@fygo.io>
-To: "NeilBrown" <neilb@suse.de>
-Cc: "Li Nan" <magiclinan@didiglobal.com>
-Cc: "Xiao Ni" <xiao@kernel.org>
+Reported-by: syzbot+a45a37fff2932eeed2b7@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a45a37fff2932eeed2b7
+Link: https://syzkaller.appspot.com/ai_job?id=13d707eb-82b2-4a95-a37b-da01f62e225d
+To: "Jens Axboe" <axboe@kernel.dk>
+To: "Josef Bacik" <josef@toxicpanda.com>
+To: <linux-block@vger.kernel.org>
+To: <nbd@other.debian.org>
+To: "Eric Dumazet" <edumazet@google.com>
 
 ---
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a..bb9431166 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1024,6 +1024,19 @@ static struct md_rdev *find_rdev(struct mddev *mddev, dev_t dev)
- 	return NULL;
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+index b2b27f90a..65532f138 100644
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -1238,42 +1238,6 @@ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned long fd,
+ 	return sock;
  }
  
-+static struct md_rdev *find_sb_loaded_rdev(struct mddev *mddev)
-+{
-+	struct md_rdev *rdev;
-+
-+	lockdep_assert_held(&mddev->reconfig_mutex);
-+
-+	rdev_for_each(rdev, mddev)
-+		if (rdev->sb_loaded)
-+			return rdev;
-+
-+	return NULL;
-+}
-+
- struct md_rdev *md_find_rdev_rcu(struct mddev *mddev, dev_t dev)
+-#ifdef CONFIG_DEBUG_LOCK_ALLOC
+-static struct lock_class_key nbd_key[3];
+-static struct lock_class_key nbd_slock_key[3];
+-
+-static void nbd_reclassify_socket(struct socket *sock)
+-{
+-	struct sock *sk = sock->sk;
+-
+-	if (!sock_allow_reclassification(sk))
+-		return;
+-
+-	switch (sk->sk_family) {
+-	case AF_INET:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET-NBD",
+-					      &nbd_slock_key[0],
+-					      "sk_lock-AF_INET-NBD",
+-					      &nbd_key[0]);
+-		break;
+-	case AF_INET6:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET6-NBD",
+-					      &nbd_slock_key[1],
+-					      "sk_lock-AF_INET6-NBD",
+-					      &nbd_key[1]);
+-		break;
+-	case AF_UNIX:
+-		sock_lock_init_class_and_name(sk, "slock-AF_UNIX-NBD",
+-					      &nbd_slock_key[2],
+-					      "sk_lock-AF_UNIX-NBD",
+-					      &nbd_key[2]);
+-		break;
+-	}
+-}
+-#else
+-static inline void nbd_reclassify_socket(struct socket *sock) {}
+-#endif
+-
+ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+ 			  bool netlink)
  {
- 	struct md_rdev *rdev;
-@@ -1435,7 +1448,11 @@ static int super_90_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor
- 			ret = 0;
- 	} else {
- 		__u64 ev1, ev2;
--		mdp_super_t *refsb = page_address(refdev->sb_page);
-+		mdp_super_t *refsb;
-+
-+		if (WARN_ON_ONCE(!refdev->sb_loaded))
-+			goto abort;
-+		refsb = page_address(refdev->sb_page);
- 		if (!md_uuid_equal(refsb, sb)) {
- 			pr_warn("md: %pg has different UUID to %pg\n",
- 				rdev->bdev, refdev->bdev);
-@@ -1978,7 +1995,11 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
- 			ret = 0;
- 	} else {
- 		__u64 ev1, ev2;
--		struct mdp_superblock_1 *refsb = page_address(refdev->sb_page);
-+		struct mdp_superblock_1 *refsb;
-+
-+		if (WARN_ON_ONCE(!refdev->sb_loaded))
-+			return -EINVAL;
-+		refsb = page_address(refdev->sb_page);
+@@ -1296,7 +1260,6 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+ 	sock = nbd_get_socket(nbd, arg, &err);
+ 	if (!sock)
+ 		return err;
+-	nbd_reclassify_socket(sock);
  
- 		if (memcmp(sb->set_uuid, refsb->set_uuid, 16) != 0 ||
- 		    sb->level != refsb->level ||
-@@ -4867,14 +4888,16 @@ new_dev_store(struct mddev *mddev, const char *buf, size_t len)
- 	if (mddev->persistent) {
- 		rdev = md_import_device(dev, mddev->major_version,
- 					mddev->minor_version);
--		if (!IS_ERR(rdev) && !list_empty(&mddev->disks)) {
--			struct md_rdev *rdev0
--				= list_entry(mddev->disks.next,
--					     struct md_rdev, same_set);
--			err = super_types[mddev->major_version]
--				.load_super(rdev, rdev0, mddev->minor_version);
--			if (err < 0)
--				goto out;
-+		if (!IS_ERR(rdev)) {
-+			struct md_rdev *rdev0 = find_sb_loaded_rdev(mddev);
-+
-+			if (rdev0) {
-+				err = super_types[mddev->major_version]
-+					.load_super(rdev, rdev0,
-+						    mddev->minor_version);
-+				if (err < 0)
-+					goto out;
-+			}
- 		}
- 	} else if (mddev->external)
- 		rdev = md_import_device(dev, -2, -1);
-@@ -7532,17 +7555,20 @@ int md_add_new_disk(struct mddev *mddev, struct mdu_disk_info_s *info)
+ 	if (!netlink && !nbd->task_setup &&
+ 	    !test_bit(NBD_RT_BOUND, &config->runtime_flags))
+@@ -1356,7 +1319,6 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
+ 	sock = nbd_get_socket(nbd, arg, &err);
+ 	if (!sock)
+ 		return err;
+-	nbd_reclassify_socket(sock);
  
- 	if (!mddev->raid_disks) {
- 		int err;
-+		struct md_rdev *rdev0;
-+
- 		/* expecting a device which has a superblock */
-+		if (!mddev->persistent)
-+			return -EINVAL;
-+
- 		rdev = md_import_device(dev, mddev->major_version, mddev->minor_version);
- 		if (IS_ERR(rdev)) {
- 			pr_warn("md: md_import_device returned %ld\n",
- 				PTR_ERR(rdev));
- 			return PTR_ERR(rdev);
- 		}
--		if (!list_empty(&mddev->disks)) {
--			struct md_rdev *rdev0
--				= list_entry(mddev->disks.next,
--					     struct md_rdev, same_set);
-+		rdev0 = find_sb_loaded_rdev(mddev);
-+		if (rdev0) {
- 			err = super_types[mddev->major_version]
- 				.load_super(rdev, rdev0, mddev->minor_version);
- 			if (err < 0) {
+ 	args = kzalloc_obj(*args);
+ 	if (!args) {
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
