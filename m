@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798327574;
-	b=mACepEaUk7pxvlWFfKpFbcRVRwF5f//6J7N2kCx0SerywWrHi36sMqr1rUg45ZJI7RnE
-	 pJbn3AwLDZ+4v8DhNMU4q/flG+wgPAzFmlyTB46TK9tXywMBqOmE6j18XPrg/gKJM92Ii
-	 D0rrCg27pPAoMwali0tZWabgRJJLs+Aurmxi8dtk8TGDAlbxZlurV4HLQr7K36Z3yAGHX
-	 PoR1l1Ut8Eo+M1rQ1GYi1+rrmcqecP9IvujCZhPfEsJkYcoZSRa2/W2ntsKdRdD7nmp0Y
-	 jteZx1TDSQJW/nh+to5XwgYcb3IkaKYkx1zcQJOj9VAOASew5TyIzdXuheTY2Jpwz5w==
+	t=1798328354;
+	b=FPw9BQNAr9cMBuYSwwOeZJ5lRlombpzPsScfbO6BILpYTCuUJeA6BFGWKPbAaz2apqEH
+	 ebirKqX3mTG/rvggIbHykt0n7LF5+fPQ0EPgwrNU/epMqjpG0Vi4ckEIOFZ3hc5D4pIvG
+	 oSXmVvDw2AWMXTb7/i47pA33ew3rTTfssBTrHOH/n+vdABamUhaQI/UbRszG8ZTk6i/Tz
+	 EdWIdUiMJk3WPW1VdJ4UGQ4EqO+j4BTPw182ut2kX1i41QZtDRTgdbT+EgzhWhWSc0Mlx
+	 OYUwVW/hAYwQ0jciAalXZgp+YfgaD+8IQwHUUoVxQ3ddlfiVS4xFGQnrA1CrzixQNlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798327574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328354;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=EZLRqp3CkCPeAWX4DDi8haBtOVMIrsU0clTE9/XiKE4=;
-	b=Rrq1B2h5Oy07Nri00N4SNddWtu0tr6BznkZa22SGB6e2Vjhqnpb7LY9p3xmXP+VwJMdw
-	 rAOxo9tvsnEODlh+AjQUWbkohmJCnTdLn8WsKtS+GFWyJF12vaZkq+iAiqpDIEIsW1g6x
-	 /vxGJABN/BmgX3eRqXiap+QCE0qtjiAeAs/x96738R/cGhIODp2Qw3FLSuWn+qaldOa7n
-	 Kf+j4bgHMRhWiUKm/1s3CTRJnGL+d/U/zeuPQm7YzUvc1agAmd6Gg6OW5RqE076u2+3N8
-	 ztSfaNfyYOX3kdoqOVIuco8Lg2Dk3jDf/3Z/hvcQifAkbsWpikHIZwcOfW1dsQ4kZAA==
+	bh=TsJMWw3kcgiLMTW9vFRZKVjmXsc3saVdTUMAD2zEBmU=;
+	b=1Q0Okrlke5RMYUZnxJo+XN8OMmCpu8AIypnTiXkuHouOmu/Y4zs6XKkR1tz/rRpyfZ2H
+	 Uy+vy6qpu1XdYt5MWZE7oxt24o1zJvbV0zPUIaKzVjMfKf6UDZQUhUbh1WayqaRuejnFs
+	 V7CtU/1UKsLsynrru54eSzm4W7pjY84/M3QUXsBomy7zQHLUillkx61iO/LuWt4ZBVzIE
+	 +5dZSVq2ct3TFH4030n46T46Oycx6GrvIEjuH+NmAd8Q4Am7kE3AREOiIvtbdWGr68r6I
+	 MivMORr7xYAZ+1BMTXyasVyQHWzM54H5Eh7joTrvSy/ZL39fE8BrP5c6WIm+PIoIY5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4HZUpSh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDLZ+33p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DF5D6606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 23:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CF9F5606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 23:39:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4HZUpSh
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 553D81F000D9;
-	Sat, 26 Dec 2026 23:26:14 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDLZ+33p
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4D91F1F000DA;
+	Sat, 26 Dec 2026 23:39:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798327574;
-	bh=EZLRqp3CkCPeAWX4DDi8haBtOVMIrsU0clTE9/XiKE4=;
+	s=k20260515; t=1798328354;
+	bh=TsJMWw3kcgiLMTW9vFRZKVjmXsc3saVdTUMAD2zEBmU=;
 	h=From:To:Cc:Subject:Date;
-	b=Q4HZUpShd9JfSOpSMblApNiioAetxBB5BtPkEdm0uoJAbixG0IkKe0jUW+PzIE038
-	 E3TsmArjprVCITEKGk51GVxOJcv5loz8pp5/rf80jHbssbGu8hkrB7Ivmyk5SX/2iF
-	 gA5ZbUusuNDsLk8a6s3Kku6riOOQzf5wbgugl/KgA+rRwwsW6XHElFrGLflbZMWQO0
-	 8RWS6VWclnm6x9cQELTa1ArGvhLy5dM/PFzN+6tqwbLV6GK0UzEot3yRzWLm9haA7Z
-	 873IyslpBD4Q1es8oyF65sVh9KyZuxbKq0aoXVioIq5fgnec1TGRxX4p09z850OSOa
-	 n3ALFGFQIuJtQ==
+	b=hDLZ+33pgfP4HVlVAa1sW2JvoBemPI1VQYFtLXFRhOBMhWGd3InDWbk/z1HJ3c65k
+	 RoHCUJOIV2cZzyZFFOUX4qhmMbqP/LOPnohiQcchbJJphOBOASz6DpLmeDm7NnUDGL
+	 Em7XK99rZZ8Yo4pMDxT7QdfmqGW2EGCq7lAcMSAeCr0iEVcOFDmlCSGCXMH0FnJ4o6
+	 CdOB7tU0VKchzGKLrR+AGUljIetlJOVj/1/xmeppmUpWEQ3DRIW57bi4m7bTBUv9XH
+	 U/QAzjj/glQxZHYRv3GBV9bh9R2qUkfmSRdMjxlpJW2/vDJQHlLshvyikAhl2dikG8
+	 HQVTM7YTenqMg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] hfs: validate next CNID bounds to avoid BUG() in hfs_write_inode()
-Message-ID: <c9ae0d07-363c-4be5-a5f1-e0b8a7a38504@mail.kernel.org>
+Subject: [PATCH RFC] media: mc, v4l2: fix request object unbind and teardown race
+Message-ID: <c3f310d7-23ca-45f4-b27d-eb48fb331ecb@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,179 +55,469 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 23:26:14 +0000 (UTC)
+Date: Sat, 26 Dec 2026 23:39:14 +0000 (UTC)
 
-On a corrupted HFS volume whose MDB drNxtCNID is less than
-HFS_FIRSTUSER_CNID (16), mounting succeeds read-write because
-is_hfs_cnid_counts_valid() only checks the upper bound against U32_MAX, and
-hfs_reconfigure() does not call it when remounting read-write. When a new
-file or directory is created, hfs_new_inode() assigns that reserved CNID to
-inode->i_ino without checking the lower bound. If the assigned CNID is not
-HFS_ROOT_CNID, HFS_EXT_CNID, or HFS_CAT_CNID (for example, 0), writeback
-later enters the default branch in hfs_write_inode() and crashes with
-"kernel BUG at fs/hfs/inode.c:490!".
+A cloned V4L2 request control handler (struct v4l2_ctrl_handler) is linked
+simultaneously on both req->objects and main_hdl->requests with a single
+bound reference on req_obj and no reference pinning either req or main_hdl.
+When closing a media request file descriptor races with freeing the parent
+control handler (for example, closing a V4L2 video file descriptor),
+media_request_release() -> media_request_clean() and
+v4l2_ctrl_handler_free() -> v4l2_ctrl_handler_free_request() can
+concurrently iterate their respective lists without locking and invoke
+media_request_object_unbind() on the same object. Because
+media_request_object_unbind() reads obj->req without req->lock and
+unconditionally calls list_del(&obj->list) after acquiring req->lock, the
+losing thread triggers a list_del corruption BUG at lib/list_debug.c:58
+(LIST_POISON1) or a KASAN slab-use-after-free in
+__list_del_entry_valid_or_report() after the winning thread unbinds and
+frees the object. The same race also allows accessing a freed req or a
+destroyed main_hdl during an in-flight unbind callback.
 
-Validate the lower bound in is_hfs_cnid_counts_valid() by marking the
-volume corrupted when next_id is less than HFS_FIRSTUSER_CNID or greater
-than U32_MAX, so hfs_mdb_get() mounts such volumes read-only. Also call
-is_hfs_cnid_counts_valid() in hfs_reconfigure() when remounting read-write
-so SB_RDONLY cannot be cleared for a volume with an out-of-range next CNID.
-In hfs_new_inode(), replace atomic64_inc_return() with rollback with an
-atomic64_try_cmpxchg() loop that only advances HFS_SB(sb)->next_id when it
-is at least HFS_FIRSTUSER_CNID and less than U32_MAX, returning -ERANGE
-otherwise; this prevents assigning reserved CNIDs and avoids transiently
-advancing a reserved counter across HFS_FIRSTUSER_CNID under concurrent
-creation. In hfs_write_inode(), replace BUG() in the default branch for
-unexpected reserved CNIDs with pr_err_ratelimited() and return -EIO instead
-of crashing the kernel.
+Make request object unbinding atomic with single-owner reference release.
+Add media_request_get_unless_zero() and change
+media_request_object_unbind() to return true only when it actually unbound
+the object (with matching !CONFIG_MEDIA_CONTROLLER stubs). Factor the
+locked unlink and state accounting into __media_request_object_unbind()
+using list_del_init() and WRITE_ONCE(obj->req, NULL), pairing with
+READ_ONCE()/WRITE_ONCE() on obj->req in media_request_object_bind(),
+media_request_object_release(), and media_request_object_unbind(). Re-check
+obj->req == req under req->lock in media_request_object_unbind(), returning
+false if another thread already unbound the object. Transition req->state
+to MEDIA_REQUEST_STATE_CLEANING under req->lock in media_request_release(),
+and drain req->objects one entry at a time under req->lock in
+media_request_clean(), dropping the lock only around obj->ops->unbind() and
+media_request_object_put(). Update vb2_buffer_done(), __vb2_buf_cancel(),
+and vb2_core_dqbuf() to drop the bound object reference only when
+media_request_object_unbind() returns true (preserving the WARN_ON(1) in
+vb2_core_dqbuf()).
 
-Additionally, initialize HFS_I(inode)->flags and HFS_I(inode)->rsrc_inode
-before the CNID allocation in hfs_new_inode() so failing via out_discard
-does not expose uninitialized fields to hfs_evict_inode(). In
-fs/hfs/catalog.c, widen CNID arithmetic to s64 in
-hfs_set_next_unused_CNID() and hfs_correct_next_unused_CNID() and clamp the
-updated next ID to [HFS_FIRSTUSER_CNID, U32_MAX] to prevent 32-bit
-wrap-around to 0 when encountering U32_MAX.
+Coordinate control handler binding and teardown under hdl->lock so neither
+req nor main_hdl can be freed while in use. Hold from->lock across both
+media_request_object_bind() and list_add_tail(&hdl->requests,
+&from->requests) in v4l2_ctrl_request_bind() so cloned handlers never
+appear on req->objects before being tracked on from->requests; this keeps
+lock ordering consistent with v4l2_ctrl_request_unbind(), which acquires
+main_hdl->lock only after req->lock is released. In
+v4l2_ctrl_handler_free_request(), drop the unlocked list_empty() fast path
+and scan hdl->requests under hdl->lock, pinning each entry whose request is
+still alive with media_request_get_unless_zero() and
+media_request_object_get() before unlocking to unbind. Put the bound object
+reference only if media_request_object_unbind() returned true, then drop
+the temporary object and request references with req last. If entries
+remain on hdl->requests that cannot be pinned because media_request_clean()
+is already unbinding them, wait with wait_var_event_mutex() until
+hdl->requests becomes empty, woken by wake_up_var_locked() in
+v4l2_ctrl_request_unbind(), so no in-flight unbind callback touches
+main_hdl after v4l2_ctrl_handler_free_request() returns.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+f03f7fb4b26088ca7b7c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f03f7fb4b26088ca7b7c
-Link: https://syzkaller.appspot.com/ai_job?id=67f9fc27-4638-473e-aa32-9f763fcfb9a8
-To: "Yangtao Li" <frank.li@vivo.com>
-To: "John Paul Adrian Glaubitz" <glaubitz@physik.fu-berlin.de>
-To: <linux-fsdevel@vger.kernel.org>
-To: "Viacheslav Dubeyko" <slava@dubeyko.com>
-To: "Linus Torvalds" <torvalds@ppc970.osdl.org>
+Reported-by: syzbot+3d85a6002fec563bdfe7@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3d85a6002fec563bdfe7
+Link: https://syzkaller.appspot.com/ai_job?id=30be72b6-6892-4ba4-a61f-482459577cf3
+To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
+To: <linux-media@vger.kernel.org>
+To: "Marek Szyprowski" <m.szyprowski@samsung.com>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+To: "Sakari Ailus" <sakari.ailus@linux.intel.com>
+To: "Tomasz Figa" <tfiga@chromium.org>
+To: "Hans Verkuil" <hans.verkuil@cisco.com>
+Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
+Cc: "Sergey Shtylyov" <s.shtylyov@auroraos.dev>
 
 ---
-diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
-index 490c5e130..31047dd6e 100644
---- a/fs/hfs/catalog.c
-+++ b/fs/hfs/catalog.c
-@@ -12,6 +12,8 @@
-  *     re-shamelessly stolen Copyright (C) 1997 Linus Torvalds
-  */
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index bc432b8dd..ee1f740ed 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1255,10 +1255,9 @@ void vb2_buffer_done(struct vb2_buffer *vb, enum vb2_buffer_state state)
+ 	}
+ 	atomic_dec(&q->owned_by_drv_count);
  
-+#include <linux/minmax.h>
-+
- #include "hfs_fs.h"
- #include "btree.h"
- 
-@@ -254,13 +256,11 @@ static inline
- void hfs_set_next_unused_CNID(struct super_block *sb,
- 				u32 deleted_cnid, u32 found_cnid)
- {
--	if (found_cnid < HFS_FIRSTUSER_CNID) {
--		atomic64_cmpxchg(&HFS_SB(sb)->next_id,
--				 deleted_cnid + 1, HFS_FIRSTUSER_CNID);
--	} else {
--		atomic64_cmpxchg(&HFS_SB(sb)->next_id,
--				 deleted_cnid + 1, found_cnid + 1);
+-	if (state != VB2_BUF_STATE_QUEUED && vb->req_obj.req) {
+-		media_request_object_unbind(&vb->req_obj);
++	if (state != VB2_BUF_STATE_QUEUED &&
++	    media_request_object_unbind(&vb->req_obj))
+ 		media_request_object_put(&vb->req_obj);
 -	}
-+	s64 new_next_id = clamp_t(s64, (s64)found_cnid + 1,
-+				  HFS_FIRSTUSER_CNID, U32_MAX);
-+
-+	atomic64_cmpxchg(&HFS_SB(sb)->next_id,
-+			 (s64)deleted_cnid + 1, new_next_id);
+ 
+ 	spin_unlock_irqrestore(&q->done_lock, flags);
+ 
+@@ -1810,10 +1809,8 @@ static void __vb2_buf_cancel(struct vb2_buffer *vb)
+ 	}
+ 	__vb2_dqbuf(vb);
+ 
+-	if (vb->req_obj.req) {
+-		media_request_object_unbind(&vb->req_obj);
++	if (media_request_object_unbind(&vb->req_obj))
+ 		media_request_object_put(&vb->req_obj);
+-	}
+ 	if (vb->request)
+ 		media_request_put(vb->request);
+ 	vb->request = NULL;
+@@ -2272,8 +2269,8 @@ int vb2_core_dqbuf(struct vb2_queue *q, unsigned int *pindex, void *pb,
+ 	/* go back to dequeued state */
+ 	__vb2_dqbuf(vb);
+ 
+-	if (WARN_ON(vb->req_obj.req)) {
+-		media_request_object_unbind(&vb->req_obj);
++	if (media_request_object_unbind(&vb->req_obj)) {
++		WARN_ON(1);
+ 		media_request_object_put(&vb->req_obj);
+ 	}
+ 	if (vb->request)
+diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
+index e1387f039..8f2bd1f45 100644
+--- a/drivers/media/mc/mc-request.c
++++ b/drivers/media/mc/mc-request.c
+@@ -36,18 +36,62 @@ media_request_state_str(enum media_request_state state)
+ 	return request_state[state];
  }
  
- /*
-@@ -280,7 +280,7 @@ int hfs_correct_next_unused_CNID(struct super_block *sb, u32 cnid)
- 	hfs_dbg("cnid %u, next_id %lld\n",
- 		cnid, atomic64_read(&HFS_SB(sb)->next_id));
- 
--	if ((cnid + 1) < atomic64_read(&HFS_SB(sb)->next_id)) {
-+	if ((s64)cnid + 1 < atomic64_read(&HFS_SB(sb)->next_id)) {
- 		/* next ID should be unchanged */
- 		return 0;
- 	}
-diff --git a/fs/hfs/inode.c b/fs/hfs/inode.c
-index 40c169d67..abe7b0a9a 100644
---- a/fs/hfs/inode.c
-+++ b/fs/hfs/inode.c
-@@ -203,22 +203,29 @@ struct inode *hfs_new_inode(struct inode *dir, const struct qstr *name, umode_t
- 
- 	err = -ERANGE;
- 
-+	HFS_I(inode)->flags = 0;
-+	HFS_I(inode)->rsrc_inode = NULL;
- 	mutex_init(&HFS_I(inode)->extents_lock);
- 	hfs_cat_build_key(sb, (btree_key *)&HFS_I(inode)->cat_key, dir->i_ino, name);
--	next_id = atomic64_inc_return(&HFS_SB(sb)->next_id);
--	if (next_id > U32_MAX) {
--		atomic64_dec(&HFS_SB(sb)->next_id);
--		pr_err("cannot create new inode: next CNID exceeds limit\n");
--		goto out_discard;
--	}
--	inode->i_ino = (u32)next_id - 1;
-+	next_id = atomic64_read(&HFS_SB(sb)->next_id);
-+	do {
-+		if (unlikely(next_id < HFS_FIRSTUSER_CNID)) {
-+			pr_err("cannot create new inode: next CNID %lld is reserved\n",
-+			       next_id);
-+			goto out_discard;
-+		}
-+		if (unlikely(next_id >= U32_MAX)) {
-+			pr_err("cannot create new inode: next CNID exceeds limit\n");
-+			goto out_discard;
-+		}
-+	} while (!atomic64_try_cmpxchg(&HFS_SB(sb)->next_id, &next_id,
-+				       next_id + 1));
-+	inode->i_ino = (u32)next_id;
- 	inode->i_mode = mode;
- 	inode->i_uid = current_fsuid();
- 	inode->i_gid = current_fsgid();
- 	set_nlink(inode, 1);
- 	simple_inode_init_ts(inode);
--	HFS_I(inode)->flags = 0;
--	HFS_I(inode)->rsrc_inode = NULL;
- 	HFS_I(inode)->fs_blocks = 0;
- 	HFS_I(inode)->tz_secondswest = sys_tz.tz_minuteswest * 60;
- 	if (S_ISDIR(mode)) {
-@@ -487,7 +494,8 @@ int hfs_write_inode(struct inode *inode, struct writeback_control *wbc)
- 			hfs_btree_write(HFS_SB(inode->i_sb)->cat_tree);
- 			return 0;
- 		default:
--			BUG();
-+			pr_err_ratelimited("unexpected reserved CNID %llu during writeback, running fsck.hfs is recommended.\n",
-+					   inode->i_ino);
- 			return -EIO;
- 		}
- 	}
-diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
-index 277de712f..dc0125cd1 100644
---- a/fs/hfs/mdb.c
-+++ b/fs/hfs/mdb.c
-@@ -67,10 +67,11 @@ static int hfs_get_last_session(struct super_block *sb,
- bool is_hfs_cnid_counts_valid(struct super_block *sb)
++static bool __media_request_object_unbind(struct media_request *req,
++					  struct media_request_object *obj)
++{
++	lockdep_assert_held(&req->lock);
++
++	list_del_init(&obj->list);
++	WRITE_ONCE(obj->req, NULL);
++
++	if (req->state == MEDIA_REQUEST_STATE_COMPLETE)
++		return false;
++
++	if (WARN_ON(req->state == MEDIA_REQUEST_STATE_VALIDATING))
++		return false;
++
++	if (req->state == MEDIA_REQUEST_STATE_CLEANING) {
++		if (!obj->completed)
++			req->num_incomplete_objects--;
++		return false;
++	}
++
++	if (WARN_ON(!req->num_incomplete_objects))
++		return false;
++
++	req->num_incomplete_objects--;
++	if (req->state == MEDIA_REQUEST_STATE_QUEUED &&
++	    !req->num_incomplete_objects && !req->manual_completion) {
++		req->state = MEDIA_REQUEST_STATE_COMPLETE;
++		wake_up_interruptible_all(&req->poll_wait);
++		return true;
++	}
++
++	return false;
++}
++
+ static void media_request_clean(struct media_request *req)
  {
- 	struct hfs_sb_info *sbi = HFS_SB(sb);
-+	s64 next_id = atomic64_read(&sbi->next_id);
- 	bool corrupted = false;
+-	struct media_request_object *obj, *obj_safe;
++	struct media_request_object *obj;
++	unsigned long flags;
  
--	if (unlikely(atomic64_read(&sbi->next_id) > U32_MAX)) {
--		pr_warn("next CNID exceeds limit\n");
-+	if (unlikely(next_id < HFS_FIRSTUSER_CNID || next_id > U32_MAX)) {
-+		pr_warn("next CNID %lld out of valid range\n", next_id);
- 		corrupted = true;
++	spin_lock_irqsave(&req->lock, flags);
+ 	/* Just a sanity check. No other code path is allowed to change this. */
+ 	WARN_ON(req->state != MEDIA_REQUEST_STATE_CLEANING);
+ 	WARN_ON(req->updating_count);
+ 	WARN_ON(req->access_count);
+ 
+-	list_for_each_entry_safe(obj, obj_safe, &req->objects, list) {
+-		media_request_object_unbind(obj);
++	while ((obj = list_first_entry_or_null(&req->objects,
++					       struct media_request_object,
++					       list))) {
++		__media_request_object_unbind(req, obj);
++		spin_unlock_irqrestore(&req->lock, flags);
++
++		if (obj->ops->unbind)
++			obj->ops->unbind(obj);
+ 		media_request_object_put(obj);
++
++		spin_lock_irqsave(&req->lock, flags);
  	}
- 	if (unlikely(atomic64_read(&sbi->file_count) > U32_MAX)) {
-diff --git a/fs/hfs/super.c b/fs/hfs/super.c
-index 5e6d66ff4..7ec6e71a3 100644
---- a/fs/hfs/super.c
-+++ b/fs/hfs/super.c
-@@ -139,6 +139,10 @@ static int hfs_reconfigure(struct fs_context *fc)
- 			pr_warn("filesystem is marked locked, leaving read-only.\n");
- 			sb->s_flags |= SB_RDONLY;
- 			fc->sb_flags |= SB_RDONLY;
-+		} else if (!is_hfs_cnid_counts_valid(sb)) {
-+			pr_warn("filesystem possibly corrupted, running fsck.hfs is recommended. Leaving read-only.\n");
-+			sb->s_flags |= SB_RDONLY;
-+			fc->sb_flags |= SB_RDONLY;
- 		}
+ 
+ 	req->updating_count = 0;
+@@ -55,6 +99,8 @@ static void media_request_clean(struct media_request *req)
+ 	WARN_ON(req->num_incomplete_objects);
+ 	req->num_incomplete_objects = 0;
+ 	req->manual_completion = false;
++	spin_unlock_irqrestore(&req->lock, flags);
++
+ 	wake_up_interruptible_all(&req->poll_wait);
+ }
+ 
+@@ -63,11 +109,13 @@ static void media_request_release(struct kref *kref)
+ 	struct media_request *req =
+ 		container_of(kref, struct media_request, kref);
+ 	struct media_device *mdev = req->mdev;
++	unsigned long flags;
+ 
+ 	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
+ 
+-	/* No other users, no need for a spinlock */
++	spin_lock_irqsave(&req->lock, flags);
+ 	req->state = MEDIA_REQUEST_STATE_CLEANING;
++	spin_unlock_irqrestore(&req->lock, flags);
+ 
+ 	media_request_clean(req);
+ 
+@@ -345,7 +393,7 @@ static void media_request_object_release(struct kref *kref)
+ {
+ 	struct media_request_object *obj =
+ 		container_of(kref, struct media_request_object, kref);
+-	struct media_request *req = obj->req;
++	struct media_request *req = READ_ONCE(obj->req);
+ 	struct media_device *mdev = obj->mdev;
+ 
+ 	if (WARN_ON(req))
+@@ -413,7 +461,7 @@ int media_request_object_bind(struct media_request *req,
+ 		    req->state != MEDIA_REQUEST_STATE_QUEUED))
+ 		goto unlock;
+ 
+-	obj->req = req;
++	WRITE_ONCE(obj->req, req);
+ 	obj->ops = ops;
+ 	obj->priv = priv;
+ 	obj->mdev = req->mdev;
+@@ -432,48 +480,30 @@ int media_request_object_bind(struct media_request *req,
+ }
+ EXPORT_SYMBOL_GPL(media_request_object_bind);
+ 
+-void media_request_object_unbind(struct media_request_object *obj)
++bool media_request_object_unbind(struct media_request_object *obj)
+ {
+-	struct media_request *req = obj->req;
++	struct media_request *req = READ_ONCE(obj->req);
+ 	unsigned long flags;
+-	bool completed = false;
++	bool completed;
+ 
+-	if (WARN_ON(!req))
+-		return;
++	if (!req)
++		return false;
+ 
+ 	spin_lock_irqsave(&req->lock, flags);
+-	list_del(&obj->list);
+-	obj->req = NULL;
+-
+-	if (req->state == MEDIA_REQUEST_STATE_COMPLETE)
+-		goto unlock;
+-
+-	if (WARN_ON(req->state == MEDIA_REQUEST_STATE_VALIDATING))
+-		goto unlock;
+-
+-	if (req->state == MEDIA_REQUEST_STATE_CLEANING) {
+-		if (!obj->completed)
+-			req->num_incomplete_objects--;
+-		goto unlock;
+-	}
+-
+-	if (WARN_ON(!req->num_incomplete_objects))
+-		goto unlock;
+-
+-	req->num_incomplete_objects--;
+-	if (req->state == MEDIA_REQUEST_STATE_QUEUED &&
+-	    !req->num_incomplete_objects && !req->manual_completion) {
+-		req->state = MEDIA_REQUEST_STATE_COMPLETE;
+-		completed = true;
+-		wake_up_interruptible_all(&req->poll_wait);
++	if (obj->req != req) {
++		spin_unlock_irqrestore(&req->lock, flags);
++		return false;
  	}
+ 
+-unlock:
++	completed = __media_request_object_unbind(req, obj);
+ 	spin_unlock_irqrestore(&req->lock, flags);
++
+ 	if (obj->ops->unbind)
+ 		obj->ops->unbind(obj);
+ 	if (completed)
+ 		media_request_put(req);
++
++	return true;
+ }
+ EXPORT_SYMBOL_GPL(media_request_object_unbind);
+ 
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-request.c b/drivers/media/v4l2-core/v4l2-ctrls-request.c
+index 5c2fc767c..7242603b6 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-request.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-request.c
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/export.h>
+ #include <linux/slab.h>
++#include <linux/wait_bit.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-dev.h>
+ #include <media/v4l2-ioctl.h>
+@@ -27,16 +28,11 @@ void v4l2_ctrl_handler_init_request(struct v4l2_ctrl_handler *hdl)
+ /* Free the request-related fields in a control handler */
+ void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
+ {
+-	struct v4l2_ctrl_handler *req, *next_req;
+-
+ 	/*
+-	 * Do nothing if this isn't the main handler or the main
+-	 * handler is not used in any request.
+-	 *
+-	 * The main handler can be identified by having a NULL ops pointer in
+-	 * the request object.
++	 * Do nothing if this isn't the main handler. The main handler can be
++	 * identified by having a NULL ops pointer in the request object.
+ 	 */
+-	if (hdl->req_obj.ops || list_empty(&hdl->requests))
++	if (hdl->req_obj.ops)
+ 		return;
+ 
+ 	/*
+@@ -44,10 +40,46 @@ void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
+ 	 * outstanding requests, then unbind and put those objects before
+ 	 * freeing the main handler.
+ 	 */
+-	list_for_each_entry_safe(req, next_req, &hdl->requests, requests) {
+-		media_request_object_unbind(&req->req_obj);
+-		media_request_object_put(&req->req_obj);
++	mutex_lock(hdl->lock);
++	for (;;) {
++		struct v4l2_ctrl_handler *req_hdl;
++		struct media_request_object *obj = NULL;
++		struct media_request *req = NULL;
++
++		list_for_each_entry(req_hdl, &hdl->requests, requests) {
++			req = READ_ONCE(req_hdl->req_obj.req);
++			if (req && media_request_get_unless_zero(req)) {
++				obj = &req_hdl->req_obj;
++				media_request_object_get(obj);
++				break;
++			}
++		}
++
++		if (!obj) {
++			if (list_empty(&hdl->requests))
++				break;
++			/*
++			 * Any remaining request objects on hdl->requests are
++			 * already being unbound by media_request_clean(). Wait
++			 * for their v4l2_ctrl_request_unbind() callbacks to
++			 * finish under hdl->lock before destroying hdl.
++			 */
++			wait_var_event_mutex(&hdl->requests,
++					     list_empty(&hdl->requests),
++					     hdl->lock);
++			break;
++		}
++
++		mutex_unlock(hdl->lock);
++
++		if (media_request_object_unbind(obj))
++			media_request_object_put(obj);
++		media_request_object_put(obj);
++		media_request_put(req);
++
++		mutex_lock(hdl->lock);
+ 	}
++	mutex_unlock(hdl->lock);
+ }
+ 
+ static int v4l2_ctrl_request_clone(struct v4l2_ctrl_handler *hdl,
+@@ -104,6 +136,8 @@ static void v4l2_ctrl_request_unbind(struct media_request_object *obj)
+ 		list_del_init(&hdl->requests_queued);
+ 		hdl->request_is_queued = false;
+ 	}
++	if (list_empty(&main_hdl->requests))
++		wake_up_var_locked(&main_hdl->requests, main_hdl->lock);
+ 	mutex_unlock(main_hdl->lock);
+ }
+ 
+@@ -156,13 +190,12 @@ static int v4l2_ctrl_request_bind(struct media_request *req,
+ 	ret = v4l2_ctrl_request_clone(hdl, from);
+ 
+ 	if (!ret) {
++		mutex_lock(from->lock);
+ 		ret = media_request_object_bind(req, &req_ops,
+ 						from, false, &hdl->req_obj);
+-		if (!ret) {
+-			mutex_lock(from->lock);
++		if (!ret)
+ 			list_add_tail(&hdl->requests, &from->requests);
+-			mutex_unlock(from->lock);
+-		}
++		mutex_unlock(from->lock);
+ 	}
+ 	return ret;
+ }
+diff --git a/include/media/media-request.h b/include/media/media-request.h
+index 43ed18c11..6b0ef25ea 100644
+--- a/include/media/media-request.h
++++ b/include/media/media-request.h
+@@ -12,6 +12,7 @@
+ #ifndef MEDIA_REQUEST_H
+ #define MEDIA_REQUEST_H
+ 
++#include <linux/kref.h>
+ #include <linux/list.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+@@ -183,6 +184,20 @@ static inline void media_request_get(struct media_request *req)
+ 	kref_get(&req->kref);
+ }
+ 
++/**
++ * media_request_get_unless_zero - Get the media request if refcount is non-zero
++ *
++ * @req: The media request
++ *
++ * Return: true if a reference was acquired, false if the request is already
++ * being released.
++ */
++static inline bool __must_check
++media_request_get_unless_zero(struct media_request *req)
++{
++	return kref_get_unless_zero(&req->kref);
++}
++
+ /**
+  * media_request_put - Put the media request
+  *
+@@ -260,6 +275,12 @@ static inline void media_request_get(struct media_request *req)
+ {
+ }
+ 
++static inline bool __must_check
++media_request_get_unless_zero(struct media_request *req)
++{
++	return false;
++}
++
+ static inline void media_request_put(struct media_request *req)
+ {
+ }
+@@ -402,8 +423,11 @@ int media_request_object_bind(struct media_request *req,
+  * @obj: The object
+  *
+  * Unbind the media request object from the request.
++ *
++ * Return: true if the object was bound and unbound by this call, false if it
++ * was already unbound.
+  */
+-void media_request_object_unbind(struct media_request_object *obj);
++bool media_request_object_unbind(struct media_request_object *obj);
+ 
+ /**
+  * media_request_object_complete - Mark the media request object as complete
+@@ -467,8 +491,9 @@ static inline int media_request_object_bind(struct media_request *req,
  	return 0;
+ }
+ 
+-static inline void media_request_object_unbind(struct media_request_object *obj)
++static inline bool media_request_object_unbind(struct media_request_object *obj)
+ {
++	return false;
+ }
+ 
+ static inline void media_request_object_complete(struct media_request_object *obj)
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
