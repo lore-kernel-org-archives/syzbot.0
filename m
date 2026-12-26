@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798244085;
-	b=CsqEbpSq61bI8KyEGpBYTVVSI9/6u23/tCCX8uVO6KmMUz+TBydAVQwcQC//4qrfeLNd
-	 PVpWGhXDxLvS3Bi2HimTv4bYY8Wtyw/GdHDMwMpQ1xWIKT+CDLwsVKurkVxGJW3wAE6On
-	 a66BsTS++cU1wQ/MVZfFQQtOBg7FneyBlUQaj15A1dIPAFB2lw/CisC16j0iyMP3du24w
-	 PhpjSb0dlyet6uITvd5ZEEvwmvKRkdW5NC1eTaY5xc04HXcNKDVWNQrFJWbWWitmZkalm
-	 r8Wt+hJ6+apuwczGugOebNvRuFvXBY0D4E8+H6D29qe32AFnaK0AexFFerGtFLuwUhQ==
+	t=1798255245;
+	b=4i+606a8nfeCeyMDk8H1l2EIlXK+qCy/DqfYmmPd8I8hh9RZ1baqR/1hC4TOy+5fILXd
+	 WpbAy/TAaSwm2lNW6tnmTRJc+B4LkbYf5FiUC5IQCI7T2AIG7Qk3BXuj4GVZpxEeu7GJF
+	 pd1gm7QURBcCz7HkxRlLBoPD0GmUMoiyvlTuDC9RgqUmlZnOh6q9QVh/R6A/PAB4mMDO9
+	 3mkPiZE2c9Xc7p92/Coh+y9NQkuSiKbebQiGVDj1/cM45NSb2dWkEr1pzQFvosO4w6tqL
+	 5TDwQYuQR0JwJhOLQTafzU6s4UbOf7L2Zrg4x8f3MXLg4IwNTrK0tSb7p1s8deRCHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798244085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=NMJBiY/3Wuh5ck9VGEQZeamSlgYbKUBRu8q5Gv4fU3s=;
-	b=V1OeS4mkazCUSocAMmq48aplugYm0jBRvdPHABeMvyeg6X9cM18ut/N0z8ZDzvEr1tzg
-	 myGvoOQCkB+EKdIWaM/mrVZnrALEHutNm2+a3LXh1unhqQNhi6mROe8nsoO6UGaahpMj6
-	 YTznslzlJvqnJTFCCn8HRnNVfXq5bob9GqmyFNTqBS61AkuwrY9egJhnI2JZ2VDwE7yKj
-	 xZIPo1ThlxM1V+iZ43t1CknPSs9o0Z+LFF2iA4lyRlaaRm4M/ZHLrJf0wZ150NuLoYwjR
-	 EDHTHX2C27mfniXsucvnHMU3RInBywbnypP7cmjbvsd+Dx++LUk7hSuNhxUW9/FfNCg==
+	bh=gJSF2bi1OEdWTaJOiuzL99qNPEmbUsGlJTWSuSzHtOI=;
+	b=ogGhjuyeBV/uPmGTqSh6ysUTiSFq0OxX13jtSw6NkSfTJHQE0JFwgM6pWh1rNfWl588q
+	 6xRESBAh17LC1iRK2V3IlWBHeGkXffm6quusxkx90LVef3zDWcPV+eV22grOURoRCyIhR
+	 NimImoFYU0j51Tx2SDRTyfqSijA7YK7EaKsdPg6b0CajmMw8jj7SUw3PUxL1OlW4zgJzo
+	 3TKTnOkYJ21VHNqAdHV7d6SfAx0DfbFEvNf+4G4+mZ4JW45vtzy7p+e2LUHuctZni9ufv
+	 C946pszweYi5hbJSmuTYx4ldghG2nlce4yPu1OnwUDK+qvv+F4kYtuU0WpitvZIuXAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQYvu6Bu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne2oaIoa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C502D606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 00:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42E26606A320
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 03:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQYvu6Bu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 570231F000D9;
-	Sat, 26 Dec 2026 00:14:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ne2oaIoa
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9A6371F000DA;
+	Sat, 26 Dec 2026 03:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798244085;
-	bh=NMJBiY/3Wuh5ck9VGEQZeamSlgYbKUBRu8q5Gv4fU3s=;
+	s=k20260515; t=1798255244;
+	bh=gJSF2bi1OEdWTaJOiuzL99qNPEmbUsGlJTWSuSzHtOI=;
 	h=From:To:Cc:Subject:Date;
-	b=bQYvu6BuwiG4hIzCqJIU2tNcWmDI3RYG96ge6+vTw+gshvxMA3n0WjdrVNEN0VB24
-	 PupyG1VqKrJAwDHQuUqrOkloyPqea51b2C8Hw2iyCQVG2ndtC/8N9r20+Qee+llMfh
-	 CeZ/hzsw1qpI/Uq6Sgm2pkd5HB0FhAgnxHIQZ49wV5L/ZTUQVULy3N4cHb/b7Db4CU
-	 beY2apA4BuNRoYzBE5EuCrLIndyAwSbH7EkbP4OJejw5xAVTZsapnCnFEtSEqtoJIy
-	 vXEMNTgL+fRF1btNzWQqZLOjfLYwqjcJSuCTKYg0VlXxUY+1nvFlkm0Xiog+mpyHCH
-	 HZbn2Ds4Eyfag==
+	b=ne2oaIoap/0GnaSC7U4ioGOpT1GeHUBVvmw2+Sr+Dxj/Jzr6ByJlxrlyTcY81LpDc
+	 rGR02oWLy04asEkoxC2QjnOsZ+sYWcZjToNB5jQ0iVAIv8cuNVAiVq4cATk0ut+rGl
+	 DHFcDKL/VO2AqKjQ+mQxldNKIs0GprYeeH05vuJ0RmaySWBE3qbX7Je4BbzKTsRsqj
+	 Opd2gW8ggsaKrfA+qfAG7f7QiFZdCkRxY9Q8GTFiyW8MW+NbAcKrJ4Zv773rN0AEWL
+	 PosvsDi2qJGhgThyUld87z29fTnL1MXm9t/o3vVCYSJh+h3lT0hWD4Fz4KlrDs3bnR
+	 yCoBW46/p9W1A==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
-Message-ID: <d9476c82-56c5-424a-a620-ba8f72a2c313@mail.kernel.org>
+Subject: [PATCH RFC] jfs: fix lbmIODone UAF and prevent zero-LSN synclist links
+Message-ID: <8dc98254-c0db-4083-ae15-e3a8e24e2ee3@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,49 +55,346 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 00:14:45 +0000 (UTC)
+Date: Sat, 26 Dec 2026 03:20:44 +0000 (UTC)
 
-In ti_set_termios(), the 10-byte struct ti_uart_config buffer is allocated
-with kmalloc_obj(*config), which does not zero the allocated memory. The
-cXon (byte 7) and cXoff (byte 8) fields are only initialized when
-I_IXOFF(tty) || I_IXON(tty) is true. When user space updates termios with
-both IXON and IXOFF cleared, those two bytes remain uninitialized slab
-memory, are read by dev_dbg() when enabled, and are sent to the USB device
-via ti_port_cmd_out(port, TI_SET_CONFIG, 0, config, sizeof(*config)),
-leaking two bytes of kernel heap memory over USB. This triggers BUG: KMSAN:
-kernel-usb-infoleak in usb_submit_urb with bytes 7-8 of 10 uninitialized.
+Commit b15e4310633f ("jfs: Set the lbmDone flag at the end of lbmIODone")
+moved setting bp->l_flag |= lbmDONE to the end of lbmIODone(), after waking
+waiters in the lbmREAD, lbmDIRECT, and lbmSYNC paths, after dropping
+LCACHE_LOCK to call lmPostGC(bp) in the lbmGC path, and after calling
+lbmfree(bp) in the asynchronous lbmFREE path. In lmLogShutdown(), lbmRead()
+waits without holding LCACHE_LOCK using wait_event(bp->l_ioevent,
+(bp->l_flag != lbmREAD)) and can return after lbmIODone() clears lbmREAD
+and calls LCACHE_WAKEUP(), before lbmDONE is set. lmLogShutdown() then
+calls lbmDirectWrite() without LCACHE_LOCK to overwrite bp->l_flag and
+submit a superblock write bio on the same struct lbuf, after which
+lbmIODone() for the completed read spuriously sets lbmDONE on that buffer.
+This causes lbmIOWait(bpsuper, lbmFREE) to return immediately while the
+write bio is still in flight, allowing lbmLogShutdown() to free the struct
+lbuf and causing the later write completion to trigger a KASAN
+slab-use-after-free on bp->l_flag in lbmIODone().
 
-Replace kmalloc_obj(*config) with kzalloc_obj(*config) in ti_set_termios()
-so the entire struct ti_uart_config buffer is zero-initialized on all paths
-before it is logged or submitted over USB.
+Restore setting bp->l_flag |= lbmDONE immediately after acquiring
+LCACHE_LOCK in lbmIODone(), remove the trailing assignment at the end of
+the function, and keep LCACHE_WAKEUP() inside LCACHE_LOCK across the
+lbmREAD, lbmDIRECT, and lbmSYNC paths. Drop LCACHE_LOCK before calling
+lmPostGC(bp) without re-acquiring it or accessing bp afterward, and unlock
+LCACHE_LOCK directly after lbmfree(bp) in the asynchronous path. Guard the
+bp->l_flag assignment in lbmDirectWrite() with LCACHE_LOCK to match
+lbmWrite(). To avoid the original premature wakeup race in lbmRead() now
+that lbmDONE is set at the start of lbmIODone(), wait with lbmIOWait(bp, 0)
+under LCACHE_LOCK instead of wait_event(), and on error call lbmFree(bp)
+and clear *bpp since none of lbmRead()'s callers free *bpp when it fails.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
+Additionally, prevent entries with a zero LSN from being linked onto
+synclist, since remove_from_logsync() and txUnlock() only unlink entries
+when lsn is non-zero. In lmLog(), skip the LOGSYNC_LOCK and synclist update
+when log->lsn is 0 and update log->lsn only when lsn is non-zero. In
+lmLogInit() when log->no_integrity is set, allocate and initialize the
+dummy log buffer at page 2 with offset LOGPHDRSIZE, initialize the logpage
+header and trailer, and set lsn to a non-zero value. Guard the LOGSYNC_LOCK
+and synclist updates in dbUpdatePMap() and diUpdatePMap() with if (lsn),
+and initialize tblk->synclist in txBegin() when reusing a tblock.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+81ea1410abbe256cb1d0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=81ea1410abbe256cb1d0
-Link: https://syzkaller.appspot.com/ai_job?id=54c92218-d053-4e1e-8605-d4a1cc817dd8
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-To: "Johan Hovold" <johan@kernel.org>
-To: <linux-usb@vger.kernel.org>
-To: "Linus Torvalds" <torvalds@ppc970.osdl.org>
+Fixes: b15e4310633f ("jfs: Set the lbmDone flag at the end of lbmIODone")
+
+Fixes: b15e4310633f ("jfs: Set the lbmDone flag at the end of lbmIODone")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+ea3937b2d8865484b0b2@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ea3937b2d8865484b0b2
+Link: https://syzkaller.appspot.com/ai_job?id=65ed94c6-c01b-4d43-9592-0e481f1d133f
+To: "Edward Adam Davis" <eadavis@qq.com>
+To: <jfs-discussion@lists.sourceforge.net>
+To: "Dave Kleikamp" <shaggy@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>
+Cc: "Jan Kara" <jack@suse.cz>
+Cc: "Jeff Layton" <jlayton@kernel.org>
+Cc: "Helen Koike" <koike@igalia.com>
+Cc: "Yun Zhou" <yun.zhou@windriver.com>
 
 ---
-diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
-index b3f00e315..89dcc0946 100644
---- a/drivers/usb/serial/ti_usb_3410_5052.c
-+++ b/drivers/usb/serial/ti_usb_3410_5052.c
-@@ -895,7 +895,7 @@ static void ti_set_termios(struct tty_struct *tty,
- 	u16 wbaudrate;
- 	u16 wflags = 0;
+diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
+index a841cf21d..cca212ee8 100644
+--- a/fs/jfs/jfs_dmap.c
++++ b/fs/jfs/jfs_dmap.c
+@@ -639,33 +639,35 @@ dbUpdatePMap(struct inode *ipbmap,
  
--	config = kmalloc_obj(*config);
-+	config = kzalloc_obj(*config);
- 	if (!config)
- 		return;
+ 		lastlblkno = lblkno;
  
+-		LOGSYNC_LOCK(log, flags);
+-		if (mp->lsn != 0) {
+-			/* inherit older/smaller lsn */
+-			logdiff(diffp, mp->lsn, log);
+-			if (difft < diffp) {
++		if (lsn) {
++			LOGSYNC_LOCK(log, flags);
++			if (mp->lsn != 0) {
++				/* inherit older/smaller lsn */
++				logdiff(diffp, mp->lsn, log);
++				if (difft < diffp) {
++					mp->lsn = lsn;
++
++					/* move bp after tblock in logsync list */
++					list_move(&mp->synclist, &tblk->synclist);
++				}
++
++				/* inherit younger/larger clsn */
++				logdiff(difft, tblk->clsn, log);
++				logdiff(diffp, mp->clsn, log);
++				if (difft > diffp)
++					mp->clsn = tblk->clsn;
++			} else {
++				mp->log = log;
+ 				mp->lsn = lsn;
+ 
+-				/* move bp after tblock in logsync list */
+-				list_move(&mp->synclist, &tblk->synclist);
+-			}
++				/* insert bp after tblock in logsync list */
++				log->count++;
++				list_add(&mp->synclist, &tblk->synclist);
+ 
+-			/* inherit younger/larger clsn */
+-			logdiff(difft, tblk->clsn, log);
+-			logdiff(diffp, mp->clsn, log);
+-			if (difft > diffp)
+ 				mp->clsn = tblk->clsn;
+-		} else {
+-			mp->log = log;
+-			mp->lsn = lsn;
+-
+-			/* insert bp after tblock in logsync list */
+-			log->count++;
+-			list_add(&mp->synclist, &tblk->synclist);
+-
+-			mp->clsn = tblk->clsn;
++			}
++			LOGSYNC_UNLOCK(log, flags);
+ 		}
+-		LOGSYNC_UNLOCK(log, flags);
+ 	}
+ 
+ 	/* write the last buffer. */
+diff --git a/fs/jfs/jfs_imap.c b/fs/jfs/jfs_imap.c
+index b84ba4d7d..3827798f2 100644
+--- a/fs/jfs/jfs_imap.c
++++ b/fs/jfs/jfs_imap.c
+@@ -2806,32 +2806,34 @@ diUpdatePMap(struct inode *ipimap,
+ 	 * update iag lsn
+ 	 */
+ 	lsn = tblk->lsn;
+-	log = JFS_SBI(tblk->sb)->log;
+-	LOGSYNC_LOCK(log, flags);
+-	if (mp->lsn != 0) {
+-		/* inherit older/smaller lsn */
+-		logdiff(difft, lsn, log);
+-		logdiff(diffp, mp->lsn, log);
+-		if (difft < diffp) {
++	if (lsn) {
++		log = JFS_SBI(tblk->sb)->log;
++		LOGSYNC_LOCK(log, flags);
++		if (mp->lsn != 0) {
++			/* inherit older/smaller lsn */
++			logdiff(difft, lsn, log);
++			logdiff(diffp, mp->lsn, log);
++			if (difft < diffp) {
++				mp->lsn = lsn;
++				/* move mp after tblock in logsync list */
++				list_move(&mp->synclist, &tblk->synclist);
++			}
++			/* inherit younger/larger clsn */
++			assert(mp->clsn);
++			logdiff(difft, tblk->clsn, log);
++			logdiff(diffp, mp->clsn, log);
++			if (difft > diffp)
++				mp->clsn = tblk->clsn;
++		} else {
++			mp->log = log;
+ 			mp->lsn = lsn;
+-			/* move mp after tblock in logsync list */
+-			list_move(&mp->synclist, &tblk->synclist);
+-		}
+-		/* inherit younger/larger clsn */
+-		assert(mp->clsn);
+-		logdiff(difft, tblk->clsn, log);
+-		logdiff(diffp, mp->clsn, log);
+-		if (difft > diffp)
++			/* insert mp after tblock in logsync list */
++			log->count++;
++			list_add(&mp->synclist, &tblk->synclist);
+ 			mp->clsn = tblk->clsn;
+-	} else {
+-		mp->log = log;
+-		mp->lsn = lsn;
+-		/* insert mp after tblock in logsync list */
+-		log->count++;
+-		list_add(&mp->synclist, &tblk->synclist);
+-		mp->clsn = tblk->clsn;
+-	}
+-	LOGSYNC_UNLOCK(log, flags);
++		}
++		LOGSYNC_UNLOCK(log, flags);
++	}
+ 	write_metapage(mp);
+ 	return (0);
+ }
+diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
+index 306165e61..8c7aee4e4 100644
+--- a/fs/jfs/jfs_logmgr.c
++++ b/fs/jfs/jfs_logmgr.c
+@@ -246,6 +246,8 @@ int lmLog(struct jfs_log * log, struct tblock * tblk, struct lrd * lrd,
+ 	 *	initialize/update page/transaction recovery lsn
+ 	 */
+ 	lsn = log->lsn;
++	if (!lsn)
++		goto writeRecord;
+ 
+ 	LOGSYNC_LOCK(log, flags);
+ 
+@@ -319,7 +321,8 @@ int lmLog(struct jfs_log * log, struct tblock * tblk, struct lrd * lrd,
+ 		lsn = lmLogSync(log, 0);
+ 
+ 	/* update end-of-log lsn */
+-	log->lsn = lsn;
++	if (lsn)
++		log->lsn = lsn;
+ 
+ 	LOG_UNLOCK(log);
+ 
+@@ -1277,9 +1280,14 @@ int lmLogInit(struct jfs_log * log)
+ 		 * to actually do the I/O, the write is not done, and the
+ 		 * endio routine is called directly.
+ 		 */
+-		bp = lbmAllocate(log , 0);
++		bp = lbmAllocate(log, 2);
+ 		log->bp = bp;
+-		bp->l_pn = bp->l_eor = 0;
++		log->page = bp->l_pn = 2;
++		log->eor = bp->l_eor = LOGPHDRSIZE;
++		lp = (struct logpage *) bp->l_ldata;
++		lp->h.page = lp->t.page = 0;
++		lp->h.eor = lp->t.eor = cpu_to_le16(LOGPHDRSIZE);
++		lsn = (log->page << L2LOGPSIZE) + log->eor;
+ 	} else {
+ 		/*
+ 		 * validate log superblock
+@@ -1960,11 +1968,12 @@ static int lbmRead(struct jfs_log * log, int pn, struct lbuf ** bpp)
+ {
+ 	struct bio *bio;
+ 	struct lbuf *bp;
++	int rc;
+ 
+ 	/*
+ 	 * allocate a log buffer
+ 	 */
+-	*bpp = bp = lbmAllocate(log, pn);
++	bp = lbmAllocate(log, pn);
+ 	jfs_info("lbmRead: bp:0x%p pn:0x%x", bp, pn);
+ 
+ 	bp->l_flag |= lbmREAD;
+@@ -1984,8 +1993,14 @@ static int lbmRead(struct jfs_log * log, int pn, struct lbuf ** bpp)
+ 		submit_bio(bio);
+ 	}
+ 
+-	wait_event(bp->l_ioevent, (bp->l_flag != lbmREAD));
++	rc = lbmIOWait(bp, 0);
++	if (rc) {
++		lbmFree(bp);
++		*bpp = NULL;
++		return rc;
++	}
+ 
++	*bpp = bp;
+ 	return 0;
+ }
+ 
+@@ -2075,13 +2090,17 @@ static void lbmWrite(struct jfs_log * log, struct lbuf * bp, int flag,
+  */
+ static void lbmDirectWrite(struct jfs_log * log, struct lbuf * bp, int flag)
+ {
++	unsigned long flags;
++
+ 	jfs_info("lbmDirectWrite: bp:0x%p flag:0x%x pn:0x%x",
+ 		 bp, flag, bp->l_pn);
+ 
+ 	/*
+ 	 * initialize buffer for device driver
+ 	 */
++	LCACHE_LOCK(flags);
+ 	bp->l_flag = flag | lbmDIRECT;
++	LCACHE_UNLOCK(flags);
+ 
+ 	/* map the logical block address to physical block address */
+ 	bp->l_blkno =
+@@ -2177,6 +2196,7 @@ static void lbmIODone(struct bio *bio)
+ 	jfs_info("lbmIODone: bp:0x%p flag:0x%x", bp, bp->l_flag);
+ 
+ 	LCACHE_LOCK(flags);		/* disable+lock */
++	bp->l_flag |= lbmDONE;
+ 
+ 	if (bio->bi_status) {
+ 		bp->l_flag |= lbmERROR;
+@@ -2194,8 +2214,8 @@ static void lbmIODone(struct bio *bio)
+ 
+ 		/* wakeup I/O initiator */
+ 		LCACHE_WAKEUP(&bp->l_ioevent);
+-
+-		goto out;
++		LCACHE_UNLOCK(flags);	/* unlock+enable */
++		return;
+ 	}
+ 
+ 	/*
+@@ -2219,7 +2239,8 @@ static void lbmIODone(struct bio *bio)
+ 
+ 	if (bp->l_flag & lbmDIRECT) {
+ 		LCACHE_WAKEUP(&bp->l_ioevent);
+-		goto out;
++		LCACHE_UNLOCK(flags);
++		return;
+ 	}
+ 
+ 	tail = log->wqueue;
+@@ -2273,6 +2294,7 @@ static void lbmIODone(struct bio *bio)
+ 	if (bp->l_flag & lbmSYNC) {
+ 		/* wakeup I/O initiator */
+ 		LCACHE_WAKEUP(&bp->l_ioevent);
++		LCACHE_UNLOCK(flags);	/* unlock+enable */
+ 	}
+ 
+ 	/*
+@@ -2281,7 +2303,6 @@ static void lbmIODone(struct bio *bio)
+ 	else if (bp->l_flag & lbmGC) {
+ 		LCACHE_UNLOCK(flags);
+ 		lmPostGC(bp);
+-		LCACHE_LOCK(flags);		/* disable+lock */
+ 	}
+ 
+ 	/*
+@@ -2294,11 +2315,8 @@ static void lbmIODone(struct bio *bio)
+ 		assert(bp->l_flag & lbmRELEASE);
+ 		assert(bp->l_flag & lbmFREE);
+ 		lbmfree(bp);
++		LCACHE_UNLOCK(flags);	/* unlock+enable */
+ 	}
+-
+-out:
+-	bp->l_flag |= lbmDONE;
+-	LCACHE_UNLOCK(flags);
+ }
+ 
+ int jfsIOWait(void *arg)
+diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
+index 083dbbb0c..7702ed1c0 100644
+--- a/fs/jfs/jfs_txnmgr.c
++++ b/fs/jfs/jfs_txnmgr.c
+@@ -423,6 +423,7 @@ tid_t txBegin(struct super_block *sb, int flag)
+ 	 * memset(tblk, 0, sizeof(struct tblock));
+ 	 */
+ 	tblk->next = tblk->last = tblk->xflag = tblk->flag = tblk->lsn = 0;
++	INIT_LIST_HEAD(&tblk->synclist);
+ 
+ 	tblk->sb = sb;
+ 	++log->logtid;
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
