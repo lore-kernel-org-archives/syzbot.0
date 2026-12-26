@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798276006;
-	b=TAQ32/WEH9XVKdH960tMKAh+Uhv7e6W0Ppy2+ucPm/jAYnAtMQjfTJ2/1FPdeoqNKNC4
-	 cyipHpenwQ2M3n1QKxa1XMmyUnXFGidlgxuwzIvE0MmhILY3TfSM5e0IyfSG6prMSIlDv
-	 mxb9M0EZ9Hk4f3joZy/AB2LZyuL5baWuUS+KdtZ3rrljmSCyeXf9ZNprV415gOooMGw4G
-	 4pw9JNqU3+qcsNV3lVjXf3q1gFhEYDkE/+6JTzu7qSoyR1ZKh+L2NMOZaj5v4ZBsQvVRJ
-	 VwlupRsI+lfy6zzxD8CwZNkKqNvPNng+hXS9Qs1aVjX0sDHCwx8rzNVIIydQeSzhykA==
+	t=1798276669;
+	b=LyjoSUjEv4Rxzje4bGPx/QpA+XJ7tyScyx7BeATZw7uwMez+5IDWNCi/8GA3DLNY36lB
+	 vV/eK8cXLbymU+VN8PYjJq87UiC3Yp88zoXXWxYKzQx5WnKJUdnZ52GSoM91GQGWlx4+F
+	 TESGijQR2hPvUxVX292aXIXBzcAN5srxXIzM8QZXSGfGHIZBhOclsDiSCT3hZl50pfx26
+	 EICr0Sard676ia7kMC3uG0qV2XkNSrqJ5lXq+PUp2cVuFmKko6HK6xxUIDVLBSpyggu1y
+	 YKajK9vlnln9ysWfU5xQIr28lDiHdpod3pUJMT11I7Nrp4GzT3G/dAVKwELlswwaH5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798276669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
-	b=ojP65E5krT/NyEpQsfEyqs1wGQjyG+kK4MXx0YvCFrfUtd2tBPs+AMxdvMwJQs8OkVnu
-	 /BLo/aPXM3+KhzODdQqhWteGfSiNpGbOzIoSGlKx6zmC3q+6dQxzFX3vCQ58ClGuisNmT
-	 7tl4oWpEnA7UNjUtb6zaLUoCxhfUuCTpGYAA/dulyF3eC2Hre9bHBl4zDRQ8veukvnfN3
-	 RN5GTdOKuG2sFPUYEmTdszr7jdkpra/toevqbet+Tyqh744dCfujk4L4AuOSzfadajDcG
-	 WVGcnArOK0DtIjM1QH/1WuaXjHJC7nOU4BIvY+A3ucwHQq5NXLtKFCYA9JxL+9knQHA==
+	bh=2a1pz1MLRZImulGQM0b7JC63YfzRxykzBTgDN/iRFmU=;
+	b=qjGL0PNi/bBQ13kQeGD/iC2BZYQSF8wX1agBZUrMGKvnEBVfQNhrNSBZ8YWP+CTV1yEe
+	 pLIzE73TstVpA09KzkDXfZwPu7D2MKmN+iUsheoAmE+b7EFm4YGnOIcMCx+NVyUUhuvSw
+	 OBXJ7T6yZ3QkjxTmyj1jCWl1K7bsL02os5abjF+7ieuCo9odn/oaV+F28MPSZIylRHYXO
+	 YHTacP6wk7vAS9jhCQXORqG95BB5vIKprVWfg6kcxuzz+bCEMNnrS7u5A38+3OBIt5RD+
+	 ARkUlpqz7RH3mAJx/dvN5TlmnKtY5AhQIOk6thSjlgPEB+VfiwMmX94z/bB6iCIFc+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jl2eCq4Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="A+w3MDF/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5751C606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5751C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385D9606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:17:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385D9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jl2eCq4Y
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-6df5e315bd1so4481534eaf.2
-        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 01:06:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798276005; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A+w3MDF/
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-73d0b393271so2082834eaf.1
+        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 01:17:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798276668; cv=none;
         d=google.com; s=arc-20260327;
-        b=h+gRxsxeQU27ctliXEMKbcG2VXf6H1FMF+8HdlYwTLzh7Srg+NFKOuLlyB4AVFEDoP
-         nQtQQ3yajgJCaUgDEnl+gcD2szVLEnuC01ptUwYvFgN5czR9XLqf0MK8gZ41rDJHSK2w
-         lKbziAJyQ9P2lcW++1e6PekCf+TVMzsA1S+pLh/lWCwU9thvTzplkInQGfZE7/2oaInW
-         /LCOrYgAsAJOotKy2X3+AnqeW+4igM3WE6qxvZ++135M+cnK/y0LMO516UbeKeD0qppV
-         jZvtYr7A33hnEympIWjp2JazkjhyyM+i7wwoxMZRlI7IubszdRUsUbIhkB2X+6HgZW1R
-         KG4Q==
+        b=NHUyRkseKiiIpVlcUvkPFYq7xfhHqRDaDHxRPIhQ4hzATx45KTEYH6exh3SxV5yCNJ
+         kSWYPqX5safh6tl0EiEhl6qm6oFVmoYEz7HM0GS+TT0px0aJUcwz/zp8UUL9qIzTOyib
+         yTkaUGtZQGP7JkrE1jdX8E9KIk3f1UnQHMjly2a4kc0vBUYsv1D0/fuMlN6Vc+f/XYHA
+         KDy85yzN1YEXkvKDtxvelBgyZQE9sjhPXTJc6lno66kvL0WaRqg7tFAYR+i2JGuReI+v
+         avlm50kozUmWQusJuiRM1MqSrnYJJCfgrdKGoCSBw5P/wMG/dluLb2HR2gfZ331xhWwg
+         NtvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
-        fh=LGHQDgRmnGvsyzhrXDBNE6FpZH6kMBPWlHJpD2oJc2c=;
-        b=QiYhsBsgTfqnkFvixJhurcKFi4hK79btJRFl8pn3t0f1+/sKHUbASd8e0BCsKDi01q
-         c7aegkwBmtV9FzfasY4AoaCw360nTABruf7j/3oUWz9reNCu5SzeHZR91Uvet62YJ1E1
-         hYke+W3Is3/JarWdVkedaDCmncY235l5lnxXWaKArHYNO8TLmANio7TcQHGk20W5cNsb
-         wqNY2MIWLhfYbDCObs5f6fLITrk4SCkdzdFxezU85eLq9yC+mKfpi8tH+6C3HVnm7RnD
-         1TvRht/HDg4JZ1GIyQ8eLktsfhuTaCiPnbFF3OXVbB280y5rtp/GVchQkZ2eZfp8KW/W
-         Giug==;
+        bh=2a1pz1MLRZImulGQM0b7JC63YfzRxykzBTgDN/iRFmU=;
+        fh=ANbftKStTxomO7u8h9Vl0s05SN8ON67rwsD0DHa+ycg=;
+        b=kFOEMd0tN7EBN41bcIlEqTRrL/N+MLzE+HH1YUwnnZP9yXV2U0NGQDOj1sWKstc6kp
+         ssNGCCQH/mZnzFAm0NmOdfmbaHzyn1m5HHRFsYaWrd9+OLQy1khiDSPVJcMqLnnOnO2t
+         1yHf4lvcULvSPW55+caAHmy5VzR5ZwOMuhfqB9l13/TsfizgWrS2ptN/231u4Yv5NSli
+         fILLts+nOeQsO0Shv7XAFMY0QR06l6kIAG6tLYrZ0hGjrsFWp79y53vjcVtBAIdTdLov
+         E4PA/p1X4R/y+im0H/AIwq1uJ12ztSISIBeNjvwJ789lmOogHlvUK4Fz/WVGzcSCgLu8
+         NYzQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798276005; x=1798880805; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1798276668; x=1798881468; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
-        b=jl2eCq4YGrgtsnCyJXyphyD5GZU8ehQ2z0iQ8jJkkxj6qfVUrppFBR93fsRoYzQmnP
-         5o2oLzzcRgCoDZntJNYGK1WImh38WGdmO8tBTJfnDMmmQg3tIYs3uLA0ODz/aOkBELHG
-         powpOkaeTDav0kiJU3DrMWmuFLHFwHoMWWQ0Ml0VPnmKASrSOmJ5ZRjPaaiRAu7OnECJ
-         sqSm9/7fqSc6hcWXaMWSPulkq88CxPeNlvpdPgyzAimagZSvEOwckcLOBmFF/xWyvqHs
-         JsC9f/Oo44Ij9600iDfzJ/n0I7IHHw2Zz45Aw+RzwrSS19rfusfXTupBhqsqNHqA0Y15
-         5RfA==
+        bh=2a1pz1MLRZImulGQM0b7JC63YfzRxykzBTgDN/iRFmU=;
+        b=A+w3MDF/ZDe/FS2CzScotZMfEjYHQd7G6HVnEiCECcZL2ioK1Ho0X9HGGi5pSErbeb
+         ZkXi7yltaq16Ss046hD3AtixJpQYSOJAH4dQoDsKoziDoYL1HjMpJdW7Zo7c6mGEEYi7
+         G//DctKDLXeWXmW80QYF1vS3gduMzHtUC6yiKGlac+lKciMZ+JmMPxb4O+2VaMG2OKl3
+         e92Of/21NBLCCnxJ/qOIqbTk4f0Us9+7SLpuNoqB/16yOAYlUerK+ILhlGvj0dePDwjg
+         oP6+a8dNrJBmDzbZoHUA1R5jlFGCIYI7GIqPMSKGG9EGQdjl4D17pETU499rom9l2og9
+         EqJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798276005; x=1798880805;
+        d=1e100.net; s=20260707; t=1798276668; x=1798881468;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
-        b=KYEn8baY0n1A3HQB0kzbdDa4vpeY3GnvydUWeh+d68wiPxZp6cMq54rOd8F7m7jPac
-         8VNsEGeR0T6Nt+46NhrPWKUgXx9rypMFDcs5oed8X1/6jH9RbQ17oaK2SOQu/PJGZM0l
-         rAHbLj8CSRbrhFndKQzaI0ZD5b1pqB7XPmzGxnhp+Tx1zMqe/qIiOivHE7yuWMle12IL
-         kEWYftevQo6l6JD137AuO0Bw8JytgupzCUTgiDmEhrJ+8XgeX4PhlQOzavhFQAar1Y61
-         PRZVv7unynzQtwMSdnfFeDuyHrP8DC9QArPGWDiAiMMeej9yQn0gbSsNjbReF8X7vPf0
-         Rjmw==
-X-Forwarded-Encrypted: i=1; AL+hErEmPaAXBv4ncMVJnekMb1J4NAS0ggLjtAOqmMkK005tC0ZH2XLYJhWJq6jS0qGvb1QDbjm+dN8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZC6lWYU74woX9UfHN1CxG0o1aRxVbPgs8AGAh9Npem+JX6z7+
-	nWzDvIA/42ChhAajt1VEk8pt5VoXkBl5AxVhRtCQuFULcnqt5JLHWrdxAMbOyxrX6MhfsxYTiza
-	7utKAARveM24B2I/szfl3S1Hm0J9W0zp4B/HCrYKDepWyR7LZpezZlmNy
-X-Gm-Gg: AZFdTZfXW1SgDtwpqfF/q0S2PpmmA39LIbnwIWXBZ2kOnQNNXVhXJg4Z7Y7fgj51JIK
-	D5TZjmUx9tn/63xXrKPuOAhm4O1rtmqWQYxWtwJS1QsEFw66vpvhGb4LvJEv+wM1PYrT7Ws9e/g
-	CNgpuHQGgLtARixTo+I6m77KU4UMzIdSlhgTb01wITbLTld6UMABo4Ln8sbAsE+IBQKK/9fzPLe
-	TeBrMyffJJygqb0lcEWAtQulGWluG9/qn7tT4RuI0g4jwk8ls8I4q+riCcIQUSotF6eRTbFS5LS
-	dlhJ7DM9qDPL+Cc/fl0r61NeXTlvoKYmZLfq17ZluU6intTovMxnPw88FckfkcGsZF7iI6x066X
-	SmWYidOxTvA3VPFTiDQCjX6e9/LQq3TDUkow5sk6ebGVMKqBfm9WNYlfQtQt0xOJUQJmiLVTeCr
-	mA5VkhLbPJibmyQatkTJlujEX2YCfn/KjIxahdfdKIZUDD/b3NV73CidtHtd9OyzSwrQY5mksT9
-	yRvOoX+BAWJ/WZhuuNsJESFldSNDbLi
-X-Received: by 2002:a05:6820:f00d:b0:734:d378:bd88 with SMTP id
- 006d021491bc7-73ac75e3c77mr11328008eaf.63.1798276004656; Sat, 26 Dec 2026
- 01:06:44 -0800 (PST)
+        bh=2a1pz1MLRZImulGQM0b7JC63YfzRxykzBTgDN/iRFmU=;
+        b=j0TRumugR8Az137IEHUCZxWKfim1uPze+iKmhCyo5oFE76s4k2/ltsSntlkQmAX37g
+         qmpkyrBnKq6GWBxE2CHSZtxK3+frJL1dG84iBk7wDoAcf7tH3dhQwBFlUnYnsbfj0Zzh
+         VknSdgFmB+xroEvd3JGN3BSRe+Qlc9K1ullkxn2VNVdL2s/fSZ0kLX2qcaF3RD8Qq/uz
+         jkXB+wG+irqEJCpsygqUE9K+dqorwxyEW49OELtgYaVMN69luUm/1QK83b21Hfd8I4YU
+         VcOFpT4+/h+o7b/AeviL7cSklxNV6gk47BRYvqwaDS8cNi+QS5uT5HI0isIILsN0aCy2
+         bFUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXT5h0yazPBfkeA0yy7INyZkU4u5xbS1bZueE7dzcY87WJy7WhoQ6oVO9CQgcOVc+nwObwY+w=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGiAK6QNPohubHi7bmjOxpi2oqeyjyQF0K/ynPlWwNThz9ViTUG
+	01AWyOtc9ntrJh5h4k3TkFneN7fRgSFm+VI174t4nAIsPJZ5OuhY2zQz5c9Ae2NaRLi6w8fYNTG
+	TSe6GDnu+rEcfPFAo/7nquUCt5NiMQPCG+2TExX95
+X-Gm-Gg: AZFdTZenCnaSxIxTUoT9jTq2mfbEbVpPSuR+pExBCE+zfkVOR5kmjokrCuimIJFwE8/
+	yLze9oFdGq3bDF06JH/3hUKHOeQLRAZFzAnUfenK0suoT3T9whEnUHyL0N/FBLkJTVux6Rv8xQf
+	YinH60Xh3wGCHd+s7HOkwWLqaTojXUhCnEvztqO2Tk0kBU7cykNL0HrtWOTjtp2UqsGGaoWO8jD
+	kGDZ3FypJ/V+AeBrvvASJMwrApUutDWoe8h75zoHTSAEXT4IlcYMfSCLNOD3GOYLyKCtett2qMA
+	sx9Cza2F40pygHwnTnqhg5MUrfL82RM7863mUSsDpA/YwjWiUGd6eoIH/3/gBoZjkqw1Ap/A55y
+	2KkHVGqhHkMDONzB+jtjwwKTs6BRz/6B0NUloNUeSDrM6riGJN3Av+sl5jEzPo1v5RQ3MloF9OX
+	Zp7G+WoM81vK1tmSFWB+xKTCdzsAPRk2UNmozk6FSFEoQEDpfEcIrD8A4332NMPdpA8Lz/qvi9L
+	Vb9gH5pHvQHgm/KdFL0x+AR9GJi3NQX
+X-Received: by 2002:a05:6820:351b:20b0:71b:e2fe:5af5 with SMTP id
+ 006d021491bc7-73ac75e0d33mr6970112eaf.70.1798276667655; Sat, 26 Dec 2026
+ 01:17:47 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -106,13 +106,13 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <8268fdf3-a9b6-4b21-8954-b2e76556d2ab@mail.kernel.org>
-In-Reply-To: <8268fdf3-a9b6-4b21-8954-b2e76556d2ab@mail.kernel.org>
+References: <85a9bb10-cfae-4136-9a18-b008697c7f58@mail.kernel.org>
+In-Reply-To: <85a9bb10-cfae-4136-9a18-b008697c7f58@mail.kernel.org>
 From: Aleksandr Nogikh <nogikh@google.com>
-Date: Sat, 26 Dec 2026 10:06:33 +0100
-X-Gm-Features: Aa3M54otCQHeBR-oJa9nlScOm01JuC_z4NRpIY14SN9V_OCaRTVXE_sjnPuUeBc
-Message-ID: <CANp29Y7nwstjbLdz8HJVr97zud9_aAHNos-Dsic5rUD7h4rKGQ@mail.gmail.com>
-Subject: Re: [PATCH RFC] media: dvb_frontend: fix fe->dvb use-after-free after unregister
+Date: Sat, 26 Dec 2026 10:17:36 +0100
+X-Gm-Features: Aa3M54oyKfwESIAoDwOojodiCb0AvYYY21-epW7yUgX8rUb5meOtygw39paQBlY
+Message-ID: <CANp29Y5T15RxURJr=WRM5i++43_VEaf5=_L3AmmZ4izb3Qk1cw@mail.gmail.com>
+Subject: Re: [PATCH RFC] nbd: stop reclassifying live user-space sockets
 To: syzbot <syzbot@kernel.org>
 Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
@@ -120,525 +120,145 @@ Content-Transfer-Encoding: quoted-printable
 
 #syz reject
 
-On Fri, Dec 25, 2026 at 12:55=E2=80=AFPM 'syzbot' via
+Duplicates already existing work upstream
+
+On Fri, Dec 25, 2026 at 11:06=E2=80=AFAM 'syzbot' via
 syzkaller-upstream-moderation
 <syzkaller-upstream-moderation@googlegroups.com> wrote:
 >
-> struct dvb_adapter is not reference counted, yet dvb_register_frontend()
-> stores a raw pointer to it in fe->dvb. Because dvb_unregister_frontend()
-> returns immediately without waiting for open frontend file descriptors to
-> close, drivers that embed struct dvb_adapter in their device context can
-> unregister and free it while userspace still holds an open descriptor. Wh=
-en
-> that descriptor is later closed, dvb_frontend_release() dereferences the
-> dangling fe->dvb pointer to lock fe->dvb->mdev_lock (and can also access
-> fe->dvb->device via dev_dbg() or invoke fe->ops.ts_bus_ctrl() on freed
-> driver state), triggering a slab-use-after-free in mutex_lock_nested() /
-> dvb_frontend_release(), or under PREEMPT_RT a spinlock bad magic error
-> followed by a UBSAN out-of-bounds index in decode_tail(). In addition,
-> dvb_frontend_do_ioctl() and dvb_frontend_poll() dereference fe->dvb->devi=
+> nbd_get_socket() obtains a live, user-accessible socket from a
+> user-supplied file descriptor via sockfd_lookup(). Both nbd_add_socket()
+> and nbd_genl_reconnect_sock_cb() pass that socket to
+> nbd_reclassify_socket(), which invokes sock_lock_init_class_and_name()
+> after checking sock_allow_reclassification().
+>
+> sock_lock_init_class_and_name() is not a lockdep-only annotation: it
+> reinitializes sk->sk_lock.owned, sk->sk_lock.wq, and sk->sk_lock.slock,
+> calls sk_owner_set(sk, THIS_MODULE), and rewrites both lockdep maps in
+> place without synchronization. Because sock_allow_reclassification() is
+> only a lockless snapshot check, user space retaining the open fd (or
+> softirq packet processing acquiring bh_lock_sock() on a connected TCP
+> socket) can race with it. When spin_lock_init(&sk->sk_lock.slock) runs
+> concurrently with lock_sock_nested() (for example from sendmsg() ->
+> tcp_sendmsg() -> lock_sock()), it resets the held spinlock back to unlock=
+ed
+> (0), causing the subsequent spin_unlock_bh() to report "BUG: spinlock
+> already unlocked" and "pvqspinlock: lock ... has corrupted value 0x0!".
+>
+> The same unsynchronized reinitialization can also clear sk->sk_lock.owned
+> (triggering the !sock_owned_by_user_nocheck(sk) warning in
+> sock_release_ownership()), wipe sk->sk_lock.wq while tasks wait on it, ra=
 ce
-> before checking exit state, dvb_frontend_compat_ioctl() does not check
-> fe->exit, and fe->exit is not reliably set to DVB_FE_DEVICE_REMOVED when =
-no
-> tuning thread is running.
+> lockdep map updates with look_up_lock_class() (triggering lock class/key
+> mismatch warnings), and leak module references under CONFIG_PROVE_LOCKING
+> and CONFIG_MODULES because each call executes __module_get(THIS_MODULE) a=
+nd
+> overwrites sk->sk_owner without balancing previous references.
 >
-> Add dvb_deactivate_device() to destroy the device node, clear
-> dvb_minors[dvbdev->minor], and drop the minor table reference under
-> minor_rwsem, and have dvb_remove_device() reuse it idempotently. Add a
-> per-frontend release_mutex in struct dvb_frontend_private (initialized in
-> dvb_register_frontend() and destroyed in __dvb_frontend_free()). In
-> dvb_unregister_frontend(), deactivate the device first so no
-> dvb_frontend_open() call can run concurrently or start afterward. Next,
-> under release_mutex, set fe->exit to DVB_FE_DEVICE_REMOVED with a memory
-> barrier, wake event waiters, stop the tuning thread, drain in-flight ioct=
-ls
-> via fepriv->sem, disable any active media source under mdev_lock and
-> graph_mutex if fds remain open (while dvbdev->entity and fe->dvb are stil=
-l
-> valid), clear fe->dvb to NULL, and wake fepriv->wait_queue and
-> dvbdev->wait_queue. Finally, take frontend_mutex to call
-> dvb_remove_device() and drop the registration reference with
-> dvb_frontend_put().
+> Remove nbd_reclassify_socket(), its nbd_key and nbd_slock_key lockdep key=
+s,
+> and both call sites in nbd_add_socket() and nbd_genl_reconnect_sock_cb().
+> Reclassifying under sk_lock or sk_lock.slock would not fix the issue
+> because lock_sock_nested() inspects dep_map via mutex_acquire() before
+> taking the spinlock or checking ownership, and
+> sock_lock_init_class_and_name() reinitializes the held lock itself.
 >
-> Ensure DVB_FE_DEVICE_REMOVED cannot be overwritten by introducing
-> dvb_frontend_set_exit() using try_cmpxchg() and changing
-> dvb_frontend_thread() to set DVB_FE_NORMAL_EXIT instead of
-> DVB_FE_DEVICE_REMOVED when kthread_should_stop() is true. In
-> dvb_frontend_stop(), drop sema_init(&fepriv->sem, 1) to avoid corrupting
-> the semaphore while concurrent waiters contend on it, and clear
-> fepriv->thread and release fepriv->sem if kthread_stop() returns -EINTR.
-> Update dvb_frontend_get_event() to replace dvb_frontend_test_event() and
-> wait_woken() with a wait_event_interruptible() loop that also wakes when
-> fe->exit !=3D DVB_FE_NO_EXIT and returns -ENODEV on exit. Serialize
-> dvb_generic_release() and final-user cleanup in dvb_frontend_release()
-> under release_mutex, skipping mdev_lock/disable_source() and
-> ts_bus_ctrl(fe, 0) once DVB_FE_DEVICE_REMOVED is set while keeping
-> dvb_frontend_put() outside the lock. Remove the fe->dvb->device debug
-> prints from dvb_frontend_release() and dvb_frontend_poll(), return EPOLLE=
-RR
-> | EPOLLHUP from dvb_frontend_poll() after removal, move the debug print i=
-n
-> dvb_frontend_do_ioctl() after the fe->exit check, and add the fe->exit
-> check to dvb_frontend_compat_ioctl(). Use READ_ONCE() when reading fe->ex=
+> Removing this reclassification restores the false-positive circular locki=
+ng
+> dependency involving fs_reclaim, q->io_lockdep_map, and sk_lock that comm=
 it
-> across these paths.
+> d532cddb6c60 attempted to suppress. Addressing that lockdep report requir=
+es
+> breaking the dependency directly rather than reinitializing a live
+> socket_lock_t.
 >
-> fe->ops.ts_bus_ctrl(fe, 0) is intentionally not called from
-> dvb_unregister_frontend() and is skipped on post-unregister release,
-> because invoking driver callbacks during disconnect can deadlock on drive=
-r
-> locks or perform invalid hardware accesses on a removed device.
+> Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular
+> dependency")
+> Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket
+> lock")
+> Fixes: 553d28925fde ("nbd: Reclassify sockets in the reconnect path")
 >
-> Fixes: fe35637b0a9f ("[media] dvb_frontend: eliminate blocking wait in dv=
-b_unregister_frontend()")
+> Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular d=
+ependency")
 > Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.=
 8-flash syzbot
-> Reported-by: syzbot+a4419849944ef2abbfc4@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Da4419849944ef2abbfc4
-> Link: https://syzkaller.appspot.com/ai_job?id=3Dd0268079-ea4c-4bbd-8efb-8=
-55da4a6b616
-> To: <linux-media@vger.kernel.org>
-> To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-> To: "Max Kellermann" <max@duempel.org>
-> Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
-> Cc: "Ricardo Ribalda" <ribalda@chromium.org>
+> Reported-by: syzbot+a45a37fff2932eeed2b7@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Da45a37fff2932eeed2b7
+> Link: https://syzkaller.appspot.com/ai_job?id=3D13d707eb-82b2-4a95-a37b-d=
+a01f62e225d
+> To: "Jens Axboe" <axboe@kernel.dk>
+> To: "Josef Bacik" <josef@toxicpanda.com>
+> To: <linux-block@vger.kernel.org>
+> To: <nbd@other.debian.org>
+> To: "Eric Dumazet" <edumazet@google.com>
 >
 > ---
-> diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-co=
-re/dvb_frontend.c
-> index 0286da57f..fa8366d4b 100644
-> --- a/drivers/media/dvb-core/dvb_frontend.c
-> +++ b/drivers/media/dvb-core/dvb_frontend.c
-> @@ -31,6 +31,7 @@
->  #include <linux/ktime.h>
->  #include <linux/compat.h>
->  #include <linux/lockdep.h>
-> +#include <linux/cleanup.h>
->  #include <asm/processor.h>
->
->  #include <media/dvb_frontend.h>
-> @@ -97,6 +98,7 @@ struct dvb_frontend_private {
->         struct dvb_frontend_parameters parameters_out;
->         struct dvb_fe_events events;
->         struct semaphore sem;
-> +       struct mutex release_mutex;
->         struct list_head list_head;
->         wait_queue_head_t wait_queue;
->         struct task_struct *thread;
-> @@ -141,6 +143,8 @@ static void __dvb_frontend_free(struct dvb_frontend *=
-fe)
->
->         dvb_frontend_invoke_release(fe, fe->ops.release);
->
-> +       if (fepriv)
-> +               mutex_destroy(&fepriv->release_mutex);
->         kfree(fepriv);
+> diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+> index b2b27f90a..65532f138 100644
+> --- a/drivers/block/nbd.c
+> +++ b/drivers/block/nbd.c
+> @@ -1238,42 +1238,6 @@ static struct socket *nbd_get_socket(struct nbd_de=
+vice *nbd, unsigned long fd,
+>         return sock;
 >  }
 >
-> @@ -268,18 +272,6 @@ static void dvb_frontend_add_event(struct dvb_fronte=
-nd *fe,
->         wake_up_interruptible(&events->wait_queue);
->  }
->
-> -static int dvb_frontend_test_event(struct dvb_frontend_private *fepriv,
-> -                                  struct dvb_fe_events *events)
+> -#ifdef CONFIG_DEBUG_LOCK_ALLOC
+> -static struct lock_class_key nbd_key[3];
+> -static struct lock_class_key nbd_slock_key[3];
+> -
+> -static void nbd_reclassify_socket(struct socket *sock)
 > -{
-> -       int ret;
+> -       struct sock *sk =3D sock->sk;
 > -
-> -       up(&fepriv->sem);
-> -       ret =3D events->eventw !=3D events->eventr;
-> -       down(&fepriv->sem);
+> -       if (!sock_allow_reclassification(sk))
+> -               return;
 > -
-> -       return ret;
+> -       switch (sk->sk_family) {
+> -       case AF_INET:
+> -               sock_lock_init_class_and_name(sk, "slock-AF_INET-NBD",
+> -                                             &nbd_slock_key[0],
+> -                                             "sk_lock-AF_INET-NBD",
+> -                                             &nbd_key[0]);
+> -               break;
+> -       case AF_INET6:
+> -               sock_lock_init_class_and_name(sk, "slock-AF_INET6-NBD",
+> -                                             &nbd_slock_key[1],
+> -                                             "sk_lock-AF_INET6-NBD",
+> -                                             &nbd_key[1]);
+> -               break;
+> -       case AF_UNIX:
+> -               sock_lock_init_class_and_name(sk, "slock-AF_UNIX-NBD",
+> -                                             &nbd_slock_key[2],
+> -                                             "sk_lock-AF_UNIX-NBD",
+> -                                             &nbd_key[2]);
+> -               break;
+> -       }
 > -}
+> -#else
+> -static inline void nbd_reclassify_socket(struct socket *sock) {}
+> -#endif
 > -
->  static int dvb_frontend_get_event(struct dvb_frontend *fe,
->                                   struct dvb_frontend_event *event, int f=
-lags)
+>  static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+>                           bool netlink)
 >  {
-> @@ -294,26 +286,30 @@ static int dvb_frontend_get_event(struct dvb_fronte=
-nd *fe,
->         }
+> @@ -1296,7 +1260,6 @@ static int nbd_add_socket(struct nbd_device *nbd, u=
+nsigned long arg,
+>         sock =3D nbd_get_socket(nbd, arg, &err);
+>         if (!sock)
+>                 return err;
+> -       nbd_reclassify_socket(sock);
 >
->         if (events->eventw =3D=3D events->eventr) {
-> -               struct wait_queue_entry wait;
-> -               int ret =3D 0;
-> +               int ret;
+>         if (!netlink && !nbd->task_setup &&
+>             !test_bit(NBD_RT_BOUND, &config->runtime_flags))
+> @@ -1356,7 +1319,6 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_de=
+vice *nbd, unsigned long arg)
+>         sock =3D nbd_get_socket(nbd, arg, &err);
+>         if (!sock)
+>                 return err;
+> -       nbd_reclassify_socket(sock);
 >
->                 if (flags & O_NONBLOCK)
->                         return -EWOULDBLOCK;
->
-> -               init_waitqueue_entry(&wait, current);
-> -               add_wait_queue(&events->wait_queue, &wait);
-> -               while (!dvb_frontend_test_event(fepriv, events)) {
-> -                       wait_woken(&wait, TASK_INTERRUPTIBLE, 0);
-> -                       if (signal_pending(current)) {
-> -                               ret =3D -ERESTARTSYS;
-> -                               break;
-> -                       }
-> +               while (events->eventw =3D=3D events->eventr) {
-> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
-> +                               return -ENODEV;
-> +
-> +                       up(&fepriv->sem);
-> +                       ret =3D wait_event_interruptible(events->wait_que=
-ue,
-> +                                                      READ_ONCE(events->=
-eventw) !=3D
-> +                                                      READ_ONCE(events->=
-eventr) ||
-> +                                                      READ_ONCE(fe->exit=
-) !=3D
-> +                                                      DVB_FE_NO_EXIT);
-> +                       down(&fepriv->sem);
-> +                       if (ret)
-> +                               return ret;
->                 }
-> -               remove_wait_queue(&events->wait_queue, &wait);
-> -               if (ret < 0)
-> -                       return ret;
->         }
->
-> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
-> +               return -ENODEV;
-> +
->         mutex_lock(&events->mtx);
->         *event =3D events->events[events->eventr];
->         events->eventr =3D (events->eventr + 1) % MAX_EVENT;
-> @@ -622,11 +618,21 @@ static void dvb_frontend_swzigzag(struct dvb_fronte=
-nd *fe)
->         }
->  }
->
-> +static void dvb_frontend_set_exit(struct dvb_frontend *fe, unsigned int =
-exit)
-> +{
-> +       unsigned int old =3D READ_ONCE(fe->exit);
-> +
-> +       do {
-> +               if (old =3D=3D DVB_FE_DEVICE_REMOVED)
-> +                       return;
-> +       } while (!try_cmpxchg(&fe->exit, &old, exit));
-> +}
-> +
->  static int dvb_frontend_is_exiting(struct dvb_frontend *fe)
->  {
->         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
->
-> -       if (fe->exit !=3D DVB_FE_NO_EXIT)
-> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
->                 return 1;
->
->         if (fepriv->dvbdev->writers =3D=3D 1)
-> @@ -689,7 +695,7 @@ static int dvb_frontend_thread(void *data)
->                         /* got signal or quitting */
->                         if (!down_interruptible(&fepriv->sem))
->                                 semheld =3D true;
-> -                       fe->exit =3D DVB_FE_NORMAL_EXIT;
-> +                       dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
->                         break;
->                 }
->
-> @@ -796,9 +802,9 @@ static int dvb_frontend_thread(void *data)
->
->         fepriv->thread =3D NULL;
->         if (kthread_should_stop())
-> -               fe->exit =3D DVB_FE_DEVICE_REMOVED;
-> +               dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
->         else
-> -               fe->exit =3D DVB_FE_NO_EXIT;
-> +               dvb_frontend_set_exit(fe, DVB_FE_NO_EXIT);
->         mb();
->
->         if (semheld)
-> @@ -813,16 +819,17 @@ static void dvb_frontend_stop(struct dvb_frontend *=
-fe)
->
->         dev_dbg(fe->dvb->device, "%s:\n", __func__);
->
-> -       if (fe->exit !=3D DVB_FE_DEVICE_REMOVED)
-> -               fe->exit =3D DVB_FE_NORMAL_EXIT;
-> +       dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
->         mb();
->
->         if (!fepriv->thread)
->                 return;
->
-> -       kthread_stop(fepriv->thread);
-> +       if (kthread_stop(fepriv->thread) =3D=3D -EINTR) {
-> +               fepriv->thread =3D NULL;
-> +               up(&fepriv->sem);
-> +       }
->
-> -       sema_init(&fepriv->sem, 1);
->         fepriv->state =3D FESTATE_IDLE;
->
->         /* paranoia check in case a signal arrived */
-> @@ -2068,15 +2075,16 @@ static int dvb_frontend_do_ioctl(struct file *fil=
-e, unsigned int cmd,
->         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
->         int err;
->
-> -       dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
->         if (down_interruptible(&fepriv->sem))
->                 return -ERESTARTSYS;
->
-> -       if (fe->exit !=3D DVB_FE_NO_EXIT) {
-> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT) {
->                 up(&fepriv->sem);
->                 return -ENODEV;
->         }
->
-> +       dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
-> +
->         /*
->          * If the frontend is opened in read-only mode, only the ioctls
->          * that don't interfere with the tune logic should be accepted.
-> @@ -2246,6 +2254,11 @@ static long dvb_frontend_compat_ioctl(struct file =
-*file, unsigned int cmd,
->                 if (down_interruptible(&fepriv->sem))
->                         return -ERESTARTSYS;
->
-> +               if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT) {
-> +                       up(&fepriv->sem);
-> +                       return -ENODEV;
-> +               }
-> +
->                 err =3D dvb_frontend_handle_compat_ioctl(file, cmd, arg);
->
->                 up(&fepriv->sem);
-> @@ -2751,10 +2764,11 @@ static __poll_t dvb_frontend_poll(struct file *fi=
-le, struct poll_table_struct *w
->         struct dvb_frontend *fe =3D dvbdev->priv;
->         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
->
-> -       dev_dbg_ratelimited(fe->dvb->device, "%s:\n", __func__);
-> -
->         poll_wait(file, &fepriv->events.wait_queue, wait);
->
-> +       if (READ_ONCE(fe->exit) =3D=3D DVB_FE_DEVICE_REMOVED)
-> +               return EPOLLERR | EPOLLHUP;
-> +
->         if (fepriv->events.eventw !=3D fepriv->events.eventr)
->                 return (EPOLLIN | EPOLLRDNORM | EPOLLPRI);
->
-> @@ -2927,31 +2941,33 @@ static int dvb_frontend_release(struct inode *ino=
-de, struct file *file)
->         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
->         int ret;
->
-> -       dev_dbg(fe->dvb->device, "%s:\n", __func__);
-> -
->         if ((file->f_flags & O_ACCMODE) !=3D O_RDONLY) {
->                 fepriv->release_jiffies =3D jiffies;
->                 mb();
->         }
->
-> -       ret =3D dvb_generic_release(inode, file);
-> +       scoped_guard(mutex, &fepriv->release_mutex) {
-> +               ret =3D dvb_generic_release(inode, file);
->
-> -       if (dvbdev->users =3D=3D -1) {
-> -               wake_up(&fepriv->wait_queue);
-> +               if (dvbdev->users =3D=3D -1) {
-> +                       wake_up(&fepriv->wait_queue);
-> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_DEVICE_REMOVE=
-D) {
->  #ifdef CONFIG_MEDIA_CONTROLLER_DVB
-> -               mutex_lock(&fe->dvb->mdev_lock);
-> -               if (fe->dvb->mdev) {
-> -                       mutex_lock(&fe->dvb->mdev->graph_mutex);
-> -                       if (fe->dvb->mdev->disable_source)
-> -                               fe->dvb->mdev->disable_source(dvbdev->ent=
-ity);
-> -                       mutex_unlock(&fe->dvb->mdev->graph_mutex);
-> -               }
-> -               mutex_unlock(&fe->dvb->mdev_lock);
-> +                               mutex_lock(&fe->dvb->mdev_lock);
-> +                               if (fe->dvb->mdev) {
-> +                                       mutex_lock(&fe->dvb->mdev->graph_=
-mutex);
-> +                                       if (fe->dvb->mdev->disable_source=
-)
-> +                                               fe->dvb->mdev->disable_so=
-urce(dvbdev->entity);
-> +                                       mutex_unlock(&fe->dvb->mdev->grap=
-h_mutex);
-> +                               }
-> +                               mutex_unlock(&fe->dvb->mdev_lock);
->  #endif
-> -               if (fe->exit !=3D DVB_FE_NO_EXIT)
-> -                       wake_up(&dvbdev->wait_queue);
-> -               if (fe->ops.ts_bus_ctrl)
-> -                       fe->ops.ts_bus_ctrl(fe, 0);
-> +                               if (fe->ops.ts_bus_ctrl)
-> +                                       fe->ops.ts_bus_ctrl(fe, 0);
-> +                       }
-> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
-> +                               wake_up(&dvbdev->wait_queue);
-> +               }
->         }
->
->         dvb_frontend_put(fe);
-> @@ -3061,6 +3077,7 @@ int dvb_register_frontend(struct dvb_adapter *dvb,
->         dvb_frontend_get(fe);
->
->         sema_init(&fepriv->sem, 1);
-> +       mutex_init(&fepriv->release_mutex);
->         init_waitqueue_head(&fepriv->wait_queue);
->         init_waitqueue_head(&fepriv->events.wait_queue);
->         mutex_init(&fepriv->events.mtx);
-> @@ -3095,13 +3112,67 @@ EXPORT_SYMBOL(dvb_register_frontend);
->  int dvb_unregister_frontend(struct dvb_frontend *fe)
->  {
->         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
-> +       struct dvb_device *dvbdev =3D fepriv->dvbdev;
->
->         dev_dbg(fe->dvb->device, "%s:\n", __func__);
->
-> -       mutex_lock(&frontend_mutex);
-> -       dvb_frontend_stop(fe);
-> -       dvb_remove_device(fepriv->dvbdev);
-> +       /*
-> +        * Phase 1: Unpublish and deactivate the minor so no dvb_frontend=
-_open()
-> +        * can be in flight or enter afterwards.
-> +        */
-> +       dvb_deactivate_device(dvbdev);
-> +
-> +       /*
-> +        * Phase 2: Serialize with dvb_frontend_release(), mark the front=
-end
-> +        * permanently removed, wake event waiters, stop the tuning threa=
-d, and
-> +        * drain in-flight ioctls.
-> +        */
-> +       scoped_guard(mutex, &fepriv->release_mutex) {
-> +               WRITE_ONCE(fe->exit, DVB_FE_DEVICE_REMOVED);
-> +               /*
-> +                * Ensure fe->exit is visible before waking event waiters=
- and
-> +                * proceeding with teardown; pairs with the waitqueue ord=
-ering
-> +                * before READ_ONCE(fe->exit) in dvb_frontend_get_event()=
- and
-> +                * dvb_frontend_poll().
-> +                */
-> +               mb();
-> +               wake_up_interruptible(&fepriv->events.wait_queue);
-> +
-> +               dvb_frontend_stop(fe);
->
-> +               /* Drain any in-flight ioctls before tearing down resourc=
-es. */
-> +               down(&fepriv->sem);
-> +               up(&fepriv->sem);
-> +
-> +               /*
-> +                * Phase 3: While dvbdev->entity and fe->dvb are still al=
-ive,
-> +                * tear down active media state if fds remain open, then =
-detach
-> +                * the un-refcounted adapter pointer.
-> +                */
-> +#ifdef CONFIG_MEDIA_CONTROLLER_DVB
-> +               if (dvbdev->users !=3D -1) {
-> +                       mutex_lock(&fe->dvb->mdev_lock);
-> +                       if (fe->dvb->mdev) {
-> +                               mutex_lock(&fe->dvb->mdev->graph_mutex);
-> +                               if (fe->dvb->mdev->disable_source)
-> +                                       fe->dvb->mdev->disable_source(dvb=
-dev->entity);
-> +                               mutex_unlock(&fe->dvb->mdev->graph_mutex)=
-;
-> +                       }
-> +                       mutex_unlock(&fe->dvb->mdev_lock);
-> +               }
-> +#endif
-> +               fe->dvb =3D NULL;
-> +
-> +               wake_up(&fepriv->wait_queue);
-> +               wake_up(&dvbdev->wait_queue);
-> +       }
-> +
-> +       /*
-> +        * Phase 4: Remove media entities and device list entry, then dro=
-p the
-> +        * registration reference.
-> +        */
-> +       mutex_lock(&frontend_mutex);
-> +       dvb_remove_device(dvbdev);
->         /* fe is invalid now */
->         mutex_unlock(&frontend_mutex);
->         dvb_frontend_put(fe);
-> diff --git a/drivers/media/dvb-core/dvbdev.c b/drivers/media/dvb-core/dvb=
-dev.c
-> index d753d3295..f1ee2b4e0 100644
-> --- a/drivers/media/dvb-core/dvbdev.c
-> +++ b/drivers/media/dvb-core/dvbdev.c
-> @@ -591,19 +591,28 @@ int dvb_register_device(struct dvb_adapter *adap, s=
-truct dvb_device **pdvbdev,
->  }
->  EXPORT_SYMBOL(dvb_register_device);
->
-> -void dvb_remove_device(struct dvb_device *dvbdev)
-> +void dvb_deactivate_device(struct dvb_device *dvbdev)
->  {
->         if (!dvbdev)
->                 return;
->
->         down_write(&minor_rwsem);
-> -       dvb_minors[dvbdev->minor] =3D NULL;
-> -       dvb_device_put(dvbdev);
-> +       if (dvb_minors[dvbdev->minor] =3D=3D dvbdev) {
-> +               device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor)=
-);
-> +               dvb_minors[dvbdev->minor] =3D NULL;
-> +               dvb_device_put(dvbdev);
-> +       }
->         up_write(&minor_rwsem);
-> +}
->
-> -       dvb_media_device_free(dvbdev);
-> +void dvb_remove_device(struct dvb_device *dvbdev)
-> +{
-> +       if (!dvbdev)
-> +               return;
->
-> -       device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor));
-> +       dvb_deactivate_device(dvbdev);
-> +
-> +       dvb_media_device_free(dvbdev);
->
->         list_del(&dvbdev->list_head);
->  }
-> diff --git a/include/media/dvbdev.h b/include/media/dvbdev.h
-> index e5a00d126..37dc6cd63 100644
-> --- a/include/media/dvbdev.h
-> +++ b/include/media/dvbdev.h
-> @@ -263,6 +263,18 @@ int dvb_register_device(struct dvb_adapter *adap,
->                         enum dvb_device_type type,
->                         int demux_sink_pads);
->
-> +/**
-> + * dvb_deactivate_device - Unpublish and deactivate a registered DVB dev=
-ice
-> + *
-> + * @dvbdev:    pointer to struct dvb_device
-> + *
-> + * Destroys the device node, removes @dvbdev from the minor table under
-> + * minor_rwsem to drain in-flight opens and block future opens, and drop=
-s the
-> + * minor table reference. Idempotent when called more than once for the =
-same
-> + * @dvbdev.
-> + */
-> +void dvb_deactivate_device(struct dvb_device *dvbdev);
-> +
->  /**
->   * dvb_remove_device - Remove a registered DVB device
->   *
+>         args =3D kzalloc_obj(*args);
+>         if (!args) {
 >
 >
 > base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
@@ -662,5 +282,5 @@ patches.
 > To unsubscribe from this group and stop receiving emails from it, send an=
  email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
 > To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
--upstream-moderation/8268fdf3-a9b6-4b21-8954-b2e76556d2ab%40mail.kernel.org=
+-upstream-moderation/85a9bb10-cfae-4136-9a18-b008697c7f58%40mail.kernel.org=
 .
