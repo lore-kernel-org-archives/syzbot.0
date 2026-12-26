@@ -1,105 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798301088;
-	b=lzK8fdY3yjR9chUpSwqoLUmNwI+EoBWyUjnfQlLqvorVsXx2fMWslhcqpmftH1srtKEG
-	 S2BFVosjT3spKFIZwSq/tS6kL/f7Tir7bidfI59qMw6nGoYWdY72Ws01F2Y0kFuSY4yzs
-	 9GRb97jJLYyjQbwbKOPnx0QVPlFUJJz2d2hDB56RAN0blIFpYQ75nyZrbpoP4nZUDyCJo
-	 VEi5qbsJAhbM7h6hvkTZdF71+YOk0aBtb7DoIAYQfG1IG5T8BSH5HEOQvfz9rOH2o5PNy
-	 9shsY7rFFPZX7YeL1zDCgX70FVtuO7KQn3Lz4xXwj+HSKIFU7qOoftnfVwL6mMUJDAw==
+	t=1798303965;
+	b=ac/vNjOiSxbR+DjR8LlQe6nR0zYQuzahVp5pKSltfxPmCvQMit/0aISobQyL6h3rpXaY
+	 uqRgr2C6kVZuYsJDSZJ9RK/jO/RY/WGk25wgjtJOpT1RxQ3TVA2SCTHQ5+eXgKklxv7rf
+	 QEBsjNllzma4uaPhZDnQGkZhTG8zhjjIilZYsAP+zfZlSYjhp4twx4HWYWGIMlaeXnQ4T
+	 Lg8089V0hUCn4HPJHpngbyZcGHHx+mElDcrUHIKYxZheV505a9PFWI79B1VLKb4uN+Ol2
+	 EVyP0L5Rgiq14u/kfuzjPS5saDjTcUa9SfkmUnUK/xsMPdC/b2cnwRbLTkXKNfxoysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301088;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-	b=uqi2LyOxrMEnZZeJjNxEe9Dn/agpgMZCtjfM25qdsEdmQ5tGcZ1oE3fn23VX7F3F6GZ7
-	 /9CAWkL/P6A2ozh/FEGFkIF6CMkhboOoQt8PBNB0wd0441gHDXY+4Yl7kAZOMCiHdag3d
-	 1vfcC9+xltRoFwGxdFmFUGD3vRLbpNdkMGcEDWQUrYDiZRR714rOJXkwObERCfiDNvK5B
-	 qdTmpmbC5kQdhfHlPbjeWG4kNuZNkzETLw6cF0GUvOiLZvW7pmdj/tgGyvB6s9eRdQ3/0
-	 umIVfaO6bxW/50Uy8zGSttf+QVb5oolDlDBc1ZdWj3r/EEZC6kh8oCtEWNMJr+AVcxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303965;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=Fc8SP7rYeVE7vFT8aqtC1SlGb1EsUEfbNvrFDPxdfd8=;
+	b=RNqzHUYPjEgCthhzbttZNX4bZP4ANbNwqHEohN8kCeVP919B0gzvfEGhRKZUiweEDTP5
+	 wYfYIpL/qpKwKRx08mwdtAreCQPXSbL1F95fuySaxpXU3zLEiobrDAcqj5Hbiz56J2HzA
+	 gIcZ3VokJuYGkqELRVmkRBra/yXrslx9FURJUd7i9REGlg23ElJfU4XjB4KA7lUwxL/Fi
+	 5x8IBksxTNXTIwn7UNQ849lLpTs44op3RZ+edDZR16MW35ao6hhnFWWiQvussx2j7LY72
+	 /HXOR6TCP9dutNEbtspjoGW0TcKfeyrh2BvSukjfXt/2bakj255kNdZGSPpS2StacSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8IJMsxT;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imssLGtG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02283606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 16:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02283606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4DBEF606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8IJMsxT
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so5334102a12.1
-        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 08:04:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798301086; x=1798905886; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-        b=m8IJMsxT/eFStyFujAsfQbMKv7uFqrhlkKfZQJupLUKx7Mc6MXFFH866X7Hr8y9dOR
-         OIB9XhEpYAjoq4bdaA1bwytPDc+2wpvRHU3FsyeYemMHUnK4lHjNtmEBxhMivdQRLYua
-         MS3EuDzaKRj5hh1axGFYR+vZYQ0w6gV2z1J2ZmJzQmZASKg2pnA1WKytQJWBfnwc5pN5
-         DAYo5zYolDJpi5uRp98AFCj2MIGjTjw8k2PWyl8vwluBc2f6lneoeOjCD3Z06/68mTct
-         28yGDNMDhpBgweDZgS0X0dkvDpjdvvSDBhKTTf+3SJu3jrkwXA/3qUCDqqszFt/ecbNZ
-         541A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798301086; x=1798905886;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-        b=gaQanw28mgJ280w2hdjICWQn5HaSuHb3BwrXXgpLAjpNN/FqWc+mE4Ck3UxPi3HKMq
-         NCRYZUH9v7pVK8XCuurbcYWPIqOuUurg+myF+b6fGTCTEOgIiSbzX5HH3F4o8F4aJnWU
-         LuQ+enQh5ZbnwL3EGfBq1Mw+aaal271lktvXgWZVGNXCSrcoqytyCNKByUbjTTlkC/Ud
-         jgrA3FandLn5Xp1TjhAV/oRcKxc6BuNxGS7r/g6D6SP8w3afEZ+q5nxh4YnmILx88IaU
-         txPX1bzKRIQmdBnrAqmFges43Gkh01nCLq3lAkpzRQhmmWtTd8qXyuLweKYRR7ZGOLhB
-         6ekA==
-X-Forwarded-Encrypted: i=1; AL+hErFVTxqdNTJkhB65kgMsAitLk1hnPTq7xbz9MkBtY7Fui/ftnIscYWPllhdc1/P/aZhBEWAjXx4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF9jFM0gw1kJDZf8jPXtQDdlKODvRpjj5FrBxqcXgiqNtgJrwXP
-	EVO6Oa0bHARgVTcx4w9v77BT7qIQ+3kBUo0uFAjT8H5JxQNziEQAc9y4
-X-Gm-Gg: AZFdTZcbNtMkjUYMfEa9aegcXWixIw/J3YK12CZnzCBHeZ39At25OrMxoHayClYNXhj
-	TyhK50aS9VLFjz9ShjPS1MWlM3CM1pNJTtvBdCTC2go1E825zylNQuQ9hsZHVFx0Mtqqx3bzmol
-	TQZJ/8PKLvv4WQ5BBxDCY7dGl3P32p2LVY/6ANUf6WWXbQwkQLIiBrBlmBSnosyOORBJrHo1cVN
-	YTIJk6rGG9ro0fMHCQbgEnSiITbfXslaJmPgQgzVRkG6aCd7bxU1FkQvQdUCmb0FodUSIp1sXNX
-	oiDb3TkJSS4JgX1Vd7+xgkRX/M5xvRXrMCOUI78UBUwfHdalFR/gxXl9PE/+1mK40G0bwDZyYf3
-	2gBWssoIYA5ueT4JxeTyqr9gHvm89mDjs0c9QNpHjcB50cMqEop2ObDAwUAJ2t8ZTX3xg4BLwAX
-	uAUxaCYWGReq66UNDqEjMrJRiN4EYM+zSJ9SYO+cWdidXTx05WO8nuug1xI8tsf51GA6r7RLZkd
-	bIlRrAIajbv8ndF3quUDvAafqShU8gumEBCOlHA7h879OfKv9tqeXt7lMdP09oP3R0w4bsPLeB9
-	MIkVlWI8SnqVoTz/74sx5+CC1quPjBgoQiTBt8dm8Uej/rzbLg0prJRg1QVsllEheCOC0cS32R0
-	EweIYfiOAFRkP9Jj+1Ln0w19EMXl9JM3yl+BxIG/jMfraXOOQUHRr+ZwAKPT7LnvuLzGk3IRy07
-	wKvcbWIO9C4n5UUWqzhwRPDEvCTPrQVoBZIq/1YtZX7yQ71GR2SkK2rV1RN0JW27Hzl++s+eDF8
-	NE=
-X-Received: by 2002:aa7:cd6f:0:b0:6cf:c421:42a with SMTP id 4fb4d7f45d1cf-6d26403f242mr6752224a12.5.1798301086265;
-        Sat, 26 Dec 2026 08:04:46 -0800 (PST)
-Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm5499008a12.5.2026.12.26.08.04.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:04:45 -0800 (PST)
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev,
-	syzbot@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-Date: Sat, 26 Dec 2026 17:04:41 +0100
-Message-ID: <20261226160443.3376818-2-krystianmkaniewski@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
-References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com> <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imssLGtG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 756781F000D9;
+	Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798303964;
+	bh=Fc8SP7rYeVE7vFT8aqtC1SlGb1EsUEfbNvrFDPxdfd8=;
+	h=From:To:Cc:Subject:Date;
+	b=imssLGtGkXnGzMJ3EVitCfEG6L7+oY8nif0LURKOlZFDOrdXA0L0NrtkDvkbjKHyz
+	 PR0wTf9o8bur/LicP3ABr77+wyL7o5wHhwCIgSDKb4/5AoOH522mAHNW588Oyc5T4t
+	 U0U2EBnMiTCoPqJwr3RtpPk0l7IO2miCwVihqTe4eQwNR5RKj4eIwBlmg0u0E/Ygnd
+	 343Te92t6h4czQSU3joffPOxk0OGJfRT93h8MkqukV90u8Fh7EddyiWuwQ1pBTZ0MB
+	 +0g+FcD4tcl3KpVZilNKrzBPAbh+4l7H1arISmtPZ6u1dkoUMkUP/MvcQE+wvX5VyD
+	 UnDtMf4KT9hiw==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] wifi: cfg80211: hold wiphy mutex throughout WEXT scan handlers
+Message-ID: <d0e7c9ac-8cae-46c5-b980-1aae522e5624@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -111,34 +55,149 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
 
-> By the way, do you know why the slow lookup path of filp_open() calls
-> mnt_want_write()?  It can't be specifically because of the O_RDWR
-> setting, since file_open_root() doesn't call mnt_want_write() even
-> though it gets the same O_RDWR flag.
->
-> And if you don't know the answer, can you suggest someone else to ask?
+rdev->scan_req and rdev->scan_msg are protected by rdev->wiphy.mtx, not
+RTNL, since commit a05829a7222e ("cfg80211: avoid holding the RTNL when
+calling the driver"). However, cfg80211_wext_siwscan(), called under
+rtnl_lock() by wext_ioctl_dispatch(), checks rdev->scan_req and
+rdev->scan_msg before acquiring rdev->wiphy.mtx and then allocates and
+populates the scan request. A concurrent NL80211_CMD_TRIGGER_SCAN (which
+does not hold RTNL) or cfg80211_conn_scan() can start a scan in between.
+When cfg80211_wext_siwscan() later acquires rdev->wiphy.mtx, it
+unconditionally overwrites rdev->scan_req without rechecking, fails in
+rdev_scan() with -EBUSY, and resets rdev->scan_req to NULL, orphaning the
+in-flight scan request. When that scan completes in cfg80211_scan_done(),
+it hits WARN_ON(intreq != rdev->scan_req && intreq != rdev->int_scan_req),
+and ___cfg80211_scan_done() returns early because rdev->scan_req is NULL,
+leaking the scan request and its net_device reference (and leaving
+rdev->int_scan_req behind for split 6 GHz scans). Similarly,
+cfg80211_wext_giwscan() checks rdev->scan_req and rdev->scan_msg without
+holding rdev->wiphy.mtx.
 
-From what I understand, O_RDWR does trigger mnt_want_write(), but only
-after the open path enters lookup_open().
+Acquire guard(wiphy)(&rdev->wiphy) immediately after validating rdev in
+both cfg80211_wext_siwscan() and cfg80211_wext_giwscan(), and remove the
+narrower inner scoped_guard(wiphy, &rdev->wiphy) block in
+cfg80211_wext_siwscan() so the mutex is not re-acquired. This eliminates
+the check-then-set race on rdev->scan_req and rdev->scan_msg and also
+serializes channel enumeration in cfg80211_wext_siwscan() under
+rdev->wiphy.mtx. Update the stale locking comment on scan_req in struct
+cfg80211_registered_device from RTNL to wiphy.mtx, and add
+lockdep_assert_held(&rdev->wiphy.mtx) to cfg80211_scan() and
+cfg80211_sched_scan_req_possible().
 
-filp_open() has to look up the last part of the path. If that lookup
-uses the slow path, it enters lookup_open(), which calls
-mnt_want_write() before checking whether the filesystem's
-->atomic_open() will be used.
+Lock ordering remains safe: wext_ioctl_dispatch() holds rtnl_lock(), and
+acquiring rdev->wiphy.mtx before rdev->bss_lock (in
+ieee80211_scan_results()) matches the established rtnl_mutex -> wiphy.mtx
+-> bss_lock hierarchy used in nl80211_pre_doit() and
+___cfg80211_scan_done(). The callers of cfg80211_scan()
+(cfg80211_conn_scan() and nl80211_trigger_scan()) and
+cfg80211_sched_scan_req_possible() (nl80211_start_sched_scan()) already
+hold rdev->wiphy.mtx.
 
-In this patch, kern_path() resolves the full path first.
-file_open_root() is then called with that path and an empty name. There
-is no last part left to look up, so lookup_open() and its
-mnt_want_write() call are skipped.
+Fixes: a05829a7222e ("cfg80211: avoid holding the RTNL when calling the driver")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+04d33650a5fff310512a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=04d33650a5fff310512a
+Link: https://syzkaller.appspot.com/ai_job?id=e2956f69-ebe5-4fc9-9ad9-8356ad76cbc7
+To: "Johannes Berg" <johannes@sipsolutions.net>
+To: <linux-wireless@vger.kernel.org>
+To: "Johannes Berg" <johannes.berg@intel.com>
 
-It seems to me that the temporary writer is needed for creating or
-truncating a file, or for ->atomic_open(). For a plain O_RDWR lookup on
-a filesystem without ->atomic_open(), this may be more locking than
-needed.
+---
+diff --git a/net/wireless/core.h b/net/wireless/core.h
+index e70a4f679..daa55067e 100644
+--- a/net/wireless/core.h
++++ b/net/wireless/core.h
+@@ -93,7 +93,7 @@ struct cfg80211_registered_device {
+ 	struct rb_root bss_tree;
+ 	u32 bss_generation;
+ 	u32 bss_entries;
+-	struct cfg80211_scan_request_int *scan_req; /* protected by RTNL */
++	struct cfg80211_scan_request_int *scan_req; /* protected by wiphy.mtx */
+ 	struct cfg80211_scan_request_int *int_scan_req;
+ 	struct sk_buff *scan_msg;
+ 	struct list_head sched_scan_req_list;
+diff --git a/net/wireless/scan.c b/net/wireless/scan.c
+index 09ed5d786..731705d5d 100644
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -1076,6 +1076,8 @@ int cfg80211_scan(struct cfg80211_registered_device *rdev)
+ 	u32 n_channels = 0, idx, i;
+ 	int err;
+ 
++	lockdep_assert_held(&rdev->wiphy.mtx);
++
+ 	if (!(rdev->wiphy.flags & WIPHY_FLAG_SPLIT_SCAN_6GHZ)) {
+ 		rdev_req->req.first_part = true;
+ 		return rdev_scan(rdev, rdev_req);
+@@ -1291,6 +1293,8 @@ int cfg80211_sched_scan_req_possible(struct cfg80211_registered_device *rdev,
+ 	struct cfg80211_sched_scan_request *pos;
+ 	int i = 0;
+ 
++	lockdep_assert_held(&rdev->wiphy.mtx);
++
+ 	list_for_each_entry(pos, &rdev->sched_scan_req_list, list) {
+ 		/* request id zero means legacy in progress */
+ 		if (!i && !pos->reqid)
+@@ -3603,6 +3607,8 @@ int cfg80211_wext_siwscan(struct net_device *dev,
+ 	if (IS_ERR(rdev))
+ 		return PTR_ERR(rdev);
+ 
++	guard(wiphy)(&rdev->wiphy);
++
+ 	if (rdev->scan_req || rdev->scan_msg)
+ 		return -EBUSY;
+ 
+@@ -3709,18 +3715,16 @@ int cfg80211_wext_siwscan(struct net_device *dev,
+ 
+ 	eth_broadcast_addr(creq->req.bssid);
+ 
+-	scoped_guard(wiphy, &rdev->wiphy) {
+-		rdev->scan_req = creq;
+-		err = rdev_scan(rdev, creq);
+-		if (err) {
+-			rdev->scan_req = NULL;
+-			/* creq will be freed below */
+-		} else {
+-			nl80211_send_scan_start(rdev, dev->ieee80211_ptr);
+-			/* creq now owned by driver */
+-			creq = NULL;
+-			dev_hold(dev);
+-		}
++	rdev->scan_req = creq;
++	err = rdev_scan(rdev, creq);
++	if (err) {
++		rdev->scan_req = NULL;
++		/* creq will be freed below */
++	} else {
++		nl80211_send_scan_start(rdev, dev->ieee80211_ptr);
++		/* creq now owned by driver */
++		creq = NULL;
++		dev_hold(dev);
+ 	}
+ 
+  out:
+@@ -4086,6 +4090,8 @@ int cfg80211_wext_giwscan(struct net_device *dev,
+ 	if (IS_ERR(rdev))
+ 		return PTR_ERR(rdev);
+ 
++	guard(wiphy)(&rdev->wiphy);
++
+ 	if (rdev->scan_req || rdev->scan_msg)
+ 		return -EAGAIN;
+ 
 
-I am still quite new to contributing to the Linux kernel upstream, so I
-am not sure who would be the best person to ask. Al Viro authored commit
-64894cf84327 ("simplify lookup_open()/atomic_open() - do the temporary
-mnt_want_write() early"), which moved this call earlier in the slow
-lookup path. He may be the right person to ask.
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
