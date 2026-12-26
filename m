@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798275973;
-	b=AO2+snBCpLYOFcO96+yAwCj5ghH54p9GKJPXqNaJwLQQysfki7OQiPjNVEWhUvMchCV9
-	 Iuu+zGHqr/LFG89kXIqFHx81EvAsDduADQb8qgzuxKZPpUXwIw7Gz+rT7vu9u5sZb/WdR
-	 0XE3EAeXYhzD3upyUQBNQ+s0+q6sJAHDSVWrfmPnHeEneREwruUTfoiDls0R6m9YOP8pN
-	 kYqB/qFMn+pfh9Ss7Ta3XQMoKqE4gIrDiFOIcphoWYN+20X7upPfNPsLqkbOqWVHc74VQ
-	 g0X/FBKuzTFSMDZ2MDsxLdte3GlucusxYfrvfz/kl59yY7K75AC+5sB37KvMJOrwIxw==
+	t=1798276006;
+	b=TAQ32/WEH9XVKdH960tMKAh+Uhv7e6W0Ppy2+ucPm/jAYnAtMQjfTJ2/1FPdeoqNKNC4
+	 cyipHpenwQ2M3n1QKxa1XMmyUnXFGidlgxuwzIvE0MmhILY3TfSM5e0IyfSG6prMSIlDv
+	 mxb9M0EZ9Hk4f3joZy/AB2LZyuL5baWuUS+KdtZ3rrljmSCyeXf9ZNprV415gOooMGw4G
+	 4pw9JNqU3+qcsNV3lVjXf3q1gFhEYDkE/+6JTzu7qSoyR1ZKh+L2NMOZaj5v4ZBsQvVRJ
+	 VwlupRsI+lfy6zzxD8CwZNkKqNvPNng+hXS9Qs1aVjX0sDHCwx8rzNVIIydQeSzhykA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798275973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798276006;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dyMwYP9ChmSLU1ztB6DGXf3fpdXYphMJiCErpRBU5TI=;
-	b=TTOzswdfKbln40Xvms21nbToAB7DrziXQ69WPzfNcVD5TeiSYcc8JfY6dk0i603GAuYl
-	 HrsVL0QVLFiJ8Fo0S1BAMjaJIh4ZO1YWpyQl4/GJJSqxhPUHmTpAxcK1ZLxeI5IsBqyEW
-	 7hQiIc2+LUIcMl381VNgevDYTIDgEvGMhSG3VEDy0PqOpZsEFPBaE2llqChJWTMPf/Fny
-	 lvBX0oAo6wP1Aveilp1gTlSqip7oJqKxLmdI8G/+i26tWyzhKQ+mWVVsp4C1rHphzw4Qp
-	 6suw06h5vl9Ch0HoDzr25bbcx/cLYdYM8nUfIuNADi1plaSnwYt94p9NAd/kL9zgrtw==
+	bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
+	b=ojP65E5krT/NyEpQsfEyqs1wGQjyG+kK4MXx0YvCFrfUtd2tBPs+AMxdvMwJQs8OkVnu
+	 /BLo/aPXM3+KhzODdQqhWteGfSiNpGbOzIoSGlKx6zmC3q+6dQxzFX3vCQ58ClGuisNmT
+	 7tl4oWpEnA7UNjUtb6zaLUoCxhfUuCTpGYAA/dulyF3eC2Hre9bHBl4zDRQ8veukvnfN3
+	 RN5GTdOKuG2sFPUYEmTdszr7jdkpra/toevqbet+Tyqh744dCfujk4L4AuOSzfadajDcG
+	 WVGcnArOK0DtIjM1QH/1WuaXjHJC7nOU4BIvY+A3ucwHQq5NXLtKFCYA9JxL+9knQHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsiJeSwT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jl2eCq4Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1A2606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1A2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5751C606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:06:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5751C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QsiJeSwT
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-72fdbc0d8d6so1231200eaf.3
-        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 01:06:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798275972; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jl2eCq4Y
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-6df5e315bd1so4481534eaf.2
+        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 01:06:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798276005; cv=none;
         d=google.com; s=arc-20260327;
-        b=J9PeMDCwoncQoABJmVNdkXVH7fgd37Dz6t9VI5vbdX948pbnACJGgYyAZ9Qp6TTcyi
-         yRkFwK5kpGyyUc4B9RTSyDUr13uBaH1a7QOasK3g6CoTw/LkMOVfSTy2bgyWFMYfET1o
-         E0dNowOQIktVBZMy7Cnl+srF4tDOj7Tn+GsBFh7EyyrfTDpfPFvQfyNuro4eVtILwVvv
-         E0EjlzRS1DilyIPT/VsC6x/NbuOe2lMd01bWSzA8KV/UpaHRF6+fX2BKNMxPGqB+ZH9w
-         qTj/ruR5jyf26ij4ytwHAsTgDuTi0doIGcPrFhmBzwtGg1Sex7hEXOzqXH9IGqVt7qZI
-         y6tA==
+        b=h+gRxsxeQU27ctliXEMKbcG2VXf6H1FMF+8HdlYwTLzh7Srg+NFKOuLlyB4AVFEDoP
+         nQtQQ3yajgJCaUgDEnl+gcD2szVLEnuC01ptUwYvFgN5czR9XLqf0MK8gZ41rDJHSK2w
+         lKbziAJyQ9P2lcW++1e6PekCf+TVMzsA1S+pLh/lWCwU9thvTzplkInQGfZE7/2oaInW
+         /LCOrYgAsAJOotKy2X3+AnqeW+4igM3WE6qxvZ++135M+cnK/y0LMO516UbeKeD0qppV
+         jZvtYr7A33hnEympIWjp2JazkjhyyM+i7wwoxMZRlI7IubszdRUsUbIhkB2X+6HgZW1R
+         KG4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=dyMwYP9ChmSLU1ztB6DGXf3fpdXYphMJiCErpRBU5TI=;
-        fh=ces5Mgv1ZLKr3Pws32iXk+jfnBA0n/z2N0Ax/2+8kqM=;
-        b=FO/I3UmO/TaoXZc6mpNfQsm3g6fidJBadrvhwk+n/J7JbOTtUO9aAN/pbTiYf4p3ic
-         qouN1KHJv00RPcx3ISLAH1pWzV0q9f7oLS5l0v0k3xF/ytBj/Y+AEDekbQKCKmUs1j3n
-         XfxAC3IVu3AOi/ESdwAOFAh22rrn1GVDJOfDRgowD1wWuqVdATPeqztORRtZpD5reXTg
-         3A7D8BHIfHt6ZQsEJS9LSohwUYQeE6j60hamb3HmbMItiwVoZ5TQtOLYBn/ld84eC0X4
-         i4WTtF9dNb2QC8mrO9FefwXQ7psbmMN0GrNDVUreuvwFvgbM4F1eQ00wS8LhiaTxQ9yi
-         Xpgw==;
+        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
+        fh=LGHQDgRmnGvsyzhrXDBNE6FpZH6kMBPWlHJpD2oJc2c=;
+        b=QiYhsBsgTfqnkFvixJhurcKFi4hK79btJRFl8pn3t0f1+/sKHUbASd8e0BCsKDi01q
+         c7aegkwBmtV9FzfasY4AoaCw360nTABruf7j/3oUWz9reNCu5SzeHZR91Uvet62YJ1E1
+         hYke+W3Is3/JarWdVkedaDCmncY235l5lnxXWaKArHYNO8TLmANio7TcQHGk20W5cNsb
+         wqNY2MIWLhfYbDCObs5f6fLITrk4SCkdzdFxezU85eLq9yC+mKfpi8tH+6C3HVnm7RnD
+         1TvRht/HDg4JZ1GIyQ8eLktsfhuTaCiPnbFF3OXVbB280y5rtp/GVchQkZ2eZfp8KW/W
+         Giug==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798275972; x=1798880772; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1798276005; x=1798880805; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dyMwYP9ChmSLU1ztB6DGXf3fpdXYphMJiCErpRBU5TI=;
-        b=QsiJeSwTggMkTFjZIU1dCe3V+96SOQYyeWDxvXEkLdPcAzPyNnZMCUROchgOd6mNPD
-         SLAbMtlK2NyvLwUnSUlWdpxjBAPAi1bmk0YTB8jFqwLJajKt3JTcgSSuK0K9C07xqlGR
-         HLOuVXKPHO7kqB1W3SR5AboBI7FV+VlS/UtVAOCsQIAbq1oK7S+tcDrIC7sTZEqRUX4u
-         S7gXYLBHkeILj6ChQzxeRzNRsyEX05eQ5eq7+McyQzopNbVYtmxjm/Dw6jbnFbI+9Ylz
-         6RdYznf79tRisV4Dw1JKeoaty3znhHoB8CkVFYCSBsppdvJr6iDVzqalM+CYjQtepKof
-         DZ8Q==
+        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
+        b=jl2eCq4YGrgtsnCyJXyphyD5GZU8ehQ2z0iQ8jJkkxj6qfVUrppFBR93fsRoYzQmnP
+         5o2oLzzcRgCoDZntJNYGK1WImh38WGdmO8tBTJfnDMmmQg3tIYs3uLA0ODz/aOkBELHG
+         powpOkaeTDav0kiJU3DrMWmuFLHFwHoMWWQ0Ml0VPnmKASrSOmJ5ZRjPaaiRAu7OnECJ
+         sqSm9/7fqSc6hcWXaMWSPulkq88CxPeNlvpdPgyzAimagZSvEOwckcLOBmFF/xWyvqHs
+         JsC9f/Oo44Ij9600iDfzJ/n0I7IHHw2Zz45Aw+RzwrSS19rfusfXTupBhqsqNHqA0Y15
+         5RfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798275972; x=1798880772;
+        d=1e100.net; s=20260707; t=1798276005; x=1798880805;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dyMwYP9ChmSLU1ztB6DGXf3fpdXYphMJiCErpRBU5TI=;
-        b=TyQe1zJWDrJAa51rKE9HAsy+BUjFPL7gIs02P8G4CJIZGoL+9LY2i1e0DglnLA8ms5
-         wKLZctRBZvVbgpX6l4+YM5yqq1+zOrYHm6M5pRGiN9FEsx6WAHK32obdL7rvxCSRe3J4
-         3RweQzMkO4lQtkFB866Y+CyXEEFwxc7a4XKRRAZd1qEUg/3jZhJfYNS+Kfuyb+gcMWb5
-         Un999GHq5cixoQrmPf5nD4bMuYlxqurRFUiu7BZVjBcMZwtH50k66pguQ+vltFcJOpGO
-         Xsjit3TTx1017Sd4RNkdl3kP13dB5r/RI0bPHPJiPOMKCDEmsGppzhrvP4rHwwgFmCIP
-         gpyQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvwINwquUul5JgwHVQtYVqD8RILv/hLVpNwexZ85RUyCoIBjFmE1JSRbcTnlZQtkRaU7Vuh6c=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGaWvl+XP13PepGZJo+dsRoY3FiU+hvu8OG23MmdR2PXLxu+Q6X
-	aA1TnmYJAFysoargecXCwHR0dJY8q9iavIDag2bYo6HvIhwYJ0t7XbiEBVbkdCEK1VY0bGUJLQc
-	R1qsfoQ8P1yUnrVgn+CnNQHruqzDlforVZxFxcE4f
-X-Gm-Gg: AZFdTZcvl07eyp6PGxfm2G3VZpIQEkONj+XoXfzIJ/Z6rNtR7bH3TxMVpgwwzHCyaY3
-	UQdvVGNHyFashalLu0G65FCXGsDOeEpZe0HT5fh6qE1ncwhhUG7n1CLlSF2HP89zaRXPSSG/H7M
-	wOnd1LvEi48cXNyuxlZM9cWy/6ZYvb6Zw/Ll+aNpqju/1IRNnzHYFq/FL5fpaBPTPqc37S+BgnU
-	NcjP5JL/JsJFRLW6gOeNih6okxL36n8AVNZvP0MkLBFOe39uiOfU5alhJbLSYhTzeox/uDoiUeF
-	DJNHJ54PluX69REnKIR7S7Q1+u7zRogSe5qe6Kjr0E4I1z9tQl1GqMlEmi0xmO+yaXaWsqOsKbL
-	aOYV+qL1R4wg14ddoAUt8wbkgf36+zIw79A8+DnXCfDnSc+vhVtKzBjR8g08ThqaXv1mm61a8JC
-	RkVWmToJQYXDBTZsXy/kHQCHHbpSEzBk6jMtYtO9GJBBLV/jt8Et42GgnkD7+OrQcsUY4RoBE0I
-	1MDv0lm/vTXmVFlr3LWFuV0AmSsBnWKGCRqN06v/qLkfsoVCmxu7g==
-X-Received: by 2002:a05:6820:189b:b0:72e:2204:87f2 with SMTP id
- 006d021491bc7-73ac667bd22mr10885854eaf.54.1798275971263; Sat, 26 Dec 2026
- 01:06:11 -0800 (PST)
+        bh=Pt1uko0LBsgr9Dvda0d1XORXuj3tDdOgfbLOzlMNrA0=;
+        b=KYEn8baY0n1A3HQB0kzbdDa4vpeY3GnvydUWeh+d68wiPxZp6cMq54rOd8F7m7jPac
+         8VNsEGeR0T6Nt+46NhrPWKUgXx9rypMFDcs5oed8X1/6jH9RbQ17oaK2SOQu/PJGZM0l
+         rAHbLj8CSRbrhFndKQzaI0ZD5b1pqB7XPmzGxnhp+Tx1zMqe/qIiOivHE7yuWMle12IL
+         kEWYftevQo6l6JD137AuO0Bw8JytgupzCUTgiDmEhrJ+8XgeX4PhlQOzavhFQAar1Y61
+         PRZVv7unynzQtwMSdnfFeDuyHrP8DC9QArPGWDiAiMMeej9yQn0gbSsNjbReF8X7vPf0
+         Rjmw==
+X-Forwarded-Encrypted: i=1; AL+hErEmPaAXBv4ncMVJnekMb1J4NAS0ggLjtAOqmMkK005tC0ZH2XLYJhWJq6jS0qGvb1QDbjm+dN8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHZC6lWYU74woX9UfHN1CxG0o1aRxVbPgs8AGAh9Npem+JX6z7+
+	nWzDvIA/42ChhAajt1VEk8pt5VoXkBl5AxVhRtCQuFULcnqt5JLHWrdxAMbOyxrX6MhfsxYTiza
+	7utKAARveM24B2I/szfl3S1Hm0J9W0zp4B/HCrYKDepWyR7LZpezZlmNy
+X-Gm-Gg: AZFdTZfXW1SgDtwpqfF/q0S2PpmmA39LIbnwIWXBZ2kOnQNNXVhXJg4Z7Y7fgj51JIK
+	D5TZjmUx9tn/63xXrKPuOAhm4O1rtmqWQYxWtwJS1QsEFw66vpvhGb4LvJEv+wM1PYrT7Ws9e/g
+	CNgpuHQGgLtARixTo+I6m77KU4UMzIdSlhgTb01wITbLTld6UMABo4Ln8sbAsE+IBQKK/9fzPLe
+	TeBrMyffJJygqb0lcEWAtQulGWluG9/qn7tT4RuI0g4jwk8ls8I4q+riCcIQUSotF6eRTbFS5LS
+	dlhJ7DM9qDPL+Cc/fl0r61NeXTlvoKYmZLfq17ZluU6intTovMxnPw88FckfkcGsZF7iI6x066X
+	SmWYidOxTvA3VPFTiDQCjX6e9/LQq3TDUkow5sk6ebGVMKqBfm9WNYlfQtQt0xOJUQJmiLVTeCr
+	mA5VkhLbPJibmyQatkTJlujEX2YCfn/KjIxahdfdKIZUDD/b3NV73CidtHtd9OyzSwrQY5mksT9
+	yRvOoX+BAWJ/WZhuuNsJESFldSNDbLi
+X-Received: by 2002:a05:6820:f00d:b0:734:d378:bd88 with SMTP id
+ 006d021491bc7-73ac75e3c77mr11328008eaf.63.1798276004656; Sat, 26 Dec 2026
+ 01:06:44 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -106,13 +106,13 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <09b7d271-132f-4267-9d44-f9ef3ff91155@mail.kernel.org>
-In-Reply-To: <09b7d271-132f-4267-9d44-f9ef3ff91155@mail.kernel.org>
+References: <8268fdf3-a9b6-4b21-8954-b2e76556d2ab@mail.kernel.org>
+In-Reply-To: <8268fdf3-a9b6-4b21-8954-b2e76556d2ab@mail.kernel.org>
 From: Aleksandr Nogikh <nogikh@google.com>
-Date: Sat, 26 Dec 2026 10:05:59 +0100
-X-Gm-Features: Aa3M54qMpbJ1zxz5Eq7gA7pUEcXIC_kqSRPA6hLy_B-0EqRexn7yAWAY1ugDDjQ
-Message-ID: <CANp29Y7=6sjc9726Joswa7L8DGX5iwxCj+YFdnFZ23VH9ia3CA@mail.gmail.com>
-Subject: Re: [PATCH RFC] media: vivid: update bytesperline and align height on selection
+Date: Sat, 26 Dec 2026 10:06:33 +0100
+X-Gm-Features: Aa3M54otCQHeBR-oJa9nlScOm01JuC_z4NRpIY14SN9V_OCaRTVXE_sjnPuUeBc
+Message-ID: <CANp29Y7nwstjbLdz8HJVr97zud9_aAHNos-Dsic5rUD7h4rKGQ@mail.gmail.com>
+Subject: Re: [PATCH RFC] media: dvb_frontend: fix fe->dvb use-after-free after unregister
 To: syzbot <syzbot@kernel.org>
 Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
@@ -120,402 +120,525 @@ Content-Transfer-Encoding: quoted-printable
 
 #syz reject
 
-On Sat, Dec 26, 2026 at 9:02=E2=80=AFAM 'syzbot' via
+On Fri, Dec 25, 2026 at 12:55=E2=80=AFPM 'syzbot' via
 syzkaller-upstream-moderation
 <syzkaller-upstream-moderation@googlegroups.com> wrote:
 >
-> In vivid_vid_cap_s_selection(), handling V4L2_SEL_TGT_CROP when the captu=
-re
-> queue is not busy can enlarge dev->fmt_cap_rect.width and
-> dev->compose_cap.width across all three branches (has_scaler_cap,
-> has_compose_cap, and the fallback branch) without updating
-> dev->tpg.bytesperline[]. The subsequent call to tpg_s_crop_compose()
-> propagates the wider compose rectangle to tpg, while vid_cap_queue_setup(=
-)
-> allocates buffers using the smaller stale stride returned by
-> tpg_g_line_width(). During streaming, tpg_fill_plane_buffer() writes the
-> wider rows using that stale stride, triggering a vmalloc out-of-bounds
-> write (and subsequent page fault) in tpg_fill_plane_pattern().
+> struct dvb_adapter is not reference counted, yet dvb_register_frontend()
+> stores a raw pointer to it in fe->dvb. Because dvb_unregister_frontend()
+> returns immediately without waiting for open frontend file descriptors to
+> close, drivers that embed struct dvb_adapter in their device context can
+> unregister and free it while userspace still holds an open descriptor. Wh=
+en
+> that descriptor is later closed, dvb_frontend_release() dereferences the
+> dangling fe->dvb pointer to lock fe->dvb->mdev_lock (and can also access
+> fe->dvb->device via dev_dbg() or invoke fe->ops.ts_bus_ctrl() on freed
+> driver state), triggering a slab-use-after-free in mutex_lock_nested() /
+> dvb_frontend_release(), or under PREEMPT_RT a spinlock bad magic error
+> followed by a UBSAN out-of-bounds index in decode_tail(). In addition,
+> dvb_frontend_do_ioctl() and dvb_frontend_poll() dereference fe->dvb->devi=
+ce
+> before checking exit state, dvb_frontend_compat_ioctl() does not check
+> fe->exit, and fe->exit is not reliably set to DVB_FE_DEVICE_REMOVED when =
+no
+> tuning thread is running.
 >
-> In addition, vivid_vid_cap_s_selection() and vivid_update_format_cap() ca=
-n
-> store a height in dev->fmt_cap_rect.height and dev->tpg.buf_height that i=
-s
-> not aligned to the format's vertical subsampling factor (vdiv), bypassing
-> the alignment enforced by vivid_try_fmt_vid_cap(). Dividing an even frame
-> height by 2 for V4L2_FIELD_HAS_T_OR_B fields, or by MAX_ZOOM when scaling=
-,
-> can produce an odd height for vertically subsampled formats where buffer
-> allocation truncates the chroma plane size while tpg_fill_plane_buffer()
-> writes an extra chroma line. The video output path has the same missing
-> stride update in vivid_vid_out_s_selection() under V4L2_SEL_TGT_COMPOSE a=
-nd
-> lacks vdiv height alignment in vivid_update_format_out(),
-> vivid_try_fmt_vid_out(), and vivid_vid_out_s_selection().
->
-> Add a vivid_vid_vdiv() helper and extend vivid_vid_adjust_sel() to accept=
- a
-> height alignment parameter h_align instead of hardcoding 2-pixel alignmen=
-t,
-> preserving the existing V4L2_SEL_FLAG_LE and V4L2_SEL_FLAG_GE checks. In
-> vivid_vid_cap_s_selection(), align crop heights to max(2, vdiv * factor),
-> align compose heights to max(2, vdiv), round min_rect.height up to vdiv i=
-n
-> the has_scaler_cap branch, consolidate tpg_s_buf_height() after the crop
-> branches, and raise each buffer's stride via tpg_s_bytesperline() if it i=
-s
-> smaller than the minimum required for the updated dev->fmt_cap_rect.width=
-.
-> Using tpg_s_bytesperline() keeps derived plane strides consistent for
-> single-buffer multi-plane formats, and only raising strides when too smal=
+> Add dvb_deactivate_device() to destroy the device node, clear
+> dvb_minors[dvbdev->minor], and drop the minor table reference under
+> minor_rwsem, and have dvb_remove_device() reuse it idempotently. Add a
+> per-frontend release_mutex in struct dvb_frontend_private (initialized in
+> dvb_register_frontend() and destroyed in __dvb_frontend_free()). In
+> dvb_unregister_frontend(), deactivate the device first so no
+> dvb_frontend_open() call can run concurrently or start afterward. Next,
+> under release_mutex, set fe->exit to DVB_FE_DEVICE_REMOVED with a memory
+> barrier, wake event waiters, stop the tuning thread, drain in-flight ioct=
+ls
+> via fepriv->sem, disable any active media source under mdev_lock and
+> graph_mutex if fds remain open (while dvbdev->entity and fe->dvb are stil=
 l
-> preserves larger custom bytesperline values set via VIDIOC_S_FMT.
+> valid), clear fe->dvb to NULL, and wake fepriv->wait_queue and
+> dvbdev->wait_queue. Finally, take frontend_mutex to call
+> dvb_remove_device() and drop the registration reference with
+> dvb_frontend_put().
 >
-> Apply the corresponding changes to vivid_update_format_cap() (including
-> updating tpg_s_buf_height() and tpg_s_crop_compose()),
-> vivid_update_format_out(), vivid_try_fmt_vid_out(), and
-> vivid_vid_out_s_selection(). In vivid_vid_out_s_selection(), also map cro=
-p
-> inside fmt in the has_scaler_out branch, raise dev->bytesperline_out[] to
-> at least the minimum stride for buffer planes, and recompute derived plan=
-e
-> strides from plane 0 to match vivid_s_fmt_vid_out().
+> Ensure DVB_FE_DEVICE_REMOVED cannot be overwritten by introducing
+> dvb_frontend_set_exit() using try_cmpxchg() and changing
+> dvb_frontend_thread() to set DVB_FE_NORMAL_EXIT instead of
+> DVB_FE_DEVICE_REMOVED when kthread_should_stop() is true. In
+> dvb_frontend_stop(), drop sema_init(&fepriv->sem, 1) to avoid corrupting
+> the semaphore while concurrent waiters contend on it, and clear
+> fepriv->thread and release fepriv->sem if kthread_stop() returns -EINTR.
+> Update dvb_frontend_get_event() to replace dvb_frontend_test_event() and
+> wait_woken() with a wait_event_interruptible() loop that also wakes when
+> fe->exit !=3D DVB_FE_NO_EXIT and returns -ENODEV on exit. Serialize
+> dvb_generic_release() and final-user cleanup in dvb_frontend_release()
+> under release_mutex, skipping mdev_lock/disable_source() and
+> ts_bus_ctrl(fe, 0) once DVB_FE_DEVICE_REMOVED is set while keeping
+> dvb_frontend_put() outside the lock. Remove the fe->dvb->device debug
+> prints from dvb_frontend_release() and dvb_frontend_poll(), return EPOLLE=
+RR
+> | EPOLLHUP from dvb_frontend_poll() after removal, move the debug print i=
+n
+> dvb_frontend_do_ioctl() after the fe->exit check, and add the fe->exit
+> check to dvb_frontend_compat_ioctl(). Use READ_ONCE() when reading fe->ex=
+it
+> across these paths.
 >
-> Fixes: ef834f7836ec ("[media] vivid: add the video capture and output par=
-ts")
+> fe->ops.ts_bus_ctrl(fe, 0) is intentionally not called from
+> dvb_unregister_frontend() and is skipped on post-unregister release,
+> because invoking driver callbacks during disconnect can deadlock on drive=
+r
+> locks or perform invalid hardware accesses on a removed device.
+>
+> Fixes: fe35637b0a9f ("[media] dvb_frontend: eliminate blocking wait in dv=
+b_unregister_frontend()")
 > Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.=
 8-flash syzbot
-> Reported-by: syzbot+6cbbbd985b3b50bdb55e@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D6cbbbd985b3b50bdb55e
-> Link: https://syzkaller.appspot.com/ai_job?id=3D686a4464-63df-4b72-b46a-8=
-ff440342bca
-> To: "Hans Verkuil" <hverkuil@kernel.org>
+> Reported-by: syzbot+a4419849944ef2abbfc4@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Da4419849944ef2abbfc4
+> Link: https://syzkaller.appspot.com/ai_job?id=3Dd0268079-ea4c-4bbd-8efb-8=
+55da4a6b616
 > To: <linux-media@vger.kernel.org>
 > To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-> To: "Hans Verkuil" <hans.verkuil@cisco.com>
+> To: "Max Kellermann" <max@duempel.org>
+> Cc: "Hans Verkuil" <hverkuil+cisco@kernel.org>
+> Cc: "Ricardo Ribalda" <ribalda@chromium.org>
 >
 > ---
-> diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/m=
-edia/test-drivers/vivid/vivid-vid-cap.c
-> index 147af0f9b..4d26e61c8 100644
-> --- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-> +++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-> @@ -454,9 +454,20 @@ void vivid_update_format_cap(struct vivid_dev *dev, =
-bool keep_controls)
->         dev->crop_cap =3D dev->src_rect;
->         dev->crop_bounds_cap =3D dev->src_rect;
->         dev->compose_cap =3D dev->crop_cap;
-> -       if (V4L2_FIELD_HAS_T_OR_B(dev->field_cap))
-> -               dev->compose_cap.height /=3D 2;
-> +       if (V4L2_FIELD_HAS_T_OR_B(dev->field_cap)) {
-> +               dev->compose_cap.height =3D
-> +                       rounddown(dev->compose_cap.height / 2,
-> +                                 vivid_vid_vdiv(dev->fmt_cap));
-> +               dev->crop_cap.height =3D dev->compose_cap.height * 2;
-> +       } else {
-> +               dev->compose_cap.height =3D
-> +                       rounddown(dev->compose_cap.height,
-> +                                 vivid_vid_vdiv(dev->fmt_cap));
-> +               dev->crop_cap.height =3D dev->compose_cap.height;
-> +       }
->         dev->fmt_cap_rect =3D dev->compose_cap;
-> +       tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-> +       tpg_s_crop_compose(&dev->tpg, &dev->crop_cap, &dev->compose_cap);
->         tpg_s_video_aspect(&dev->tpg, vivid_get_video_aspect(dev));
->         tpg_s_pixel_aspect(&dev->tpg, vivid_get_pixel_aspect(dev));
->         tpg_update_mv_step(&dev->tpg);
-> @@ -570,7 +581,6 @@ int vivid_try_fmt_vid_cap(struct file *file, void *pr=
-iv,
->         const struct vivid_fmt *fmt;
->         unsigned bytesperline, max_bpl;
->         unsigned factor =3D 1;
-> -       unsigned int vdiv =3D 1;
->         unsigned w, h;
->         unsigned p;
->         bool user_set_csc =3D !!(mp->flags & V4L2_PIX_FMT_FLAG_SET_CSC);
-> @@ -631,9 +641,7 @@ int vivid_try_fmt_vid_cap(struct file *file, void *pr=
-iv,
->          * so the generator writes one line past the end of the buffer.
->          * Round the height down to keep both in sync.
->          */
-> -       for (p =3D 0; p < fmt->planes; p++)
-> -               vdiv =3D max(vdiv, fmt->vdownsampling[p]);
-> -       mp->height =3D rounddown(mp->height, vdiv);
-> +       mp->height =3D rounddown(mp->height, vivid_vid_vdiv(fmt));
+> diff --git a/drivers/media/dvb-core/dvb_frontend.c b/drivers/media/dvb-co=
+re/dvb_frontend.c
+> index 0286da57f..fa8366d4b 100644
+> --- a/drivers/media/dvb-core/dvb_frontend.c
+> +++ b/drivers/media/dvb-core/dvb_frontend.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/ktime.h>
+>  #include <linux/compat.h>
+>  #include <linux/lockdep.h>
+> +#include <linux/cleanup.h>
+>  #include <asm/processor.h>
 >
->         /* This driver supports custom bytesperline values */
+>  #include <media/dvb_frontend.h>
+> @@ -97,6 +98,7 @@ struct dvb_frontend_private {
+>         struct dvb_frontend_parameters parameters_out;
+>         struct dvb_fe_events events;
+>         struct semaphore sem;
+> +       struct mutex release_mutex;
+>         struct list_head list_head;
+>         wait_queue_head_t wait_queue;
+>         struct task_struct *thread;
+> @@ -141,6 +143,8 @@ static void __dvb_frontend_free(struct dvb_frontend *=
+fe)
 >
-> @@ -932,6 +940,8 @@ int vivid_vid_cap_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->         struct v4l2_rect *crop =3D &dev->crop_cap;
->         struct v4l2_rect *compose =3D &dev->compose_cap;
->         unsigned factor =3D V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1=
-;
-> +       unsigned int vdiv =3D vivid_vid_vdiv(dev->fmt_cap);
-> +       unsigned int h_align, p;
->         int ret;
+>         dvb_frontend_invoke_release(fe, fe->ops.release);
 >
->         if (!dev->has_crop_cap && !dev->has_compose_cap)
-> @@ -945,11 +955,13 @@ int vivid_vid_cap_s_selection(struct file *file, vo=
-id *priv, struct v4l2_selecti
->         case V4L2_SEL_TGT_CROP:
->                 if (!dev->has_crop_cap)
->                         return -EINVAL;
-> -               ret =3D vivid_vid_adjust_sel(s->flags, &s->r);
-> +               h_align =3D max(2U, vdiv * factor);
-> +               ret =3D vivid_vid_adjust_sel(s->flags, &s->r, h_align);
->                 if (ret)
->                         return ret;
->                 v4l2_rect_set_min_size(&s->r, &vivid_min_rect);
->                 v4l2_rect_set_max_size(&s->r, &dev->src_rect);
-> +               s->r.height =3D rounddown(s->r.height, h_align);
->                 v4l2_rect_map_inside(&s->r, &dev->crop_bounds_cap);
->                 s->r.top /=3D factor;
->                 s->r.height /=3D factor;
-> @@ -963,7 +975,7 @@ int vivid_vid_cap_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->                         struct v4l2_rect min_rect =3D {
->                                 0, 0,
->                                 s->r.width / MAX_ZOOM,
-> -                               s->r.height / MAX_ZOOM
-> +                               roundup(s->r.height / MAX_ZOOM, vdiv)
->                         };
->
->                         v4l2_rect_set_min_size(&fmt, &min_rect);
-> @@ -978,7 +990,6 @@ int vivid_vid_cap_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->                         }
->                         v4l2_rect_map_inside(compose, &fmt);
->                         dev->fmt_cap_rect =3D fmt;
-> -                       tpg_s_buf_height(&dev->tpg, fmt.height);
->                 } else if (dev->has_compose_cap) {
->                         struct v4l2_rect fmt =3D dev->fmt_cap_rect;
->
-> @@ -987,7 +998,6 @@ int vivid_vid_cap_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->                             vb2_is_busy(&dev->vb_vid_cap_q))
->                                 return -EBUSY;
->                         dev->fmt_cap_rect =3D fmt;
-> -                       tpg_s_buf_height(&dev->tpg, fmt.height);
->                         v4l2_rect_set_size_to(compose, &s->r);
->                         v4l2_rect_map_inside(compose, &dev->fmt_cap_rect)=
-;
->                 } else {
-> @@ -997,7 +1007,15 @@ int vivid_vid_cap_s_selection(struct file *file, vo=
-id *priv, struct v4l2_selecti
->                         v4l2_rect_set_size_to(&dev->fmt_cap_rect, &s->r);
->                         v4l2_rect_set_size_to(compose, &s->r);
->                         v4l2_rect_map_inside(compose, &dev->fmt_cap_rect)=
-;
-> -                       tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.hei=
-ght);
-> +               }
-> +               tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-> +               for (p =3D 0; p < tpg_g_buffers(&dev->tpg); p++) {
-> +                       unsigned int min_bpl =3D
-> +                               (dev->fmt_cap_rect.width *
-> +                                dev->fmt_cap->bit_depth[p]) >> 3;
-> +
-> +                       if (tpg_g_bytesperline(&dev->tpg, p) < min_bpl)
-> +                               tpg_s_bytesperline(&dev->tpg, p, min_bpl)=
-;
->                 }
->                 s->r.top *=3D factor;
->                 s->r.height *=3D factor;
-> @@ -1006,7 +1024,7 @@ int vivid_vid_cap_s_selection(struct file *file, vo=
-id *priv, struct v4l2_selecti
->         case V4L2_SEL_TGT_COMPOSE:
->                 if (!dev->has_compose_cap)
->                         return -EINVAL;
-> -               ret =3D vivid_vid_adjust_sel(s->flags, &s->r);
-> +               ret =3D vivid_vid_adjust_sel(s->flags, &s->r, max(2U, vdi=
-v));
->                 if (ret)
->                         return ret;
->                 v4l2_rect_set_min_size(&s->r, &vivid_min_rect);
-> diff --git a/drivers/media/test-drivers/vivid/vivid-vid-common.c b/driver=
-s/media/test-drivers/vivid/vivid-vid-common.c
-> index 786a1aa3b..8b61a7c5c 100644
-> --- a/drivers/media/test-drivers/vivid/vivid-vid-common.c
-> +++ b/drivers/media/test-drivers/vivid/vivid-vid-common.c
-> @@ -915,7 +915,8 @@ int fmt_sp2mp_func(struct file *file, void *priv,
->         return ret;
+> +       if (fepriv)
+> +               mutex_destroy(&fepriv->release_mutex);
+>         kfree(fepriv);
 >  }
 >
-> -int vivid_vid_adjust_sel(unsigned flags, struct v4l2_rect *r)
-> +int vivid_vid_adjust_sel(unsigned int flags, struct v4l2_rect *r,
-> +                        unsigned int h_align)
->  {
->         unsigned w =3D r->width;
->         unsigned h =3D r->height;
-> @@ -925,11 +926,11 @@ int vivid_vid_adjust_sel(unsigned flags, struct v4l=
-2_rect *r)
->         h &=3D 0xffff;
->         if (!(flags & V4L2_SEL_FLAG_LE)) {
->                 w++;
-> -               h++;
-> +               h +=3D h_align - 1;
->                 if (w < 2)
->                         w =3D 2;
-> -               if (h < 2)
-> -                       h =3D 2;
-> +               if (h < h_align)
-> +                       h =3D h_align;
->         }
->         if (!(flags & V4L2_SEL_FLAG_GE)) {
->                 if (w > MAX_WIDTH)
-> @@ -938,8 +939,8 @@ int vivid_vid_adjust_sel(unsigned flags, struct v4l2_=
-rect *r)
->                         h =3D MAX_HEIGHT;
->         }
->         w =3D w & ~1;
-> -       h =3D h & ~1;
-> -       if (w < 2 || h < 2)
-> +       h =3D rounddown(h, h_align);
-> +       if (w < 2 || h < h_align)
->                 return -ERANGE;
->         if (w > MAX_WIDTH || h > MAX_HEIGHT)
->                 return -ERANGE;
-> diff --git a/drivers/media/test-drivers/vivid/vivid-vid-common.h b/driver=
-s/media/test-drivers/vivid/vivid-vid-common.h
-> index fb5878174..d7b4c1b05 100644
-> --- a/drivers/media/test-drivers/vivid/vivid-vid-common.h
-> +++ b/drivers/media/test-drivers/vivid/vivid-vid-common.h
-> @@ -28,7 +28,17 @@ bool vivid_vid_can_loop(struct vivid_dev *dev);
->  void vivid_send_source_change(struct vivid_dev *dev, unsigned int type);
->  void vivid_send_input_source_change(struct vivid_dev *dev, unsigned int =
-input_index);
+> @@ -268,18 +272,6 @@ static void dvb_frontend_add_event(struct dvb_fronte=
+nd *fe,
+>         wake_up_interruptible(&events->wait_queue);
+>  }
 >
-> -int vivid_vid_adjust_sel(unsigned flags, struct v4l2_rect *r);
-> +static inline unsigned int vivid_vid_vdiv(const struct vivid_fmt *fmt)
-> +{
-> +       unsigned int vdiv =3D 1, p;
+> -static int dvb_frontend_test_event(struct dvb_frontend_private *fepriv,
+> -                                  struct dvb_fe_events *events)
+> -{
+> -       int ret;
+> -
+> -       up(&fepriv->sem);
+> -       ret =3D events->eventw !=3D events->eventr;
+> -       down(&fepriv->sem);
+> -
+> -       return ret;
+> -}
+> -
+>  static int dvb_frontend_get_event(struct dvb_frontend *fe,
+>                                   struct dvb_frontend_event *event, int f=
+lags)
+>  {
+> @@ -294,26 +286,30 @@ static int dvb_frontend_get_event(struct dvb_fronte=
+nd *fe,
+>         }
+>
+>         if (events->eventw =3D=3D events->eventr) {
+> -               struct wait_queue_entry wait;
+> -               int ret =3D 0;
+> +               int ret;
+>
+>                 if (flags & O_NONBLOCK)
+>                         return -EWOULDBLOCK;
+>
+> -               init_waitqueue_entry(&wait, current);
+> -               add_wait_queue(&events->wait_queue, &wait);
+> -               while (!dvb_frontend_test_event(fepriv, events)) {
+> -                       wait_woken(&wait, TASK_INTERRUPTIBLE, 0);
+> -                       if (signal_pending(current)) {
+> -                               ret =3D -ERESTARTSYS;
+> -                               break;
+> -                       }
+> +               while (events->eventw =3D=3D events->eventr) {
+> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
+> +                               return -ENODEV;
 > +
-> +       for (p =3D 0; p < fmt->planes; p++)
-> +               vdiv =3D max(vdiv, fmt->vdownsampling[p]);
-> +       return vdiv;
+> +                       up(&fepriv->sem);
+> +                       ret =3D wait_event_interruptible(events->wait_que=
+ue,
+> +                                                      READ_ONCE(events->=
+eventw) !=3D
+> +                                                      READ_ONCE(events->=
+eventr) ||
+> +                                                      READ_ONCE(fe->exit=
+) !=3D
+> +                                                      DVB_FE_NO_EXIT);
+> +                       down(&fepriv->sem);
+> +                       if (ret)
+> +                               return ret;
+>                 }
+> -               remove_wait_queue(&events->wait_queue, &wait);
+> -               if (ret < 0)
+> -                       return ret;
+>         }
+>
+> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
+> +               return -ENODEV;
+> +
+>         mutex_lock(&events->mtx);
+>         *event =3D events->events[events->eventr];
+>         events->eventr =3D (events->eventr + 1) % MAX_EVENT;
+> @@ -622,11 +618,21 @@ static void dvb_frontend_swzigzag(struct dvb_fronte=
+nd *fe)
+>         }
+>  }
+>
+> +static void dvb_frontend_set_exit(struct dvb_frontend *fe, unsigned int =
+exit)
+> +{
+> +       unsigned int old =3D READ_ONCE(fe->exit);
+> +
+> +       do {
+> +               if (old =3D=3D DVB_FE_DEVICE_REMOVED)
+> +                       return;
+> +       } while (!try_cmpxchg(&fe->exit, &old, exit));
 > +}
 > +
-> +int vivid_vid_adjust_sel(unsigned int flags, struct v4l2_rect *r,
-> +                        unsigned int h_align);
+>  static int dvb_frontend_is_exiting(struct dvb_frontend *fe)
+>  {
+>         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
 >
->  int vivid_enum_fmt_vid(struct file *file, void  *priv, struct v4l2_fmtde=
-sc *f);
->  int vidioc_g_std(struct file *file, void *priv, v4l2_std_id *id);
-> diff --git a/drivers/media/test-drivers/vivid/vivid-vid-out.c b/drivers/m=
-edia/test-drivers/vivid/vivid-vid-out.c
-> index 23e1d5a18..fd0f8b308 100644
-> --- a/drivers/media/test-drivers/vivid/vivid-vid-out.c
-> +++ b/drivers/media/test-drivers/vivid/vivid-vid-out.c
-> @@ -270,8 +270,17 @@ void vivid_update_format_out(struct vivid_dev *dev)
->         dev->compose_out =3D dev->sink_rect;
->         dev->compose_bounds_out =3D dev->sink_rect;
->         dev->crop_out =3D dev->compose_out;
-> -       if (V4L2_FIELD_HAS_T_OR_B(dev->field_out))
-> -               dev->crop_out.height /=3D 2;
-> +       if (V4L2_FIELD_HAS_T_OR_B(dev->field_out)) {
-> +               dev->crop_out.height =3D
-> +                       rounddown(dev->crop_out.height / 2,
-> +                                 vivid_vid_vdiv(dev->fmt_out));
-> +               dev->compose_out.height =3D dev->crop_out.height * 2;
-> +       } else {
-> +               dev->crop_out.height =3D
-> +                       rounddown(dev->crop_out.height,
-> +                                 vivid_vid_vdiv(dev->fmt_out));
-> +               dev->compose_out.height =3D dev->crop_out.height;
+> -       if (fe->exit !=3D DVB_FE_NO_EXIT)
+> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
+>                 return 1;
+>
+>         if (fepriv->dvbdev->writers =3D=3D 1)
+> @@ -689,7 +695,7 @@ static int dvb_frontend_thread(void *data)
+>                         /* got signal or quitting */
+>                         if (!down_interruptible(&fepriv->sem))
+>                                 semheld =3D true;
+> -                       fe->exit =3D DVB_FE_NORMAL_EXIT;
+> +                       dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
+>                         break;
+>                 }
+>
+> @@ -796,9 +802,9 @@ static int dvb_frontend_thread(void *data)
+>
+>         fepriv->thread =3D NULL;
+>         if (kthread_should_stop())
+> -               fe->exit =3D DVB_FE_DEVICE_REMOVED;
+> +               dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
+>         else
+> -               fe->exit =3D DVB_FE_NO_EXIT;
+> +               dvb_frontend_set_exit(fe, DVB_FE_NO_EXIT);
+>         mb();
+>
+>         if (semheld)
+> @@ -813,16 +819,17 @@ static void dvb_frontend_stop(struct dvb_frontend *=
+fe)
+>
+>         dev_dbg(fe->dvb->device, "%s:\n", __func__);
+>
+> -       if (fe->exit !=3D DVB_FE_DEVICE_REMOVED)
+> -               fe->exit =3D DVB_FE_NORMAL_EXIT;
+> +       dvb_frontend_set_exit(fe, DVB_FE_NORMAL_EXIT);
+>         mb();
+>
+>         if (!fepriv->thread)
+>                 return;
+>
+> -       kthread_stop(fepriv->thread);
+> +       if (kthread_stop(fepriv->thread) =3D=3D -EINTR) {
+> +               fepriv->thread =3D NULL;
+> +               up(&fepriv->sem);
 > +       }
->         dev->fmt_out_rect =3D dev->crop_out;
->         for (p =3D 0; p < dev->fmt_out->planes; p++)
->                 dev->bytesperline_out[p] =3D
-> @@ -398,6 +407,8 @@ int vivid_try_fmt_vid_out(struct file *file, void *pr=
-iv,
->                 mp->height =3D r.height / factor;
+>
+> -       sema_init(&fepriv->sem, 1);
+>         fepriv->state =3D FESTATE_IDLE;
+>
+>         /* paranoia check in case a signal arrived */
+> @@ -2068,15 +2075,16 @@ static int dvb_frontend_do_ioctl(struct file *fil=
+e, unsigned int cmd,
+>         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
+>         int err;
+>
+> -       dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
+>         if (down_interruptible(&fepriv->sem))
+>                 return -ERESTARTSYS;
+>
+> -       if (fe->exit !=3D DVB_FE_NO_EXIT) {
+> +       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT) {
+>                 up(&fepriv->sem);
+>                 return -ENODEV;
 >         }
 >
-> +       mp->height =3D rounddown(mp->height, vivid_vid_vdiv(fmt));
+> +       dev_dbg(fe->dvb->device, "%s: (%d)\n", __func__, _IOC_NR(cmd));
 > +
->         /* This driver supports custom bytesperline values */
+>         /*
+>          * If the frontend is opened in read-only mode, only the ioctls
+>          * that don't interfere with the tune logic should be accepted.
+> @@ -2246,6 +2254,11 @@ static long dvb_frontend_compat_ioctl(struct file =
+*file, unsigned int cmd,
+>                 if (down_interruptible(&fepriv->sem))
+>                         return -ERESTARTSYS;
 >
->         mp->num_planes =3D fmt->buffers;
-> @@ -684,6 +695,8 @@ int vivid_vid_out_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->         struct v4l2_rect *crop =3D &dev->crop_out;
->         struct v4l2_rect *compose =3D &dev->compose_out;
->         unsigned factor =3D V4L2_FIELD_HAS_T_OR_B(dev->field_out) ? 2 : 1=
-;
-> +       unsigned int vdiv =3D vivid_vid_vdiv(dev->fmt_out);
-> +       unsigned int h_align, p;
+> +               if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT) {
+> +                       up(&fepriv->sem);
+> +                       return -ENODEV;
+> +               }
+> +
+>                 err =3D dvb_frontend_handle_compat_ioctl(file, cmd, arg);
+>
+>                 up(&fepriv->sem);
+> @@ -2751,10 +2764,11 @@ static __poll_t dvb_frontend_poll(struct file *fi=
+le, struct poll_table_struct *w
+>         struct dvb_frontend *fe =3D dvbdev->priv;
+>         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
+>
+> -       dev_dbg_ratelimited(fe->dvb->device, "%s:\n", __func__);
+> -
+>         poll_wait(file, &fepriv->events.wait_queue, wait);
+>
+> +       if (READ_ONCE(fe->exit) =3D=3D DVB_FE_DEVICE_REMOVED)
+> +               return EPOLLERR | EPOLLHUP;
+> +
+>         if (fepriv->events.eventw !=3D fepriv->events.eventr)
+>                 return (EPOLLIN | EPOLLRDNORM | EPOLLPRI);
+>
+> @@ -2927,31 +2941,33 @@ static int dvb_frontend_release(struct inode *ino=
+de, struct file *file)
+>         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
 >         int ret;
 >
->         if (!dev->has_crop_out && !dev->has_compose_out)
-> @@ -695,7 +708,7 @@ int vivid_vid_out_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->         case V4L2_SEL_TGT_CROP:
->                 if (!dev->has_crop_out)
->                         return -EINVAL;
-> -               ret =3D vivid_vid_adjust_sel(s->flags, &s->r);
-> +               ret =3D vivid_vid_adjust_sel(s->flags, &s->r, max(2U, vdi=
-v));
->                 if (ret)
->                         return ret;
->                 v4l2_rect_set_min_size(&s->r, &vivid_min_rect);
-> @@ -742,11 +755,13 @@ int vivid_vid_out_s_selection(struct file *file, vo=
-id *priv, struct v4l2_selecti
->         case V4L2_SEL_TGT_COMPOSE:
->                 if (!dev->has_compose_out)
->                         return -EINVAL;
-> -               ret =3D vivid_vid_adjust_sel(s->flags, &s->r);
-> +               h_align =3D max(2U, vdiv * factor);
-> +               ret =3D vivid_vid_adjust_sel(s->flags, &s->r, h_align);
->                 if (ret)
->                         return ret;
->                 v4l2_rect_set_min_size(&s->r, &vivid_min_rect);
->                 v4l2_rect_set_max_size(&s->r, &dev->sink_rect);
-> +               s->r.height =3D rounddown(s->r.height, h_align);
->                 v4l2_rect_map_inside(&s->r, &dev->compose_bounds_out);
->                 s->r.top /=3D factor;
->                 s->r.height /=3D factor;
-> @@ -760,7 +775,7 @@ int vivid_vid_out_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->                         struct v4l2_rect min_rect =3D {
->                                 0, 0,
->                                 s->r.width / MAX_ZOOM,
-> -                               s->r.height / MAX_ZOOM
-> +                               roundup(s->r.height / MAX_ZOOM, vdiv)
->                         };
+> -       dev_dbg(fe->dvb->device, "%s:\n", __func__);
+> -
+>         if ((file->f_flags & O_ACCMODE) !=3D O_RDONLY) {
+>                 fepriv->release_jiffies =3D jiffies;
+>                 mb();
+>         }
 >
->                         v4l2_rect_set_min_size(&fmt, &min_rect);
-> @@ -773,6 +788,7 @@ int vivid_vid_out_s_selection(struct file *file, void=
- *priv, struct v4l2_selecti
->                                 v4l2_rect_set_min_size(crop, &min_rect);
->                                 v4l2_rect_set_max_size(crop, &max_rect);
->                         }
-> +                       v4l2_rect_map_inside(crop, &fmt);
->                         dev->fmt_out_rect =3D fmt;
->                 } else if (dev->has_crop_out) {
->                         struct v4l2_rect fmt =3D dev->fmt_out_rect;
-> @@ -793,6 +809,19 @@ int vivid_vid_out_s_selection(struct file *file, voi=
-d *priv, struct v4l2_selecti
->                         crop->height /=3D factor;
->                         v4l2_rect_map_inside(crop, &dev->fmt_out_rect);
->                 }
-> +               for (p =3D 0; p < dev->fmt_out->buffers; p++) {
-> +                       unsigned int min_bpl =3D
-> +                               (dev->fmt_out_rect.width *
-> +                                dev->fmt_out->bit_depth[p]) >> 3;
-> +
-> +                       if (dev->bytesperline_out[p] < min_bpl)
-> +                               dev->bytesperline_out[p] =3D min_bpl;
+> -       ret =3D dvb_generic_release(inode, file);
+> +       scoped_guard(mutex, &fepriv->release_mutex) {
+> +               ret =3D dvb_generic_release(inode, file);
+>
+> -       if (dvbdev->users =3D=3D -1) {
+> -               wake_up(&fepriv->wait_queue);
+> +               if (dvbdev->users =3D=3D -1) {
+> +                       wake_up(&fepriv->wait_queue);
+> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_DEVICE_REMOVE=
+D) {
+>  #ifdef CONFIG_MEDIA_CONTROLLER_DVB
+> -               mutex_lock(&fe->dvb->mdev_lock);
+> -               if (fe->dvb->mdev) {
+> -                       mutex_lock(&fe->dvb->mdev->graph_mutex);
+> -                       if (fe->dvb->mdev->disable_source)
+> -                               fe->dvb->mdev->disable_source(dvbdev->ent=
+ity);
+> -                       mutex_unlock(&fe->dvb->mdev->graph_mutex);
+> -               }
+> -               mutex_unlock(&fe->dvb->mdev_lock);
+> +                               mutex_lock(&fe->dvb->mdev_lock);
+> +                               if (fe->dvb->mdev) {
+> +                                       mutex_lock(&fe->dvb->mdev->graph_=
+mutex);
+> +                                       if (fe->dvb->mdev->disable_source=
+)
+> +                                               fe->dvb->mdev->disable_so=
+urce(dvbdev->entity);
+> +                                       mutex_unlock(&fe->dvb->mdev->grap=
+h_mutex);
+> +                               }
+> +                               mutex_unlock(&fe->dvb->mdev_lock);
+>  #endif
+> -               if (fe->exit !=3D DVB_FE_NO_EXIT)
+> -                       wake_up(&dvbdev->wait_queue);
+> -               if (fe->ops.ts_bus_ctrl)
+> -                       fe->ops.ts_bus_ctrl(fe, 0);
+> +                               if (fe->ops.ts_bus_ctrl)
+> +                                       fe->ops.ts_bus_ctrl(fe, 0);
+> +                       }
+> +                       if (READ_ONCE(fe->exit) !=3D DVB_FE_NO_EXIT)
+> +                               wake_up(&dvbdev->wait_queue);
 > +               }
-> +               for (p =3D dev->fmt_out->buffers; p < dev->fmt_out->plane=
-s; p++)
-> +                       dev->bytesperline_out[p] =3D
-> +                               (dev->bytesperline_out[0] *
-> +                                dev->fmt_out->bit_depth[p]) /
-> +                               dev->fmt_out->bit_depth[0];
->                 s->r.top *=3D factor;
->                 s->r.height *=3D factor;
->                 *compose =3D s->r;
+>         }
+>
+>         dvb_frontend_put(fe);
+> @@ -3061,6 +3077,7 @@ int dvb_register_frontend(struct dvb_adapter *dvb,
+>         dvb_frontend_get(fe);
+>
+>         sema_init(&fepriv->sem, 1);
+> +       mutex_init(&fepriv->release_mutex);
+>         init_waitqueue_head(&fepriv->wait_queue);
+>         init_waitqueue_head(&fepriv->events.wait_queue);
+>         mutex_init(&fepriv->events.mtx);
+> @@ -3095,13 +3112,67 @@ EXPORT_SYMBOL(dvb_register_frontend);
+>  int dvb_unregister_frontend(struct dvb_frontend *fe)
+>  {
+>         struct dvb_frontend_private *fepriv =3D fe->frontend_priv;
+> +       struct dvb_device *dvbdev =3D fepriv->dvbdev;
+>
+>         dev_dbg(fe->dvb->device, "%s:\n", __func__);
+>
+> -       mutex_lock(&frontend_mutex);
+> -       dvb_frontend_stop(fe);
+> -       dvb_remove_device(fepriv->dvbdev);
+> +       /*
+> +        * Phase 1: Unpublish and deactivate the minor so no dvb_frontend=
+_open()
+> +        * can be in flight or enter afterwards.
+> +        */
+> +       dvb_deactivate_device(dvbdev);
+> +
+> +       /*
+> +        * Phase 2: Serialize with dvb_frontend_release(), mark the front=
+end
+> +        * permanently removed, wake event waiters, stop the tuning threa=
+d, and
+> +        * drain in-flight ioctls.
+> +        */
+> +       scoped_guard(mutex, &fepriv->release_mutex) {
+> +               WRITE_ONCE(fe->exit, DVB_FE_DEVICE_REMOVED);
+> +               /*
+> +                * Ensure fe->exit is visible before waking event waiters=
+ and
+> +                * proceeding with teardown; pairs with the waitqueue ord=
+ering
+> +                * before READ_ONCE(fe->exit) in dvb_frontend_get_event()=
+ and
+> +                * dvb_frontend_poll().
+> +                */
+> +               mb();
+> +               wake_up_interruptible(&fepriv->events.wait_queue);
+> +
+> +               dvb_frontend_stop(fe);
+>
+> +               /* Drain any in-flight ioctls before tearing down resourc=
+es. */
+> +               down(&fepriv->sem);
+> +               up(&fepriv->sem);
+> +
+> +               /*
+> +                * Phase 3: While dvbdev->entity and fe->dvb are still al=
+ive,
+> +                * tear down active media state if fds remain open, then =
+detach
+> +                * the un-refcounted adapter pointer.
+> +                */
+> +#ifdef CONFIG_MEDIA_CONTROLLER_DVB
+> +               if (dvbdev->users !=3D -1) {
+> +                       mutex_lock(&fe->dvb->mdev_lock);
+> +                       if (fe->dvb->mdev) {
+> +                               mutex_lock(&fe->dvb->mdev->graph_mutex);
+> +                               if (fe->dvb->mdev->disable_source)
+> +                                       fe->dvb->mdev->disable_source(dvb=
+dev->entity);
+> +                               mutex_unlock(&fe->dvb->mdev->graph_mutex)=
+;
+> +                       }
+> +                       mutex_unlock(&fe->dvb->mdev_lock);
+> +               }
+> +#endif
+> +               fe->dvb =3D NULL;
+> +
+> +               wake_up(&fepriv->wait_queue);
+> +               wake_up(&dvbdev->wait_queue);
+> +       }
+> +
+> +       /*
+> +        * Phase 4: Remove media entities and device list entry, then dro=
+p the
+> +        * registration reference.
+> +        */
+> +       mutex_lock(&frontend_mutex);
+> +       dvb_remove_device(dvbdev);
+>         /* fe is invalid now */
+>         mutex_unlock(&frontend_mutex);
+>         dvb_frontend_put(fe);
+> diff --git a/drivers/media/dvb-core/dvbdev.c b/drivers/media/dvb-core/dvb=
+dev.c
+> index d753d3295..f1ee2b4e0 100644
+> --- a/drivers/media/dvb-core/dvbdev.c
+> +++ b/drivers/media/dvb-core/dvbdev.c
+> @@ -591,19 +591,28 @@ int dvb_register_device(struct dvb_adapter *adap, s=
+truct dvb_device **pdvbdev,
+>  }
+>  EXPORT_SYMBOL(dvb_register_device);
+>
+> -void dvb_remove_device(struct dvb_device *dvbdev)
+> +void dvb_deactivate_device(struct dvb_device *dvbdev)
+>  {
+>         if (!dvbdev)
+>                 return;
+>
+>         down_write(&minor_rwsem);
+> -       dvb_minors[dvbdev->minor] =3D NULL;
+> -       dvb_device_put(dvbdev);
+> +       if (dvb_minors[dvbdev->minor] =3D=3D dvbdev) {
+> +               device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor)=
+);
+> +               dvb_minors[dvbdev->minor] =3D NULL;
+> +               dvb_device_put(dvbdev);
+> +       }
+>         up_write(&minor_rwsem);
+> +}
+>
+> -       dvb_media_device_free(dvbdev);
+> +void dvb_remove_device(struct dvb_device *dvbdev)
+> +{
+> +       if (!dvbdev)
+> +               return;
+>
+> -       device_destroy(dvb_class, MKDEV(DVB_MAJOR, dvbdev->minor));
+> +       dvb_deactivate_device(dvbdev);
+> +
+> +       dvb_media_device_free(dvbdev);
+>
+>         list_del(&dvbdev->list_head);
+>  }
+> diff --git a/include/media/dvbdev.h b/include/media/dvbdev.h
+> index e5a00d126..37dc6cd63 100644
+> --- a/include/media/dvbdev.h
+> +++ b/include/media/dvbdev.h
+> @@ -263,6 +263,18 @@ int dvb_register_device(struct dvb_adapter *adap,
+>                         enum dvb_device_type type,
+>                         int demux_sink_pads);
+>
+> +/**
+> + * dvb_deactivate_device - Unpublish and deactivate a registered DVB dev=
+ice
+> + *
+> + * @dvbdev:    pointer to struct dvb_device
+> + *
+> + * Destroys the device node, removes @dvbdev from the minor table under
+> + * minor_rwsem to drain in-flight opens and block future opens, and drop=
+s the
+> + * minor table reference. Idempotent when called more than once for the =
+same
+> + * @dvbdev.
+> + */
+> +void dvb_deactivate_device(struct dvb_device *dvbdev);
+> +
+>  /**
+>   * dvb_remove_device - Remove a registered DVB device
+>   *
 >
 >
 > base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
@@ -539,5 +662,5 @@ patches.
 > To unsubscribe from this group and stop receiving emails from it, send an=
  email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
 > To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
--upstream-moderation/09b7d271-132f-4267-9d44-f9ef3ff91155%40mail.kernel.org=
+-upstream-moderation/8268fdf3-a9b6-4b21-8954-b2e76556d2ab%40mail.kernel.org=
 .
