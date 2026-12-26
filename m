@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798264064;
-	b=N/EmNqKY0GaxETJE4l6vR1ioMpUUui4YOZoEqUxiwPFam0ZHSpDtYBZQEl+CKYTuPWNp
-	 4wSiMSt0QrPvQDU0vilBmUU9ocZkEmYuSuTjs2mxHfNmKvnBKKIBDwKueGjHT6Gwfdaic
-	 IX7aT4+Pfr1vN6U0MuXsICr4jALz/WmEnwUExw0qVY9c+AT9pjvVwJ8Cb37flmxweAFBz
-	 w5wCiO+mz0qyLkUrviSK+jkwiwdDR1RDd7TIupwVUxFPJe6n8cLRHtMybONrIAMEk0V6Z
-	 U985UkeZMR849DdPBM64pY3QLd1UwTYmtx2TG6vkll42qT/i5wovpviAXpLV5K1p2rg==
+	t=1798264335;
+	b=LdOBDXCHcSCfOxEvAQe9mE4SEWtfgPxqwlszpyb7t4o+7Or/Qjri/47sH6obXjyDd1D5
+	 hAJuHMFWBmYj/P9RXH7O4x7qD/BP1UNoiKH0D6vJ/FaKcKn8/jc8jflaGh4OGQzttRk4a
+	 Zj8CckUPf9B1YF3vSFgaFl237k3gOTr4/W72TBZOtomaCYx5DxY65xH2QvZI6WXMuv9EK
+	 KBL+NXn6c8vRv9ijcwqZar775X3Y48vs++cJXkuNfeFuuy02D8TSCbv1OQfViJbBlveqk
+	 dp91AKUOGCkNzMNSHhjPIqfH4iP2WHDa71mXZtW42NOhzpbM/8S2lTvxNbdVeSVH2bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798264064;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=1XTsCseg7C8ul8Vxx6vdfDFbr/9fDM//THHWJ3mb0ro=;
-	b=MNfjmIQ2EsjYFecjEQrBS24EtVwPWMzfSAC3C6fn9EmKKehFBsDFsr8BAY74A3nko2eg
-	 ZS7W8Z7UmhZij8xbBX8la8p0e/phea9B7wewlLHCIL6xUOOexEflVvJsB64mKHR53mXpt
-	 MpVPbAKtW0nja/+C6M4pZATH8acsARJsL8IS5VthYV5PYy463ODWgdHmRv72p0ahNwFcD
-	 7qGm2dyMjfMyI92O3eXiotYtCv/KIsSheoF6XptaR4z3Crf91jGcZty28SnNidXuzYRxC
-	 OQlGkM6/IVecyVZ2/huOeKwkXJ1D5ipfHFYXuAW/vTkdFMwnOKBAsPKVal3izihH/ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798264335;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=JDmeROJTVHdKxqJNSvEAZStYpYa+PcUEo0atMy764jI=;
+	b=Hl4CcDzDczgTNbWpw5LeLlMxUzIqiWFd9dYRI6ZgTkbPa9fs5ZstOt6916II8gDU2U9X
+	 4dlD+m/Nd6ejq5g8YTK+7px3spVcmP5/8YZArHqVg9XgtTA8y2TmM5WAYBc4We50y6UXM
+	 8jH4m1OmbgJPo3q7+4q0KgOuVj05E+jrlqOEP8cqPRjJPFHjCelkL8N9u8JyR/powfzFt
+	 9v5+49u444T2wlyY+a2OIFtHqg2XukeN65uddHdrSIwfJsTJxQyC2xkpXKRA73KrWJTQI
+	 p72AOWFmw225dl7XrJG3OFaNWRjoPYkSMm3nMo//YJT89s6LTej/1RNCJ1UhdHL3kFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AubWHw4j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8E14A606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 05:47:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AubWHw4j
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3B2C91F000D9;
-	Sat, 26 Dec 2026 05:47:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798264064;
-	bh=1XTsCseg7C8ul8Vxx6vdfDFbr/9fDM//THHWJ3mb0ro=;
-	h=From:To:Cc:Subject:Date;
-	b=AubWHw4jJUipx9exsZWYRyWNAUbHH6wo8cw/6nWcOEx5VmrAzYVRS+iO+nuMhdSOj
-	 gTgowTO4IIaPjldDDhcuhHd9CErGWcDnb7rwPVsuzA+sNc9rR2OYcBv0zYsO0o7M/o
-	 MIy4rsRSa7gc2AduQVkLdOLteDDIlfZ+GsXIHNmvnYIHqx+fAkNGsxRq5wrspR3ux3
-	 ADrpXLg0qBnxgB4z8P8/eGF+5ddtuMRZHWmZIV4YPU69c5PAkK8MVJxAaWrDdeAHZ0
-	 s8YUIaeJTwMlTrv5Niyh54zPtrtMl6oUCocWuMkdYa6X0gatnLHWMEqmNckkvmonO6
-	 3mIZEaW4BUKRA==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] f2fs: initialize io_sleep_time in get_lock_elapsed_time()
-Message-ID: <35e9d2ab-ed29-4b49-80e6-09ad44fb25c8@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B1C606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 05:52:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B1C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c55ba309c2so4480510b6e.1
+        for <syzbot@lists.linux.dev>; Fri, 25 Dec 2026 21:52:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798264334; x=1798869134;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JDmeROJTVHdKxqJNSvEAZStYpYa+PcUEo0atMy764jI=;
+        b=Swe1cBufBR0RO6IpPSjRZNa4n9GKHBokWftit1DgvpNmNaEo1Cak5iB1l8kAAri7Ux
+         1Y23VZpoIeYJZaBDzTF6nsA5M4XsyD3e7/gmDd5zI9OjzOs3r53pBZ5WZjZBPUK1HgjJ
+         MMvJO9ofTDMN2AfmqTawEzVeCMHNB/Hh157Zt8Ln9p+sYr5511uWLkW8lPxPrmeU954b
+         XGLfXotqZWnrLJEY6rgVQlm6FXmM1RBmV8stSD/MocPOvblqPS/Yy4QaUNjGD94QUK6Z
+         s3FXDXEl/qDd1Knol8oHXmPu4T4hEEnXQTa+4R1cnGpDSPq8YJu0jFt4lXlGILVpTPOj
+         ifrA==
+X-Gm-Message-State: AB4q+uHxjumr7IZ/BnnVBfB41f6Xof2+q3oa4s9O5RJpzE1fe71WJZG5
+	YIeU4kkdQWuwSFnvOZGpWL8bAnQ5tpnH0lJ4dgZ47sw63UU8nvPf8oE94z027EWnvEADXPCJLPy
+	PmjKi65B/VDdz86WP2S0Vf7qfcsWpaYplBoc2iTGw3y486qRMUXoP8UiiB10=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,70 +57,81 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 05:47:44 +0000 (UTC)
+X-Received: by 2002:a05:6809:22d3:20b0:58b:eb53:cb79 with SMTP id
+ 5614622812f47-58beb53d310mr4622385b6e.66.1798264334211; Fri, 25 Dec 2026
+ 21:52:14 -0800 (PST)
+Date: Fri, 25 Dec 2026 21:52:14 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f560e.80a2ead0.1ca5a7.0014.GAE@google.com>
+Subject: [moderation/CI] Re: pull-request: can-next 2026-12-18
+From: syzbot ci <syzbot+ci2301fd540c6a42b7@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When CONFIG_TASK_DELAY_ACCT is enabled, get_lock_elapsed_time() only
-assigns ts->io_sleep_time if current->delays is non-NULL. However, per-task
-delay accounting is disabled by default at runtime (delayacct_on is 0), and
-allocation in __delayacct_tsk_init() can also fail, leaving current->delays
-NULL. Because callers pass uninitialized stack-allocated struct
-f2fs_lock_context instances (such as lc in __f2fs_build_free_nids()) to
-trace_lock_elapsed_time_start() and trace_lock_elapsed_time_end() declares
-tts uninitialized on the stack, both lc->ts.io_sleep_time and
-tts.io_sleep_time remain uninitialized. When the f2fs_lock_elapsed_time
-tracepoint is enabled and lock hold time exceeds max_lock_elapsed_time,
-trace_lock_elapsed_time_end() reads those uninitialized fields to compute
-io_sleep_time and other_time and passes them to
-trace_f2fs_lock_elapsed_time(), triggering a KMSAN uninit-value report and
-recording uninitialized stack-derived values in the trace event.
+syzbot ci has tested the following series
 
-Initialize ts->io_sleep_time to 0 in get_lock_elapsed_time() when
-current->delays is NULL. Since get_lock_elapsed_time() is the only function
-that populates struct f2fs_time_stat, this ensures io_sleep_time is always
-initialized for both lc->ts and tts without changing callers across f2fs.
-When current->delays is NULL, io_sleep_time is reported as 0 and any
-unmeasured time is accounted in other_time.
+[v1] pull-request: can-next 2026-12-18
+https://lore.kernel.org/all/20261218111320.787409-1-mkl@pengutronix.de
+* [PATCH net-next 1/8] can: bittiming: register_candev(): reject unusable b=
+it-timing constants
+* [PATCH net-next 2/8] can: bittiming: can_calc_bittiming(): fix potential =
+divide-by-zero
+* [PATCH net-next 3/8] can: bittiming: can_fixup_bittiming(): reject too hi=
+gh values for prop-seg/phase-seg1
+* [PATCH net-next 4/8] can: j1939: convert to getsockopt_iter
+* [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
+* [PATCH net-next 6/8] can: bcm: Document cyclic transmission failures
+* [PATCH net-next 7/8] can: bcm: add TX_TIMER_FORWARD for phase stable cycl=
+ic transmissions
+* [PATCH net-next 8/8] can: gw: avoid losing statistics updates on concurre=
+nt receive
 
-Fixes: 79b3cebc70fc ("f2fs: add lock elapsed time trace facility for f2fs
-rwsemphore")
+and found the following issue:
+kernel build error
 
-Fixes: 79b3cebc70fc ("f2fs: add lock elapsed time trace facility for f2fs rwsemphore")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+026667137bdee0b9e030@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=026667137bdee0b9e030
-Link: https://syzkaller.appspot.com/ai_job?id=a2ed6505-a23e-4481-8d57-70bceb44fe73
-To: "Chao Yu" <chao@kernel.org>
-To: "Jaegeuk Kim" <jaegeuk@kernel.org>
-To: <linux-f2fs-devel@lists.sourceforge.net>
+Full report is available here:
+https://ci.syzbot.org/series/d892b028-43ca-46f0-b1d6-009dd20b28c8
+
+***
+
+kernel build error
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/l=
+inux.git
+base:      d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/684b17d6-88a6-4567-a8aa-f37b8ecd752=
+b/config
+
+net/can/isotp.c:1991:19: error: passing 'union (unnamed at net/can/isotp.c:=
+1932:2)' to parameter of incompatible type 'const void *'
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index 5c5b45d3c..83909116b 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -34,8 +34,7 @@ static inline void get_lock_elapsed_time(struct f2fs_time_stat *ts)
- 	ts->runnable_time = current->sched_info.run_delay;
- #endif
- #ifdef CONFIG_TASK_DELAY_ACCT
--	if (current->delays)
--		ts->io_sleep_time = current->delays->blkio_delay;
-+	ts->io_sleep_time = current->delays ? current->delays->blkio_delay : 0;
- #endif
- }
- 
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
+The email will later be sent to:
+[25031212351@stu.xidian.edu.cn byu@xidian.edu.cn davem@davemloft.net kernel=
+@pengutronix.de kuba@kernel.org leitao@debian.org linux-can@vger.kernel.org=
+ mailhol@kernel.org mkl@pengutronix.de netdev@vger.kernel.org o.rempel@peng=
+utronix.de raoxu@uniontech.com socketcan@hartkopp.net ssureshmsd7@gmail.com=
+ stable@vger.kernel.org wencheng@xidian.edu.cn zhujun2@cmss.chinamobile.com=
+]
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+If the report looks fine to you, reply with:
+#syz upstream
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+If the report is a false positive, reply with
+#syz invalid
+
