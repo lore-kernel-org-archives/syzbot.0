@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296644;
-	b=lZH9gUQMf4V8h36zc1Gbm0vYOy5NJ7lxe0W0wwppWeZ8Kp73IAgKIvSzwSIE1RVsmAhM
-	 uLJTUNfrrcxPu27UJQMHUiZiS8G4Hu5zXthFpvKBZkC3JbedAu44m5rfYUJdEY3QXdK4Y
-	 xX2/jTFL9N2PVZ9CUyJlrF1xiJES4Z7vzxsmSr7U/ta+LShtp4fCJCEuNVpa7TjCV+1y1
-	 saIaDqtQNxxjAyX68otgmBHJ7qEOHG27AoOZUr2JL9GyXSkc6CmfdK+gw9qcfjHe2Dw3x
-	 NF05fVVgI4Wq+RVIJ+BHosHAdHMiG7aPPSRSUtX4XAwPCcQ5iCfslLbu+Yq7vlw5o9w==
+	t=1798301088;
+	b=lzK8fdY3yjR9chUpSwqoLUmNwI+EoBWyUjnfQlLqvorVsXx2fMWslhcqpmftH1srtKEG
+	 S2BFVosjT3spKFIZwSq/tS6kL/f7Tir7bidfI59qMw6nGoYWdY72Ws01F2Y0kFuSY4yzs
+	 9GRb97jJLYyjQbwbKOPnx0QVPlFUJJz2d2hDB56RAN0blIFpYQ75nyZrbpoP4nZUDyCJo
+	 VEi5qbsJAhbM7h6hvkTZdF71+YOk0aBtb7DoIAYQfG1IG5T8BSH5HEOQvfz9rOH2o5PNy
+	 9shsY7rFFPZX7YeL1zDCgX70FVtuO7KQn3Lz4xXwj+HSKIFU7qOoftnfVwL6mMUJDAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296644;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=cwae3LEdkBxckc/Ghe9KjK5xupg9xeaH9z20YwJGcFY=;
-	b=kybqVxv11tC7ECuSPda6OkZtz1pf/nLzWJNfBQiy5Bjk1uYehBLqIeusgE/SuPG/szRw
-	 grnaBpz8MaihzIOgsAwFEl94l+r2u+7Vy8C5FQ87vjvrJVE01eszrOBnRWeuW7KjuV+GW
-	 Izv1IIYU2MsyQcjiiuQfFSNQ0QBXoLgwHL1d1XtucdIgDGCHQGp14vfMrbvEumqxR7HDW
-	 PWtyofLtmIA3llLCi/aBKTs3dTZycB4JQjD+r+hjro6KKSCSd3uK63+sygO8T8Bsz3uM/
-	 UNgAf2BK4oZZbbsfXk4NlrfyT4/OaotK++xtXaHEYcSS9FU8D5JdMQpLBjimswMOMmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+	b=uqi2LyOxrMEnZZeJjNxEe9Dn/agpgMZCtjfM25qdsEdmQ5tGcZ1oE3fn23VX7F3F6GZ7
+	 /9CAWkL/P6A2ozh/FEGFkIF6CMkhboOoQt8PBNB0wd0441gHDXY+4Yl7kAZOMCiHdag3d
+	 1vfcC9+xltRoFwGxdFmFUGD3vRLbpNdkMGcEDWQUrYDiZRR714rOJXkwObERCfiDNvK5B
+	 qdTmpmbC5kQdhfHlPbjeWG4kNuZNkzETLw6cF0GUvOiLZvW7pmdj/tgGyvB6s9eRdQ3/0
+	 umIVfaO6bxW/50Uy8zGSttf+QVb5oolDlDBc1ZdWj3r/EEZC6kh8oCtEWNMJr+AVcxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdJY9g9Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8IJMsxT;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A4FCB606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 14:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02283606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 16:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02283606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdJY9g9Y
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 32F881F000DA;
-	Sat, 26 Dec 2026 14:50:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798296644;
-	bh=cwae3LEdkBxckc/Ghe9KjK5xupg9xeaH9z20YwJGcFY=;
-	h=From:To:Cc:Subject:Date;
-	b=TdJY9g9YJmFedXmaQeLJ6Y5RRnQFipTt2HcdYBrZCze70HqR6qvJF2fyzBG86OxCq
-	 GYNXPsp27ynsx5qVJkod+Lbdpsx8PFnFh1I16UA325pRYdmUl1htBuno03VMDh8nc4
-	 OFGfSl2lb6ClS/xoVFcZVC2eDItEZ/9iiPWQLrbHexJ19vOWnA+Mdh2gCRiVIXMazy
-	 AB3NmCbeBpBubMu52ecpuN2kLVF4kLbC4ifPAQmo4meQdhLMupFntPfj+vbIiKG7ft
-	 MQHqB+A7mmtAic43aRKJ2Ac74YhEhYE1vMVG4B4S6Xh5po0tk1BW48r0UqlIylYMo0
-	 cJJFO4ufkJ4Jw==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] afs: Zero-initialize sockaddr_rxrpc in afs_merge_fs_addr{4,6}()
-Message-ID: <b75bedaf-086a-4150-b5a3-9669e5ed886d@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8IJMsxT
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so5334102a12.1
+        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 08:04:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798301086; x=1798905886; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+        b=m8IJMsxT/eFStyFujAsfQbMKv7uFqrhlkKfZQJupLUKx7Mc6MXFFH866X7Hr8y9dOR
+         OIB9XhEpYAjoq4bdaA1bwytPDc+2wpvRHU3FsyeYemMHUnK4lHjNtmEBxhMivdQRLYua
+         MS3EuDzaKRj5hh1axGFYR+vZYQ0w6gV2z1J2ZmJzQmZASKg2pnA1WKytQJWBfnwc5pN5
+         DAYo5zYolDJpi5uRp98AFCj2MIGjTjw8k2PWyl8vwluBc2f6lneoeOjCD3Z06/68mTct
+         28yGDNMDhpBgweDZgS0X0dkvDpjdvvSDBhKTTf+3SJu3jrkwXA/3qUCDqqszFt/ecbNZ
+         541A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798301086; x=1798905886;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+        b=gaQanw28mgJ280w2hdjICWQn5HaSuHb3BwrXXgpLAjpNN/FqWc+mE4Ck3UxPi3HKMq
+         NCRYZUH9v7pVK8XCuurbcYWPIqOuUurg+myF+b6fGTCTEOgIiSbzX5HH3F4o8F4aJnWU
+         LuQ+enQh5ZbnwL3EGfBq1Mw+aaal271lktvXgWZVGNXCSrcoqytyCNKByUbjTTlkC/Ud
+         jgrA3FandLn5Xp1TjhAV/oRcKxc6BuNxGS7r/g6D6SP8w3afEZ+q5nxh4YnmILx88IaU
+         txPX1bzKRIQmdBnrAqmFges43Gkh01nCLq3lAkpzRQhmmWtTd8qXyuLweKYRR7ZGOLhB
+         6ekA==
+X-Forwarded-Encrypted: i=1; AL+hErFVTxqdNTJkhB65kgMsAitLk1hnPTq7xbz9MkBtY7Fui/ftnIscYWPllhdc1/P/aZhBEWAjXx4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF9jFM0gw1kJDZf8jPXtQDdlKODvRpjj5FrBxqcXgiqNtgJrwXP
+	EVO6Oa0bHARgVTcx4w9v77BT7qIQ+3kBUo0uFAjT8H5JxQNziEQAc9y4
+X-Gm-Gg: AZFdTZcbNtMkjUYMfEa9aegcXWixIw/J3YK12CZnzCBHeZ39At25OrMxoHayClYNXhj
+	TyhK50aS9VLFjz9ShjPS1MWlM3CM1pNJTtvBdCTC2go1E825zylNQuQ9hsZHVFx0Mtqqx3bzmol
+	TQZJ/8PKLvv4WQ5BBxDCY7dGl3P32p2LVY/6ANUf6WWXbQwkQLIiBrBlmBSnosyOORBJrHo1cVN
+	YTIJk6rGG9ro0fMHCQbgEnSiITbfXslaJmPgQgzVRkG6aCd7bxU1FkQvQdUCmb0FodUSIp1sXNX
+	oiDb3TkJSS4JgX1Vd7+xgkRX/M5xvRXrMCOUI78UBUwfHdalFR/gxXl9PE/+1mK40G0bwDZyYf3
+	2gBWssoIYA5ueT4JxeTyqr9gHvm89mDjs0c9QNpHjcB50cMqEop2ObDAwUAJ2t8ZTX3xg4BLwAX
+	uAUxaCYWGReq66UNDqEjMrJRiN4EYM+zSJ9SYO+cWdidXTx05WO8nuug1xI8tsf51GA6r7RLZkd
+	bIlRrAIajbv8ndF3quUDvAafqShU8gumEBCOlHA7h879OfKv9tqeXt7lMdP09oP3R0w4bsPLeB9
+	MIkVlWI8SnqVoTz/74sx5+CC1quPjBgoQiTBt8dm8Uej/rzbLg0prJRg1QVsllEheCOC0cS32R0
+	EweIYfiOAFRkP9Jj+1Ln0w19EMXl9JM3yl+BxIG/jMfraXOOQUHRr+ZwAKPT7LnvuLzGk3IRy07
+	wKvcbWIO9C4n5UUWqzhwRPDEvCTPrQVoBZIq/1YtZX7yQ71GR2SkK2rV1RN0JW27Hzl++s+eDF8
+	NE=
+X-Received: by 2002:aa7:cd6f:0:b0:6cf:c421:42a with SMTP id 4fb4d7f45d1cf-6d26403f242mr6752224a12.5.1798301086265;
+        Sat, 26 Dec 2026 08:04:46 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm5499008a12.5.2026.12.26.08.04.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 08:04:45 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzkaller-bugs@googlegroups.com,
+	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
+	syzbot@lists.linux.dev,
+	syzbot@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Date: Sat, 26 Dec 2026 17:04:41 +0100
+Message-ID: <20261226160443.3376818-2-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
+References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com> <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,79 +111,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 14:50:44 +0000 (UTC)
 
-Commit 72904d7b9bfb ("rxrpc, afs: Allow afs to pin rxrpc_peer objects")
-moved struct sockaddr_rxrpc srx from afs_addr_list onto the stack in
-afs_merge_fs_addr4() and afs_merge_fs_addr6() without zero-initializing it.
-As a result, afs_merge_fs_addr6() leaves srx_service, sin6_flowinfo, and
-sin6_scope_id uninitialized, while afs_merge_fs_addr4() leaves srx_service,
-sin.__pad, and the unused tail of the transport union uninitialized before
-passing &srx to rxrpc_kernel_lookup_peer().
+> By the way, do you know why the slow lookup path of filp_open() calls
+> mnt_want_write()?  It can't be specifically because of the O_RDWR
+> setting, since file_open_root() doesn't call mnt_want_write() even
+> though it gets the same O_RDWR flag.
+>
+> And if you don't know the answer, can you suggest someone else to ask?
 
-When creating a new peer, rxrpc_create_peer() copies the entire struct
-sockaddr_rxrpc into peer->srx with memcpy(), and rxrpc_lookup_peer() queues
-it on rxnet->peer_keepalive_new. rxrpc_validate_address() does not clear
-srx_service, sin6_flowinfo, or sin6_scope_id, and because it subtracts
-offsetof(struct sockaddr_rxrpc, transport) from len before comparing
-against tail, it also leaves the last 8 bytes of the transport union
-uncleared for AF_INET. When rxrpc_peer_keepalive_worker() later calls
-rxrpc_send_keepalive(), do_udp_sendmsg() passes &peer->srx.transport to
-udpv6_sendmsg(), which reads the uninitialized sin6->sin6_scope_id and
-triggers BUG: KMSAN: uninit-value in udpv6_sendmsg. For scoped IPv6
-addresses, a non-zero uninitialized sin6_scope_id can also set
-fl6->flowi6_oif to an arbitrary value.
+From what I understand, O_RDWR does trigger mnt_want_write(), but only
+after the open path enters lookup_open().
 
-Zero-initialize srx with memset(&srx, 0, sizeof(srx)) in both
-afs_merge_fs_addr4() and afs_merge_fs_addr6() immediately after the
-alist->nr_addrs >= alist->max_addrs guard and before populating individual
-fields. This clears all fields and union padding before
-rxrpc_kernel_lookup_peer() copies srx into peer->srx, while avoiding
-unnecessary zeroing on the early-return path.
+filp_open() has to look up the last part of the path. If that lookup
+uses the slow path, it enters lookup_open(), which calls
+mnt_want_write() before checking whether the filesystem's
+->atomic_open() will be used.
 
-Fixes: 72904d7b9bfb ("rxrpc, afs: Allow afs to pin rxrpc_peer objects")
+In this patch, kern_path() resolves the full path first.
+file_open_root() is then called with that path and an empty name. There
+is no last part left to look up, so lookup_open() and its
+mnt_want_write() call are skipped.
 
-Fixes: 72904d7b9bfb ("rxrpc, afs: Allow afs to pin rxrpc_peer objects")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+a48ba6309a042eb2d7ec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a48ba6309a042eb2d7ec
-Link: https://syzkaller.appspot.com/ai_job?id=9d4aed0b-a88f-49f7-a8a9-cd776a54dd86
-To: "David Howells" <dhowells@redhat.com>
-To: <linux-afs@lists.infradead.org>
-To: "Marc Dionne" <marc.dionne@auristor.com>
+It seems to me that the temporary writer is needed for creating or
+truncating a file, or for ->atomic_open(). For a plain O_RDWR lookup on
+a filesystem without ->atomic_open(), this may be more locking than
+needed.
 
----
-diff --git a/fs/afs/addr_list.c b/fs/afs/addr_list.c
-index 73195d76b..5fd0282c6 100644
---- a/fs/afs/addr_list.c
-+++ b/fs/afs/addr_list.c
-@@ -290,6 +290,7 @@ int afs_merge_fs_addr4(struct afs_net *net, struct afs_addr_list *alist,
- 	if (alist->nr_addrs >= alist->max_addrs)
- 		return 0;
- 
-+	memset(&srx, 0, sizeof(srx));
- 	srx.srx_family = AF_RXRPC;
- 	srx.transport_type = SOCK_DGRAM;
- 	srx.transport_len = sizeof(srx.transport.sin);
-@@ -334,6 +335,7 @@ int afs_merge_fs_addr6(struct afs_net *net, struct afs_addr_list *alist,
- 	if (alist->nr_addrs >= alist->max_addrs)
- 		return 0;
- 
-+	memset(&srx, 0, sizeof(srx));
- 	srx.srx_family = AF_RXRPC;
- 	srx.transport_type = SOCK_DGRAM;
- 	srx.transport_len = sizeof(srx.transport.sin6);
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+I am still quite new to contributing to the Linux kernel upstream, so I
+am not sure who would be the best person to ask. Al Viro authored commit
+64894cf84327 ("simplify lookup_open()/atomic_open() - do the temporary
+mnt_want_write() early"), which moved this call earlier in the slow
+lookup path. He may be the right person to ask.
