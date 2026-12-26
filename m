@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307084;
-	b=A8eCLJoetL5oGeKmvv6Zg6wuaEtx7wbMhWH+HYCjAcx8y94b7usb/ny8/flr1pAWs/gV
-	 qdAdK7ohyjjCwro600iz2wOJtEpF0DFGMee3ePQ0TVdOp8nG0gDhCktXugZUbkSFnnWe6
-	 usQPEL1Dtn4RKk29GcoCTkFxsLpcGBGlTzETIywG80uPWx1afi8Zhna3D876zKxLPand7
-	 SrOq7hX0ITCASUaiwySGPd+hqYVkwE61f72NwmsdIxMzLJPgQXDzaU7qi9akkNl35Z6/U
-	 naolJ+U2su8WUJuGXdGpMo4rWPsu58x2B6Zz7Im3lC+Zy71I1wF6CdtvFqSQfSt2aVA==
+	t=1798312754;
+	b=vTpoP7TolcYCTnp/rOOjOpmqv6MmQSg9oUCfF7zUpmg4jbgU7R/8wkHE/u72jHdcFfHz
+	 UFdmcQch3O+FK/+LdDpjKxgA6gXqAZINxB2cNQF97geMYkabR8Ohrxlyu7z2uEwrDq/j8
+	 2BRCa68CiNOuM8dZeMSBWnwHNmfAwxyj+5gkORNqJ60aP25UIqf50GfudWUMM/u2PFO1h
+	 a7as0dnxlIpIC0etkZBdfw5GR84JJjnypXE8SWTjYQIHY9volZyop9mUWtXDaS9BpPPJu
+	 Pz8HV0mx6039uj1bBNErWi9n+GngnWpcAjs5HwfFWTpngayHlb1aNqJbtBZf+CIgNHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=17fq45fq0dyVCeafWc+nJHwbdgnic4/lA7qPdu+3uTE=;
-	b=mmLpellnQFISTobDSIiHUCJNebfeR15/BCu7rIdwcGFcvDaEswWbDPxjsz7sVnfWKSOJ
-	 ayPMQwUHmDgFMnxvsoU5wOFVauBo+Kxf5EhcTMer1JdJSo0rPHUe+maFeZiupBvLlPKpm
-	 ngyv1RiErX9EPXpi1WXnRqomipVYjdyRIiPLfjIe4az537NotOlVaficBUry+fXLTb7p9
-	 i4j3kQceZO9MXpNgR9DKukHvDSaYxos6yl3QvhG3DHOEpwoTzoSb97uDbJ47/VPDOonri
-	 MAAoOzI02X7cN3ivBl+oUepdR8hjo+JCDSlxxSS2R/jvxT3nvvqI88MOSAWNLmAN8oQ==
+	bh=beBXekDqXSMikjK//qPZUOyHvIeKx47podXyGtIfep4=;
+	b=C5w/fadpcEsZwWW3TtMvoqAM2OcnM6BBfLeZpK6v387xu49gCEEYPVe78L4GGbWafxVt
+	 vPSuh1/gdFwUj+KAgpuZkznhhn9Xbsqe4gGKRkZmJofqO2XTiWTC7+invlq1i4TCpKrVC
+	 kYbsihSv1M23EfBsgfbfry0qftH2D19/UR/fLdp49jG7qNqFLJABaP7XILjAcPncRvKvj
+	 yZjf/McMuO72a+ZQNNaTVubAIVWESi5oea+lnJlSBBdykBm1M3mFKXOWX7arXIV6lp4PV
+	 GIUR59+lL8lgRqs4v39qCGKfpEuTabSMVOIMRFDdO2Ipp9Mcnl7RyWeFUZtG25V+9jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG9Hr9oP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GU5K23+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DB0FE606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DC3FD606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 19:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG9Hr9oP
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9F3DC1F000D9;
-	Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GU5K23+q
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 829B91F000DA;
+	Sat, 26 Dec 2026 19:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798307084;
-	bh=17fq45fq0dyVCeafWc+nJHwbdgnic4/lA7qPdu+3uTE=;
+	s=k20260515; t=1798312754;
+	bh=beBXekDqXSMikjK//qPZUOyHvIeKx47podXyGtIfep4=;
 	h=From:To:Cc:Subject:Date;
-	b=IG9Hr9oPpmJdeIK8gYwyiroVaiaWhNUIufh+IwvQYjBVMFAcgm4elNBWsEgxU0LLB
-	 JYnTBEyePKul51uPLig3XsSJ3r8g7D2FqalmN9Y09W+j189UeyqMdKIYQXH21ZcKpz
-	 JoBMg4AsPZGkpH4hD0bbT6wwnx7VWWnXiCtBb/IOtD8Bq0+K+2y9HxooWmMJdMON4p
-	 uoHE6+Mfe22BzV0zmPn71N+c9nuc7mDmM5dzyjIa8DtyrwLXqFpQ0bgpSSGbLkj7Mc
-	 N5mWSxSMg1ZRT9Itcgp6WrDgwvZ3jYjNQPSBcly1qw8BITN9EQejtMfZ2MbesdK+yJ
-	 soMnMYJg+4nBQ==
+	b=GU5K23+qacFD7v4zF62XPYiOExgQ1+8M0BrtLX/Z5UvzCCVoRGvkl5dJ8vhqz0GTr
+	 hHeF3i15NUKeBbb3e7H4u+FAB1y8SbUkm2PsF+7ld4gE5rlqYrkCBVNNDiXBg2osp1
+	 aAA7GKzuGVhLJnOXSd8kC4rox+xkH63oEbyQfgL1qorksLxhYzbblI6kc8brEI0q3E
+	 U3jRILz0VfrCARjLfIQETo8Y3vJBA1YFQB+UUj0BohnM283eAD1nnr411W+VduXRfK
+	 pLMvc6kyMgBmVkDpxMHEe/JU3j/DzHxj8f84DugLMzbeEej++qKSu1Rsq9R6zy7nir
+	 K2a5185ZyBaLw==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] Input: sur40 - tie state lifetime to v4l2_device release
-Message-ID: <0912b374-3214-4dbd-9794-a09011391382@mail.kernel.org>
+Subject: [PATCH RFC] i2c: cp2615: validate USB bulk IN response lengths
+Message-ID: <8636d404-becb-4064-802c-c2c8b2f43344@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,198 +55,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
+Date: Sat, 26 Dec 2026 19:19:14 +0000 (UTC)
 
-struct sur40_state embeds struct v4l2_device and struct video_device, and
-sur40_video_device sets .release to video_device_release_empty while
-leaving sur40->v4l2.release unset. Because video_unregister_device() does
-not wait for open file descriptors to close, calling
-v4l2_ctrl_handler_free(), kfree(sur40->bulk_in_buffer), and kfree(sur40)
-synchronously in sur40_disconnect() frees the state while userspace still
-holds a reference to the video device. A subsequent V4L2 operation on the
-open descriptor triggers a slab use-after-free, such as in v4l2_ioctl()
-when reading vdev->fops. The post-video_register_device() error path in
-sur40_probe() has the same lifetime bug if input_register_device() fails
-after the video node is exposed.
+cp2615_i2c_recv() passes NULL for the actual_length parameter of
+usb_bulk_msg() and does not validate either the received USB transfer
+length or the device-reported i2c_r->read_len before copying data into
+msg->buf. Because the message buffer is zero-allocated with kzalloc_obj(),
+a truncated response leaves missing header or payload bytes zeroed. When a
+device reports CP2615_SUCCESS with fewer bytes than requested,
+cp2615_i2c_recv() returns 0 without filling all msg->len bytes and
+cp2615_i2c_xfer() reports success. In i2c_smbus_xfer_emulated(), the stack
+buffer msgbuf1 only initializes msgbuf1[0], so a short I2C_SMBUS_WORD_DATA
+or I2C_SMBUS_PROC_CALL read leaves msgbuf1[1] uninitialized, which is
+stored into data->word and copied to userspace by i2cdev_ioctl_smbus(),
+triggering a KMSAN kernel-infoleak. Conversely, an oversized
+i2c_r->read_len can overflow msg->buf (including write-only message
+buffers) and read past struct cp2615_iop_msg. Similarly, cp2615_check_iop()
+ignores the received length from usb_bulk_msg() before inspecting msg->msg
+and info->part_id.
 
-Defer teardown to a new sur40_v4l2_release() callback registered on
-sur40->v4l2.release, freeing the control handler, unregistering the
-v4l2_device, and freeing sur40->bulk_in_buffer and sur40 only once both the
-driver and the last open V4L2 file descriptor drop their references. In
-sur40_disconnect() and the err_unreg_video path of sur40_probe() (after
-freeing the unregistered input device), replace video_unregister_device()
-and synchronous frees with vb2_video_unregister_device(),
-v4l2_device_disconnect(), and v4l2_device_put(). Guard the err_unreg_video
-path to return directly instead of falling through to the pre-registration
-cleanup ladder, and reuse err_free_ctrl for the sur40->hdl.error path.
+Pass the expected read length (i2c_w.read_len) into cp2615_i2c_recv() and
+capture actual_len from usb_bulk_msg(). Return -EIO if actual_len is
+smaller than the IOP and I2C transfer result headers before reading
+msg->msg, i2c_r->tag, or i2c_r->status. Check
+cp2615_check_status(i2c_r->status) first so device error codes still
+propagate unchanged, then verify that i2c_r->read_len matches the expected
+length and that actual_len covers both the headers and the expected
+payload, returning -EIO on any mismatch. Only call memcpy() when the
+expected length is non-zero, copying the validated expected length rather
+than the untrusted i2c_r->read_len, and consolidate kfree(msg) cleanup
+under a single out label. In cp2615_check_iop(), capture actual_len from
+usb_bulk_msg() and return -EIO if it is smaller than the IOP header plus
+struct cp2615_iop_accessory_info before inspecting msg->msg and
+info->part_id.
 
-Use vb2_video_unregister_device() so that the queue lock (sur40->lock) is
-acquired after clearing V4L2_FL_REGISTERED and the videobuf2 queue is
-released immediately on disconnect. Because v4l2_read() and v4l2_poll()
-check video_is_registered() before taking sur40->lock, also reject
-!video_is_registered(&sur40->vdev) with -ENODEV in sur40_queue_setup() to
-prevent buffer allocation after disconnect.
+Checking actual_len < hdr_len + len rather than exact equality still
+accepts bulk IN packets that carry trailing padding while rejecting
+truncated responses.
 
-Since vb2_video_unregister_device() invokes sur40_stop_streaming() during
-disconnect after input_unregister_device() has stopped sur40_poll(), fix
-sur40_stop_streaming() to set sur40->sequence to -1 and call
-return_all_buffers() before vb2_wait_for_all_buffers() to avoid hanging
-indefinitely on queued buffers. Protect accesses to sur40->sequence with
-sur40->qlock in sur40_start_streaming(), sur40_stop_streaming(), and
-sur40_process_video(), and jump to err_poll in sur40_process_video() when
-streaming has stopped so the in-flight buffer is always completed via
-vb2_buffer_done().
-
-Fixes: e831cd251fb9 ("[media] add raw video stream support for Samsung SUR40")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+8a2d4c239f6a86fa9c63@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8a2d4c239f6a86fa9c63
-Link: https://syzkaller.appspot.com/ai_job?id=55a2f4a3-5e9f-47fd-80ef-20361c4270bf
-To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
-To: <linux-input@vger.kernel.org>
-To: "Florian Echtler" <floe@butterbrot.org>
-Cc: "Oliver" <oliverburns.kernel@gmail.com>
+Fixes: 4a7695429ead ("i2c: cp2615: add i2c driver for Silicon Labs' CP2615 Digital Audio Bridge")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
+Reported-by: syzbot+d64bae125494a928c0d3@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d64bae125494a928c0d3
+Link: https://syzkaller.appspot.com/ai_job?id=4a938731-b002-403a-b303-7f84eb4fed6b
+To: "Andi Shyti" <andi.shyti@kernel.org>
+To: =?utf-8?q?Bence_Cs=C3=B3k=C3=A1s?= <bence98@sch.bme.hu>
+To: <linux-i2c@vger.kernel.org>
 
 ---
-diff --git a/drivers/input/touchscreen/sur40.c b/drivers/input/touchscreen/sur40.c
-index 09d8c5f8d..f29703b34 100644
---- a/drivers/input/touchscreen/sur40.c
-+++ b/drivers/input/touchscreen/sur40.c
-@@ -532,7 +532,7 @@ static void sur40_process_video(struct sur40_state *sur40)
- 	struct sur40_buffer *new_buf;
- 	struct usb_sg_request sgr;
- 	struct sg_table *sgt;
--	int result, bulk_read;
-+	int result, bulk_read, seq;
- 
- 	if (!vb2_start_streaming_called(&sur40->queue))
- 		return;
-@@ -598,12 +598,17 @@ static void sur40_process_video(struct sur40_state *sur40)
- 	dev_dbg(sur40->dev, "image acquired\n");
- 
- 	/* return error if streaming was stopped in the meantime */
--	if (sur40->sequence == -1)
--		return;
-+	scoped_guard(spinlock, &sur40->qlock) {
-+		seq = sur40->sequence;
-+		if (seq != -1)
-+			sur40->sequence++;
-+	}
-+	if (seq == -1)
-+		goto err_poll;
- 
- 	/* mark as finished */
- 	new_buf->vb.vb2_buf.timestamp = ktime_get_ns();
--	new_buf->vb.sequence = sur40->sequence++;
-+	new_buf->vb.sequence = seq;
- 	new_buf->vb.field = V4L2_FIELD_NONE;
- 	vb2_buffer_done(&new_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
- 	dev_dbg(sur40->dev, "buffer marked done\n");
-@@ -647,6 +652,17 @@ static int sur40_input_setup_events(struct input_dev *input_dev)
- 	return 0;
+diff --git a/drivers/i2c/busses/i2c-cp2615.c b/drivers/i2c/busses/i2c-cp2615.c
+index 5032198ae..f99855b7f 100644
+--- a/drivers/i2c/busses/i2c-cp2615.c
++++ b/drivers/i2c/busses/i2c-cp2615.c
+@@ -136,34 +136,45 @@ cp2615_i2c_send(struct usb_interface *usbif, struct cp2615_i2c_transfer *i2c_w)
  }
  
-+static void sur40_v4l2_release(struct v4l2_device *v4l2_dev)
-+{
-+	struct sur40_state *sur40 =
-+		container_of(v4l2_dev, struct sur40_state, v4l2);
-+
-+	v4l2_ctrl_handler_free(&sur40->hdl);
-+	v4l2_device_unregister(&sur40->v4l2);
-+	kfree(sur40->bulk_in_buffer);
-+	kfree(sur40);
-+}
-+
- /* Check candidate USB interface. */
- static int sur40_probe(struct usb_interface *interface,
- 		       const struct usb_device_id *id)
-@@ -727,6 +743,7 @@ static int sur40_probe(struct usb_interface *interface,
+ static int
+-cp2615_i2c_recv(struct usb_interface *usbif, unsigned char tag, void *buf)
++cp2615_i2c_recv(struct usb_interface *usbif, unsigned char tag, void *buf,
++		unsigned char len)
+ {
++	const int hdr_len = offsetof(struct cp2615_iop_msg, data) +
++			    offsetof(struct cp2615_i2c_transfer_result, data);
+ 	struct usb_device *usbdev = interface_to_usbdev(usbif);
+ 	struct cp2615_iop_msg *msg;
+ 	struct cp2615_i2c_transfer_result *i2c_r;
+-	int res;
++	int actual_len, res;
  
- 	/* register the video master device */
- 	snprintf(sur40->v4l2.name, sizeof(sur40->v4l2.name), "%s", DRIVER_LONG);
-+	sur40->v4l2.release = sur40_v4l2_release;
- 	error = v4l2_device_register(sur40->dev, &sur40->v4l2);
- 	if (error) {
- 		dev_err(&interface->dev,
-@@ -778,9 +795,8 @@ static int sur40_probe(struct usb_interface *interface,
- 	if (sur40->hdl.error) {
- 		dev_err(&interface->dev,
- 			"Unable to register video controls.");
--		v4l2_ctrl_handler_free(&sur40->hdl);
- 		error = sur40->hdl.error;
--		goto err_unreg_v4l2;
-+		goto err_free_ctrl;
+ 	msg = kzalloc_obj(*msg);
+ 	if (!msg)
+ 		return -ENOMEM;
+ 
+ 	res = usb_bulk_msg(usbdev, usb_rcvbulkpipe(usbdev, IOP_EP_IN), msg,
+-			   sizeof(struct cp2615_iop_msg), NULL, 0);
+-	if (res < 0) {
+-		kfree(msg);
+-		return res;
+-	}
++			   sizeof(struct cp2615_iop_msg), &actual_len, 0);
++	if (res < 0)
++		goto out;
+ 
+ 	i2c_r = (struct cp2615_i2c_transfer_result *)&msg->data;
+-	if (msg->msg != htons(iop_I2cTransferResult) || i2c_r->tag != tag) {
+-		kfree(msg);
+-		return -EIO;
++	if (actual_len < hdr_len ||
++	    msg->msg != htons(iop_I2cTransferResult) || i2c_r->tag != tag) {
++		res = -EIO;
++		goto out;
  	}
  
- 	error = video_register_device(&sur40->vdev, VFL_TYPE_TOUCH, -1);
-@@ -805,7 +821,12 @@ static int sur40_probe(struct usb_interface *interface,
- 	return 0;
+ 	res = cp2615_check_status(i2c_r->status);
+-	if (!res)
+-		memcpy(buf, &i2c_r->data, i2c_r->read_len);
++	if (res)
++		goto out;
  
- err_unreg_video:
--	video_unregister_device(&sur40->vdev);
-+	input_free_device(input);
-+	vb2_video_unregister_device(&sur40->vdev);
-+	v4l2_device_disconnect(&sur40->v4l2);
-+	v4l2_device_put(&sur40->v4l2);
-+	return error;
++	if (i2c_r->read_len != len || actual_len < hdr_len + len) {
++		res = -EIO;
++		goto out;
++	}
 +
- err_free_ctrl:
- 	v4l2_ctrl_handler_free(&sur40->hdl);
- err_unreg_v4l2:
-@@ -827,12 +848,9 @@ static void sur40_disconnect(struct usb_interface *interface)
- 
- 	input_unregister_device(sur40->input);
- 
--	v4l2_ctrl_handler_free(&sur40->hdl);
--	video_unregister_device(&sur40->vdev);
--	v4l2_device_unregister(&sur40->v4l2);
--
--	kfree(sur40->bulk_in_buffer);
--	kfree(sur40);
-+	vb2_video_unregister_device(&sur40->vdev);
-+	v4l2_device_disconnect(&sur40->v4l2);
-+	v4l2_device_put(&sur40->v4l2);
- 
- 	usb_set_intfdata(interface, NULL);
- 	dev_dbg(&interface->dev, "%s is now disconnected\n", DRIVER_DESC);
-@@ -852,6 +870,9 @@ static int sur40_queue_setup(struct vb2_queue *q,
- 	struct sur40_state *sur40 = vb2_get_drv_priv(q);
- 	unsigned int q_num_bufs = vb2_get_num_buffers(q);
- 
-+	if (!video_is_registered(&sur40->vdev))
-+		return -ENODEV;
++	if (len)
++		memcpy(buf, &i2c_r->data, len);
 +
- 	if (q_num_bufs + *nbuffers < 3)
- 		*nbuffers = 3 - q_num_bufs;
- 
-@@ -918,7 +939,9 @@ static int sur40_start_streaming(struct vb2_queue *vq, unsigned int count)
- {
- 	struct sur40_state *sur40 = vb2_get_drv_priv(vq);
- 
--	sur40->sequence = 0;
-+	scoped_guard(spinlock, &sur40->qlock)
-+		sur40->sequence = 0;
-+
- 	return 0;
++out:
+ 	kfree(msg);
+ 	return res;
  }
- 
-@@ -929,11 +952,14 @@ static int sur40_start_streaming(struct vb2_queue *vq, unsigned int count)
- static void sur40_stop_streaming(struct vb2_queue *vq)
+@@ -171,9 +182,12 @@ cp2615_i2c_recv(struct usb_interface *usbif, unsigned char tag, void *buf)
+ /* Checks if the IOP is functional by querying the part's ID */
+ static int cp2615_check_iop(struct usb_interface *usbif)
  {
- 	struct sur40_state *sur40 = vb2_get_drv_priv(vq);
--	vb2_wait_for_all_buffers(vq);
--	sur40->sequence = -1;
-+
-+	scoped_guard(spinlock, &sur40->qlock)
-+		sur40->sequence = -1;
++	const int min_len = offsetof(struct cp2615_iop_msg, data) +
++			    sizeof(struct cp2615_iop_accessory_info);
+ 	struct cp2615_iop_msg *msg = kzalloc_obj(*msg);
+ 	struct cp2615_iop_accessory_info *info = (struct cp2615_iop_accessory_info *)&msg->data;
+ 	struct usb_device *usbdev = interface_to_usbdev(usbif);
++	int actual_len;
+ 	int res = cp2615_init_iop_msg(msg, iop_GetAccessoryInfo, NULL, 0);
  
- 	/* Release all active buffers */
- 	return_all_buffers(sur40, VB2_BUF_STATE_ERROR);
-+
-+	vb2_wait_for_all_buffers(vq);
- }
+ 	if (res)
+@@ -185,11 +199,11 @@ static int cp2615_check_iop(struct usb_interface *usbif)
+ 		goto out;
  
- /* V4L ioctl */
+ 	res = usb_bulk_msg(usbdev, usb_rcvbulkpipe(usbdev, IOP_EP_IN),
+-			       msg, sizeof(struct cp2615_iop_msg), NULL, 0);
++			       msg, sizeof(struct cp2615_iop_msg), &actual_len, 0);
+ 	if (res)
+ 		goto out;
+ 
+-	if (msg->msg != htons(iop_AccessoryInfo)) {
++	if (actual_len < min_len || msg->msg != htons(iop_AccessoryInfo)) {
+ 		res = -EIO;
+ 		goto out;
+ 	}
+@@ -236,7 +250,7 @@ cp2615_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num)
+ 		ret = cp2615_i2c_send(usbif, &i2c_w);
+ 		if (ret)
+ 			break;
+-		ret = cp2615_i2c_recv(usbif, i2c_w.tag, msg->buf);
++		ret = cp2615_i2c_recv(usbif, i2c_w.tag, msg->buf, i2c_w.read_len);
+ 	}
+ 	if (ret < 0)
+ 		return ret;
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
