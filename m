@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798277415;
-	b=Gwn8ISTOVnMSV6hR3tF2fTuew44aQlJIxJp0AH8q81KVRDfq1isSr4PU/3re6sx9OXcM
-	 ZFqYTD7zbvIzqXo4GInOcY7TL5MCC50WHgTaZuYr754Ml+We8M91n6crMqDUIdaDuyJ16
-	 R8+OfQK8/cn0Xy0kAKpGS3qwzGfnfF4OHZo2aU+mu+ZG2DljYrKRzpR4wI3geYe6jmVk9
-	 NiHORoQyKeMy25n9PTzjkOlUz6RAcHvG8vGi9s+8iuo9m4RCg2NwgZKw5nF2Xu36Ai6Ic
-	 UzXDf3cGq5n8MYSAwMJ3Px6MxTdangYNHLYG2ngBRKBsJUzlPr1yn5oCivxmHA+Zlnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798277415;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=kGzERd22OvJ95zDEsHHZeTI7D2lXwLPXuPdaMZVPj8c=;
-	b=2umt/h14U3fw8O48rf2igpn9EciXdiZeRio9XAa2k5OQc0vAn+SqYj4QuNQowrlfJGzL
-	 reqYkjw7LIEFHfeSgW/2VTC9BOxot93OA17tB9txDuoWWDqSAx8fe0SceKiqfHE/Xt9xb
-	 mB5aCohKMU44W9iKYCWAtvPWMQRrKcYQ4CBgHQC7KPNYW7c7ydjAcZ+xezsYYf4QFsym2
-	 Ydj9s2VlzTHQ6fn78N6qazg4Oh6iQh8VSOn2aIysaveU966Qqrv2wgPES4NIGh2gc5D1v
-	 GFKxVKzoFgtCk+mF5DzJ5wnp9klqujU8hWLC2kfjHke/oD4VEYhxWDWT2kMxZrwKVFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/d1+l7D";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798277680;
+	b=I2QhWwx1baynIH2ABPpkhxbwWGFpdRStiymvJbg2Xyk3Y/NkVt3LPHk895qzT5BCBp0a
+	 E3epgHFVsXu2O59g8d1pMJgvQKbq5eeu78Kc7M2M5NEuMJ91mV4skzrTV/oW64sX5JMho
+	 earN2j7kVxsTCMOcaZyYtcTtiDpuA2hXdaBdbcuH6y8Ii7ngH5DZVQFeftHXBEui3RRIF
+	 bVKSvE0QtBQkKbll/Tb4ZXey522uNgvWIbyO0y59+aObtCQXAT4wgyvh4SQJgVcjfQsG7
+	 E4ft0AxGG+h1J5LwUGVcd4SGUhj9TqHirig1535CNtXVr7JsrTIRog1hZTPv56GcoDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277680;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZytCCX4hnG2xNC5ZaK26BwiUNyLk1vaRDLxHRFACmqQ=;
+	b=KtGvhgWIZXO+dNw2Mu9gSJGXKJigc/NwaVBxhEPV8VgdD+p78zBUNcaeDUV8WuiqFN2A
+	 V4wTwajnUT5x9gTzPojhEcxyLEKmdeZy7wJncRge8I+zw+sTJcXOETIUhJS0tCbVt/9x0
+	 RSzb3DhwhdWG5XSknXXc4YIM7HqglkBfYiD+SLen6p3WTpIOBQ3fx3qEBs82NIwv04XQK
+	 0lBhDQY3Sj1gSulHpqg/0pBVxX43sduG/FVen4cMsfUVLrJc9DAi1QNzH2+XwnHpcGDav
+	 g4pbaK99H+RuEz3GNgZ+aGi8cj/xdlsOuYEZTTomS74lxXie8w7vxA2vq3WIJs6YwAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="aT2r2/6n";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E7102606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013CA606A321
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 09:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/d1+l7D
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 698F81F000D9;
-	Sat, 26 Dec 2026 09:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798277414;
-	bh=kGzERd22OvJ95zDEsHHZeTI7D2lXwLPXuPdaMZVPj8c=;
-	h=From:To:Cc:Subject:Date;
-	b=K/d1+l7D0ioJfbBmVF8h2Altx9vKqvMUzxbA7tUBDy6AMizJL59IxnhfkmOGc7TSZ
-	 0rz1e8+Z5yoMi1RGe9f1wjazHgiT8X92/XlC4xaQ5l87P1kCyNlRHHM1VjSHTFANoz
-	 ZXtVxj/S/Ys5P+dC3FLObJwMOIN3RjlOBnX6g6/ypVoVA4hFVfjV59JHL4F19i34cu
-	 81IfP+Nkjpv8CSpUWvi4356h08/Kpql5qhrJxjYtp3xRgR9QtzZWsNE9tRCIgTk5jA
-	 ht6Gkia8B+FXjDW5hY3MR1+QOg74YVQukK/mOF3NH4c7Os2Ur1Vnaei9n+eBAvSyJl
-	 BurGiNR0jphOA==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] f2fs: don't call bio_endio() directly in f2fs_inplace_write_data()
-Message-ID: <78c7c1e9-5c7d-4ddf-8074-78d73a526954@mail.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aT2r2/6n
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-7206decfbc3so2152488eaf.2
+        for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 01:34:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798277679; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ggmW3WEta+gl8PV1tZ/za7OwBwkB5V0GbKKRyTBF99YbcOlwtwrSHlb2j1CC+QjDB0
+         aJSqvGkg+s6xXR8eTLfak6ThQx7U5bvRU9oMQcwYYCZNQ6PP3RsUle6lSmvsrAByzKnD
+         be4xchBszVCcRknocctDe9LNP+902rtV8FhRJIJlKUzXk5AGOBfEX8DMLpSecF8eYctI
+         u849of2LAQqih+pnaxmuWe/0W6YXuhef1AFH93emh+JXZSsfLyotL3tdXpmIwtTKYLVF
+         fZbwBXsiZ2F7pblssq2j9TgEM+8Lc9gqWAwHhLF5os/3M0E4pVsoc2JgEg4h3ethLGs/
+         joOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZytCCX4hnG2xNC5ZaK26BwiUNyLk1vaRDLxHRFACmqQ=;
+        fh=HiVpn/kHSn67N+6Oh1tFfLkWnnXSUQbP8e07U1keOws=;
+        b=R6r4fbo3Ehizti0mv5fSWkb1WeD3/HeG0zYzslVA2BzLzxoAfzuOUTjjGY+7t2xjrF
+         oyzf8dheJYHuX+o0BcnMg33Lua6zfw37dyEpf1H69iBJk8jILw0QtDJfUlfimnVCTEjV
+         ZS/CIjmxZJc53ZhhcdUynAv4qzuh/mSlxf2ihPefFDYGPuu/iK8U0+6VSZ/+Ucdw/KA+
+         3+Oyu45GMjWZTY9XIcCHo0Q04v4ftOWtoJhXNQERdjNhi92a+ysxnywW+wxIVLsNyTmA
+         4tpVQ0WX4O7IFGqjuhe6VtYrBzi844lkPIHlWKUhQivZdHKUvbp2JyolyUVTmQXLgZVe
+         q68Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798277679; x=1798882479; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZytCCX4hnG2xNC5ZaK26BwiUNyLk1vaRDLxHRFACmqQ=;
+        b=aT2r2/6nt92E1ZU6qJLmAKiXemriUVZkGxixev9iytLYkree6iX+dk9fKlSqoSxGyC
+         xUynC4DtnY6RQhNotojDsEDJDFStYMBdqaDieMe7+B2P+3AHU7yRioHftsr8PZA8oxoJ
+         RRoeUqJ3WvNJBumU8DqDHIWsNnqZT7XcAnOGXs72jU6LfcxPHwoAyDx1TKwxnff5jIu4
+         jSqdp4ImL9685QqWYNwSQmTl+Nl/6wV/K9n274Z7KjqZCfuf+bz50GE+hFwMZug6ELkU
+         bjw76VjKoylPFWC+Wkqz6HEONVwcuhQAPmoVKDtQxHs13GX/gxKXQoRO2BqGkJ4mqy6l
+         hzZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798277679; x=1798882479;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZytCCX4hnG2xNC5ZaK26BwiUNyLk1vaRDLxHRFACmqQ=;
+        b=idGo6GIRGDl/F6ykHGxdv5Y/2h/TYyE9O5/BfLnl13lwiGQzAuM8pXXP/Mvi3f2JNI
+         brCkmKMJkw+J+uPvpw/AoPKY6Qq2WUgdZFVtwSN1ppAHdkcGZTd8JgRNsC+N2ADXgFWU
+         ABI/8aTaUxBEzv1iQgNOqqifZJxph25GtOjDzSmSXS4hD+gaafU79b0yZxZYraLoCuwl
+         5qJ9P+eoR1asM8AwCsNaLEdmSQU9hxBZPfpE7qIoKM3cpUe4IjlpVBBfTVFcYOzIBRpj
+         QF2M85AeyUfJEhSzW2AgJI7/q32PXUsRru2lPsDS9WoObvbNC07dfGNljqfIJbel6vmj
+         PByQ==
+X-Forwarded-Encrypted: i=1; AL+hErHUhZJvAaHvUy+aLvbypWcm8M/vtnFz+IJ93axax1HGRiJG6D3LVnvJveVKDoKjF22xhdXYaBc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFxjksyMYwaEElsFNg0DBWJILz+mYPvaznzCXpNfkYCWQWYj6/m
+	PA+VCLmXtRHlE+ZJjbPbLQrMZd+iorlNwGerr1kCvp92kWNbf/1TEkAd32OGTJ7TXOAM68HRdje
+	w4n2RsXUJf/ZnfhArUnPrqvgmm+1XGekkvzawTWz/F0MqD1CXfCk54eN4
+X-Gm-Gg: AZFdTZcT5Z3LnC4CUXh41eKZse9hrQwqP4gOMCUJkeYYcDfD1J7AcYQihCDVAJZU1k4
+	rn7t7aGslDHzD8kh+u2RKS0Tl2hxAI7jSBabHinPR5yH7re7UnYEpuiYTkp6kPGqgaGj8kapZqy
+	P0C3r55zwNi37RMHDY6ePZ+6ue2t3tGmpKqCh6kYH+TA+FC3HKmW//iBJz2RTHsmunNjLPTfh82
+	HcGXYFlDGZauu5gM0frwSiZxI8P5CWe5+cAJ8MgnnDSfMATyO25xg+BX72WykK2tEN54A+2i5f4
+	r6tBwI5CvF2Wyf/JXFxe7M5XGkwBsJvzNt6PX1fn1y+thL/BvmmyErGrBRLI8knyZeB1m1c21U2
+	MouwIFA9h/6Jx6Thz3yas1/Qc3QCH692DwjE8iCVusrUej0LhuLCREjKB6bwEJdmX92vsxR0TZi
+	4PGpjp2/gwX9TTR7cgAZkQz4t80kcs1AeP6YKmr4fahq/JiTqpKv0gy5JaMQI+LkJjNKiCS/H6Z
+	18iFgjEmJbKcMSYi0vlHnMmpiNluOCB
+X-Received: by 2002:a05:6820:60c:b0:71c:560e:a6fa with SMTP id
+ 006d021491bc7-73abcd62920mr11154955eaf.1.1798277678418; Sat, 26 Dec 2026
+ 01:34:38 -0800 (PST)
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,114 +106,95 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 09:30:14 +0000 (UTC)
+References: <d9476c82-56c5-424a-a620-ba8f72a2c313@mail.kernel.org>
+In-Reply-To: <d9476c82-56c5-424a-a620-ba8f72a2c313@mail.kernel.org>
+From: Aleksandr Nogikh <nogikh@google.com>
+Date: Sat, 26 Dec 2026 10:34:26 +0100
+X-Gm-Features: Aa3M54okOYpa3vQp9guzWS_7KHdEJF2oRwNz9SfpBL_9dtZApOkKmq1qt5T1SGU
+Message-ID: <CANp29Y5c7ZrAancrScosbYCc2tbwVg1qs76FwqcqyWQO_bspuQ@mail.gmail.com>
+Subject: Re: [PATCH RFC] USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In f2fs_inplace_write_data(), the drop_bio error path sets bio->bi_status
-to BLK_STS_IOERR and calls bio_endio() directly on *(fio->bio) when the
-segment type is not a data segment or f2fs_cp_error() is true. However,
-*(fio->bio) is only a cached hint whose bio is also queued in
-sbi->write_io[DATA][temp].bio_list under io->bio_list_lock, with a separate
-reference held by its bio_entry. Helpers such as
-f2fs_submit_all_merged_ipu_writes() (for instance via f2fs_balance_fs()
-after unlocking a previous folio) or a concurrent
-f2fs_submit_merged_ipu_write() can detach, submit, and complete that bio
-without clearing *(fio->bio). Calling bio_endio() directly without
-synchronizing with bio_list, removing the bio_entry, or releasing the
-caller's bio reference can double-complete an already finished bio and hit
-VM_BUG_ON_FOLIO(!folio_test_writeback(folio)) in folio_end_writeback().
-Even if the bio is still queued, leaving its bio_entry on bio_list causes
-it to be submitted later after writeback has already ended, while leaking
-the caller's bio reference.
+On Sat, Dec 26, 2026 at 1:14=E2=80=AFAM 'syzbot' via
+syzkaller-upstream-moderation
+<syzkaller-upstream-moderation@googlegroups.com> wrote:
+>
+> In ti_set_termios(), the 10-byte struct ti_uart_config buffer is allocate=
+d
+> with kmalloc_obj(*config), which does not zero the allocated memory. The
+> cXon (byte 7) and cXoff (byte 8) fields are only initialized when
+> I_IXOFF(tty) || I_IXON(tty) is true. When user space updates termios with
+> both IXON and IXOFF cleared, those two bytes remain uninitialized slab
+> memory, are read by dev_dbg() when enabled, and are sent to the USB devic=
+e
+> via ti_port_cmd_out(port, TI_SET_CONFIG, 0, config, sizeof(*config)),
+> leaking two bytes of kernel heap memory over USB. This triggers BUG: KMSA=
+N:
+> kernel-usb-infoleak in usb_submit_urb with bytes 7-8 of 10 uninitialized.
+>
+> Replace kmalloc_obj(*config) with kzalloc_obj(*config) in ti_set_termios(=
+)
+> so the entire struct ti_uart_config buffer is zero-initialized on all pat=
+hs
+> before it is logged or submitted over USB.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
 
-kernel BUG at mm/filemap.c:1701!
-folio_end_writeback
-f2fs_write_end_bio
-f2fs_inplace_write_data
-f2fs_do_write_data_page
-f2fs_write_single_data_page
-f2fs_write_data_pages
+Drop these from the description, they are already included below.
 
-Remove the drop_bio path from f2fs_inplace_write_data() and return
--EFSCORRUPTED or -EIO directly on those error checks.
-
-When these checks fail, the current fio->folio has not yet been merged into
-*(fio->bio); f2fs_do_write_data_page() ends its writeback and
-f2fs_write_single_data_page() redirties and unlocks it. Any folios already
-in *(fio->bio) came from earlier iterations that passed validation and
-already had their dirty state cleared. The only caller passing a non-NULL
-fio->bio is f2fs_write_cache_pages(), which breaks out of its loop on these
-errors and flushes and releases the cached bio via
-f2fs_submit_merged_ipu_write() under the proper locking and reference
-counting rules. This matches the existing error handling in
-f2fs_merge_page_bio(), avoids discarding already validated dirty data, and
-avoids calling f2fs_stop_checkpoint() for F2FS_WB_CP_DATA folios on an
-incorrect segment type error.
-
-Fixes: 955772787667 ("f2fs: drop inplace IO if fs status is abnormal")
-
-Fixes: 955772787667 ("f2fs: drop inplace IO if fs status is abnormal")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
-Reported-by: syzbot+3ab5e3fc8285cd1409aa@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3ab5e3fc8285cd1409aa
-Link: https://syzkaller.appspot.com/ai_job?id=6540ee9d-1ada-41af-ae22-48ac930c71fa
-To: "Chao Yu" <chao@kernel.org>
-To: "Jaegeuk Kim" <jaegeuk@kernel.org>
-To: <linux-f2fs-devel@lists.sourceforge.net>
-To: "Chao Yu" <yuchao0@huawei.com>
-
----
-diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
-index 43f400715..03e58c421 100644
---- a/fs/f2fs/segment.c
-+++ b/fs/f2fs/segment.c
-@@ -4272,15 +4272,12 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
- 		set_sbi_flag(sbi, SBI_NEED_FSCK);
- 		f2fs_warn(sbi, "%s: incorrect segment(%u) type, run fsck to fix.",
- 			  __func__, segno);
--		err = -EFSCORRUPTED;
- 		f2fs_handle_error(sbi, ERROR_INCONSISTENT_SUM_TYPE);
--		goto drop_bio;
-+		return -EFSCORRUPTED;
- 	}
- 
--	if (f2fs_cp_error(sbi)) {
--		err = -EIO;
--		goto drop_bio;
--	}
-+	if (f2fs_cp_error(sbi))
-+		return -EIO;
- 
- 	if (fio->meta_gc)
- 		f2fs_truncate_meta_caches(sbi, fio->new_blkaddr, 1);
-@@ -4299,15 +4296,6 @@ int f2fs_inplace_write_data(struct f2fs_io_info *fio)
- 						fio->io_type, F2FS_BLKSIZE(fio->sbi));
- 	}
- 
--	return err;
--drop_bio:
--	if (fio->bio && *(fio->bio)) {
--		struct bio *bio = *(fio->bio);
--
--		bio->bi_status = BLK_STS_IOERR;
--		bio_endio(bio);
--		*(fio->bio) = NULL;
--	}
- 	return err;
- }
- 
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
+> Reported-by: syzbot+81ea1410abbe256cb1d0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D81ea1410abbe256cb1d0
+> Link: https://syzkaller.appspot.com/ai_job?id=3D54c92218-d053-4e1e-8605-d=
+4a1cc817dd8
+> To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+> To: "Johan Hovold" <johan@kernel.org>
+> To: <linux-usb@vger.kernel.org>
+> To: "Linus Torvalds" <torvalds@ppc970.osdl.org>
+>
+> ---
+> diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/t=
+i_usb_3410_5052.c
+> index b3f00e315..89dcc0946 100644
+> --- a/drivers/usb/serial/ti_usb_3410_5052.c
+> +++ b/drivers/usb/serial/ti_usb_3410_5052.c
+> @@ -895,7 +895,7 @@ static void ti_set_termios(struct tty_struct *tty,
+>         u16 wbaudrate;
+>         u16 wflags =3D 0;
+>
+> -       config =3D kmalloc_obj(*config);
+> +       config =3D kzalloc_obj(*config);
+>         if (!config)
+>                 return;
+>
+>
+>
+> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> --
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' t=
+o undo).
+>
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated =
+patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
+>
+> --
+> You received this message because you are subscribed to the Google Groups=
+ "syzkaller-upstream-moderation" group.
+> To unsubscribe from this group and stop receiving emails from it, send an=
+ email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
+> To view this discussion visit https://groups.google.com/d/msgid/syzkaller=
+-upstream-moderation/d9476c82-56c5-424a-a620-ba8f72a2c313%40mail.kernel.org=
+.
