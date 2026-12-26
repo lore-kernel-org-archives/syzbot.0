@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798303965;
-	b=ac/vNjOiSxbR+DjR8LlQe6nR0zYQuzahVp5pKSltfxPmCvQMit/0aISobQyL6h3rpXaY
-	 uqRgr2C6kVZuYsJDSZJ9RK/jO/RY/WGk25wgjtJOpT1RxQ3TVA2SCTHQ5+eXgKklxv7rf
-	 QEBsjNllzma4uaPhZDnQGkZhTG8zhjjIilZYsAP+zfZlSYjhp4twx4HWYWGIMlaeXnQ4T
-	 Lg8089V0hUCn4HPJHpngbyZcGHHx+mElDcrUHIKYxZheV505a9PFWI79B1VLKb4uN+Ol2
-	 EVyP0L5Rgiq14u/kfuzjPS5saDjTcUa9SfkmUnUK/xsMPdC/b2cnwRbLTkXKNfxoysg==
+	t=1798307084;
+	b=A8eCLJoetL5oGeKmvv6Zg6wuaEtx7wbMhWH+HYCjAcx8y94b7usb/ny8/flr1pAWs/gV
+	 qdAdK7ohyjjCwro600iz2wOJtEpF0DFGMee3ePQ0TVdOp8nG0gDhCktXugZUbkSFnnWe6
+	 usQPEL1Dtn4RKk29GcoCTkFxsLpcGBGlTzETIywG80uPWx1afi8Zhna3D876zKxLPand7
+	 SrOq7hX0ITCASUaiwySGPd+hqYVkwE61f72NwmsdIxMzLJPgQXDzaU7qi9akkNl35Z6/U
+	 naolJ+U2su8WUJuGXdGpMo4rWPsu58x2B6Zz7Im3lC+Zy71I1wF6CdtvFqSQfSt2aVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798303965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=Fc8SP7rYeVE7vFT8aqtC1SlGb1EsUEfbNvrFDPxdfd8=;
-	b=RNqzHUYPjEgCthhzbttZNX4bZP4ANbNwqHEohN8kCeVP919B0gzvfEGhRKZUiweEDTP5
-	 wYfYIpL/qpKwKRx08mwdtAreCQPXSbL1F95fuySaxpXU3zLEiobrDAcqj5Hbiz56J2HzA
-	 gIcZ3VokJuYGkqELRVmkRBra/yXrslx9FURJUd7i9REGlg23ElJfU4XjB4KA7lUwxL/Fi
-	 5x8IBksxTNXTIwn7UNQ849lLpTs44op3RZ+edDZR16MW35ao6hhnFWWiQvussx2j7LY72
-	 /HXOR6TCP9dutNEbtspjoGW0TcKfeyrh2BvSukjfXt/2bakj255kNdZGSPpS2StacSQ==
+	bh=17fq45fq0dyVCeafWc+nJHwbdgnic4/lA7qPdu+3uTE=;
+	b=mmLpellnQFISTobDSIiHUCJNebfeR15/BCu7rIdwcGFcvDaEswWbDPxjsz7sVnfWKSOJ
+	 ayPMQwUHmDgFMnxvsoU5wOFVauBo+Kxf5EhcTMer1JdJSo0rPHUe+maFeZiupBvLlPKpm
+	 ngyv1RiErX9EPXpi1WXnRqomipVYjdyRIiPLfjIe4az537NotOlVaficBUry+fXLTb7p9
+	 i4j3kQceZO9MXpNgR9DKukHvDSaYxos6yl3QvhG3DHOEpwoTzoSb97uDbJ47/VPDOonri
+	 MAAoOzI02X7cN3ivBl+oUepdR8hjo+JCDSlxxSS2R/jvxT3nvvqI88MOSAWNLmAN8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imssLGtG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG9Hr9oP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4DBEF606A31A
-	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DB0FE606A31A
+	for <syzbot@lists.linux.dev>; Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imssLGtG
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 756781F000D9;
-	Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IG9Hr9oP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9F3DC1F000D9;
+	Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798303964;
-	bh=Fc8SP7rYeVE7vFT8aqtC1SlGb1EsUEfbNvrFDPxdfd8=;
+	s=k20260515; t=1798307084;
+	bh=17fq45fq0dyVCeafWc+nJHwbdgnic4/lA7qPdu+3uTE=;
 	h=From:To:Cc:Subject:Date;
-	b=imssLGtGkXnGzMJ3EVitCfEG6L7+oY8nif0LURKOlZFDOrdXA0L0NrtkDvkbjKHyz
-	 PR0wTf9o8bur/LicP3ABr77+wyL7o5wHhwCIgSDKb4/5AoOH522mAHNW588Oyc5T4t
-	 U0U2EBnMiTCoPqJwr3RtpPk0l7IO2miCwVihqTe4eQwNR5RKj4eIwBlmg0u0E/Ygnd
-	 343Te92t6h4czQSU3joffPOxk0OGJfRT93h8MkqukV90u8Fh7EddyiWuwQ1pBTZ0MB
-	 +0g+FcD4tcl3KpVZilNKrzBPAbh+4l7H1arISmtPZ6u1dkoUMkUP/MvcQE+wvX5VyD
-	 UnDtMf4KT9hiw==
+	b=IG9Hr9oPpmJdeIK8gYwyiroVaiaWhNUIufh+IwvQYjBVMFAcgm4elNBWsEgxU0LLB
+	 JYnTBEyePKul51uPLig3XsSJ3r8g7D2FqalmN9Y09W+j189UeyqMdKIYQXH21ZcKpz
+	 JoBMg4AsPZGkpH4hD0bbT6wwnx7VWWnXiCtBb/IOtD8Bq0+K+2y9HxooWmMJdMON4p
+	 uoHE6+Mfe22BzV0zmPn71N+c9nuc7mDmM5dzyjIa8DtyrwLXqFpQ0bgpSSGbLkj7Mc
+	 N5mWSxSMg1ZRT9Itcgp6WrDgwvZ3jYjNQPSBcly1qw8BITN9EQejtMfZ2MbesdK+yJ
+	 soMnMYJg+4nBQ==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] wifi: cfg80211: hold wiphy mutex throughout WEXT scan handlers
-Message-ID: <d0e7c9ac-8cae-46c5-b980-1aae522e5624@mail.kernel.org>
+Subject: [PATCH RFC] Input: sur40 - tie state lifetime to v4l2_device release
+Message-ID: <0912b374-3214-4dbd-9794-a09011391382@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,138 +55,198 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sat, 26 Dec 2026 16:52:44 +0000 (UTC)
+Date: Sat, 26 Dec 2026 17:44:44 +0000 (UTC)
 
-rdev->scan_req and rdev->scan_msg are protected by rdev->wiphy.mtx, not
-RTNL, since commit a05829a7222e ("cfg80211: avoid holding the RTNL when
-calling the driver"). However, cfg80211_wext_siwscan(), called under
-rtnl_lock() by wext_ioctl_dispatch(), checks rdev->scan_req and
-rdev->scan_msg before acquiring rdev->wiphy.mtx and then allocates and
-populates the scan request. A concurrent NL80211_CMD_TRIGGER_SCAN (which
-does not hold RTNL) or cfg80211_conn_scan() can start a scan in between.
-When cfg80211_wext_siwscan() later acquires rdev->wiphy.mtx, it
-unconditionally overwrites rdev->scan_req without rechecking, fails in
-rdev_scan() with -EBUSY, and resets rdev->scan_req to NULL, orphaning the
-in-flight scan request. When that scan completes in cfg80211_scan_done(),
-it hits WARN_ON(intreq != rdev->scan_req && intreq != rdev->int_scan_req),
-and ___cfg80211_scan_done() returns early because rdev->scan_req is NULL,
-leaking the scan request and its net_device reference (and leaving
-rdev->int_scan_req behind for split 6 GHz scans). Similarly,
-cfg80211_wext_giwscan() checks rdev->scan_req and rdev->scan_msg without
-holding rdev->wiphy.mtx.
+struct sur40_state embeds struct v4l2_device and struct video_device, and
+sur40_video_device sets .release to video_device_release_empty while
+leaving sur40->v4l2.release unset. Because video_unregister_device() does
+not wait for open file descriptors to close, calling
+v4l2_ctrl_handler_free(), kfree(sur40->bulk_in_buffer), and kfree(sur40)
+synchronously in sur40_disconnect() frees the state while userspace still
+holds a reference to the video device. A subsequent V4L2 operation on the
+open descriptor triggers a slab use-after-free, such as in v4l2_ioctl()
+when reading vdev->fops. The post-video_register_device() error path in
+sur40_probe() has the same lifetime bug if input_register_device() fails
+after the video node is exposed.
 
-Acquire guard(wiphy)(&rdev->wiphy) immediately after validating rdev in
-both cfg80211_wext_siwscan() and cfg80211_wext_giwscan(), and remove the
-narrower inner scoped_guard(wiphy, &rdev->wiphy) block in
-cfg80211_wext_siwscan() so the mutex is not re-acquired. This eliminates
-the check-then-set race on rdev->scan_req and rdev->scan_msg and also
-serializes channel enumeration in cfg80211_wext_siwscan() under
-rdev->wiphy.mtx. Update the stale locking comment on scan_req in struct
-cfg80211_registered_device from RTNL to wiphy.mtx, and add
-lockdep_assert_held(&rdev->wiphy.mtx) to cfg80211_scan() and
-cfg80211_sched_scan_req_possible().
+Defer teardown to a new sur40_v4l2_release() callback registered on
+sur40->v4l2.release, freeing the control handler, unregistering the
+v4l2_device, and freeing sur40->bulk_in_buffer and sur40 only once both the
+driver and the last open V4L2 file descriptor drop their references. In
+sur40_disconnect() and the err_unreg_video path of sur40_probe() (after
+freeing the unregistered input device), replace video_unregister_device()
+and synchronous frees with vb2_video_unregister_device(),
+v4l2_device_disconnect(), and v4l2_device_put(). Guard the err_unreg_video
+path to return directly instead of falling through to the pre-registration
+cleanup ladder, and reuse err_free_ctrl for the sur40->hdl.error path.
 
-Lock ordering remains safe: wext_ioctl_dispatch() holds rtnl_lock(), and
-acquiring rdev->wiphy.mtx before rdev->bss_lock (in
-ieee80211_scan_results()) matches the established rtnl_mutex -> wiphy.mtx
--> bss_lock hierarchy used in nl80211_pre_doit() and
-___cfg80211_scan_done(). The callers of cfg80211_scan()
-(cfg80211_conn_scan() and nl80211_trigger_scan()) and
-cfg80211_sched_scan_req_possible() (nl80211_start_sched_scan()) already
-hold rdev->wiphy.mtx.
+Use vb2_video_unregister_device() so that the queue lock (sur40->lock) is
+acquired after clearing V4L2_FL_REGISTERED and the videobuf2 queue is
+released immediately on disconnect. Because v4l2_read() and v4l2_poll()
+check video_is_registered() before taking sur40->lock, also reject
+!video_is_registered(&sur40->vdev) with -ENODEV in sur40_queue_setup() to
+prevent buffer allocation after disconnect.
 
-Fixes: a05829a7222e ("cfg80211: avoid holding the RTNL when calling the driver")
+Since vb2_video_unregister_device() invokes sur40_stop_streaming() during
+disconnect after input_unregister_device() has stopped sur40_poll(), fix
+sur40_stop_streaming() to set sur40->sequence to -1 and call
+return_all_buffers() before vb2_wait_for_all_buffers() to avoid hanging
+indefinitely on queued buffers. Protect accesses to sur40->sequence with
+sur40->qlock in sur40_start_streaming(), sur40_stop_streaming(), and
+sur40_process_video(), and jump to err_poll in sur40_process_video() when
+streaming has stopped so the in-flight buffer is always completed via
+vb2_buffer_done().
+
+Fixes: e831cd251fb9 ("[media] add raw video stream support for Samsung SUR40")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+04d33650a5fff310512a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=04d33650a5fff310512a
-Link: https://syzkaller.appspot.com/ai_job?id=e2956f69-ebe5-4fc9-9ad9-8356ad76cbc7
-To: "Johannes Berg" <johannes@sipsolutions.net>
-To: <linux-wireless@vger.kernel.org>
-To: "Johannes Berg" <johannes.berg@intel.com>
+Reported-by: syzbot+8a2d4c239f6a86fa9c63@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8a2d4c239f6a86fa9c63
+Link: https://syzkaller.appspot.com/ai_job?id=55a2f4a3-5e9f-47fd-80ef-20361c4270bf
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+To: <linux-input@vger.kernel.org>
+To: "Florian Echtler" <floe@butterbrot.org>
+Cc: "Oliver" <oliverburns.kernel@gmail.com>
 
 ---
-diff --git a/net/wireless/core.h b/net/wireless/core.h
-index e70a4f679..daa55067e 100644
---- a/net/wireless/core.h
-+++ b/net/wireless/core.h
-@@ -93,7 +93,7 @@ struct cfg80211_registered_device {
- 	struct rb_root bss_tree;
- 	u32 bss_generation;
- 	u32 bss_entries;
--	struct cfg80211_scan_request_int *scan_req; /* protected by RTNL */
-+	struct cfg80211_scan_request_int *scan_req; /* protected by wiphy.mtx */
- 	struct cfg80211_scan_request_int *int_scan_req;
- 	struct sk_buff *scan_msg;
- 	struct list_head sched_scan_req_list;
-diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index 09ed5d786..731705d5d 100644
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -1076,6 +1076,8 @@ int cfg80211_scan(struct cfg80211_registered_device *rdev)
- 	u32 n_channels = 0, idx, i;
- 	int err;
+diff --git a/drivers/input/touchscreen/sur40.c b/drivers/input/touchscreen/sur40.c
+index 09d8c5f8d..f29703b34 100644
+--- a/drivers/input/touchscreen/sur40.c
++++ b/drivers/input/touchscreen/sur40.c
+@@ -532,7 +532,7 @@ static void sur40_process_video(struct sur40_state *sur40)
+ 	struct sur40_buffer *new_buf;
+ 	struct usb_sg_request sgr;
+ 	struct sg_table *sgt;
+-	int result, bulk_read;
++	int result, bulk_read, seq;
  
-+	lockdep_assert_held(&rdev->wiphy.mtx);
+ 	if (!vb2_start_streaming_called(&sur40->queue))
+ 		return;
+@@ -598,12 +598,17 @@ static void sur40_process_video(struct sur40_state *sur40)
+ 	dev_dbg(sur40->dev, "image acquired\n");
+ 
+ 	/* return error if streaming was stopped in the meantime */
+-	if (sur40->sequence == -1)
+-		return;
++	scoped_guard(spinlock, &sur40->qlock) {
++		seq = sur40->sequence;
++		if (seq != -1)
++			sur40->sequence++;
++	}
++	if (seq == -1)
++		goto err_poll;
+ 
+ 	/* mark as finished */
+ 	new_buf->vb.vb2_buf.timestamp = ktime_get_ns();
+-	new_buf->vb.sequence = sur40->sequence++;
++	new_buf->vb.sequence = seq;
+ 	new_buf->vb.field = V4L2_FIELD_NONE;
+ 	vb2_buffer_done(&new_buf->vb.vb2_buf, VB2_BUF_STATE_DONE);
+ 	dev_dbg(sur40->dev, "buffer marked done\n");
+@@ -647,6 +652,17 @@ static int sur40_input_setup_events(struct input_dev *input_dev)
+ 	return 0;
+ }
+ 
++static void sur40_v4l2_release(struct v4l2_device *v4l2_dev)
++{
++	struct sur40_state *sur40 =
++		container_of(v4l2_dev, struct sur40_state, v4l2);
 +
- 	if (!(rdev->wiphy.flags & WIPHY_FLAG_SPLIT_SCAN_6GHZ)) {
- 		rdev_req->req.first_part = true;
- 		return rdev_scan(rdev, rdev_req);
-@@ -1291,6 +1293,8 @@ int cfg80211_sched_scan_req_possible(struct cfg80211_registered_device *rdev,
- 	struct cfg80211_sched_scan_request *pos;
- 	int i = 0;
- 
-+	lockdep_assert_held(&rdev->wiphy.mtx);
++	v4l2_ctrl_handler_free(&sur40->hdl);
++	v4l2_device_unregister(&sur40->v4l2);
++	kfree(sur40->bulk_in_buffer);
++	kfree(sur40);
++}
 +
- 	list_for_each_entry(pos, &rdev->sched_scan_req_list, list) {
- 		/* request id zero means legacy in progress */
- 		if (!i && !pos->reqid)
-@@ -3603,6 +3607,8 @@ int cfg80211_wext_siwscan(struct net_device *dev,
- 	if (IS_ERR(rdev))
- 		return PTR_ERR(rdev);
+ /* Check candidate USB interface. */
+ static int sur40_probe(struct usb_interface *interface,
+ 		       const struct usb_device_id *id)
+@@ -727,6 +743,7 @@ static int sur40_probe(struct usb_interface *interface,
  
-+	guard(wiphy)(&rdev->wiphy);
-+
- 	if (rdev->scan_req || rdev->scan_msg)
- 		return -EBUSY;
- 
-@@ -3709,18 +3715,16 @@ int cfg80211_wext_siwscan(struct net_device *dev,
- 
- 	eth_broadcast_addr(creq->req.bssid);
- 
--	scoped_guard(wiphy, &rdev->wiphy) {
--		rdev->scan_req = creq;
--		err = rdev_scan(rdev, creq);
--		if (err) {
--			rdev->scan_req = NULL;
--			/* creq will be freed below */
--		} else {
--			nl80211_send_scan_start(rdev, dev->ieee80211_ptr);
--			/* creq now owned by driver */
--			creq = NULL;
--			dev_hold(dev);
--		}
-+	rdev->scan_req = creq;
-+	err = rdev_scan(rdev, creq);
-+	if (err) {
-+		rdev->scan_req = NULL;
-+		/* creq will be freed below */
-+	} else {
-+		nl80211_send_scan_start(rdev, dev->ieee80211_ptr);
-+		/* creq now owned by driver */
-+		creq = NULL;
-+		dev_hold(dev);
+ 	/* register the video master device */
+ 	snprintf(sur40->v4l2.name, sizeof(sur40->v4l2.name), "%s", DRIVER_LONG);
++	sur40->v4l2.release = sur40_v4l2_release;
+ 	error = v4l2_device_register(sur40->dev, &sur40->v4l2);
+ 	if (error) {
+ 		dev_err(&interface->dev,
+@@ -778,9 +795,8 @@ static int sur40_probe(struct usb_interface *interface,
+ 	if (sur40->hdl.error) {
+ 		dev_err(&interface->dev,
+ 			"Unable to register video controls.");
+-		v4l2_ctrl_handler_free(&sur40->hdl);
+ 		error = sur40->hdl.error;
+-		goto err_unreg_v4l2;
++		goto err_free_ctrl;
  	}
  
-  out:
-@@ -4086,6 +4090,8 @@ int cfg80211_wext_giwscan(struct net_device *dev,
- 	if (IS_ERR(rdev))
- 		return PTR_ERR(rdev);
+ 	error = video_register_device(&sur40->vdev, VFL_TYPE_TOUCH, -1);
+@@ -805,7 +821,12 @@ static int sur40_probe(struct usb_interface *interface,
+ 	return 0;
  
-+	guard(wiphy)(&rdev->wiphy);
+ err_unreg_video:
+-	video_unregister_device(&sur40->vdev);
++	input_free_device(input);
++	vb2_video_unregister_device(&sur40->vdev);
++	v4l2_device_disconnect(&sur40->v4l2);
++	v4l2_device_put(&sur40->v4l2);
++	return error;
 +
- 	if (rdev->scan_req || rdev->scan_msg)
- 		return -EAGAIN;
+ err_free_ctrl:
+ 	v4l2_ctrl_handler_free(&sur40->hdl);
+ err_unreg_v4l2:
+@@ -827,12 +848,9 @@ static void sur40_disconnect(struct usb_interface *interface)
  
+ 	input_unregister_device(sur40->input);
+ 
+-	v4l2_ctrl_handler_free(&sur40->hdl);
+-	video_unregister_device(&sur40->vdev);
+-	v4l2_device_unregister(&sur40->v4l2);
+-
+-	kfree(sur40->bulk_in_buffer);
+-	kfree(sur40);
++	vb2_video_unregister_device(&sur40->vdev);
++	v4l2_device_disconnect(&sur40->v4l2);
++	v4l2_device_put(&sur40->v4l2);
+ 
+ 	usb_set_intfdata(interface, NULL);
+ 	dev_dbg(&interface->dev, "%s is now disconnected\n", DRIVER_DESC);
+@@ -852,6 +870,9 @@ static int sur40_queue_setup(struct vb2_queue *q,
+ 	struct sur40_state *sur40 = vb2_get_drv_priv(q);
+ 	unsigned int q_num_bufs = vb2_get_num_buffers(q);
+ 
++	if (!video_is_registered(&sur40->vdev))
++		return -ENODEV;
++
+ 	if (q_num_bufs + *nbuffers < 3)
+ 		*nbuffers = 3 - q_num_bufs;
+ 
+@@ -918,7 +939,9 @@ static int sur40_start_streaming(struct vb2_queue *vq, unsigned int count)
+ {
+ 	struct sur40_state *sur40 = vb2_get_drv_priv(vq);
+ 
+-	sur40->sequence = 0;
++	scoped_guard(spinlock, &sur40->qlock)
++		sur40->sequence = 0;
++
+ 	return 0;
+ }
+ 
+@@ -929,11 +952,14 @@ static int sur40_start_streaming(struct vb2_queue *vq, unsigned int count)
+ static void sur40_stop_streaming(struct vb2_queue *vq)
+ {
+ 	struct sur40_state *sur40 = vb2_get_drv_priv(vq);
+-	vb2_wait_for_all_buffers(vq);
+-	sur40->sequence = -1;
++
++	scoped_guard(spinlock, &sur40->qlock)
++		sur40->sequence = -1;
+ 
+ 	/* Release all active buffers */
+ 	return_all_buffers(sur40, VB2_BUF_STATE_ERROR);
++
++	vb2_wait_for_all_buffers(vq);
+ }
+ 
+ /* V4L ioctl */
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
