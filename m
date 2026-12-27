@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346385;
-	b=p9tOZLVhmys8bZTCfyOdeuhJ83BdPhO5MxWRSitIVsJzjld4NmFhhsM5ofeHpX1w1I8b
-	 IT4uosj43s3ehLQD06oHs2WwNebv7hBOf6dmbWzxqs748PUkYP6u4r94f6yPzvUB7NM8z
-	 3FkzoLt0HrfxncXsTcWPUmwoWYKUAU7h6FDACGKhldR83t7D5TkyRbEBnITi9IxHZedlW
-	 yB7SJ+xoIBaBb33CuWTG0mNnTJSoXXedQVkZQWHtvp2m+ZKvHe4Dc4NpT8IY2RdpGCRgu
-	 hk/KMZOqg2y7eOW2N4ZY2TZ4mz97oOKckD9RHKQgI1cHywC3V+QNDk0RP5/tC/pYLFg==
+	t=1798353044;
+	b=z0GUPEwsgNXO5lcW8Vzgxjk+fFmRoFn/Y723kCr8OWLk3z61B4/7Am4hOIlU/k1KnJ6F
+	 drhulFHIrTTrOpAIe9058NIjMvkeIQaaDakDQYTo6LjL6mYLNvB7TBz8sLKcPbcrNCbB3
+	 qjNSCAr/io25mYKKYJE9qCca7NjmYOC27fnx/NGffAD969wyKWpJOkpZpkOyfRfkupFNS
+	 7LE4Zb1+ViQ3ZIl4P2OYBxf94thy9dLeGzRoT7WFjgk7GrjwhCOBe/jdCeyBOcNT/pCOM
+	 bTnjR2CcI09JKP0UjaXQTNjX4q/aSdwSCo2zRAnOgd6adcnhPhje+dfhvTGLYb2+69g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798353044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=a9ylAA3oEM8zM0SofxEyMflX6defxehKBa0gn0kwMCU=;
-	b=oW8cFwJXQEVGGZpwohRCwCMCoPRFw0mqYh9nYxeJT4KK5Vjl7+B5bpHLcPc48BtIYXOS
-	 FE7fmWnWO9cKefUi/FKKZHLbeQIVYZlmVZRPF0cLMY+GYZx3bYoXAAfZJgzbC0lNZDoGb
-	 pwvWhINT4qRQeFtKDFSjRn9pvBS5d/+RJ5SfnMBbSIbxLDqe5qZjgOZtEjN20sK8KGijI
-	 nBBcnj7TuZpvQUMXugmHnTXD9Vd1wceRKD75ESty4jwisysKDUKjV70KxvD5pvVwUyybq
-	 30iNlzFwdqoj7x/9PoirTwZGVLweMOgSPnwPzTOfANsS2QC2CGvICcTcFSMNW+00T7w==
+	bh=yRugAGSl3W/V+bcxznr6uq1VndZvjMfwsKfjNSIM8b4=;
+	b=PBGsy2OKYZPINCLcWA3tz6Dlx/rCF5HakA+MWQ1DBXd592F5dwoDR9E/9lSgn0Slb4Wc
+	 wExTmWis/Hjm1ksOCqa/W65XkLbseFxF+3e4q9HQF9DM4OXexUIsRs0VfMMpanP+H/K81
+	 Nf5YlGbFjBRS1xKcwZrwtIzCMzuQ58e0YmqE7GVRV2d4SXvxmeol4XmJc96PQUXtLooOt
+	 jqvflLoB0xzLWl83yYbJYHsavLq9YgV8sYJLQjhauDPxhmdJH+kGXyUsB8revfJYA0y1S
+	 CupEIXWOGhliYgyr0Y55TD7Z8jJa5RvDvIX3270ANCV4nhOFTN1QtHtcTPxgy8VaEIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyMeIefk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X6/kLju3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 85B23606A31A
-	for <syzbot@lists.linux.dev>; Sun, 27 Dec 2026 04:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D817B606A31A
+	for <syzbot@lists.linux.dev>; Sun, 27 Dec 2026 06:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyMeIefk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1CC1D1F000D9;
-	Sun, 27 Dec 2026 04:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X6/kLju3
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7AC631F000D9;
+	Sun, 27 Dec 2026 06:30:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798346385;
-	bh=a9ylAA3oEM8zM0SofxEyMflX6defxehKBa0gn0kwMCU=;
+	s=k20260515; t=1798353044;
+	bh=yRugAGSl3W/V+bcxznr6uq1VndZvjMfwsKfjNSIM8b4=;
 	h=From:To:Cc:Subject:Date;
-	b=UyMeIefkvQ0lUV7pFk3YkxyH1k7g5+VX2sb4Yvev50+0cWLFj0sh/Pt7AgVU6PLyL
-	 s7UVCx+PUP1xBFdthRfP7qTHv8Gac1QcEBYHrGohW6I+1tVcZJiECV5sZcRX5h03jE
-	 0MWoUh6JSg1TsY94RtpM9N599jyjv8DJ0a3U2VGCyl1qXadrIXYaTF0OBSjECfPeU+
-	 jSJmp4YZaKnq8eOJ91QNq6EyrUFfn24R/cZw8YioITFlTpCLbTfYfVdhiYw0U+4ydf
-	 YuSic36Ad402LOMlSGD0iH7KYL7kdApI2VNpv7gqVv4FoKUv7F1tNDR65vp7UFHEfR
-	 /qQYcIHzjhdvA==
+	b=X6/kLju3fUrxWvv793q1FCcI92LOVAUM42CvH8ckvq1OzqqMK0eeF+CuPaVtBNDSK
+	 FpGZN9+/a2O3Y+y2FrfNxm3oMFWK8qTBff8opkZmFaqc4tf3C5YXZK8uZYi3AQr3d6
+	 zWTRyTa3nMoSB46pNTbHp1BNTsoqWdyYK3aSi5/3aN5jzS0CPQEjbwKr58NuXTfyg6
+	 KuyGI46KnB4MAhFKdVtgTP8Xx2XJ7dWn/hH+cKfh/AjDUqbi9j7ZOD7jW+GM3A1S5r
+	 /tMolXCygk7RS2v5Wh9COr4VW/NP2/4P2+MyGvA4te7Lzs0jQZLrYrZck7tHz5u26K
+	 nveol4gbi4gJg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: dvb-usb-v2: fix double free of URBs on allocation failure
-Message-ID: <8949190a-ce6a-4aa2-a29f-46343ea4ed05@mail.kernel.org>
+Subject: [PATCH RFC] sched/core: Avoid copying uninitialized padding in set_load_weight()
+Message-ID: <4e4a3f6c-f530-439e-a3e1-5fb78392643d@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,99 +55,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Sun, 27 Dec 2026 04:39:45 +0000 (UTC)
+Date: Sun, 27 Dec 2026 06:30:44 +0000 (UTC)
 
-In usb_urb_alloc_isoc_urbs() and usb_urb_alloc_bulk_urbs(), when
-usb_alloc_urb() fails partway through allocating the stream URBs, the error
-path frees the previously allocated URBs with usb_free_urb() but leaves
-their dangling pointers in stream->urb_list[] and leaves
-stream->urbs_initialized non-zero. When probe unwinds through
-dvb_usbv2_exit() and usb_urb_exitv2(), or during later cleanup after a
-failed reconfiguration in usb_urb_reconfig(), usb_urb_free_urbs() calls
-usb_free_urb() on those already-freed URBs again, triggering a KASAN
-slab-use-after-free in usb_free_urb().
+On 64-bit architectures, struct load_weight has 4 bytes of trailing padding
+after u32 inv_weight due to the alignment of unsigned long weight. In
+set_load_weight(), the stack-allocated struct load_weight lw is left
+uninitialized and only its weight and inv_weight fields are written. When
+update_load is false (as in sched_fork()) or p->sched_class->reweight_task
+is NULL (as when __sched_setscheduler() calls __setscheduler_params()
+before updating p->sched_class, since only fair_sched_class and
+ext_sched_class implement reweight_task), the else branch executes
+p->se.load = lw and copies the 4 uninitialized padding bytes into
+task_struct. When userspace reads /proc/kcore, read_kcore_iter() appends
+the NT_TASKSTRUCT ELF note via append_kcore_note() by copying raw bytes of
+current and copies the note buffer to userspace with copy_to_iter(),
+leaking those uninitialized bytes and triggering a KMSAN kernel-infoleak.
 
-Set stream->urb_list[i] to NULL after calling usb_free_urb() in
-usb_urb_free_urbs(), and replace the manual rollback loops in
-usb_urb_alloc_bulk_urbs() and usb_urb_alloc_isoc_urbs() with a call to
-usb_urb_free_urbs() (removing the now-unused loop variable j from
-usb_urb_alloc_bulk_urbs()). Because stream->urbs_initialized is incremented
-only after each URB is initialized, usb_urb_free_urbs() frees the
-previously allocated URBs, clears their pointers, and resets
-stream->urbs_initialized to 0, making subsequent calls to
-usb_urb_free_urbs() safe no-ops. The usb_urb_killv2() call inside
-usb_urb_free_urbs() is also a no-op here since stream->urbs_submitted is 0
-during usb_urb_initv2() and after the preceding usb_urb_free_urbs() call in
-usb_urb_reconfig().
+Zero-initialize lw at declaration in set_load_weight() and replace the
+whole-struct assignment p->se.load = lw with explicit field assignments for
+weight and inv_weight. Assigning the fields individually avoids writing
+uninitialized padding bytes into p->se.load regardless of compiler
+behavior, and zero-initializing lw ensures no uninitialized padding is
+present in the struct passed by pointer to reweight_task(). No callers,
+struct layouts, or locking rules are affected.
 
-Also require stream->urbs_initialized == props->count in the early-return
-check of usb_urb_reconfig(). Because usb_urb_reconfig() copies props into
-stream->props before allocating URBs, a failed reallocation leaves
-stream->props matching the requested parameters with
-stream->urbs_initialized reset to 0; without this check, a subsequent call
-with the same props would return 0 without reallocating the URBs.
+Fixes: d32960528702 ("sched/fair: set_load_weight() must also call
+reweight_task() for SCHED_IDLE tasks")
+Cc: stable@vger.kernel.org
 
-Fixes: 6e3a5daa6ee7 ("[media] dvb_usb_v2: try to remove all adapters on exit")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+5daa12b1c3e39056b99f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5daa12b1c3e39056b99f
-Link: https://syzkaller.appspot.com/ai_job?id=be899a0c-da0f-465c-b29a-7ba2449c08ee
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Antti Palosaari" <crope@iki.fi>
+Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
+Reported-by: syzbot+fea86cb83b1b18a2ed54@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=fea86cb83b1b18a2ed54
+Link: https://syzkaller.appspot.com/ai_job?id=ad70c6a1-4fd7-497a-b772-5f5215c20604
+To: "Juri Lelli" <juri.lelli@redhat.com>
+To: <linux-kernel@vger.kernel.org>
+To: "Ingo Molnar" <mingo@redhat.com>
+To: "Peter Zijlstra" <peterz@infradead.org>
+To: "Vincent Guittot" <vincent.guittot@linaro.org>
+To: "Tejun Heo" <tj@kernel.org>
+Cc: "Ben Segall" <bsegall@google.com>
+Cc: "Dietmar Eggemann" <dietmar.eggemann@arm.com>
+Cc: "K Prateek Nayak" <kprateek.nayak@amd.com>
+Cc: "Mel Gorman" <mgorman@suse.de>
+Cc: "Steven Rostedt" <rostedt@goodmis.org>
+Cc: "Valentin Schneider" <vschneid@redhat.com>
 
 ---
-diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
-index 2ad2ddeaf..e59638db7 100644
---- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
-+++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
-@@ -126,6 +126,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
- 					__func__, i);
- 			/* free the URBs */
- 			usb_free_urb(stream->urb_list[i]);
-+			stream->urb_list[i] = NULL;
- 		}
- 	}
- 	stream->urbs_initialized = 0;
-@@ -135,7 +136,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
- 
- static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 4fa1c4b37..80146df25 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -1565,7 +1565,7 @@ int tg_nop(struct task_group *tg, void *data)
+ void set_load_weight(struct task_struct *p, bool update_load)
  {
--	int i, j;
-+	int i;
+ 	int prio = p->static_prio - MAX_RT_PRIO;
+-	struct load_weight lw;
++	struct load_weight lw = {};
  
- 	/* allocate the URBs */
- 	for (i = 0; i < stream->props.count; i++) {
-@@ -143,8 +144,7 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
- 		stream->urb_list[i] = usb_alloc_urb(0, GFP_ATOMIC);
- 		if (!stream->urb_list[i]) {
- 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
--			for (j = 0; j < i; j++)
--				usb_free_urb(stream->urb_list[j]);
-+			usb_urb_free_urbs(stream);
- 			return -ENOMEM;
- 		}
- 		usb_fill_bulk_urb(stream->urb_list[i],
-@@ -173,8 +173,7 @@ static int usb_urb_alloc_isoc_urbs(struct usb_data_stream *stream)
- 				stream->props.u.isoc.framesperurb, GFP_ATOMIC);
- 		if (!stream->urb_list[i]) {
- 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
--			for (j = 0; j < i; j++)
--				usb_free_urb(stream->urb_list[j]);
-+			usb_urb_free_urbs(stream);
- 			return -ENOMEM;
- 		}
+ 	if (task_has_idle_policy(p)) {
+ 		lw.weight = scale_load(WEIGHT_IDLEPRIO);
+@@ -1579,10 +1579,12 @@ void set_load_weight(struct task_struct *p, bool update_load)
+ 	 * SCHED_OTHER tasks have to update their load when changing their
+ 	 * weight
+ 	 */
+-	if (update_load && p->sched_class->reweight_task)
++	if (update_load && p->sched_class->reweight_task) {
+ 		p->sched_class->reweight_task(task_rq(p), p, &lw);
+-	else
+-		p->se.load = lw;
++	} else {
++		p->se.load.weight = lw.weight;
++		p->se.load.inv_weight = lw.inv_weight;
++	}
+ }
  
-@@ -274,7 +273,8 @@ int usb_urb_reconfig(struct usb_data_stream *stream,
- 	}
- 
- 	/* check if all fields are same */
--	if (stream->props.type == props->type &&
-+	if (stream->urbs_initialized == props->count &&
-+			stream->props.type == props->type &&
- 			stream->props.count == props->count &&
- 			stream->props.endpoint == props->endpoint) {
- 		if (props->type == USB_BULK &&
+ #ifdef CONFIG_UCLAMP_TASK
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
