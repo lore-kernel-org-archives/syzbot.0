@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427987;
-	b=pHtEzJNJZm20oR/6mDaC344WCX9pPA6KPe48KGFwjHn2J6rzDL7h3gkqgDFza1gjvfts
-	 jzvGVgJnBgAzs1mfSGafn3JMQhIhZi/CvOxzcTpbvpFvUPB/wYsVzoMu7SxKAz5C5CJUK
-	 lO2QyMNodZvrKHqbHt2CaaITHDzipLlhnuuOC9oIXXaE+bFmieJzOkGbZ+E5sAGqE4cRO
-	 iuf3fTo0Nd+TplOK83as4eP2x/gMQ4T6O1Swsj+FRpIbmpt+6YRHgDqTnLwtib5oCVenB
-	 zmt1XUS3tsJTNZ5OkSIFmKXBSvjCo/OL+3N1mIMByH0RKDdlDE/U6e18pdigcrc+/Zw==
+	t=1798428464;
+	b=y+mSohKePQkrmKHlQUw36hSAx2Vs9oz8vMsKKQipxMgFzjPOj4w4LJvflZ77dEKXjVg/
+	 F1uIMKc5ExLdW9rLnk/x8TFZeOJE1D4sK2AyL2JVDeSh2/8w3HZKUsOIw16+QQjG4L4Dv
+	 WcB3QCdgKl7XHZNHChlpPQT80rOkozTYcXV3u9hu70YknohKv+90Hu8j8MVfuYZuKMaRx
+	 JZe64/2zA2P1AdMCcX4lauxQ5j/JlIlQy1ae1fmUK7awbRERxNoonf+RmVIokItyEpnyY
+	 MEn9Fe8xx7M9WjV+KCj0cQqLMoKiZy/H7x2Q3+qcbJpt9gnPUOTwYBYJGv6a1BUyvsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427987;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-	b=ti3Rk1TZJLi0b8cd6BY2iD9MdDo4/TjkFLymkoznHBsRZHDNeLG8JHIJ09MD+AHSd55w
-	 ufml/EVAFjvxgTLe4r8plc9YqKP2gymv4ZVTPEH6RPUIScTxMBXfWn33VAbB8IcOdPDGe
-	 L821GvMnZ/AzpnM22bg8bmnOW/hRGuFsiRPDM9J7fcF5jRwYyE0zkGDDYNoHX4zLTpebP
-	 sB1JnhE3aPOsVeS4xY3yFzJFMoNd+WQcwo7DKL6mWqvbhdJfgqidwzDsXBzTrc8rWJNKB
-	 YNzj4pClKRDVxIaic25L11QfJvbGoaUyJMeClJ66eBzI2PqaHUWWJxxoraxVdIgF7VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798428464;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=r2JX9/EzkSmsRX62k/1QoI/aXRzjBhItELMgfw4kLo8=;
+	b=pvTHd626MBajE0nZomgif4fwB8CzAyXZUD6uZvCouK7rqqPB1bR1VXrf5udrOzmvPr5u
+	 0o0T4Zb1mn194FsRewH+tNOSTrXyZCj+8SswPvFy/Z1rk7L23pB62u79e0Y/Paq62CLBZ
+	 UgzaUq39oLH3eFaDcqa+6tdl2DkNZl7bL+BOSFXd6854zCSnZQw8Xm+6ZSRUg9nIfvVcz
+	 ix6eOmmM9yk+qe5Q3qSLj0CzxgCibGyXdizVSP8yZdVwV0pYFDmiqm4FKCejZWHKSNb5U
+	 pq56eoV7L8CJ5UOQeIpNuHJvOawZfNju7Sidm/+YV5upxqqJ31Be+EkybraQCoVAQJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP5FF9qV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3D1606A683
-	for <syzbot@lists.linux.dev>; Mon, 28 Dec 2026 03:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3D1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4cc89e86e9eso6110752b6e.3
-        for <syzbot@lists.linux.dev>; Sun, 27 Dec 2026 19:19:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798427986; x=1799032786;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-        b=1N4UhoU/2gmZAqWt9odtgShxHQjNkwqvPrh5vmf73oVQUDoUEFt5db4gMoZsJ0HKSm
-         OShic4aaCQcw9mcWx5BlkMD3BVY7oZTE3WyAE6ikZ1qhuTx4ks0Lbdo7+Tn+/Tq9ukqf
-         QUZ4njHAs5Mp6agelAMu1gsuTj5hQ6jREmjVweyc6tbJsgCCBMQpclbM+pG24t79n1+c
-         iEDDeWP4dEMkZ6rzEWnVNxftL7ojtbfbcafmvvQMP9Xwd/6OFJ2dsApeuHyIrleN9WLO
-         VsyEkoJfEx/GUfUe/d87xMc2pgpEStFWGn0/mMK2qYu2aXi0ICqSKn9Oi+bAkPJeFtjf
-         cuGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXaTJ5T2bl6wpSI5vk2JFR5Id6bT8ROVbWfczmOqO7fI9PLI/0YYJHfglJOI6STIpvIXbGUMk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEPC7BEEC4rMb+00XpIRjKC51Nb9V6vVKKehW6IofQoisJiQ/M5
-	PmBApu0hlNETAqvX3BzG1bcwqMKlU3pB5nWiXAyc1du0FZ1ZZq+4uomnCke/4OcDu4nwjMMruQH
-	TxMJXWAX1XmAmch+psixV97QheuUQ0M288XqMHxWK2d2SSL4gIcjHOS62D2k=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A8DAB606A31F
+	for <syzbot@lists.linux.dev>; Mon, 28 Dec 2026 03:27:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP5FF9qV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2DDBE1F000DA;
+	Mon, 28 Dec 2026 03:27:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798428464;
+	bh=r2JX9/EzkSmsRX62k/1QoI/aXRzjBhItELMgfw4kLo8=;
+	h=From:To:Cc:Subject:Date;
+	b=OP5FF9qV1UtdFwbgDi8NsIZACyP1eXSap6wEoFq3VdLu2PNgKr4+Tv5gjqtwhKlpE
+	 PyzUC2HZoyg/+0+Rm9ZoM3zu1DBNuovn7qeTDtqvNMEUTwZfWwqdN3NKB0zoJ2oyYp
+	 vQ81L96HndXxQmYucFr/Vy2o+eAXxOcugwVB7K4H0IONmKI770VPoufoZk8M9u7wyM
+	 gWi6fj38RZ6ri5uylP4EGhyqEWqcRDab/+jI7YTVhAftTcxGNW5mr+dCyzkYsRadj3
+	 iDC6zdv4xlxluA65DnPFCHWHh9UNpevC5Me6Afhqa4fPmJfYKrvO36EjSSK1pZLPjG
+	 s6tOHOuQ/HkgQ==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] media: em28xx: remove unmatched list_del of dev_next->devlist
+Message-ID: <56ac4c24-d100-41eb-9c69-5ee98e59dc36@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -58,69 +53,77 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c211:b0:594:17d:e9b3 with SMTP id
- 5614622812f47-594017e254emr1421460b6e.5.1798427986160; Sun, 27 Dec 2026
- 19:19:46 -0800 (PST)
-Date: Sun, 27 Dec 2026 19:19:46 -0800
-In-Reply-To: <6ae6846c.64e51036.15cf6a.0003.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b31d552.00b9346b.be1cf.075b.GAE@google.com>
-Subject: Re: [syzbot] [block?] WARNING: lock held when returning to user space
- in elevator_change
-From: syzbot <syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, ngocthang2710.1999@gmail.com, syzbot@kernel.org, 
-	syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 03:27:44 +0000 (UTC)
 
-syzbot has found a reproducer for the following issue on:
+Disconnecting a dual-TS device (has_dual_ts set) triggers a list_del
+corruption crash ("list_del corruption, ...->next is NULL", kernel BUG at
+lib/list_debug.c:53) in em28xx_close_extension() called from
+em28xx_usb_disconnect(). When em28xx_duplicate_dev() copies the primary
+struct em28xx into dev->dev_next with kmemdup(), dev->devlist is still
+zeroed, so dev->dev_next->devlist has NULL next and prev pointers. Only the
+primary dev->devlist is ever inserted into em28xx_devlist by
+em28xx_init_extension(), while extension callbacks reach the secondary
+device via dev->dev_next. Calling list_del(&dev->dev_next->devlist) on
+disconnect therefore deletes an unlinked node and triggers a BUG.
 
-HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1553f8ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=f90d88f0a3d2d65f
-dashboard link: https://syzkaller.appspot.com/bug?extid=48ca80a8587c1d97c433
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14006511580000
+Remove the list_del(&dev->dev_next->devlist) call from
+em28xx_close_extension(), reverting commit 826915b6b65e ("media: em28xx:
+fix use-after-free of dev_next->devlist on disconnect"). This restores
+symmetry with em28xx_init_extension() under em28xx_devlist_mutex so that
+only the primary dev->devlist is removed on disconnect.
 
-The issue was bisected by AI to:
+Commit 826915b6b65e worked around an older bug where the is_audio_only
+probe path called em28xx_init_extension() before duplication and ended up
+inserting dev->dev_next->devlist into em28xx_devlist, which broke
+non-is_audio_only dual-TS devices. Commit 95f76f51937f ("media: em28xx:
+defer audio-only extension registration") later fixed that underlying bug
+by moving the is_audio_only call to em28xx_init_extension() into
+request_module_async(), so only the primary device is ever linked into
+em28xx_devlist on all probe paths, matching the invariant assumed by
+em28xx_register_extension() and em28xx_unregister_extension(). With
+95f76f51937f in place, reverting 826915b6b65e does not reintroduce the
+original use-after-free.
 
-commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:30 2024 +0000
+Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of
+dev_next->devlist on disconnect")
+Cc: stable@vger.kernel.org # 95f76f51937f
 
-    block: track queue dying state automatically for modeling queue freeze lockdep
+Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlist on disconnect")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon syzbot
+Reported-by: syzbot+8bd0284f384661833c5b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8bd0284f384661833c5b
+Link: https://syzkaller.appspot.com/ai_job?id=7f149b8f-6c6e-4eac-80f7-75fe9073a943
+To: <linux-media@vger.kernel.org>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+To: "Jiangong.Han" <jiangong.han@windriver.com>
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=149e85a0-27a8-468a-949d-775da8764890
+---
+diff --git a/drivers/media/usb/em28xx/em28xx-core.c b/drivers/media/usb/em28xx/em28xx-core.c
+index 62a1c25a2..ecbadf50a 100644
+--- a/drivers/media/usb/em28xx/em28xx-core.c
++++ b/drivers/media/usb/em28xx/em28xx-core.c
+@@ -1262,8 +1262,6 @@ void em28xx_close_extension(struct em28xx *dev)
+ 			ops->fini(dev);
+ 		}
+ 	}
+-	if (dev->dev_next)
+-		list_del(&dev->dev_next->devlist);
+ 	list_del(&dev->devlist);
+ 	mutex_unlock(&em28xx_devlist_mutex);
+ }
 
-AI-generated root cause summary:
-A race condition exists between concurrent DM_TABLE_LOAD and DM_DEV_REMOVE
-operations on a device-mapper mapped device. In __dm_destroy(),
-blk_mark_disk_dead() is invoked to mark the queue dying and start queue draining
-before waiting for mapped_device holders to drain, allowing
-blk_freeze_set_owner() to overwrite q->mq_freeze_queue_dying on the request
-queue after another thread in table_load() freezes the queue via
-elevator_change(). Consequently, blk_unfreeze_release_lock() observes
-q->mq_freeze_queue_dying as true and skips releasing the lockdep map for
-&q->q_usage_counter, triggering a lockdep warning upon returning to userspace.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=48ca80a8587c1d97c433
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-
-device-mapper: ioctl: device has been removed from the dev hash table.
-================================================
-WARNING: lock held when returning to user space!
-syzkaller #0 Not tainted
-------------------------------------------------
-syz-executor396/6252 is leaving the kernel with locks still held!
-locks held by syz-executor396/6252: 1, on CPU#0:
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: blk_mq_freeze_queue include/linux/blk-mq.h:960 [inline]
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: elevator_change+0x33b/0x5e0 block/elevator.c:684
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
