@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467543;
-	b=E1S1fFzvQ7h05reKmBSqIjWtpo/HXhzLjSRBl3peORdkSkvVJE5fS6N7D+8BypbPUgOJ
-	 Ws8q8VuKOvGHuVVfDlj66IfKKpdEmLZ7jq8RIjOxZjxaEhujSnfZcBCVDT80/k4zlqh27
-	 A1mtIOVv+T21Tk7GPDPIf+VzJGyYWYoqzxOWplq+IMqxYtv89FUG/wN3qwTjhsV1vMGx+
-	 Hq3zuEZAhT5F7EWIVtYdQBhvtEutGwjajWxF1Qkc4agULHhklymhJy6ZMNUjpH+YN4spi
-	 zfTj5F6Kr1JnfTO+7Vj37jXcu4d0cXNE57RN0nPcXQwDnZznbcqj8YJ5MKsxjU02RcQ==
+	t=1798468741;
+	b=m+XnD6AqFAA6BFAfENvuuZFYYXohD2bbcQWMY/MzqJBQoNz81lh0dOuLRoy/V9w8Nr5t
+	 oQStPJzlP3lD07yI0JtDClk+aWAHDJ1DGrJLPVEe9GE/H0/W8gVmv7Yp4+swaAw5EcRlu
+	 pcIqQkexv3dcVJ7YjuDlnvRkNOOW9C9fVYpPIpryn0ExUQnOgBAWa5cXJ/9aWMp33D+0c
+	 dH90e/i50j2U0A7AFYujv4MHpV2SkYRDtPeYCgPvC+SjOLIf4+K9oulm1H+6/xzbphCvb
+	 s8f07jaMC3JIfvTV2m6zc5zifUcqS68Iz5sfgeqlKeQfLyYdWC6X0OgN69HlcMTXknQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=6dzb6trK6v31l+/wUYK63aSb1RKpxJs3xdWka9dWRZQ=;
-	b=fcOMeYhXpvGthn/bjs+6qSludUKb9X8G9X7BI0RWURxpw71AzZwENQZEGOADJ6qge2Xm
-	 DBKBDlVvHQjeBz9q3Z4Dmgd8dMl2hFCy2z4RYybB6Ta2ukTYXCatgj1c86LlbEKODSsWu
-	 n1S/G40KbU109af9fgDyJGIRGFLXaV3YzWtrF/oBrH5HoYlpb8+ItOO4b5Vc5upupsR27
-	 Q7WVdc33aF1pQNihnsNNI5kMmo/52Sbjpruf+YN3Jvgu0QACmPIK2gZ/6SxKCvisclwcc
-	 8q0Sa/f5cbArrBkP3x5Ks32LePx41ZB9lX33N92y4cjQy2dnftOXlei7OaSO3ikPWuw==
+	bh=8K9BzP7o5Odyb3bRDciYWrY960ToEA1/P6Sq16fGbHk=;
+	b=0y6BqI1zlvUYtuQ2eqTC+8yZdJOUXUasgsGMbMVUn+YPTaMMEAURevIywU1540u+DwKz
+	 RiBEJ8Pt5Zkp+TKFmZbEVKaK/zyF0EbH3BDtVu6KXsAlsPvKtx5gTYfxr1diz6MjK4+DN
+	 VZEX5UwHf0Hxh6T+pH126wRWjWBWMljt52WefPwk0hVDwNiomkC9ebbPrztG3IRO7mIYv
+	 rJJYemik9LpWS1hrzyOoPMWmRlW794nvews35Z/jXYvXs+jjrHW02C9lYA4UVe2t3Defj
+	 3jfmQfbUoYCf1OL+oO6lSZV+uhJ6IAvkGrJL0DFjnjaZGHqOFi+oGiXXpvem1T8rwKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXZeNx50;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAW3x7Go;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0B824606A31F
-	for <syzbot@lists.linux.dev>; Mon, 28 Dec 2026 14:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A424B606A31F
+	for <syzbot@lists.linux.dev>; Mon, 28 Dec 2026 14:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IXZeNx50
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C7B6B1F000D9;
-	Mon, 28 Dec 2026 14:19:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAW3x7Go
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 554041F000D9;
+	Mon, 28 Dec 2026 14:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467542;
-	bh=6dzb6trK6v31l+/wUYK63aSb1RKpxJs3xdWka9dWRZQ=;
+	s=k20260515; t=1798468741;
+	bh=8K9BzP7o5Odyb3bRDciYWrY960ToEA1/P6Sq16fGbHk=;
 	h=From:To:Cc:Subject:Date;
-	b=IXZeNx50Oq376NU5ZN87jeJro3NDBWCzehTvRbgj/C5hIdzw7p3pwF4PxzrlYXsPC
-	 p4QFINgoPRzzdhxeOfS/wDxwdrBDUUJzm89JizkEsxEW6WdLatXhRY+KehmjazFerT
-	 fIJPaexP5sA/kLXFTtxJey1loEFoXnqlvBzthnVsx6EtJModfuMOf0kB7WG+n4Z9OD
-	 hmO9xLm1BiKXH5Vvd7G6SR4uMmWXTF48ilsodYCFXf6fuOTvvhqOyHHWu+X87ncXAm
-	 JSQV1p7fhC92kmLif7u6mTvlklLPF6PmB1Qkh+LVhPHOMzv0FmQKN5nhm/du1Nea9T
-	 EEj7+HilK6Now==
+	b=BAW3x7Go1NdlrCIE4YnE9NNGF9gCFxyPRQgQT+hxKv8BHCj5kwQLvUGrGOpjZwrsF
+	 xRZhHT4d/atv320gWDx8qXvRuF6fW28m9l2HJ+aLD5f1h0fsKnx1pDJmddDiXM1qyJ
+	 EDIh9M91RQBNLYqH5xFGioRnVl6fqz62G5C4fb/+uHpvlcVoRrf5uyY9MHBNDjGa8P
+	 TAFGN2KrvYaRZB6HKESX3tinEoU6lJkeUQnMBl3jgnFae8UHOmBSQtFgqvONsRGMkv
+	 53k4ZgTYMvPuUgRVCurzELrDMr2Pr6ASlc9hMpwnbnjjw5LkZfc/KwHvVVrrmxq5fK
+	 CmR2gK9OSiOZg==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] md/raid1: skip no-op reshape and reject reshape during recovery
-Message-ID: <16173f25-110d-4055-b76c-e8f00b9aef3c@mail.kernel.org>
+Cc: krystianmkaniewski@gmail.com, nogikh@google.com, syzbot@lists.linux.dev
+Subject: [PATCH RFC v2] f2fs: initialize io_sleep_time in get_lock_elapsed_time()
+Message-ID: <03110963-64b7-4e54-b4ad-bdb9630a9461@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,92 +55,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Mon, 28 Dec 2026 14:19:02 +0000 (UTC)
+Date: Mon, 28 Dec 2026 14:39:01 +0000 (UTC)
 
-Writing to the layout or chunk_size sysfs attributes unconditionally calls
-mddev->pers->check_reshape(), which for RAID1 invokes raid1_reshape().
-Because raid1_reshape() does not return early when delta_disks is zero or
-reject an active recovery or resync, a no-op write (such as writing 0 when
-layout and chunk_sectors are already 0) reallocates conf->r1bio_pool and
-conf->mirrors and frees the old conf->mirrors array. Although
-raid1_reshape() calls freeze_array(conf, 0) first, get_unqueued_pending()
-subtracts conf->nr_queued[] from conf->nr_sync_pending and
-conf->nr_pending[], so sync r1bios queued on conf->retry_list via
-reschedule_retry() cancel out nr_sync_pending and allow freeze_array() to
-return immediately. Since raid1d() does not check conf->array_frozen, it
-can dequeue a sync r1bio and read conf->mirrors[i].rdev in
-sync_request_write() after raid1_reshape() has freed conf->mirrors,
-triggering a KASAN slab-use-after-free.
+When CONFIG_TASK_DELAY_ACCT is enabled, get_lock_elapsed_time() leaves
+ts->io_sleep_time untouched if current->delays is NULL. This is the common
+case because delay accounting is disabled by default at fork time, and
+allocation in __delayacct_tsk_init() can also fail. As a result, both the
+start sample (passed to the f2fs_down_*_trace() helpers in a
+stack-allocated struct f2fs_lock_context) and the end sample (a stack-local
+variable in trace_lock_elapsed_time_end()) can retain uninitialized stack
+data. When the f2fs_lock_elapsed_time tracepoint is enabled and a lock is
+held longer than max_lock_elapsed_time, computing the io_sleep and other
+fields triggers a KMSAN uninit-value report in
+trace_lock_elapsed_time_end().
 
-In raid1_reshape(), return 0 when mddev->delta_disks is 0 and return -EBUSY
-when MD_RECOVERY_RUNNING or MD_RESYNCING_REMOTE is set in mddev->recovery.
-These checks prevent reallocating or freeing conf->mirrors and
-conf->r1bio_pool on no-op calls, disallow reshaping while a sync thread is
-active (matching update_raid_disks()), and avoid calling md_allow_write()
-or allocating resources unnecessarily. In layout_store() and
-chunk_size_store(), only stage the new value and invoke check_reshape()
-when n differs from mddev->new_layout or (n >> 9) differs from
-mddev->new_chunk_sectors, respectively.
+Initialize ts->io_sleep_time to 0 in get_lock_elapsed_time() when
+current->delays is NULL. Because get_lock_elapsed_time() is the sole writer
+of struct f2fs_time_stat, this covers both samples without changing
+callers, reporting 0 for io_sleep_time and matching kernels without
+CONFIG_TASK_DELAY_ACCT.
 
-Comparing against mddev->new_layout and mddev->new_chunk_sectors rather
-than the active layout and chunk_sectors preserves reverting a staged
-reshape parameter back to the active value on personalities that support
-staged reshapes. Placing the new guards in raid1_reshape() after checking
-chunk_sectors, layout, and level ensures invalid change requests still
-reset the new_* fields and return -EINVAL even during recovery.
-
-Fixes: 50ac168a6e0a ("md: merge reconfig and check_reshape methods.")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+cca8e7b69dbd337f4e89@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cca8e7b69dbd337f4e89
-Link: https://syzkaller.appspot.com/ai_job?id=8108b35c-6a03-4a48-96e3-e5220c5bdca5
-To: <linux-raid@vger.kernel.org>
-To: "Song Liu" <song@kernel.org>
-To: "Yu Kuai" <yukuai@fygo.io>
-To: "NeilBrown" <neilb@suse.de>
-Cc: "Li Nan" <magiclinan@didiglobal.com>
-Cc: "Xiao Ni" <xiao@kernel.org>
+Fixes: 79b3cebc70fc ("f2fs: add lock elapsed time trace facility for f2fs rwsemphore")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+026667137bdee0b9e030@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=026667137bdee0b9e030
+Link: https://syzkaller.appspot.com/ai_job?id=717585ac-01c6-412a-8177-ee37bc982c6c
+To: "Chao Yu" <chao@kernel.org>
+To: "Jaegeuk Kim" <jaegeuk@kernel.org>
+To: <linux-f2fs-devel@lists.sourceforge.net>
 
 ---
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a..b019d6153 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -4396,7 +4396,7 @@ layout_store(struct mddev *mddev, const char *buf, size_t len)
- 			err = -EBUSY;
- 		else if (!md_is_rdwr(mddev))
- 			err = -EROFS;
--		else {
-+		else if (n != mddev->new_layout) {
- 			mddev->new_layout = n;
- 			err = mddev->pers->check_reshape(mddev);
- 			if (err)
-@@ -4509,7 +4509,7 @@ chunk_size_store(struct mddev *mddev, const char *buf, size_t len)
- 			err = -EBUSY;
- 		else if (!md_is_rdwr(mddev))
- 			err = -EROFS;
--		else {
-+		else if ((n >> 9) != mddev->new_chunk_sectors) {
- 			mddev->new_chunk_sectors = n >> 9;
- 			err = mddev->pers->check_reshape(mddev);
- 			if (err)
-diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 894efb50c..71fe79ec3 100644
---- a/drivers/md/raid1.c
-+++ b/drivers/md/raid1.c
-@@ -3313,6 +3313,13 @@ static int raid1_reshape(struct mddev *mddev)
- 		return -EINVAL;
- 	}
- 
-+	if (mddev->delta_disks == 0)
-+		return 0;
-+
-+	if (test_bit(MD_RECOVERY_RUNNING, &mddev->recovery) ||
-+	    test_bit(MD_RESYNCING_REMOTE, &mddev->recovery))
-+		return -EBUSY;
-+
- 	if (!mddev_is_clustered(mddev))
- 		md_allow_write(mddev);
+v2:
+- Rewrote the commit description to be shorter and clearer, correcting the
+reference to the f2fs_down_*_trace() helpers.
+- Removed the duplicate, line-wrapped Fixes: tag from the commit
+description body.
+
+v1:
+https://lore.kernel.org/all/35e9d2ab-ed29-4b49-80e6-09ad44fb25c8@mail.kernel.org/T/
+---
+diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
+index 5c5b45d3c..83909116b 100644
+--- a/fs/f2fs/checkpoint.c
++++ b/fs/f2fs/checkpoint.c
+@@ -34,8 +34,7 @@ static inline void get_lock_elapsed_time(struct f2fs_time_stat *ts)
+ 	ts->runnable_time = current->sched_info.run_delay;
+ #endif
+ #ifdef CONFIG_TASK_DELAY_ACCT
+-	if (current->delays)
+-		ts->io_sleep_time = current->delays->blkio_delay;
++	ts->io_sleep_time = current->delays ? current->delays->blkio_delay : 0;
+ #endif
+ }
  
 
 
