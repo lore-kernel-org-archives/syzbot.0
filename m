@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576844;
-	b=SrA6Pw/kH18wJ8joB7g+kXG4KLrsngNlAcEzOajkTBgR0g57dMjWFmM46WIyIB3Y1TIy
-	 HAxKED0f6mj8y+Ac6qkGCywKUso/onxCcscqXrfx+l9Jx9/fW5fSmLQ0bQ1hLjm4Kx+dM
-	 L08B7JBCD0ZEKKFH1UXXJI5tHiBwk1W89GvcWqo0Q2LA62BF5IaXUPjLAH6d5IMbCdbgw
-	 2e1V2xtfeo4ocdJS68CNDXi/ojttzdqNqQdToddfJQ3jFu1b3w+eehN7t/msYqS146dy/
-	 PEe2o+Mk1Vc/SzSFMPomoapS6sHSGvfXmCUncOP0StIiuJMMEXy7LDOlIIJmJmti7Vg==
+	t=1798582842;
+	b=042sOqAQH5/Yek2WDNJd505/qD/mrVe7dNv1QxxpKOrNI3CJeofnRKjla4TPY3I+kriL
+	 5K1xwBd35aSQHwQ8huZht/mrfd27i3c+XRTLff066BbLdUiRD1XuAzOY/sp9qW36wfX2d
+	 2bAqwAiiGEX2WV2Uwmv1OqAnNvoGvO2tm6bSzC3bzZdnkTeJmdxF1dX/rfqvCXFmQqpqX
+	 JvkR0mKB0SR/NbuDCzk+MnG4VuEYA6lDtExNoeXSTKq3N8P0KaHtyBhMJSoiUx/Z1mix2
+	 yzRdQ565kmMkSccOZnHSoPQNA0Z1iRgHZ8JsC5odubm4mXis5m6bfOxrSO8kO0bKyaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576844;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=PxSnMCfWn75jY1tZDJQN0WKw8j8Yi5/BPE5BhU5cNBI=;
-	b=TeYEnQIRaqT8k3A9NJpoRqNDfrbDhiBWH+fXWa7arHJeRZA+4rYzNhw/+di8CocSxTYF
-	 pFdZGDUiK8HV0zLcP4MtKqUoljL0YcE4dNJOYAfyEqeP5BQPYl60MYz24L04Wq7LUYzFB
-	 xZ1wv4X4NSCsu0gAGV+a9//HUB++b5/GtwKaGyAWUDI4JHvjpP3ML7rU4LdvitYYZKgON
-	 OqOY00Na15k3V9q+txSrhAaNY2T3q5OUsUmidMhUDQh3irIQBHRtVJSdRciZbGtDBK1B4
-	 4Di4WPVsEXfjlGaxuUbzN6Ug6zpXycGVhg/Uy+po03zg9jyVlAjgQmFCoyLF6U1+LVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582842;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=jDQJGTlnZP+wEIFO6jQoBbFDGs2vB1HMKl26ADhSTdc=;
+	b=tIEmfDx/5vyDv+nmAVbb3dxS2njuRv+W6Fj9Lze0Hbf8hU1bihtCKNFath0Z3w620Xzm
+	 tZ0GI15Odn2xP8MeBFaKsGAN7pOkVWS05y1rSyOLpazU5yJzIj/FjVJOk//yHV/X8pfDb
+	 bPPBcwFkSJBVY5NiKM5J6aSiX05o2rdx78Yjb1Fm9mUD/7e4C55zC1ecKJyK0sB2m19az
+	 x8go/kWgp/9rDOsLz/1ok28zn0aJqyyjUo07+pm7Txx6ROOHy/YgprkVfUF0tMniuSqhQ
+	 ghqZYd2DdnXxink4PE8srmt/v/kzuYKSD8guvDq22DOnC0Zi2f/Gu9K0VxJ3HjpVNNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bad6XJty;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E276A606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 20:40:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bad6XJty
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6C4F11F000D9;
-	Tue, 29 Dec 2026 20:40:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576843;
-	bh=PxSnMCfWn75jY1tZDJQN0WKw8j8Yi5/BPE5BhU5cNBI=;
-	h=From:To:Cc:Subject:Date;
-	b=Bad6XJtyK/N3S65TsK0gmlKogX6oWw55CU8mu+0dIrgbZ4iqN4F54rRjklAl19YYL
-	 PlPumtDxNtHwATn6+bxprtdd5mOgAGflKR6sPKk7Xqyia//feQdF+D6zq699ZVpdZ9
-	 /ltQX6q904v1b70ymco+w96x3XDmKZC5YyH28qgwyMxEaEFsAjT3XMSNMF4HYWAbWA
-	 xs4r5LC2vi3++jGkQazemvhH7cqCH5Bs7nAR/mScMFyaDKO5LL5me5VquKo4/y8NOw
-	 QZ13ON79P6jLjMZuHWrKDf/+sxuwnY8w3+6K4lgX1wDjOOHK6LBqz3hp6HfOtFSonK
-	 nAV1EdSlH0Otg==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] smb: client: fix double credit return race on send failure
-Message-ID: <06865800-aaef-4379-9351-25380a7a1843@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7ED606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 22:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7ED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86656b46b0cso3926894a34.3
+        for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 14:20:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798582841; x=1799187641;
+        h=content-type:cc:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jDQJGTlnZP+wEIFO6jQoBbFDGs2vB1HMKl26ADhSTdc=;
+        b=IYkO99Sl77nEfG8QOpu/1+sTb86Ts/FnldFk2Le+OVYsOjTb1pg+Vb/e3DzUbVihI9
+         xchnFQU3xmenBWFUgdpOCSn8TbbfzlpKsQNaCH5umW4lHBe4l9ZPlkgeZ0eXbGC57SaB
+         wFTn1KrBwj388BnKCsiCIHZhb8t2PLiHJ5lz3+6CcT07qMfnZFNdC5V0ihBUrdzo+F5Q
+         YQWVHVpJJjvFtmYXQgOHQVP4bXPkvV1ZweGrDUpArj3hzjdmbGMT64WykP2N3jEXC10N
+         Rss7TKL2685xl7QRuRvKZhnNCHc9aCOiyvurEVC4ykr6UOHB766IhcaZkSDhC+RU+6MV
+         BZiA==
+X-Gm-Message-State: AB4q+uHaQnh/UY1i4CvD1bTarZrRZK3EQUplbQmFny2a8Txd8JL4Bi+p
+	SaDngiROMTXghyF+jk5K0QkaccKyHl9mcUQoNrTDBPTwqUOaTMbjkMRAx/2u2H3U2giPzNI6MaB
+	MrXtuof2DnNo+YhW+DDq+MxDFkKcF3y9sk+KyQhWp7P5tARGgs8k5MyK9qXo=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,293 +57,117 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 20:40:43 +0000 (UTC)
+X-Received: by 2002:a05:6808:150c:b0:585:78c:61da with SMTP id
+ 5614622812f47-5899dccf07bmr19160306b6e.24.1798582841200; Tue, 29 Dec 2026
+ 14:20:41 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:20:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b343239.00b9346b.be1cf.076c.GAE@google.com>
+Subject: [moderation/CI] Re: io_uring/net: pass on the wakeup when a polled
+ accept fails
+From: syzbot ci <syzbot+ci2ad68b24812dd230@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-A send failure in compound_send_recv() can return credits twice and trigger
-the WARN_ON_ONCE(server->in_flight == 0) warning in smb2_add_credits(),
-followed by an underflow of the unsigned server->in_flight counter. Because
-allocate_mid() and smb2_get_mid_entry() add a MID to server->pending_mid_q
-before setup, signing, and smb_send_rqst() complete, receive and teardown
-paths (cifs_demultiplex_thread(), is_smb_response(), and
-clean_demultiplex_info()) can look up or drain the MID without holding
-cifs_server_lock() and run mid_execute_callback(). When smb_send_rqst()
-fails (for example, on a TCP reset), delete_mid() neither checks nor clears
-mid->callback, so both mid_execute_callback() and the unconditional
-add_credits() call in compound_send_recv() can decrement server->in_flight
-for the same request. The same race exists for CIFS_NO_SRV_RSP requests,
-partial compound setup_request() failures, and the reverse ordering where a
-find-mid lookup takes a reference before dequeue_mid() sets deleted_from_q.
-In cifs_call_async(), a concurrent callback can also free the MID and
-callback data or return credits while the sender is handling a failed
-smb_send_rqst().
+syzbot ci has tested the following series
 
-Add mid_clear_callback() in fs/smb/client/cifsglob.h to atomically read and
-clear mid->callback under mid->mid_lock, pairing with
-mid_execute_callback() so at most one side owns callback execution and
-credit accounting. Defer pending_mid_q insertion until after requests are
-fully initialized: initialize qhead in alloc_mid() and
-smb2_mid_entry_alloc(), remove list insertion from allocate_mid() and
-smb2_get_mid_entry(), and switch signing and partial setup_request() error
-paths from delete_mid() to release_mid(). In compound_send_recv(), queue
-the MIDs as a batch only after setting mid_state and callbacks, and for
-CIFS_NO_SRV_RSP skip queuing and mark deleted_from_q = true.
+[v1] io_uring/net: pass on the wakeup when a polled accept fails
+https://lore.kernel.org/all/20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk
+* [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
 
-On send failure in compound_send_recv(), call mid_clear_callback() before
-delete_mid() while still holding the MID reference. Zero credits[i].value
-for any MID whose callback was already claimed, revert the current MID and
-sequence number only if at least one MID was cancelled, and use
-add_credits_and_wake_if() instead of add_credits() because add_credits()
-unconditionally decrements server->in_flight even when credits->value is
-zero. Also restore checking mid->callback under mid->mid_lock instead of
-mid_state in the interrupted-wait cancellation loop.
+and found the following issue:
+general protection fault in sock_from_file
 
-In cifs_call_async(), record the send timestamp and take a local reference
-with smb_get_mid() before queuing the MID onto pending_mid_q, releasing it
-with release_mid() before unlocking the server so the MID cannot be freed
-before the error path inspects it. On send failure, call
-mid_clear_callback(): if it returns true, revert the MID and sequence
-number and call delete_mid() so the sender returns credits and reports the
-error; otherwise reset rc to 0 so neither cifs_call_async() nor its callers
-double-return credits or touch callback data already owned by the callback.
+Full report is available here:
+https://ci.syzbot.org/series/0ed69de2-363f-4c2d-8f22-7a56c57aa8f9
 
-Fixes: ee258d79159a ("CIFS: Move credit processing to mid callbacks for SMB3")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+e039d4778555b520754a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e039d4778555b520754a
-Link: https://syzkaller.appspot.com/ai_job?id=28657f0f-31b0-4290-9b0f-dbb097c6987a
-To: "Namjae Jeon" <linkinjeon@kernel.org>
-To: <linux-cifs@vger.kernel.org>
-To: "Paulo Alcantara" <pc@manguebit.org>
-To: <samba-technical@lists.samba.org>
-To: "Pavel Shilovsky" <pshilov@microsoft.com>
-Cc: "Bharath SM" <bharathsm@microsoft.com>
-Cc: "Ronnie Sahlberg" <ronniesahlberg@gmail.com>
-Cc: "Shyam Prasad N" <sprasad@microsoft.com>
-Cc: "Tom Talpey" <tom@talpey.com>
+***
+
+general protection fault in sock_from_file
+
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      3ef2b935f9cb583f7d01718962dcb6e136f76335
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/061caca4-4fec-491f-af27-3032b12cae5c/config
+AI triage: https://ci.syzbot.org/findings/632b5dcc-61e1-4dd3-bd01-d27b85867747/triage_trajectory
+
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000000b: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+CPU: 0 UID: 0 PID: 10156 Comm: syz.2.1102 Tainted: G             L       syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:sock_from_file+0x26/0x70
+Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
+RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
+RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
+RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
+R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
+R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
+FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000110c39085b CR3: 000000010edb6000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ io_accept_fail+0xf2/0x210
+ io_req_defer_failed+0x1fd/0x410
+ tctx_task_work_run+0x853/0xd10
+ tctx_task_work+0x3f/0x60
+ task_work_run+0x1d9/0x260
+ __io_run_task_work+0x368/0x4d0
+ io_uring_try_cancel_requests+0x584/0x640
+ io_uring_cancel_generic+0x769/0xd20
+ do_exit+0x390/0x2430
+ do_group_exit+0x22d/0x2f0
+ get_signal+0x1214/0x12d0
+ arch_do_signal_or_restart+0xbb/0x860
+ exit_to_user_mode_loop+0x10e/0x770
+ do_syscall_64+0x336/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f33ff5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f340047d0e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
+RAX: 0000000000000001 RBX: 00007f33ff835fa8 RCX: 00007f33ff5a9c99
+RDX: 00000000000f4240 RSI: 0000000000000081 RDI: 00007f33ff835fac
+RBP: 00007f33ff835fa0 R08: 3fffffffffffffff R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f33ff836038 R14: 00007ffe795a7e20 R15: 00007ffe795a7f08
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:sock_from_file+0x26/0x70
+Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
+RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
+RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
+RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
+R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
+R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
+FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f26a23fe2f8 CR3: 000000010edb6000 CR4: 00000000000006f0
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 3bfa9b1ba..e562f1f39 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -2356,6 +2356,23 @@ static inline void mid_execute_callback(struct TCP_Server_Info *server,
- 		callback(server, mid);
- }
- 
-+/*
-+ * Atomically disarm mid callback without executing it.
-+ * Returns true if the caller claimed ownership of the callback, or false if
-+ * mid_execute_callback() already claimed it.
-+ */
-+static inline bool mid_clear_callback(struct mid_q_entry *mid)
-+{
-+	mid_callback_t callback;
-+
-+	spin_lock(&mid->mid_lock);
-+	callback = mid->callback;
-+	mid->callback = NULL;
-+	spin_unlock(&mid->mid_lock);
-+
-+	return callback != NULL;
-+}
-+
- #define CIFS_REPARSE_SUPPORT(tcon) \
- 	((tcon)->posix_extensions || \
- 	 (le32_to_cpu((tcon)->fsAttrInfo.Attributes) & \
-diff --git a/fs/smb/client/smb1transport.c b/fs/smb/client/smb1transport.c
-index 42e95cc1b..2c0766e1b 100644
---- a/fs/smb/client/smb1transport.c
-+++ b/fs/smb/client/smb1transport.c
-@@ -45,6 +45,7 @@ alloc_mid(const struct smb_hdr *smb_buffer, struct TCP_Server_Info *server)
- 
- 	temp = mempool_alloc(&cifs_mid_pool, GFP_NOFS);
- 	memset(temp, 0, sizeof(struct mid_q_entry));
-+	INIT_LIST_HEAD(&temp->qhead);
- 	refcount_set(&temp->refcount, 1);
- 	spin_lock_init(&temp->mid_lock);
- 	temp->mid = get_mid(smb_buffer);
-@@ -95,9 +96,6 @@ static int allocate_mid(struct cifs_ses *ses, struct smb_hdr *in_buf,
- 	*ppmidQ = alloc_mid(in_buf, ses->server);
- 	if (*ppmidQ == NULL)
- 		return -ENOMEM;
--	spin_lock(&ses->server->mid_queue_lock);
--	list_add_tail(&(*ppmidQ)->qhead, &ses->server->pending_mid_q);
--	spin_unlock(&ses->server->mid_queue_lock);
- 	return 0;
- }
- 
-@@ -200,7 +198,7 @@ cifs_setup_request(struct cifs_ses *ses, struct TCP_Server_Info *server,
- 		return ERR_PTR(rc);
- 	rc = cifs_sign_rqst(rqst, server, &mid->sequence_number);
- 	if (rc) {
--		delete_mid(server, mid);
-+		release_mid(server, mid);
- 		return ERR_PTR(rc);
- 	}
- 	return mid;
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index 7c4b5faf9..bcb7858ae 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -625,6 +625,7 @@ smb2_mid_entry_alloc(const struct smb2_hdr *shdr,
- 
- 	temp = mempool_alloc(&cifs_mid_pool, GFP_NOFS);
- 	memset(temp, 0, sizeof(struct mid_q_entry));
-+	INIT_LIST_HEAD(&temp->qhead);
- 	refcount_set(&temp->refcount, 1);
- 	spin_lock_init(&temp->mid_lock);
- 	temp->mid = le64_to_cpu(shdr->MessageId);
-@@ -687,9 +688,6 @@ smb2_get_mid_entry(struct cifs_ses *ses, struct TCP_Server_Info *server,
- 	*mid = smb2_mid_entry_alloc(shdr, server);
- 	if (*mid == NULL)
- 		return -ENOMEM;
--	spin_lock(&server->mid_queue_lock);
--	list_add_tail(&(*mid)->qhead, &server->pending_mid_q);
--	spin_unlock(&server->mid_queue_lock);
- 
- 	return 0;
- }
-@@ -743,7 +741,7 @@ smb2_setup_request(struct cifs_ses *ses, struct TCP_Server_Info *server,
- 	rc = smb2_sign_rqst(rqst, server);
- 	if (rc) {
- 		revert_current_mid_from_hdr(server, shdr);
--		delete_mid(server, mid);
-+		release_mid(server, mid);
- 		return ERR_PTR(rc);
- 	}
- 
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index ea1f4fe42..c9371cf0f 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -748,25 +748,38 @@ cifs_call_async(struct TCP_Server_Info *server, struct smb_rqst *rqst,
- 	mid->handle = handle;
- 	mid->mid_state = MID_REQUEST_SUBMITTED;
- 
-+	/*
-+	 * Need to store the time in mid and take a local reference before
-+	 * queuing and calling I/O. For call_async, an I/O response may come
-+	 * back, execute the callback, and drop the initial ref on another
-+	 * thread.
-+	 */
-+	cifs_save_when_sent(mid);
-+	smb_get_mid(mid);
-+
- 	/* put it on the pending_mid_q */
- 	spin_lock(&server->mid_queue_lock);
- 	list_add_tail(&mid->qhead, &server->pending_mid_q);
- 	spin_unlock(&server->mid_queue_lock);
- 
--	/*
--	 * Need to store the time in mid before calling I/O. For call_async,
--	 * I/O response may come back and free the mid entry on another thread.
--	 */
--	cifs_save_when_sent(mid);
- 	rc = smb_send_rqst(server, 1, rqst, flags);
- 
- 	if (rc < 0) {
--		revert_current_mid(server, mid->credits);
--		server->sequence_number -= 2;
--		delete_mid(server, mid);
-+		if (mid_clear_callback(mid)) {
-+			revert_current_mid(server, mid->credits);
-+			server->sequence_number -= 2;
-+			delete_mid(server, mid);
-+		} else {
-+			/*
-+			 * mid_execute_callback() already claimed the callback,
-+			 * which owns the initial mid ref, credits, and cbdata.
-+			 */
-+			rc = 0;
-+		}
- 		cond_sock_shutdown(server);
- 	}
- 
-+	release_mid(server, mid);
- 	cifs_server_unlock(server);
- 
- 	if (rc == 0)
-@@ -989,7 +1002,7 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 		if (IS_ERR(mid[i])) {
- 			revert_current_mid(server, i);
- 			for (j = 0; j < i; j++)
--				delete_mid(server, mid[j]);
-+				release_mid(server, mid[j]);
- 			cifs_server_unlock(server);
- 
- 			/* Update # of requests on wire to server */
-@@ -1011,18 +1024,37 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 		else
- 			mid[i]->callback = cifs_compound_last_callback;
- 	}
-+
-+	if (!(flags & CIFS_NO_SRV_RSP)) {
-+		spin_lock(&server->mid_queue_lock);
-+		for (i = 0; i < num_rqst; i++)
-+			list_add_tail(&mid[i]->qhead, &server->pending_mid_q);
-+		spin_unlock(&server->mid_queue_lock);
-+	} else {
-+		for (i = 0; i < num_rqst; i++)
-+			mid[i]->deleted_from_q = true;
-+	}
-+
- 	rc = smb_send_rqst(server, num_rqst, rqst, flags);
- 
- 	for (i = 0; i < num_rqst; i++)
- 		cifs_save_when_sent(mid[i]);
- 
- 	if (rc < 0) {
--		revert_current_mid(server, num_rqst);
--		server->sequence_number -= 2;
-+		unsigned int cancelled = 0;
-+
- 		for (i = 0; i < num_rqst; i++) {
-+			if (mid_clear_callback(mid[i]))
-+				cancelled++;
-+			else
-+				credits[i].value = 0;
- 			delete_mid(server, mid[i]);
- 			cancelled_mid[i] = true;
- 		}
-+		if (cancelled) {
-+			revert_current_mid(server, cancelled);
-+			server->sequence_number -= 2;
-+		}
- 		cond_sock_shutdown(server);
- 	}
- 
-@@ -1034,7 +1066,7 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 	 */
- 	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
- 		for (i = 0; i < num_rqst; i++)
--			add_credits(server, &credits[i], optype);
-+			add_credits_and_wake_if(server, &credits[i], optype);
- 		goto out;
- 	}
- 
-@@ -1084,8 +1116,7 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 			send_cancel(ses, server, &rqst[i], mid[i], xid);
- 			spin_lock(&mid[i]->mid_lock);
- 			mid[i]->wait_cancelled = true;
--			if (mid[i]->mid_state == MID_REQUEST_SUBMITTED ||
--			    mid[i]->mid_state == MID_RESPONSE_RECEIVED) {
-+			if (mid[i]->callback) {
- 				mid[i]->callback = cifs_cancelled_callback;
- 				cancelled_mid[i] = true;
- 				credits[i].value = 0;
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
+The email will later be sent to:
+[axboe@kernel.dk io-uring@vger.kernel.org]
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+If the report looks fine to you, reply with:
+#syz upstream
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+If the report is a false positive, reply with
+#syz invalid
+
