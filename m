@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517972;
-	b=yU3B9/fRMMsNaAF2WpKDlnd1ZA1cWAb9T2M7a1hL+A8GSD/Teer2EE5JI19CZiHSGmId
-	 3Zjz5pRqRrRwaqB6jJY2wd0yU8SzOPOoBo38mq1/PO+EVfsJvNkQn3iyopIlCDb0PHMIR
-	 I8TTgd7Q506lCe3EocAQ4sF/fsTQj1WJdhzzceyQylhqF/xAB/JF7aujyGMKRHYtwAd2z
-	 7tHPQIf44vxZ18C56yt9CrdFu52XJ25v53H5PK0W9w7mYD5wqLFPcDgZXFd9R75fgQXdO
-	 GOseuibsKvQ4GhbsYZGJXVc0Gxv5AKVL0ve1Wez1iDCypb8G4ZSJQCibgdYbesWFbAQ==
+	t=1798526731;
+	b=OHUBuqjLkq1dDzwdG7dKB83BpZPBVIjqkh6yHvXAhvFlzcR3MH36d3oAF0CZ+z+RmdQa
+	 B3fhJjibN6m2BWY+r2xzA1qPHJFp6DjJLKbObu36sQg4UJaSG02B6plvZcHnwLsXdrLXF
+	 EdOk8GxJDcmcTJgkIKd/94YIa428FXnMqCMNAc+pkYxpOKor4bJZfbw+GRDKtMaSvZk+U
+	 EnTgUUos63YDUTpZ5sKW58tU8k+0s2eRZ7T992VJN+FBtesjlVBnx+6he0NzcPsZ4yUcs
+	 ixulSX8WomJ3UX5BBpqn9UoT9K9Zx2fE/cn9VJZBOIptsNmQXSUeIn9qGZNTEko6HfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526731;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=q41Lh7ukWRmHjqOzySiqTQkE5GVwKukB7kReFwnHO4A=;
-	b=MBOyW4CsPGxPpHcGxWPAkhOWjPg4eZumlvyTHuzvWMHv6mzdEfPih/LoGiKfxpvpVL1Z
-	 F3ONw4SapLybaf5+bX9f3OL83sirWm7LDqWhe4gPjo+NTbrJefQ906TKQ1Kd6avnn2Q8Z
-	 VYbGWvMn7HnJGRYG4hYMPDe6s07gY/DDZc0PHf1Rhwzxn8WcYWNb46y8OQmJ43qVguy7q
-	 /QHISpyw7cTz7eJag3dAwFocbgXlrfbOGYnMQdiUd7TcQ6vzRjeEogALrWtnHNspe2WQA
-	 nXMtefVE4dK22g2g2B/ufR9R6RHEb3FgL2SyHM0a8HAPflFoh21cmGp0bT/3SKI26HQ==
+	bh=1BhyhocVyAs3QVbD+anQqQGuiUiy2OmTAZgAj7cHzSY=;
+	b=ZnkBVWClGpk+FtD4ar5OOHL7hYhPo3LIeIFXZANJKMOwh66wDQkfTtRCfbeXd3x5Jc5E
+	 0qkcG2/FCb7tadCrigYj8Hfdcd5lx5bYe71pbC7UgmUZQCLnvBFOrQNoBddQDO1L1VlSW
+	 jt7swUygHrQ0PF/w6OrRSYGa/hdH1uMMenMMxIrETUclVqNFmrOYnSGMNSxpg2h6pWDdl
+	 dMn6ZEyHYqzYj7Pd0UQTbeVyFTIHsprP9iRp3BKNu2nYfr08fIq2thfXTAxL4ydSLzhqT
+	 lKMyG/Uim2DnWXzzHeWqGtkgJAnWbZHCWI3yn36MIgCTU+R54oTT9fFp/gtqTq7nUIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPmoMgQ1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiAcuOOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2022D606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 04:19:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DE1BE606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 06:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPmoMgQ1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E2A71F000D9;
-	Tue, 29 Dec 2026 04:19:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GiAcuOOD
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5FEB91F000D9;
+	Tue, 29 Dec 2026 06:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798517971;
-	bh=q41Lh7ukWRmHjqOzySiqTQkE5GVwKukB7kReFwnHO4A=;
+	s=k20260515; t=1798526731;
+	bh=1BhyhocVyAs3QVbD+anQqQGuiUiy2OmTAZgAj7cHzSY=;
 	h=From:To:Cc:Subject:Date;
-	b=nPmoMgQ1t3rWc2QLGyGSOZzImYD2jhINkVZUt5SSXsO6YWcRLLteogESke1J+vTR0
-	 WgGdHoIdbOpvsISevl+WAep9Qi6TyriLTDeavtI9QNJGa5gi1Yfm/Sm61IfRRaTPLp
-	 PmRGg1Dsr1pZ7guuMn/Eu28JGlmXCK+IXOnPw3/7AsqSrcvNBhtyXV2K+irA6IKqcP
-	 iGjhe+8uGbC9djVIjUdERbpGHp3/VStBbdfc0tqMbQOVTGIYJgIbNwyyCbk186Jt8M
-	 7Y4M6i5gpOJ/u3qJlemNQIO4+v/AFZnLhVuZHGvZrXhbMwI20JFcbey3nzHPhlMB3F
-	 9kytZeM73wZpA==
+	b=GiAcuOODmjiEurFCF9WmpvxLTjYL8WrZ6fhSL7XovWfUc+O0+ruIgWPEdD8jZ6N3G
+	 KDQdchzkNrLY2m122Wm1SkXzA4fVQwR1zaapIyi5HS4Q1piV+DBHZAB+hgZ+U4Z4kK
+	 eO2sia73fV9BS7JMwbE4PGCRsBm54kjUXH9whM6Ek8JOWZpSWpxxgyVHyqR+Vu8vkb
+	 z9YrRWXBIzOiW9LlfjN+Tb79lVlnPXXddWXTtdSUnyH3Q2DoQSp+ucpswRd1BmocQh
+	 1vPhRX1fph0h1mzwrV/P7Va11HKadOMgYiv+qqtje5HJLLI3XIXKLzTpVGdmHqJG9z
+	 UFuGEdlQA7PFw==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] tipc: validate header and payload lengths in tipc_disc_rcv()
-Message-ID: <6a43da52-44ea-43d4-b673-ab892ae8ee8e@mail.kernel.org>
+Subject: [PATCH RFC] jfs: zero-initialize struct lrd before writing log records
+Message-ID: <8bad5b47-b9c1-4b9c-86bd-77466c46d5c9@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,125 +55,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 04:19:31 +0000 (UTC)
+Date: Tue, 29 Dec 2026 06:45:31 +0000 (UTC)
 
-Before dispatching a non-sequenced LINK_CONFIG discovery packet to
-tipc_disc_rcv(), tipc_rcv() only calls tipc_msg_validate(), which ensures
-the header size is between MIN_H_SIZE (24 bytes) and MAX_H_SIZE (60 bytes)
-and that skb->len covers msg_size(hdr). It does not verify that the
-discovery header is MAX_H_SIZE bytes long or that the payload contains a
-16-byte node identifier when TIPC_NODE_ID128 is set in
-msg_node_capabilities(hdr). As a result, tipc_disc_rcv() reads
-discovery-only header fields such as msg_peer_net_hash(hdr) and
-msg_sugg_node_addr(hdr) before skb_linearize() or any discovery length
-check, can read past a short header via msg_media_addr(hdr), and copies
-NODE_ID_LEN (16) bytes from beyond the message via msg_node_id(hdr) when
-TIPC_NODE_ID128 is set. Passing the resulting uninitialized peer_id through
-tipc_node_check_dest() and tipc_node_create() into tipc_nodeid2string()
-triggers "BUG: KMSAN: uninit-value in tipc_nodeid2string".
+In lmLogInit(), the stack-allocated struct lrd is only partially
+initialized when writing the initial LOG_SYNCPT record: logtid, backchain,
+type, length, and log.syncpt.sync are set, while aggregate (4 bytes) and
+the remaining 16 bytes of the 20-byte log union are left uninitialized.
+lmWriteRecord() unconditionally copies all LOGRDSIZE (36) bytes of struct
+lrd into the log page buffer via memcpy(), leaking uninitialized kernel
+stack bytes to the underlying block device. When a JFS image is mounted
+over a loop device backed by a shmem file, those uninitialized bytes
+propagate into the backing shmem folio and trigger a KMSAN uninit-value
+report when zswap compresses the folio during pageout:
 
-Defer all message header reads in tipc_disc_rcv() until after
-skb_linearize(skb) and reject packets where msg_hdr_sz(hdr) != MAX_H_SIZE
-by freeing the skb and returning. When TIPC_NODE_ID128 is set, verify that
-msg_data_sz(hdr) >= NODE_ID_LEN before copying peer_id, also freeing the
-skb and returning on failure. Also defer reading tn->legacy_addr_format
-until just before it is passed to tipc_in_scope().
+BUG: KMSAN: uninit-value in check_template
+ check_template
+ process_next
+ sw842_compress
+ crypto842_scompress
+ scomp_acomp_comp_decomp
+ scomp_acomp_compress
+ crypto_acomp_compress
+ zswap_compress
 
-Gating the NODE_ID_LEN check on TIPC_NODE_ID128 preserves compatibility
-with legacy peers that send a MAX_H_SIZE header with no node ID payload and
-fall back to formatting src into peer_id. Checking msg_data_sz(hdr)
-prevents trailing link-layer padding beyond msg_size(hdr) from bypassing
-the check, while tipc_msg_validate() has already ensured that msg_size(hdr)
->= msg_hdr_sz(hdr) and skb->len >= msg_size(hdr).
+Other struct lrd producer sites share the same incomplete initialization.
+lmLogSync() and lmLogShutdown() leave aggregate and the unused portion of
+log uninitialized on the stack for LOG_SYNCPT records, logMOUNT() leaves
+the entire log union uninitialized for LOG_MOUNT records, and txCommit()
+only sets cd.lrd.logtid and cd.lrd.backchain, relying on txLog() helpers
+that do not populate every union field for all record types (such as when
+xtLog() writes a LOG_UPDATEMAP record with LOG_FREEXADLIST). In addition,
+lmLogFormat() constructs the initial LOG_SYNCPT record directly in
+bp->l_ldata after reusing the buffer from formatting struct logsuper,
+leaving leftover logsuper bytes in aggregate and the unused part of log.
 
-Fixes: 25b0b9c4e835 ("tipc: handle collisions of 32-bit node address hash values")
+Zero-initialize struct lrd with memset() before populating its fields in
+lmLogSync(), lmLogInit(), lmLogShutdown(), lmLogFormat(), logMOUNT(), and
+txCommit(). This guarantees all 36 bytes of every log record descriptor are
+initialized before being copied into the journal buffer or written to disk.
+In txCommit(), zeroing only cd.lrd avoids unnecessary zeroing of the rest
+of struct commit while keeping logtid and backchain intact across
+subsequent records; in lmLogSync(), the memset() is placed inside the
+branch that actually writes a record.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+297acaecb19717d7cc1b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=297acaecb19717d7cc1b
-Link: https://syzkaller.appspot.com/ai_job?id=336ace75-0748-4d5b-bfc9-7f052c9df93d
-To: "David S. Miller" <davem@davemloft.net>
-To: "Eric Dumazet" <edumazet@kernel.org>
-To: "Jon Maloy" <jmaloy@redhat.com>
-To: "Jakub Kicinski" <kuba@kernel.org>
-To: <netdev@vger.kernel.org>
-To: "Paolo Abeni" <pabeni@redhat.com>
-To: <tipc-discussion@lists.sourceforge.net>
-To: "Tung Quang Nguyen" <tung.quang.nguyen@est.tech>
-To: "Willem de Bruijn" <willemb@google.com>
-To: "Jon Maloy" <jon.maloy@ericsson.com>
-Cc: "Simon Horman" <horms@kernel.org>
+Reported-by: syzbot+6e295bb250a0e28f8390@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6e295bb250a0e28f8390
+Link: https://syzkaller.appspot.com/ai_job?id=144d07cf-13f7-4e38-b350-8a875af42092
+To: <jfs-discussion@lists.sourceforge.net>
+To: "Dave Kleikamp" <shaggy@kernel.org>
+To: "Linus Torvalds" <torvalds@ppc970.osdl.org>
+Cc: "Edward Adam Davis" <eadavis@qq.com>
+Cc: =?utf-8?q?Jo=C3=A3o_Paredes?= <joaommp@yahoo.com>
+Cc: "Helen Koike" <koike@igalia.com>
+Cc: "Yun Zhou" <yun.zhou@windriver.com>
 
 ---
-diff --git a/net/tipc/discover.c b/net/tipc/discover.c
-index b9d06595b..4453dd8be 100644
---- a/net/tipc/discover.c
-+++ b/net/tipc/discover.c
-@@ -196,20 +196,15 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
- 		   struct tipc_bearer *b)
- {
- 	struct tipc_net *tn = tipc_net(net);
--	struct tipc_msg *hdr = buf_msg(skb);
--	u32 pnet_hash = msg_peer_net_hash(hdr);
--	u16 caps = msg_node_capabilities(hdr);
--	bool legacy = tn->legacy_addr_format;
--	u32 sugg = msg_sugg_node_addr(hdr);
--	u32 signature = msg_node_sig(hdr);
- 	u8 peer_id[NODE_ID_LEN] = {0,};
--	u32 dst = msg_dest_domain(hdr);
--	u32 net_id = msg_bc_netid(hdr);
-+	u32 pnet_hash, sugg, signature;
- 	struct tipc_media_addr maddr;
--	u32 src = msg_prevnode(hdr);
--	u32 mtyp = msg_type(hdr);
-+	u32 dst, net_id, src, mtyp;
- 	bool dupl_addr = false;
-+	struct tipc_msg *hdr;
- 	bool respond = false;
-+	bool legacy;
-+	u16 caps;
- 	u32 self;
- 	int err;
+diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
+index 306165e61..38016d5d6 100644
+--- a/fs/jfs/jfs_logmgr.c
++++ b/fs/jfs/jfs_logmgr.c
+@@ -959,6 +959,7 @@ static int lmLogSync(struct jfs_log * log, int hard_sync)
+ 	 * reset syncpt = sync
+ 	 */
+ 	if (log->sync != log->syncpt) {
++		memset(&lrd, 0, sizeof(lrd));
+ 		lrd.logtid = 0;
+ 		lrd.backchain = 0;
+ 		lrd.type = cpu_to_le16(LOG_SYNCPT);
+@@ -1356,6 +1357,7 @@ int lmLogInit(struct jfs_log * log)
+ 		 * (to write log superblock update), but do not release to
+ 		 * freelist;
+ 		 */
++		memset(&lrd, 0, sizeof(lrd));
+ 		lrd.logtid = 0;
+ 		lrd.backchain = 0;
+ 		lrd.type = cpu_to_le16(LOG_SYNCPT);
+@@ -1643,6 +1645,7 @@ int lmLogShutdown(struct jfs_log * log)
+ 	 * write the last SYNCPT record with syncpoint = 0
+ 	 * (i.e., log redo up to HERE !)
+ 	 */
++	memset(&lrd, 0, sizeof(lrd));
+ 	lrd.logtid = 0;
+ 	lrd.backchain = 0;
+ 	lrd.type = cpu_to_le16(LOG_SYNCPT);
+@@ -2427,6 +2430,7 @@ int lmLogFormat(struct jfs_log *log, s64 logAddress, int logSize)
+ 	lp->h.eor = lp->t.eor = cpu_to_le16(LOGPHDRSIZE + LOGRDSIZE);
  
-@@ -219,10 +214,29 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
- 	}
- 	hdr = buf_msg(skb);
+ 	lrd_ptr = (struct lrd *) &lp->data;
++	memset(lrd_ptr, 0, sizeof(*lrd_ptr));
+ 	lrd_ptr->logtid = 0;
+ 	lrd_ptr->backchain = 0;
+ 	lrd_ptr->type = cpu_to_le16(LOG_SYNCPT);
+diff --git a/fs/jfs/jfs_mount.c b/fs/jfs/jfs_mount.c
+index dac822f15..3887102c7 100644
+--- a/fs/jfs/jfs_mount.c
++++ b/fs/jfs/jfs_mount.c
+@@ -491,6 +491,7 @@ static int logMOUNT(struct super_block *sb)
+ 	struct jfs_log *log = JFS_SBI(sb)->log;
+ 	struct lrd lrd;
  
--	if (caps & TIPC_NODE_ID128)
-+	if (msg_hdr_sz(hdr) != MAX_H_SIZE) {
-+		kfree_skb(skb);
-+		return;
-+	}
-+
-+	pnet_hash = msg_peer_net_hash(hdr);
-+	caps = msg_node_capabilities(hdr);
-+	sugg = msg_sugg_node_addr(hdr);
-+	signature = msg_node_sig(hdr);
-+	dst = msg_dest_domain(hdr);
-+	net_id = msg_bc_netid(hdr);
-+	src = msg_prevnode(hdr);
-+	mtyp = msg_type(hdr);
-+
-+	if (caps & TIPC_NODE_ID128) {
-+		if (msg_data_sz(hdr) < NODE_ID_LEN) {
-+			kfree_skb(skb);
-+			return;
-+		}
- 		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
--	else
-+	} else {
- 		sprintf(peer_id, "%x", src);
-+	}
++	memset(&lrd, 0, sizeof(lrd));
+ 	lrd.logtid = 0;
+ 	lrd.backchain = 0;
+ 	lrd.type = cpu_to_le16(LOG_MOUNT);
+diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
+index 083dbbb0c..e4e7cfd11 100644
+--- a/fs/jfs/jfs_txnmgr.c
++++ b/fs/jfs/jfs_txnmgr.c
+@@ -1164,6 +1164,7 @@ int txCommit(tid_t tid,		/* transaction identifier */
  
- 	err = b->media->msg2addr(b, &maddr, msg_media_addr(hdr));
- 	kfree_skb(skb);
-@@ -245,6 +259,7 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
- 		disc_dupl_alert(b, self, &maddr);
- 		return;
- 	}
-+	legacy = tn->legacy_addr_format;
- 	if (!tipc_in_scope(legacy, dst, self))
- 		return;
- 	if (!tipc_in_scope(legacy, b->domain, src))
+ 	/* initialize log record descriptor in commit */
+ 	lrd = &cd.lrd;
++	memset(lrd, 0, sizeof(*lrd));
+ 	lrd->logtid = cpu_to_le32(tblk->logtid);
+ 	lrd->backchain = 0;
+ 
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
