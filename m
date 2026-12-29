@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582842;
-	b=042sOqAQH5/Yek2WDNJd505/qD/mrVe7dNv1QxxpKOrNI3CJeofnRKjla4TPY3I+kriL
-	 5K1xwBd35aSQHwQ8huZht/mrfd27i3c+XRTLff066BbLdUiRD1XuAzOY/sp9qW36wfX2d
-	 2bAqwAiiGEX2WV2Uwmv1OqAnNvoGvO2tm6bSzC3bzZdnkTeJmdxF1dX/rfqvCXFmQqpqX
-	 JvkR0mKB0SR/NbuDCzk+MnG4VuEYA6lDtExNoeXSTKq3N8P0KaHtyBhMJSoiUx/Z1mix2
-	 yzRdQ565kmMkSccOZnHSoPQNA0Z1iRgHZ8JsC5odubm4mXis5m6bfOxrSO8kO0bKyaw==
+	t=1798587944;
+	b=XKmwFqsGYQmjIcGBqBF3X9s03NLz1+j/yNlyzzeP0byT0WcT97lHStU7a8K3nik0y/v6
+	 Ien/FVqv/wbhZWdmVJ4L/6gXlRPt26lIGfTxvP2o+ZDc5dtxo163aPh1HALb4q7k/17kh
+	 tDNCZc22oMtUSp5hHaQCtrYwthUp+O3bYRqY8OBa86MeBRbSXgSJbwSmzP7SC+N9E8MmI
+	 NcVc47oNvzHWazR8M+MlYNHV+xRM1zuGT6rXZ3vrTiHL8WJzsswdjyS1lTk/QDLWBvlc/
+	 xKLN+OxaMoB9qBdH2+Ct4pjWHYewus7qz/vRy878oXoQ4tojt3qpz9GBe57IuYEHJbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582842;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=jDQJGTlnZP+wEIFO6jQoBbFDGs2vB1HMKl26ADhSTdc=;
-	b=tIEmfDx/5vyDv+nmAVbb3dxS2njuRv+W6Fj9Lze0Hbf8hU1bihtCKNFath0Z3w620Xzm
-	 tZ0GI15Odn2xP8MeBFaKsGAN7pOkVWS05y1rSyOLpazU5yJzIj/FjVJOk//yHV/X8pfDb
-	 bPPBcwFkSJBVY5NiKM5J6aSiX05o2rdx78Yjb1Fm9mUD/7e4C55zC1ecKJyK0sB2m19az
-	 x8go/kWgp/9rDOsLz/1ok28zn0aJqyyjUo07+pm7Txx6ROOHy/YgprkVfUF0tMniuSqhQ
-	 ghqZYd2DdnXxink4PE8srmt/v/kzuYKSD8guvDq22DOnC0Zi2f/Gu9K0VxJ3HjpVNNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798587944;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=GJwHG7qVmACDymn4/8fc9IhAJulLpXfSTn82aMmVh+0=;
+	b=YPmbpUb6INBVLhOQEetV7Ba0CJfACUR6JPLSmG3bjjt+1GJCKjo+09d25lcEVC8fty1j
+	 hlhu1rpWI/satanm6P9TesBRD4tSbvZvYbfgHHcv6XEtjXnUZNOsGGnnwLVDhEG/Wghms
+	 r94WcQVgtrXcxpMNvkrD25eMwerIJ6D7X+MU1K7cJUa6GRbujjus8Xvhv/9V7hukXjP2a
+	 X2aZaj2XoHT9CW40oJS+ijhOlSjQYKRTZZ+NUJbKF9yz9WljKwumcwLwSMqYlUJ5vLoan
+	 coYcN8VLccM/SVdmobogi2JzrV+3zWf63yL7SLbBKLLtPrD9L9p9B6575Dg2nPSPAAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbf26IVn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7ED606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 22:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B7ED606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86656b46b0cso3926894a34.3
-        for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 14:20:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798582841; x=1799187641;
-        h=content-type:cc:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jDQJGTlnZP+wEIFO6jQoBbFDGs2vB1HMKl26ADhSTdc=;
-        b=IYkO99Sl77nEfG8QOpu/1+sTb86Ts/FnldFk2Le+OVYsOjTb1pg+Vb/e3DzUbVihI9
-         xchnFQU3xmenBWFUgdpOCSn8TbbfzlpKsQNaCH5umW4lHBe4l9ZPlkgeZ0eXbGC57SaB
-         wFTn1KrBwj388BnKCsiCIHZhb8t2PLiHJ5lz3+6CcT07qMfnZFNdC5V0ihBUrdzo+F5Q
-         YQWVHVpJJjvFtmYXQgOHQVP4bXPkvV1ZweGrDUpArj3hzjdmbGMT64WykP2N3jEXC10N
-         Rss7TKL2685xl7QRuRvKZhnNCHc9aCOiyvurEVC4ykr6UOHB766IhcaZkSDhC+RU+6MV
-         BZiA==
-X-Gm-Message-State: AB4q+uHaQnh/UY1i4CvD1bTarZrRZK3EQUplbQmFny2a8Txd8JL4Bi+p
-	SaDngiROMTXghyF+jk5K0QkaccKyHl9mcUQoNrTDBPTwqUOaTMbjkMRAx/2u2H3U2giPzNI6MaB
-	MrXtuof2DnNo+YhW+DDq+MxDFkKcF3y9sk+KyQhWp7P5tARGgs8k5MyK9qXo=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E71B9606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 23:45:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbf26IVn
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6B70B1F000D9;
+	Tue, 29 Dec 2026 23:45:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798587943;
+	bh=GJwHG7qVmACDymn4/8fc9IhAJulLpXfSTn82aMmVh+0=;
+	h=From:To:Cc:Subject:Date;
+	b=bbf26IVnAkcg8uVo718z3Lcxu6kPiJgmkEjRZhoKVpI9cPvNABn75+kYvwB/YVbOo
+	 K+bZqbjIc5EnrUDWFhIUGdhHJIo/sg9TwV0FeRDmsWYyu+9KJKQwMlsZzRCITM4xrl
+	 2IRgSXDMwc1BfNQS3nlBw2RcZ993qMT6ehite49zuKzIr8R7Dsj1S1W0skLPYYsnnY
+	 Q8WrrjuN1N5qqYUWb0xpBEjPt6ywro+sRtaFasbqOJLAUDveNc8+DOSgTATAeKwbDM
+	 Ql6G1+ePZH/Wj0gGuj+nZxHNNyh2ZQJP0LJLmfQMQMwD+fAFa/Xl7hp+2bZFjpvB9c
+	 kqJgFLUO49mwA==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] nbd: use lock_set_class() to reclassify socket locks
+Message-ID: <47f67f4c-73c3-4c07-9aaf-3833dce38fb2@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,117 +53,192 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:150c:b0:585:78c:61da with SMTP id
- 5614622812f47-5899dccf07bmr19160306b6e.24.1798582841200; Tue, 29 Dec 2026
- 14:20:41 -0800 (PST)
-Date: Tue, 29 Dec 2026 14:20:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b343239.00b9346b.be1cf.076c.GAE@google.com>
-Subject: [moderation/CI] Re: io_uring/net: pass on the wakeup when a polled
- accept fails
-From: syzbot ci <syzbot+ci2ad68b24812dd230@syzkaller.appspotmail.com>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 23:45:43 +0000 (UTC)
 
-syzbot ci has tested the following series
+nbd_reclassify_socket() calls sock_lock_init_class_and_name() on a live,
+userspace-accessible socket passed in by file descriptor, guarded only by
+sock_allow_reclassification(). Because sock_allow_reclassification()
+performs an unlocked snapshot check of sk->sk_lock.owned and
+sk->sk_lock.slock, a concurrent caller (such as sendmsg()) or softirq
+handler can acquire the socket lock after the check passes.
+sock_lock_init_class_and_name() then re-initializes the entire runtime
+socket_lock_t structure, resetting sk->sk_lock.owned to 0 and
+re-initializing sk->sk_lock.wq and sk->sk_lock.slock while the lock is
+held. This triggers the "!sock_owned_by_user_nocheck(sk)" warning in
+sock_release_ownership() via release_sock(), breaks socket mutual
+exclusion, and can corrupt spinlock and waitqueue state. In addition,
+calling sock_lock_init_class_and_name() repeatedly overwrites sk->sk_owner
+without dropping the prior module reference, leaking references to
+THIS_MODULE.
 
-[v1] io_uring/net: pass on the wakeup when a polled accept fails
-https://lore.kernel.org/all/20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk
-* [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
+Replace sock_lock_init_class_and_name() and sock_allow_reclassification()
+with lock_set_class() on the held locks. Acquire lock_sock(sk) to serialize
+process-context users and reclassify sk->sk_lock.dep_map, then acquire
+spin_lock_bh(&sk->sk_lock.slock) to reclassify sk->sk_lock.slock.dep_map
+without touching runtime lock or waitqueue state. Preserve the existing
+dep_map.name pointers when calling lock_set_class() because
+lockdep_init_map_type() updates lock->name before lock->key; changing the
+name string allows concurrent callers in look_up_lock_class() to observe a
+mismatched name and key pair and trigger lockdep class mismatch warnings.
 
-and found the following issue:
-general protection fault in sock_from_file
+Return early under lock_sock(sk) if sk->sk_lock.dep_map.key already matches
+the target NBD key so reclassification is idempotent, and call
+sk_owner_put(sk) before sk_owner_set(sk, THIS_MODULE) to balance module
+ownership. Guard nbd_reclassify_socket() with CONFIG_PROVE_LOCKING instead
+of CONFIG_DEBUG_LOCK_ALLOC to match the sk_owner helpers and ensure
+module-resident lock keys pin THIS_MODULE whenever lockdep proving and
+modules are enabled. Reject kernel sockets (sock->sk->sk_kern_sock) with
+-EINVAL in nbd_get_socket() so kernel-internal sockets are not reclassified
+into NBD classes. Finally, defer nbd_reclassify_socket() until after
+validation and allocations succeed in nbd_add_socket() and
+nbd_genl_reconnect_sock_cb(), placing the reconnect call after checking
+nsock->dead and before acquiring nsock->tx_lock so lockdep does not record
+a tx_lock to sk_lock ordering edge.
 
-Full report is available here:
-https://ci.syzbot.org/series/0ed69de2-363f-4c2d-8f22-7a56c57aa8f9
-
-***
-
-general protection fault in sock_from_file
-
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      3ef2b935f9cb583f7d01718962dcb6e136f76335
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/061caca4-4fec-491f-af27-3032b12cae5c/config
-AI triage: https://ci.syzbot.org/findings/632b5dcc-61e1-4dd3-bd01-d27b85867747/triage_trajectory
-
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000b: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-CPU: 0 UID: 0 PID: 10156 Comm: syz.2.1102 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000110c39085b CR3: 000000010edb6000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- io_accept_fail+0xf2/0x210
- io_req_defer_failed+0x1fd/0x410
- tctx_task_work_run+0x853/0xd10
- tctx_task_work+0x3f/0x60
- task_work_run+0x1d9/0x260
- __io_run_task_work+0x368/0x4d0
- io_uring_try_cancel_requests+0x584/0x640
- io_uring_cancel_generic+0x769/0xd20
- do_exit+0x390/0x2430
- do_group_exit+0x22d/0x2f0
- get_signal+0x1214/0x12d0
- arch_do_signal_or_restart+0xbb/0x860
- exit_to_user_mode_loop+0x10e/0x770
- do_syscall_64+0x336/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f33ff5a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f340047d0e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
-RAX: 0000000000000001 RBX: 00007f33ff835fa8 RCX: 00007f33ff5a9c99
-RDX: 00000000000f4240 RSI: 0000000000000081 RDI: 00007f33ff835fac
-RBP: 00007f33ff835fa0 R08: 3fffffffffffffff R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f33ff836038 R14: 00007ffe795a7e20 R15: 00007ffe795a7f08
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f26a23fe2f8 CR3: 000000010edb6000 CR4: 00000000000006f0
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular dependency")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+4318558a330e9b060621@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=4318558a330e9b060621
+Link: https://syzkaller.appspot.com/ai_job?id=863b2234-f0fc-489c-9589-d7443971ebda
+To: "Jens Axboe" <axboe@kernel.dk>
+To: "Josef Bacik" <josef@toxicpanda.com>
+To: <linux-block@vger.kernel.org>
+To: <nbd@other.debian.org>
+To: "Eric Dumazet" <edumazet@google.com>
 
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+index b2b27f90a..3cdcaa626 100644
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -1220,6 +1220,13 @@ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned long fd,
+ 	if (!sock)
+ 		return NULL;
+ 
++	if (sock->sk->sk_kern_sock) {
++		dev_err(disk_to_dev(nbd->disk), "Unsupported socket: kernel socket.\n");
++		*err = -EINVAL;
++		sockfd_put(sock);
++		return NULL;
++	}
++
+ 	if (!sk_is_tcp(sock->sk) &&
+ 	    !sk_is_stream_unix(sock->sk)) {
+ 		dev_err(disk_to_dev(nbd->disk), "Unsupported socket: should be TCP or UNIX.\n");
+@@ -1238,37 +1245,50 @@ static struct socket *nbd_get_socket(struct nbd_device *nbd, unsigned long fd,
+ 	return sock;
+ }
+ 
+-#ifdef CONFIG_DEBUG_LOCK_ALLOC
++#ifdef CONFIG_PROVE_LOCKING
+ static struct lock_class_key nbd_key[3];
+ static struct lock_class_key nbd_slock_key[3];
+ 
+ static void nbd_reclassify_socket(struct socket *sock)
+ {
+ 	struct sock *sk = sock->sk;
+-
+-	if (!sock_allow_reclassification(sk))
+-		return;
++	struct lock_class_key *skey, *key;
+ 
+ 	switch (sk->sk_family) {
+ 	case AF_INET:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET-NBD",
+-					      &nbd_slock_key[0],
+-					      "sk_lock-AF_INET-NBD",
+-					      &nbd_key[0]);
++		skey = &nbd_slock_key[0];
++		key = &nbd_key[0];
+ 		break;
+ 	case AF_INET6:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET6-NBD",
+-					      &nbd_slock_key[1],
+-					      "sk_lock-AF_INET6-NBD",
+-					      &nbd_key[1]);
++		skey = &nbd_slock_key[1];
++		key = &nbd_key[1];
+ 		break;
+ 	case AF_UNIX:
+-		sock_lock_init_class_and_name(sk, "slock-AF_UNIX-NBD",
+-					      &nbd_slock_key[2],
+-					      "sk_lock-AF_UNIX-NBD",
+-					      &nbd_key[2]);
++		skey = &nbd_slock_key[2];
++		key = &nbd_key[2];
+ 		break;
++	default:
++		return;
+ 	}
++
++	lock_sock(sk);
++	if (sk->sk_lock.dep_map.key == key)
++		goto out_release;
++
++	sk_owner_put(sk);
++	sk_owner_set(sk, THIS_MODULE);
++
++	lock_set_class(&sk->sk_lock.dep_map, sk->sk_lock.dep_map.name,
++		       key, 0, _THIS_IP_);
++
++	spin_lock_bh(&sk->sk_lock.slock);
++	lock_set_class(&sk->sk_lock.slock.dep_map,
++		       sk->sk_lock.slock.dep_map.name,
++		       skey, 0, _THIS_IP_);
++	spin_unlock_bh(&sk->sk_lock.slock);
++
++out_release:
++	release_sock(sk);
+ }
+ #else
+ static inline void nbd_reclassify_socket(struct socket *sock) {}
+@@ -1296,7 +1316,6 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+ 	sock = nbd_get_socket(nbd, arg, &err);
+ 	if (!sock)
+ 		return err;
+-	nbd_reclassify_socket(sock);
+ 
+ 	if (!netlink && !nbd->task_setup &&
+ 	    !test_bit(NBD_RT_BOUND, &config->runtime_flags))
+@@ -1327,6 +1346,8 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
+ 
+ 	config->socks = socks;
+ 
++	nbd_reclassify_socket(sock);
++
+ 	nsock->fallback_index = -1;
+ 	nsock->dead = false;
+ 	mutex_init(&nsock->tx_lock);
+@@ -1356,7 +1377,6 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
+ 	sock = nbd_get_socket(nbd, arg, &err);
+ 	if (!sock)
+ 		return err;
+-	nbd_reclassify_socket(sock);
+ 
+ 	args = kzalloc_obj(*args);
+ 	if (!args) {
+@@ -1370,6 +1390,8 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
+ 		if (!nsock->dead)
+ 			continue;
+ 
++		nbd_reclassify_socket(sock);
++
+ 		mutex_lock(&nsock->tx_lock);
+ 		if (!nsock->dead) {
+ 			mutex_unlock(&nsock->tx_lock);
 
-The email will later be sent to:
-[axboe@kernel.dk io-uring@vger.kernel.org]
 
-If the report looks fine to you, reply with:
-#syz upstream
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
 
-If the report is a false positive, reply with
-#syz invalid
-
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
