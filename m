@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548764;
-	b=1gBA3Yuowvo2XZzEL2x8pPc5NUXyaHeqAvCjgBdXoGqTa6L2xiP1TWAWnHauEwLIXCj8
-	 mM5WxAAXz5wyWVA/Zt0duMM0RHGS6aJSBErOywhHBtxhRLJi4puK6jlri1lgxPyrYpVO/
-	 aAeUpmE7UYp8ai3h9hqnyYp5Pj47n+MWkprm8kfRrGnhMRquGDudBtIFN03WGPfp98lc5
-	 elNkr8ls6LgTLn2S6xa50GcOgpRiLQcRyfg4fzQ/1/by9vHsjl4S7YdJWxT+J+/8HuabK
-	 wIx/1ioiBeQdrN+kqUWZkDsVoopUHhkmWL7275CZv+GELRHsfOBy9JWZYUDnpiKLzrQ==
+	t=1798549307;
+	b=TjR/IFY0uRaXZ+4GlF8oEi3Ok3cZmcILoGiaUYkLQa0l/UFCp/Un++FRJf2v7DjiTKbj
+	 3CYEU4V8hDlYYzRHTkEe2NJZ6PS0hgFpYsBcU2u7T0/ERDm2u0SP3t4qB8vfL+AGeKJ8/
+	 dBgWstPbWQkZ5/rF4SN2+HQmRavJOaUB5cSabzVCuYVBiVPx64MKBJiJET41y79SpQnRI
+	 6usmAjlgX+26VJREgdQ5ngrZ8Vx43qTJ12XbwLVzL1yO0DE/A16KX5aEq5p9gLP0jLxhY
+	 mxUYuoO/j0h8e49e79pWarr7m8f0chRRXabHSKeYJel5aKfB/rGUsOSCT7chgxPaZmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548764;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=KRWdLciBU22IKc5j2SXoJoBLkf8dRI3ItHz/RdiMfG4=;
-	b=phZ9/zK1raEDrV1NehhXUp95Bhr4fhSsmqxU72RGkNfhSaWVXkcTScQyRcd4lQ6b8ELx
-	 1GRfI3yWWuGSX/IR6cHRgmrE0tHShCKLgGwvnV3v/qzS1YS+7HusJvOu830bhvAwC04In
-	 v12JoGLq3P7AVVWkyeRlwCdkqnYXaIld2a+H2kxqvQhxUts+UUK/tS6CkKfXNM2R4ct40
-	 q18O+ZhDMuZRkGT/W5Ie1EwJeVzIEm5Cj7BjSwPIRRhZDxpMpqWOqpBUv+moLve6+G0am
-	 m+KJQ0ZxSwofNSHc9+wVBdruu2Dv0n9XBqIetzSfQSzmauRHdVXCOS8XfqHzl6Q7qNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=UgS33mALPtdVO5uAg0bHmB6+NccApaaTjvRtXGpy6kU=;
+	b=vsr/TRZnKutXsX0ivs7dchcf9NXHrciyPGFyaOYcpPpvPYRx9oEdezTzVgjJu8TnPkEd
+	 PJCJ6QJLI2iI3BTI67sb9bXPwUjIFegza2HdlJBJxj3yF4z9TwDJu6QI7BS6gFvTUL5S2
+	 eZayHfDaZPj4YNHJ/zO+UT5YaS3Vjtb/HJXk7BmRF5sDAmoVIVum2HSELIeGtqgRBTYH8
+	 WsD5BRhXGiu0SufNB2eKxdsN2uO+RapoFibGxRa4kDaA4AQ6mSeeQAss3YyaulUbDYCSA
+	 0pPbE8BlXS2Th9HZnm6cXAky0EO6I/LAhuBPdVmKDRJnD1LRP3u4zgitz75E/0YekeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWuhXjON;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhK5WaoA;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02313606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 12:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9331606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 13:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9331606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWuhXjON
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BED131F000D9;
-	Tue, 29 Dec 2026 12:52:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548763;
-	bh=KRWdLciBU22IKc5j2SXoJoBLkf8dRI3ItHz/RdiMfG4=;
-	h=From:To:Cc:Subject:Date;
-	b=VWuhXjONVaZhwlFq5YQtoIQmJPnbkamEatmMzWJyzZTF6BELeXR7DIqwiNrlIG49H
-	 I+hDgYZr9YSJvtsQzKGLgIf+3hmjNKO5fJxZTJYu7C8DnJu/XjQHUiV2j/PFZosGd7
-	 1k438b+NWnNBbF4u/wYcQ70Iu8sIw8iIH7AEe4CyqnsfXBQ/ywKHwJ71CuRQbmv8mu
-	 QAZ6MxFssUmbVfatt7Rso+PHhVE8dJ9zZy07fnXR8h58JK5fowV1JPLmZOGXTKpIST
-	 jCYdmYcZKTb6mCJFrynJh6djxxHtR4mFh2AkmCewt7zXIabCCDpZd4GUZmF6p2YbRq
-	 m2SwXBxvlQXjw==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] USB: serial: fix tty_port use-after-free on open
-Message-ID: <05453609-39ba-4f17-b2e3-9a8da9b08803@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhK5WaoA
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c598f0c533fso872241166b.0
+        for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 05:01:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798549305; x=1799154105; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UgS33mALPtdVO5uAg0bHmB6+NccApaaTjvRtXGpy6kU=;
+        b=bhK5WaoAeedd/qexx8x2mlh/ySnjpOJtmo0l2vfEhgVMkg4D+fnBEHE7CLI0z8Tmnm
+         01NQaXnwymBcSEIxrx9Ktfj0T7shX1LEEjiDFla5efgwp0C4HxueHRmuDaHPpZ+0cfpN
+         KiDZx8ehR/w3AixZqWblNhEIXgh/n0ZKXuRzcoZ48BZ1w3/VW5KgXukKJvnCiY0yBkkT
+         Kgg3FdkTEhaR7FNolp2ssfhQ0ewUIaKdmUIcv54rrynmd5I3iJKdCkbutkLTfR6vDxsA
+         jgFjKaq21NEtnEg5peUjs+paRVRpK94QjRxqtTM/sTAFs3D6iOuGdcAX5y2XP2nKIKrf
+         zAZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798549305; x=1799154105;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UgS33mALPtdVO5uAg0bHmB6+NccApaaTjvRtXGpy6kU=;
+        b=oTXyyTcuuO9C4iqjALjSuQ3oVU+1PKgIvh5ox1p4sCt/SlpuEhpVYC931nhGmQ5wI9
+         dmt8ytTsvo/UiLzQALYAac09MReOxFTrzaxT/J9ocsv+RwHyA1fTKDqN7mvM6qtRgBcG
+         xCJPQAZFCGpkyEL5DVyj3oc0jHdtcPheCuDqK6GLtjgqve1dixDCxrj6iWwSov4mn1bp
+         ZY7SoTdaPqRENCki/2u6f9KaF+tufY0/30+PgUoGr/Ae0+QGrSI1TmyJl5zrfe7OisQh
+         ffdmA1PNdrkCYOQkFo/UgDRAxIZiMq55vb4OMvkwfvWMpBuJDZXKqgyFXMdOdZZ5cLEl
+         96hw==
+X-Forwarded-Encrypted: i=1; AL+hErGAmGBbjswzdJBqIlouoqi2Ci5/bIriPbvoc+UWKhBGd0mCHts8Arhyl+rMa5y6jem12ox61y0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHTkzC9TA/gcHYKws0MkDSQ1MZhsPAcmuB7R4twe6dKPdZ+MreI
+	+CHLvz7s2ZhN6X3GanGmM8dB/mcC5x0ZedUa7f9cnNWOOifo6z5fus9fRl/uMw==
+X-Gm-Gg: AZFdTZcf4SGskNYP+946sQk6gbYuA41Aa7GDzdjmWnydryEnhSt1Zn844YbBPtORVrL
+	Qk4YgUhpF5JTagZqimnYBQD8yWOY6YlSLoo10HJUwcbwRGEqWznScCti6KbxK/CeE2PfKpic0Ww
+	9CpM3eljWZSPppuiVcGK7JL4KOndG33QE3NpLF/B9ErmjdHCCuP1rPgeRMpNtMp7ShOctuxtu3z
+	t64sb8dhCYywsmNdlmdyMCb/I4SgQAtEArXm5qy/ERT12m16aI6dMWaXt8q+eE9h2mNhY9IvjWO
+	GLS9IrXbTI8EC9p4mB1Dj9xz4s6taAIBeD6z83thMAA6cR+nOdwrPytikkesIT7wnfmWIaabnFA
+	yI9Ols7JVLlbc7mAvri5SjIQx/MW7LKCdKnttpL6g198nwdGVxlRKpsJVjpBOgFdqlEpTdXA+kF
+	3C5YGQkt9SEWlhZLkIeyJ5IwOcWM75c06WXrYf82kZX6fHaRRQDu5rKDdc3pN1enBxm1Haiuobd
+	ofHQZ+ad8Pjb48vr4WzTfS9mz5wV0ira+DD6hs3oS5zLyW13OVlv3UgCW+41IHW0RGiqGCwzE+/
+	aTKN6TfwiTLxsZIw/f1eBYjxsrPKHXpgXR7UMgop2OdLmY0t27qaLfbDxSsdJhavw9Bzrg8ZMSK
+	Rug4=
+X-Received: by 2002:a17:907:86a1:b0:c59:a6fe:73f8 with SMTP id a640c23a62f3a-c59ea810dffmr1422049866b.19.1798549304688;
+        Tue, 29 Dec 2026 05:01:44 -0800 (PST)
+Received: from localhost ([188.146.172.74])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b54sm855037266b.23.2026.12.29.05.01.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:01:44 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:01:43 +0100
+From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+To: syzbot <syzbot@kernel.org>
+Cc: syzkaller-upstream-moderation@googlegroups.com, nogikh@google.com, 
+	syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC v3] dm: reject empty request-based tables on
+ bio-based devices
+Message-ID: <x5ghqmiok6hvoyb476debpcsjb5ev5l4yzox7y5tj3gea3hq4w@2wo7gik6ixt7>
+References: <59b33fe4-404f-481d-a595-c3dfb1bc0172@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,216 +98,126 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 12:52:43 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <59b33fe4-404f-481d-a595-c3dfb1bc0172@mail.kernel.org>
 
-Since commit 79ef51894a8d ("USB: serial: use tty_port_register_device()"),
-serial_install() calls tty_standard_install() instead of
-tty_port_install(), leaving tty->port NULL so tty_init_dev() falls back to
-driver->ports[idx]. That slot is populated by tty_port_register_device() in
-usb_serial_device_probe(), but tty_unregister_device() in
-usb_serial_device_remove() does not clear it, so once destroy_serial()
-frees the disconnected port, usb_serial_tty_driver->ports[minor] points to
-freed memory. On a subsequent probe reusing that minor, allocate_minors()
-publishes the new port in serial_minors before device_add() runs
-usb_serial_device_probe() and updates driver->ports[minor]. A concurrent
-open (or an open after port probe or device_add() fails) can have
-serial_install() succeed with the new port from serial_minors while
-tty_init_dev() falls back to the freed old tty_port and writes
-tty->port->itty, causing a KASAN slab-use-after-free in tty_init_dev().
+Remove "This patch and commit description were prepared with automated assistance"
+from commit msg.
 
-Switch serial_install() back to tty_port_install() so tty->port and its
-flip workqueue are always bound directly to the refcount-pinned port
-returned by usb_serial_port_get_by_minor(), and stop populating
-usb_serial_tty_driver->ports[] by using tty_register_device() and
-tty_unregister_device() via new usb_serial_port_register_tty() and
-usb_serial_port_unregister_tty() helpers. To avoid exposing unprobed or
-failed ports through serial_minors, allocate_minors() now reserves minor
-IDs with NULL entries, and usb_serial_port_get_by_minor() requires both
-!serial->disconnected and a new port->registered flag in struct
-usb_serial_port under serial->disc_mutex.
+Kind Regards,
+BART CHRONOWSKI
 
-usb_serial_port_register_tty() publishes the port into serial_minors under
-table_lock and serial->disc_mutex, drops table_lock, and holds
-serial->disc_mutex across tty_register_device() while port->registered
-remains false. On success it sets port->registered to true before
-unlocking; on failure it unlocks serial->disc_mutex and restores the
-serial_minors slot to NULL under table_lock.
-usb_serial_port_unregister_tty() clears port->registered and resets the
-slot to NULL under both locks before calling tty_unregister_device().
-Keeping port->registered false across tty_register_device() prevents
-usb_serial_port_get_by_minor() callers (serial_install(),
-serial_proc_show(), and usb_console_setup()) from using an unregistered or
-failed port, and serializes serial_install() against the
-TTY_DRIVER_RESET_SAVED_TERMIOS reset in tty_register_device_attr(), while
-preserving the existing table_lock to serial->disc_mutex lock order.
-
-Fixes: 79ef51894a8d ("USB: serial: use tty_port_register_device()")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+0888f44b321fa5de2e05@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0888f44b321fa5de2e05
-Link: https://syzkaller.appspot.com/ai_job?id=dca8f6cd-b3b5-412a-a76f-d2a230d140c5
-To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
-To: "Johan Hovold" <johan@kernel.org>
-To: <linux-usb@vger.kernel.org>
-
----
-diff --git a/drivers/usb/serial/bus.c b/drivers/usb/serial/bus.c
-index ea1fe5d1e..e1a976abf 100644
---- a/drivers/usb/serial/bus.c
-+++ b/drivers/usb/serial/bus.c
-@@ -50,8 +50,7 @@ static int usb_serial_device_probe(struct device *dev)
- 	}
- 
- 	minor = port->minor;
--	tty_dev = tty_port_register_device(&port->port, usb_serial_tty_driver,
--					   minor, dev);
-+	tty_dev = usb_serial_port_register_tty(port);
- 	if (IS_ERR(tty_dev)) {
- 		retval = PTR_ERR(tty_dev);
- 		goto err_port_remove;
-@@ -90,7 +89,7 @@ static void usb_serial_device_remove(struct device *dev)
- 	autopm_err = usb_autopm_get_interface(port->serial->interface);
- 
- 	minor = port->minor;
--	tty_unregister_device(usb_serial_tty_driver, minor);
-+	usb_serial_port_unregister_tty(port);
- 
- 	driver = port->serial->type;
- 	if (driver->port_remove)
-diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
-index 4a19621f0..4597351af 100644
---- a/drivers/usb/serial/usb-serial.c
-+++ b/drivers/usb/serial/usb-serial.c
-@@ -51,9 +51,9 @@ static DEFINE_MUTEX(table_lock);
- static LIST_HEAD(usb_serial_driver_list);
- 
- /*
-- * Look up the serial port structure.  If it is found and it hasn't been
-- * disconnected, return with the parent usb_serial structure's disc_mutex held
-- * and its refcount incremented.  Otherwise return NULL.
-+ * Look up the serial port structure.  If it is found, registered, and hasn't
-+ * been disconnected, return with the parent usb_serial structure's disc_mutex
-+ * held and its refcount incremented.  Otherwise return NULL.
-  */
- struct usb_serial_port *usb_serial_port_get_by_minor(unsigned minor)
- {
-@@ -67,7 +67,7 @@ struct usb_serial_port *usb_serial_port_get_by_minor(unsigned minor)
- 
- 	serial = port->serial;
- 	mutex_lock(&serial->disc_mutex);
--	if (serial->disconnected) {
-+	if (serial->disconnected || !port->registered) {
- 		mutex_unlock(&serial->disc_mutex);
- 		port = NULL;
- 	} else {
-@@ -89,7 +89,7 @@ static int allocate_minors(struct usb_serial *serial, int num_ports)
- 	mutex_lock(&table_lock);
- 	for (i = 0; i < num_ports; ++i) {
- 		port = serial->port[i];
--		minor = idr_alloc(&serial_minors, port, 0,
-+		minor = idr_alloc(&serial_minors, NULL, 0,
- 					USB_SERIAL_TTY_MINORS, GFP_KERNEL);
- 		if (minor < 0)
- 			goto error;
-@@ -118,6 +118,47 @@ static void release_minors(struct usb_serial *serial)
- 	serial->minors_reserved = 0;
- }
- 
-+struct device *usb_serial_port_register_tty(struct usb_serial_port *port)
-+{
-+	struct usb_serial *serial = port->serial;
-+	unsigned int minor = port->minor;
-+	struct device *tty_dev;
-+
-+	mutex_lock(&table_lock);
-+	mutex_lock(&serial->disc_mutex);
-+	idr_replace(&serial_minors, port, minor);
-+	mutex_unlock(&table_lock);
-+
-+	tty_dev = tty_register_device(usb_serial_tty_driver, minor, &port->dev);
-+	if (IS_ERR(tty_dev)) {
-+		mutex_unlock(&serial->disc_mutex);
-+		mutex_lock(&table_lock);
-+		idr_replace(&serial_minors, NULL, minor);
-+		mutex_unlock(&table_lock);
-+		return tty_dev;
-+	}
-+
-+	port->registered = true;
-+	mutex_unlock(&serial->disc_mutex);
-+
-+	return tty_dev;
-+}
-+
-+void usb_serial_port_unregister_tty(struct usb_serial_port *port)
-+{
-+	struct usb_serial *serial = port->serial;
-+	unsigned int minor = port->minor;
-+
-+	mutex_lock(&table_lock);
-+	mutex_lock(&serial->disc_mutex);
-+	port->registered = false;
-+	idr_replace(&serial_minors, NULL, minor);
-+	mutex_unlock(&serial->disc_mutex);
-+	mutex_unlock(&table_lock);
-+
-+	tty_unregister_device(usb_serial_tty_driver, minor);
-+}
-+
- int usb_serial_claim_interface(struct usb_serial *serial, struct usb_interface *intf)
- {
- 	struct usb_driver *driver = serial->type->usb_driver;
-@@ -226,7 +267,7 @@ static int serial_install(struct tty_driver *driver, struct tty_struct *tty)
- 
- 	init_termios = (driver->termios[idx] == NULL);
- 
--	retval = tty_standard_install(driver, tty);
-+	retval = tty_port_install(&port->port, driver, tty);
- 	if (retval)
- 		goto err_put_module;
- 
-diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
-index 5866f19d3..496313ada 100644
---- a/include/linux/usb/serial.h
-+++ b/include/linux/usb/serial.h
-@@ -29,6 +29,7 @@
-  * @lock: spinlock to grab when updating portions of this structure.
-  * @minor: the minor number of the port
-  * @port_number: the struct usb_serial port number of this port (starts at 0)
-+ * @registered: true when the tty device is registered
-  * @interrupt_in_buffer: pointer to the interrupt in buffer for this port.
-  * @interrupt_in_urb: pointer to the interrupt in struct urb for this port.
-  * @interrupt_in_endpointAddress: endpoint address for the interrupt in pipe
-@@ -70,6 +71,7 @@ struct usb_serial_port {
- 	spinlock_t		lock;
- 	u32			minor;
- 	u8			port_number;
-+	bool			registered;
- 
- 	unsigned char		*interrupt_in_buffer;
- 	struct urb		*interrupt_in_urb;
-@@ -344,6 +346,8 @@ static inline void usb_serial_console_disconnect(struct usb_serial *serial) {}
- 
- /* Functions needed by other parts of the usbserial core */
- struct usb_serial_port *usb_serial_port_get_by_minor(unsigned int minor);
-+struct device *usb_serial_port_register_tty(struct usb_serial_port *port);
-+void usb_serial_port_unregister_tty(struct usb_serial_port *port);
- void usb_serial_put(struct usb_serial *serial);
- 
- int usb_serial_claim_interface(struct usb_serial *serial, struct usb_interface *intf);
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+On Fri, Dec 25, 2026 at 03:18:15PM +0000, syzbot wrote:
+> In dm_table_determine_type(), the request-based verification path
+> overwrites t->type with the live table's type when the new table's device
+> list is empty. If a bio-based mapped_device is active and userspace loads
+> an empty request-based table such as a multipath target with zero priority
+> groups, the target retains its request-mode private state while t->type is
+> overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
+> DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
+> is_valid_type() check in table_load() and binds a request-based target onto
+> a bio-based device whose md->queue->requeue_work was never initialized.
+> Subsequent suspend calls multipath_presuspend(), which reaches
+> dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
+> debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
+> and warnings in __queue_delayed_work() and __queue_work()).
+> 
+> Request-only type inheritance already existed before commit 6936c12cf809,
+> and it was restricted to a request-based live device. Commit 6936c12cf809
+> moved that handling under the verify_rq_based label so it could also copy
+> all_blk_mq. However, that move dropped the request-based check and allowed
+> copying a bio-based live type. Later, commit 6a23e05c2fe3 removed the
+> legacy request-based I/O path and all_blk_mq, and commit 953923c09fe8
+> renamed the remaining mode to DM_TYPE_REQUEST_BASED. Only one request-based
+> type remains, so compatible empty request-based tables no longer need to
+> copy the live type.
+> 
+> Remove the live_table type inheritance from the request-based path in
+> dm_table_determine_type() while keeping the early return when the device
+> list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
+> keeping the selected t->type lets is_valid_type() in table_load() reject
+> incompatible bio-based devices. Valid empty request-based tables still pass
+> is_valid_type() on request-based devices and keep the empty-device early
+> return.
+> 
+> For table loading, a live bio-based device with an empty request-mode
+> multipath table is rejected with EINVAL, a live bio-based device with an
+> explicit queue_mode bio multipath table is accepted, and a live
+> request-based device with an empty request-mode multipath table is
+> accepted, including table replacement. This has been confirmed in
+> validation testing.
+> 
+> This patch and commit description were prepared with automated assistance.
+> 
+> Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
+> Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+> Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
+> Link: https://syzkaller.appspot.com/ai_job?id=729e4ce0-dc71-4afd-bb88-91bd29d190bd
+> To: "Alasdair Kergon" <agk@redhat.com>
+> To: "Benjamin Marzinski" <bmarzins@redhat.com>
+> To: <dm-devel@lists.linux.dev>
+> To: "Mikulas Patocka" <mpatocka@redhat.com>
+> To: "Mike Snitzer" <snitzer@kernel.org>
+> Cc: <stable@vger.kernel.org>
+> 
+> ---
+> v3:
+> - No code changes from the previous version.
+> - Added brief history of the request-based type inheritance in
+> dm_table_determine_type() (commits 6936c12cf809, 6a23e05c2fe3, and
+> 953923c09fe8).
+> - Clarified that keeping the selected t->type lets is_valid_type() reject
+> bio-based mismatches while preserving valid empty request-based tables and
+> the empty-device early return.
+> - Added the three validated table-load outcomes and confirmation statement.
+> 
+> v2:
+> - Removed the drivers/md/dm-mpath.c nopath_timer change and kept only the
+> drivers/md/dm-table.c fix
+> - Updated the commit description to remove the nopath_timer rationale and
+> focus on the empty request-based table admission defect
+> - Expressed generated-content disclosure as ordinary prose instead of using
+> an Assisted-by trailer
+> https://lore.kernel.org/all/4408819f-d75e-44ca-bae5-8e5b4687d032@mail.kernel.org/T/
+> 
+> v1:
+> https://lore.kernel.org/all/68b311bf-3ee8-468c-948b-8afecfe64768@mail.kernel.org/T/
+> ---
+> diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+> index 48f25ab6b..a95a0ecc0 100644
+> --- a/drivers/md/dm-table.c
+> +++ b/drivers/md/dm-table.c
+> @@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
+>  		return -EINVAL;
+>  	}
+>  
+> -	if (list_empty(devices)) {
+> -		int srcu_idx;
+> -		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
+> -
+> -		/* inherit live table's type */
+> -		if (live_table)
+> -			t->type = live_table->type;
+> -		dm_put_live_table(t->md, srcu_idx);
+> +	if (list_empty(devices))
+>  		return 0;
+> -	}
+>  
+>  	ti = dm_table_get_immutable_target(t);
+>  	if (!ti) {
+> 
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> This is an AI-generated patch subject to moderation.
+> Reply with '#syz upstream' to Sign-off the patch as a human author
+> and send it to the upstream kernel mailing lists.
+> Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+> Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+> 
+> See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+> You can comment on the patch as usual, syzbot will try to address
+> the comments and send a new version of the patch if necessary.
+> syzbot engineers can be reached at syzkaller@googlegroups.com.
