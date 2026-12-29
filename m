@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563043;
-	b=yLjOaZRtvLOjeuyULej0bgGXui9TMz3jbSWqEj8KPHnhgHa1c9dqaLntPqpoILrKfoFl
-	 w8CDPxrVquP7AxNbHT1ukf8/DjIw/MHROozB1tJhyfogfv5Jo9uVO0sT7+RxcEl+ygI6/
-	 oyTPlibYKowPbjsDwWIWsFrM2Vggi7/z5wmLDV3P6m8KST4Z5hBp0Q2DCfqeKKIZRKR0n
-	 //piesuuCYmMybu0uUHTCaUObwORZLWcObcBwJ451zXIB8YOz0Qg197TYR8KbmgiYeuv1
-	 8sbYCk6cXeyZh82UtHRqp4BdhXqUuA//XF4CdyocvyeV/Bi5KemwMGEnQjDZed0R0nQ==
+	t=1798570334;
+	b=gHl4qqr8uxjeksfvdpQ+NgRppt24/o4Aszs6xyaRSAmI0gdoE1tGW+DYOmUKJ+6B+Ljr
+	 uE139O/y/WnXf+73VP4C7AeXkVEawuMg1iz26KZAqQzMDUQFtw6NNGa5PA7PAt10vL+yn
+	 a+kBMhJVZQ1eo6+LTU6m3AuuH4TCo4jXoq2dhxchS/azQd4pG7t1/NiOHqjB0dyFEUa4H
+	 y4RpBauTE/9stKMlTBkzn2+sZ2zmw1ksOhQ7rkfCEhumEpGtJSzq+E7/LcPEp4/7sJvED
+	 n7EWMvSeCacGzyGhlCdbxx+S3B52xC3Aa9/Pi5dhVjGtS5M8G9FcADt999vZtfkInDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563043;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Rglgrjp8LnA1Ttel//Rff5UfrMNHAcRQCIgz6lXLS/A=;
-	b=bbVScaO+ivphY9QKYkb1Y5Q5v9DnLBhC+zJ8sSVuEuytuxFt87C1LPzdQQHRilC5XVur
-	 /Clb7p0D/BDd2S+EGDf9gWiHnWF45TqLlrBzD291uHZHbyswy1HCr7yd4rLWydNS9rjhW
-	 BtXArh/q/Cnc0STQYV0C/0/WngSf1/NFS6AgsAHVrpF2uR9wkeyuMTtFTBWyYjXXo8WIv
-	 cy4RblGTx46Y/c+VTXHnyBLfYYZCy4YR5o6U7zq+yN99vvBkoJa/psGEwBSdya1/0arDv
-	 p5qKg9PkzCJE6zAW8ugo5cgeMjWx717JXHBYllxI5tYHEY9KfOBveDtZqGPbckDpmmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570334;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=wZ1pWbbXmqIQyfFFpeyLBP4BRZRKGSHjYVGY9CpBW9k=;
+	b=XVUo1Y8d8NDX8f1l6TosJ55cXLQ+AsJahI+QddEtVE3KNjsn1bR1I6as0DQnjuhRG0Fl
+	 E7G57ADSWplVsog8ylwx5Mo8EJUx5QB9t8LIqibX71gVmdrF0cfS0tjKIvlMJo30dQJEY
+	 hwVOKefgjSwU2bGDEzftFUoIdHrI1EtFYoHQpcTXtwZhd6uGZ5F4ZBT5yCIVVJAtVCofs
+	 W4LkJn9lErxN166cmnc39CkXj0h0PeUiWxBFtsRioqnA2OHO8E/Nqjr1mc36Wft1zaP0v
+	 DgNUSIcsJ+n4+GqmnUzikvGwe6X3kS2WQKFF80lYrbRnMWGJYAOtlnxwBuEF64cRV/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxB1fYeL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvwwjU7Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9F1A6606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 16:50:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 048FC606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 18:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxB1fYeL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 534291F000DC;
-	Tue, 29 Dec 2026 16:50:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvwwjU7Z
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BC5A41F000D9;
+	Tue, 29 Dec 2026 18:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798563043;
-	bh=Rglgrjp8LnA1Ttel//Rff5UfrMNHAcRQCIgz6lXLS/A=;
-	h=From:To:Cc:Subject:In-Reply-To:Date;
-	b=mxB1fYeLxDiBcS+Ay60ezDvCAR6yL52PNKHQ1dysbe8ODLMfMb6yhMvt/A3z51e2j
-	 uN0C+0s5WvzQXk0WCOfYzVSjvyQQhnhr/76aNnQ+tcqbCnWKg6LxkqFmTdORHNgqdI
-	 jSjZROAB8SYAwl5n/pXa57ONP11RkON3fclsAkT1Q6IELnK9bx2ggR6d5CBwXJP3S3
-	 aukH0uSyoxR3FV36iyvEQEUdDTBcgySZVrxddiTpEI0uVU5xxHAwAKboUwSvDWI3ud
-	 gccQPHwecIvWHhV4mT+2TB+D7lGI/IUPZYktP6xzLNh6UMm/J8Vu7sNw014TzUgTtQ
-	 ib+y8LUl8JMhw==
+	s=k20260515; t=1798570333;
+	bh=wZ1pWbbXmqIQyfFFpeyLBP4BRZRKGSHjYVGY9CpBW9k=;
+	h=From:To:Cc:Subject:Date;
+	b=bvwwjU7Zo8zAHVewlrOwWPHELwz15GCLgaGsnZMxP0A8pWOjMFd+0yck7+smDlS6I
+	 Yaj+gJ9XGAv4wxSO21rh/duFHT61ZB8L+JRQyUHtOI6xSJydik77ql9wjfQEytF2t8
+	 BcgiOHej7iyztblSxnfThm+DSMaJc3x9oeTfFKxZ5m7zHkPpG+Dz7lflSJi72CA73h
+	 sb+FU6mYoAgJbwyXoEHUW+yKTtJ38W1zGDIO95EwZczsljPDkS8wVt8FifA6lrV3IS
+	 4/kFT862qVaSYIhG/Gy5n7kRZTs0klGwW4Jdx0ZVJ206tpdbSqAwGWkCTYjA2n2o5v
+	 93pjc4oBp6t1g==
 From: "syzbot" <syzbot@kernel.org>
-To: krystianmkaniewski@gmail.com, syzkaller-upstream-moderation@googlegroups.com
-Cc: nogikh@google.com, syzbot@lists.linux.dev
-Subject: Re: [PATCH RFC] mm/mglru: serialize capability updates in enabled_store()
-In-Reply-To: <543bb2fc-cd0c-4813-9e86-99959e915ea6@gmail.com>
-Message-ID: <b2cbbcc5-ea73-4c73-b10b-093963f51dae@mail.kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] wifi: cfg80211: use request_firmware_direct() for regdb
+Message-ID: <86952992-6c8a-46ca-bd6c-a53220db417e@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -56,12 +55,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 16:50:43 +0000 (UTC)
+Date: Tue, 29 Dec 2026 18:52:13 +0000 (UTC)
 
->     Cc: stable@vger.kernel.org
-Added stable@vger.kernel.org to Cc.
+When handling NL80211_CMD_RELOAD_REGDB, Generic Netlink calls
+nl80211_reload_regdb() and reg_reload_regdb() while genl_rcv() holds
+cb_lock for reading. reg_reload_regdb() calls synchronous
+request_firmware() for regulatory.db, and valid_regdb() calls
+request_firmware() for regulatory.db.p7s via regdb_has_valid_signature()
+when CONFIG_CFG80211_REQUIRE_SIGNED_REGDB is enabled. If direct lookup
+fails and the legacy sysfs usermode-helper fallback is enabled (via
+CONFIG_FW_LOADER_USER_HELPER_FALLBACK or force_sysfs_fallback),
+request_firmware() enters firmware_fallback_sysfs() ->
+fw_load_from_user_helper() -> usermodehelper_read_trylock(). If process
+freezing runs concurrently and sets usermodehelper_disabled to
+UMH_FREEZING, usermodehelper_read_trylock() calls try_to_freeze() while
+cb_lock is still held, triggering lockdep's "still has locks held!" warning
+and freezing the task with cb_lock held.
 
+Switch both request_firmware() calls in reg_reload_regdb() and
+regdb_has_valid_signature() to request_firmware_direct().
+request_firmware_direct() passes FW_OPT_NOFALLBACK_SYSFS and FW_OPT_NO_WARN
+to _request_firmware(), so fw_run_sysfs_fallback() returns false
+immediately when direct lookup fails. This avoids entering the sysfs
+usermode helper and calling try_to_freeze() under cb_lock, while preserving
+built-in, cached, direct filesystem, and compressed firmware loading as
+well as the synchronous return behavior of both functions. Updating
+regdb_has_valid_signature() prevents a missing regulatory.db.p7s from
+hitting the same bug when regulatory.db is present, and also avoids sysfs
+fallback stalls when it is called from regdb_fw_cb().
+
+As a trade-off, missing regulatory.db (during reload) and regulatory.db.p7s
+no longer fall back to the legacy sysfs usermode helper, and FW_OPT_NO_WARN
+suppresses the firmware loader's warning message on lookup failure.
+
+Fixes: 1ea4ff3e9f0b ("cfg80211: support reloading regulatory database")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+aaa5216c2f5615e9c134@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=aaa5216c2f5615e9c134
+Link: https://syzkaller.appspot.com/ai_job?id=7e2ad565-40fd-42f3-b722-d682fe2e9a27
+To: "Johannes Berg" <johannes@sipsolutions.net>
+To: <linux-wireless@vger.kernel.org>
+To: "Johannes Berg" <johannes.berg@intel.com>
+
+---
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 5cd3880ee..7fd0dbfda 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -771,7 +771,7 @@ static bool regdb_has_valid_signature(const u8 *data, unsigned int size)
+ 	const struct firmware *sig;
+ 	bool result;
+ 
+-	if (request_firmware(&sig, "regulatory.db.p7s", &reg_fdev->dev))
++	if (request_firmware_direct(&sig, "regulatory.db.p7s", &reg_fdev->dev))
+ 		return false;
+ 
+ 	result = verify_pkcs7_signature(data, size, sig->data, sig->size,
+@@ -1075,7 +1075,7 @@ int reg_reload_regdb(void)
+ 	const struct ieee80211_regdomain *current_regdomain;
+ 	struct regulatory_request *request;
+ 
+-	err = request_firmware(&fw, "regulatory.db", &reg_fdev->dev);
++	err = request_firmware_direct(&fw, "regulatory.db", &reg_fdev->dev);
+ 	if (err)
+ 		return err;
+ 
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-This reply was generated by an AI model.
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
 See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
 syzbot engineers can be reached at syzkaller@googlegroups.com.
