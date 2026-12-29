@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554254;
-	b=UlY0Nw+FlR2oIUvUlXCb6A6TAyDNk8vlExPF292jkPYPh0rN+85fGf1q43hI2G+qDgmz
-	 Yi+kZhE6Cs7DRBZRzpezJr5WpuHqY6OL2y0Nd2hWmR+fJVZ24+sm49NbxWxWvdSKZD6m7
-	 T7vxkbFntvStYsK78GOZMai3IAev1O2iaCqvy43XgGiVfPUM73agg+92QpQLlHuMPJy6L
-	 eJlwtaT1gycoNBr7eliQnhKHzNYnHUNVRYeHHrQOd5vCsNfiqbJQgW5mLOQ0AUC9sXjok
-	 UkGOO0RsJW4voyNSuBJfYzN9wlfC/b4NLHJZpAFQT+O6/EN9STS+D6B53BMfRYcHbWA==
+	t=1798556534;
+	b=CV5snnPiL06a0FneuqU39h2SKP2JmINxlqhVOzAwPPZMw0kOA+FJzLVgUnR1sGFpE2Ht
+	 /Fa9RF1+S2Cm+7B05cF4uhxaxmBkjavmnKd/mab9zGwfcB7GfVnjXk/2v/CMYnoFPJUBl
+	 E2TwvzqefTmYEQDX+2tCmseLGqMigMR5S8cucHV+arW5jI20Sb5Fa3l9nI77UyS5mayQa
+	 IJU5PVsXzsCDbUoM5IK59H1C2o3kqqfrgDOycLQrUJzg8g5ibiK9dQu8+BuUyIBQRwyLp
+	 JNxI79P1DfEJDF/m5khoWSlXi++DmfAvkz9ZXxe1nFZ38EH/O/VeODloIo+otTPxG7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
-	b=CLVO+0d/uNxGa9MnFyVKc8nmJEve+v6AnbvKbX+BxT5YWCaDkWdJyK/kBy46802qB31t
-	 XFhiSGb60h0cIDAp1GDJnneprMV0+qYSzdogFWOKHkaQwCixCBttYFrE6ufBn5zT9uO9v
-	 TMxLQxuyBO95NqPSGeHkMIG0/6eR71uaBm850CX3o7iPLN1vuaHDmuKuS7Ln+7lzYNvzw
-	 pZ1RgDgcT0VCEmIoD01sH0fLx4pFi3PgJAQkx3VrkqIRSIdKHbkTZs03l8ct74K2n8LmT
-	 uBeGdxHNsOtUgWUG5IxUnNBc5RZakGUZ3zdmzgfb646y4D2MEgxw38cwqQ01Vh/hcqg==
+	bh=3IJ5EAuDmOkWfiaQDSl1EYJjq0a0C3S2Gnd4TUlY7ao=;
+	b=akokbrbascB23XI0KfA7174xAjIY26lt8M4UMCRLnlktvEvgwYLXUKC9MdRqChhZLi69
+	 QcKQNLBvhxPguic8fbfbKdknq3p6NpeJIN06Lm2Kly31RyWqGxX1pd7og04Jl22bNN/p9
+	 efXkBWhd/yWoXKqbVYxMd8LpAr24T/rLo6wLXeBbziUsbyljFN7co3kHNkbMvAEglsCCd
+	 6od7v72UQorSqqZNLUvNjl1MAnwNm4r4kymlznMxDTHzJ1RMFTHONPsMbYmvbzieguTZM
+	 HCekpdLqBOZSU9LV6t8yW9ILM3SZZEIyTJ9edI1i9PnTiO/LJ+zORE/i/kiFu9FzlFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4YNyCCe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 389B4606A31F;
-	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 017BE606A31F
+	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 15:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6LJIVnv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 669041F000D9;
-	Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4YNyCCe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8A6FD1F000D9;
+	Tue, 29 Dec 2026 15:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798554253;
-	bh=YlIQpAVY5dR6gvMboO2hwQsDjv8VABpQErKhNodoWGg=;
+	s=k20260515; t=1798556533;
+	bh=3IJ5EAuDmOkWfiaQDSl1EYJjq0a0C3S2Gnd4TUlY7ao=;
 	h=From:To:Cc:Subject:Date;
-	b=Z6LJIVnvmen3B6u+bcBGxesZlyc8sBto8Vi+DpmAN8KD2smwnl7WjLi8Ng8+6j353
-	 RT4MHVDPncV9ufkQwN7UP5p5WYZTwh0fbxRC7pKn18CXp+8AAdJKZGpxpPR6HVNUUw
-	 O0i9SaIu0FWZ3I6t04L94bg08uDvheIhFMhpopLWxT7sF2PdR34x9S+4NqyiEWE9N5
-	 iSv5c+FluCsB0Xgp6ubJnpygYsDWpQAHtpySSLTlGI76quPEVvQ55RSE8X4jT96qg4
-	 EOpwu0uZa65iTjKPBYC4w12uTMLPYtsZHmh37EOLk2ov6zSzPvdy8LOuyCyQ3wxao0
-	 Fety/tKOOw7lg==
+	b=c4YNyCCedK+NBnh097Pvt1hUJPkSmsKzK61QdIRtASKDH5ttdU1fHYUKgNSkIp/TL
+	 SVVaXJQaVLVKAen2dyEDzo+rFtnlHqSSH7AULkfysUFkok6P3uymefjR79Gygrfv3N
+	 xhMzxHHLhEOMcit4cAnkzGj50PZw1xxGYUlcJwMndbXOr73nDgX4+HEYWWAhNi1yc5
+	 ee5Skwx6K2lXzn9Fg8rjERRttQGAuyKLYggk2bRhVNNKYm4WyDrXX2o24+reDxyaLc
+	 LMvgPrxBArhAl0ecfGkF6OS53TBbeXwaW5KfkJnvUomns+5zRwmIfQDccMrnK76YNV
+	 OXshDSj4toGMw==
 From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, "Alasdair Kergon" <agk@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, <dm-devel@lists.linux.dev>, "Mikulas Patocka" <mpatocka@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>
-Cc: nogikh@google.com, stable@vger.kernel.org, syzbot@lists.linux.dev
-Subject: [PATCH] dm: reject empty request-based tables on bio-based devices
-Message-ID: <d94ef8f0-22c0-405a-a29c-3048de56e77e@mail.kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] erofs: validate backing file before taking ownership
+Message-ID: <7c033822-bcd7-4e8b-8c98-03f5e33fb588@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,84 +55,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Tue, 29 Dec 2026 14:24:13 +0000 (UTC)
+Date: Tue, 29 Dec 2026 15:02:13 +0000 (UTC)
 
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+erofs_fc_parse_source() accepts a file descriptor for the "source"
+parameter via FSCONFIG_SET_FD and unconditionally takes ownership of
+param->file into sbi->dif0.file without validating it, deferring the
+CONFIG_EROFS_FS_BACKED_BY_FILE and S_ISREG() checks to erofs_fc_get_tree().
+Because sys_fsconfig() retrieves the descriptor with fget_raw(), userspace
+can pass an anon_inode:[fscontext] descriptor (including the same fscontext
+fd or mutually referencing fscontext fds), an O_PATH or write-only
+descriptor, or a file lacking positioned iterable reads. For an fscontext
+descriptor, this creates a reference cycle through file->private_data,
+fc->s_fs_info, and sbi->dif0.file: fscontext_release() cannot run until
+file->f_ref drops to zero, while erofs_sb_free() only calls
+fput(sbi->dif0.file) when put_fs_context() runs. Closing the userspace fd
+leaves the cycle pinned even when CONFIG_EROFS_FS_BACKED_BY_FILE is
+disabled, causing kmemleak to report unreferenced struct fs_context, struct
+erofs_sb_info, struct fc_log, struct file, and LSM file security blob
+allocations.
 
-In dm_table_determine_type(), the request-based verification path
-overwrites t->type with the live table's type when the new table's device
-list is empty. If a bio-based mapped_device is active and userspace loads
-an empty request-based table such as a multipath target with zero priority
-groups, the target retains its request-mode private state while t->type is
-overwritten from DM_TYPE_REQUEST_BASED to DM_TYPE_BIO_BASED (or
-DM_TYPE_DAX_BIO_BASED). This hides the type mismatch from the
-is_valid_type() check in table_load() and binds a request-based target onto
-a bio-based device whose md->queue->requeue_work was never initialized.
-Subsequent suspend calls multipath_presuspend(), which reaches
-dm_mq_kick_requeue_list() on the uninitialized requeue_work, triggering
-debugobjects and workqueue warnings ("ODEBUG: assert_init not available"
-and warnings in __queue_delayed_work() and __queue_work()).
+Introduce erofs_is_valid_backing_file() to check that a file is a regular
+file with FMODE_READ, FMODE_CAN_READ, and FMODE_PREAD set and provides
+f_op->read_iter, matching the requirements of file-backed reads through
+vfs_iocb_iter_read(). Call it in erofs_fc_parse_source() before allocating
+the path buffer or calling no_free_ptr(param->file), along with upfront
+checks rejecting file-descriptor sources when
+CONFIG_EROFS_FS_BACKED_BY_FILE is disabled (-EINVAL) and descriptors
+missing FMODE_READ (-EBADF). Leaving param->file intact on error allows
+sys_fsconfig() to drop its reference with fput(), preventing the reference
+cycle.
 
-Request-only type inheritance already existed before commit 6936c12cf809,
-and it was restricted to a request-based live device. Commit 6936c12cf809
-moved that handling under the verify_rq_based label so it could also copy
-all_blk_mq. However, that move dropped the request-based check and allowed
-copying a bio-based live type. Later, commit 6a23e05c2fe3 removed the
-legacy request-based I/O path and all_blk_mq, and commit 953923c09fe8
-renamed the remaining mode to DM_TYPE_REQUEST_BASED. Only one request-based
-type remains, so compatible empty request-based tables no longer need to
-copy the live type.
+With validation enforced at parse time, simplify erofs_fc_get_tree() to
+call erofs_file_get_tree() directly when erofs_is_fileio_mode(sbi) is true.
+Also validate the filp_open() result with erofs_is_valid_backing_file() in
+the -ENOTBLK fallback path before assigning sbi->dif0.file (calling fput()
+and returning -ENOTBLK on failure), and reuse erofs_is_valid_backing_file()
+for extra file-backed devices in erofs_init_device().
 
-Remove the live_table type inheritance from the request-based path in
-dm_table_determine_type() while keeping the early return when the device
-list is empty. Since DM_TYPE_REQUEST_BASED is the only request-based mode,
-keeping the selected t->type lets is_valid_type() in table_load() reject
-incompatible bio-based devices. Valid empty request-based tables still pass
-is_valid_type() on request-based devices and keep the empty-device early
-return.
-
-For table loading, a live bio-based device with an empty request-mode
-multipath table is rejected with EINVAL, a live bio-based device with an
-explicit queue_mode bio multipath table is accepted, and a live
-request-based device with an empty request-mode multipath table is
-accepted, including table replacement. This has been confirmed in
-validation testing.
-
-Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+f6d204856e6c74e2d2e6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f6d204856e6c74e2d2e6
-Link: https://syzkaller.appspot.com/ai_job?id=c3ba3e76-0a32-4962-9555-e09a42e2acd4
-Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+Fixes: 058884d23488 ("erofs: accept source file descriptor via fsconfig")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+2dfc4df1c115e487fb87@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2dfc4df1c115e487fb87
+Link: https://syzkaller.appspot.com/ai_job?id=915e65ff-fbbc-4fe2-b4b2-79df9ac5b96d
+To: "Chao Yu" <chao@kernel.org>
+To: <linux-erofs@lists.ozlabs.org>
+To: "Gao Xiang" <xiang@kernel.org>
+To: "Giuseppe Scrivano" <gscrivan@redhat.com>
+Cc: "Sandeep Dhavale" <dhavale@google.com>
+Cc: "Chunhai Guo" <guochunhai@vivo.com>
+Cc: "Hongbo Li" <hongbohbli@tencent.com>
+Cc: "Jingbo Xu" <jefflexu@163.com>
+Cc: "Yue Hu" <zbestahu@gmail.com>
 
 ---
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
-index 48f25ab6b..a95a0ecc0 100644
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -983,16 +983,8 @@ static int dm_table_determine_type(struct dm_table *t)
- 		return -EINVAL;
- 	}
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index e550d00bc..6cd0b227c 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -133,6 +133,14 @@ static bool erofs_is_stacked_file(struct file *file)
+ 		inode->i_fop == &erofs_ishare_fops);
+ }
  
--	if (list_empty(devices)) {
--		int srcu_idx;
--		struct dm_table *live_table = dm_get_live_table(t->md, &srcu_idx);
--
--		/* inherit live table's type */
--		if (live_table)
--			t->type = live_table->type;
--		dm_put_live_table(t->md, srcu_idx);
-+	if (list_empty(devices))
++static bool erofs_is_valid_backing_file(struct file *file)
++{
++	return S_ISREG(file_inode(file)->i_mode) &&
++	       (file->f_mode & (FMODE_READ | FMODE_CAN_READ | FMODE_PREAD)) ==
++	       (FMODE_READ | FMODE_CAN_READ | FMODE_PREAD) &&
++	       file->f_op->read_iter;
++}
++
+ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+@@ -169,7 +177,7 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		if (!erofs_is_fileio_mode(sbi)) {
+ 			dif->dax_dev = fs_dax_get_by_bdev(file_bdev(file),
+ 					&dif->dax_part_off, NULL, NULL);
+-		} else if (!S_ISREG(file_inode(file)->i_mode)) {
++		} else if (!erofs_is_valid_backing_file(file)) {
+ 			fput(file);
+ 			return -EINVAL;
+ 		} else if (erofs_is_stacked_file(file)) {
+@@ -473,9 +481,19 @@ static int erofs_fc_parse_source(struct fs_context *fc,
+ 		param->string = NULL;
  		return 0;
+ 	case fs_value_is_file: {
+-		char *buf __free(kfree) = kmalloc(PATH_MAX, GFP_KERNEL);
++		char *buf __free(kfree) = NULL;
+ 		char *p;
+ 
++		if (!IS_ENABLED(CONFIG_EROFS_FS_BACKED_BY_FILE))
++			return invalfc(fc, "source fd option not supported");
++		if (!(param->file->f_mode & FMODE_READ)) {
++			errorfc(fc, "source fd is not readable");
++			return -EBADF;
++		}
++		if (!erofs_is_valid_backing_file(param->file))
++			return invalfc(fc, "source is unsupported");
++
++		buf = kmalloc(PATH_MAX, GFP_KERNEL);
+ 		if (!buf)
+ 			return -ENOMEM;
+ 		p = file_path(param->file, buf, PATH_MAX);
+@@ -866,17 +884,8 @@ static int erofs_fc_get_tree(struct fs_context *fc)
+ 	struct erofs_sb_info *sbi = fc->s_fs_info;
+ 	int ret;
+ 
+-	if (sbi->dif0.file) {
+-		if (!IS_ENABLED(CONFIG_EROFS_FS_BACKED_BY_FILE)) {
+-			errorfc(fc, "source fd option not supported");
+-			return -EINVAL;
+-		}
+-		if (!S_ISREG(file_inode(sbi->dif0.file)->i_mode)) {
+-			errorfc(fc, "source is unsupported");
+-			return -EINVAL;
+-		}
++	if (erofs_is_fileio_mode(sbi))
+ 		return erofs_file_get_tree(fc);
 -	}
  
- 	ti = dm_table_get_immutable_target(t);
- 	if (!ti) {
+ 	ret = get_tree_bdev_flags(fc, erofs_fc_fill_super,
+ 		IS_ENABLED(CONFIG_EROFS_FS_BACKED_BY_FILE) ?
+@@ -889,10 +898,12 @@ static int erofs_fc_get_tree(struct fs_context *fc)
+ 		file = filp_open(fc->source, O_RDONLY | O_LARGEFILE, 0);
+ 		if (IS_ERR(file))
+ 			return PTR_ERR(file);
++		if (!erofs_is_valid_backing_file(file)) {
++			fput(file);
++			return ret;
++		}
+ 		sbi->dif0.file = file;
+-
+-		if (S_ISREG(file_inode(sbi->dif0.file)->i_mode))
+-			return erofs_file_get_tree(fc);
++		return erofs_file_get_tree(fc);
+ 	}
+ 	return ret;
+ }
 
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
 See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
 syzbot engineers can be reached at syzkaller@googlegroups.com.
