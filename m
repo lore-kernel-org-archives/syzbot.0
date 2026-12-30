@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625897;
-	b=Mj0sCADms3yPInTIMhe6RMwa7o+c1DHlTH/t087dmoda6EcLLQA0DzWWrFTFfv5+KIqF
-	 TUF4wVdgU3zvYpzSOluBYyoStFVC66RQMRfFiWRSXFCYPkx4HkGZBhtClolVd1vlzTK3v
-	 xKMunXmp0hq5uZeJ7kIqKdCLTvmJU2C51nznGyxQaQM2qgeb1el0lpMOU5T7ybEzRbL6R
-	 2eWfL80iDuQKAucam9y2GS3s+jSATW/z2pAUey63Lu8bdtnKoAIpYK1aytokL72pWPHd1
-	 Le5y8omC3rEuZExCq8kyNvP+ACqoHMcYzQ96NUfmrXPntuFrO548BPT7K7Ang/QuhEQ==
+	t=1798641692;
+	b=PndtcPh3cgoIOII9SMUuRn7lAAzKet9c/DGHX4s5M+kubo8pERCnYNo9d3OeI2cJKdtw
+	 OvKuz24BeYAYPJCCwQ86WB4Qa5pXqWKlJwt5I3qvTEZKpLaKeINrIzQFD7dsG3y8KaDGS
+	 N2nSbf+t0jj5cXuViBad4GkRT0QI9VM/Z8N/1wqShRxK30Af7L6nOWjWIHk2WTqHaczSZ
+	 UaGMx0m819bexrruVtrAvkYfEnoAKxcsTQn2SZz/BGCREbcbuVRbol0UUORPc/clggg2O
+	 DHfDWza7O3i9x0SO8QJZOpFURtoT0h3Ri52sPuSK9AtfkQzeJyoPkNoKjROb2rDw9EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625897;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=TOzMDOFAUzlX1BCdgiRQEjYSzYLfVBs7Kan69emUu6U=;
-	b=KpGo38vL/wW+fcl4V2ImGx7L2BWJ7gcTWKNvkLHfYOx6KsqIFG3N/q86QA392ohCtAeM
-	 x1PtlrfFmQ9VsYU4bkZ6MOz0DUNhsDEPUw1errpK0AiEvFfUjxtr/avL0+RkOU+hCPoKG
-	 ChkCCNRhZzs+r7I7I3cVIUqSk6KfDMTVvjzDOLe7U1Q+z3/T5HF2umYqPpjtk+w/+cbxs
-	 GEJWAvU9vbqjANsI+dGl5s0WqVQ7f8+vX7NTmXAHzeY9VFonblnodwQtG+QIBYgRqj5hz
-	 fiymd0o1OIO5EKHJR2SVxOGcq8Jvj62p1zKvGlDzj0ww6SJX6/VjIOmOMTQxE3kJA5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641692;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PzPOiHnTIroCxBLwAH2lP6UR2pQhtyNPykxl3l9KEGk=;
+	b=tAHAhwxJQmVKgyeWTvAo2MF1vC2B+8ityd8en55nz+KJWVfnUdqEsYeIjubinIwfvWc3
+	 5KYJTwNLKpUlPTM303MJ9drIVqfifqraXpd+Q2aNgKRlsXGCwe0OUTH6PYjQYovFGrVSZ
+	 OZTiUUsM4Q4maU49i+1bqJBKyqGIcY2RQm955R3a4FdxXaX4HNTFAmB1iYH8JQrry1KXF
+	 D2IrP6l8gESbc3huM5MNHxogNmFHiwsejHqxQQJwunhMEsoyh8Z9Dud9Ahvh59r0lHlBe
+	 wJInZyqPwB+FbNratEy2sveUl33r7aE17Lq8xdikXECShuFeBaACeyeR/+zfp/K2J5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwWeuVF5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3DD29606A31F
-	for <syzbot@lists.linux.dev>; Wed, 30 Dec 2026 10:18:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwWeuVF5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E573C1F000DA;
-	Wed, 30 Dec 2026 10:18:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625897;
-	bh=TOzMDOFAUzlX1BCdgiRQEjYSzYLfVBs7Kan69emUu6U=;
-	h=From:To:Cc:Subject:Date;
-	b=cwWeuVF5Qd2VcQrQOGQjWSPSNgj2NFwy0IL0vW+hhvnxoEVodzMTXv/vO3ddZLyl/
-	 mh0u6uZ4UAj/oXBx49kcVPVL2JY0jnXQpldzcYYIjeLfBaWOWJ+ADMTPphR2Y2fBdD
-	 yAWa/OyMhils8vuqdpsy4GyRsttxKweYkpymhGqLfDzU4ZNFtB/bextIi7psWeMK34
-	 Yx58mSmOk8REhICyyDUlJr+iSU85Mb4VnJloauDzmkwEzfy9wK2Uz7vmIZmybf4Bf/
-	 xa8F5qp31jA/r5cazcXEDgOvW33UiSBuq9Uwjc9OXce7AiVQmCHdGlOxhpwhFjsEBd
-	 JN885xwiear6A==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: nogikh@google.com, sst@poczta.fm, syzbot@lists.linux.dev
-Subject: [PATCH RFC v2] mtd: phram: Validate physical address range in phram_setup()
-Message-ID: <a98dac89-003a-419b-b782-524d4037da40@mail.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F63606A31F
+	for <syzbot@lists.linux.dev>; Wed, 30 Dec 2026 14:41:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F63606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-868699a6158so2516720a34.3
+        for <syzbot@lists.linux.dev>; Wed, 30 Dec 2026 06:41:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798641691; x=1799246491;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:date:mime-version:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PzPOiHnTIroCxBLwAH2lP6UR2pQhtyNPykxl3l9KEGk=;
+        b=mOaTX7xupyTw/6IbBIgBylYwu5RcYpFOJ1gbbx4cIzyLEOfqEqtTGC6+nkD6oMRdBH
+         4BbLyhUAX5FN3MVsb+rHYlP2A0/Fib7+P6191C79GQ33D9u6N7NakK/03vkGZS3xilyR
+         Cc3s2NKF4p1MGk3zYcsGCbqpfRYEgXMGHdb3J/KZufrW1JTZIewimfD06GfEi/Qy0L8h
+         obvEszaFKdduwlZ2U1eUuOkqBANVl9zcAetPtH5DkZN83cySGz120z4uNA12oNQEguTQ
+         cvay/3t5lpJ4BagYemh9clIxzpoQiq238AOYeNZHU2IBBhToWHGy+xbxo91XAG8lZ7r9
+         izEg==
+X-Gm-Message-State: AB4q+uFLuMoN9izMYmucGjrUA1EOLyURMe5e3H3JPFTmyNIsCHjxp+tK
+	mh1hLKkAT+ieFn4wcru6M/u5fmfV/tM9YAzUfzJ7ABi0xPhZcOWrSKG/aIeVFBtMYqhuSAYHq94
+	m0mOobzQ7WhMN00l2vU3F6LFy9W2p3Ps4XjjsM11fhJI4GnCPuv3nPxdpZ0k=
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -53,149 +57,241 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed, 30 Dec 2026 10:18:16 +0000 (UTC)
+X-Received: by 2002:a05:6808:1a25:b0:595:972d:4f3 with SMTP id
+ 5614622812f47-595972d0c92mr5646771b6e.1.1798641690797; Wed, 30 Dec 2026
+ 06:41:30 -0800 (PST)
+Date: Wed, 30 Dec 2026 06:41:30 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b35181a.be6d0952.1f44bd.002b.GAE@google.com>
+Subject: [moderation/CI] Re: quota: fix dquot lookup and acquisition against freezing
+From: syzbot ci <syzbot+ci2934f5e9ad74ffdc@syzkaller.appspotmail.com>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-phram_setup() parses the user-supplied start address and length from the
-phram module parameter as 64-bit values via parse_num64() and passes them
-to register_device(), which always maps the region uncached via ioremap()
-in phram_map() because pdev is NULL. Because phram_setup() does not
-validate the start address, address wraparound, size_t truncation, or
-overlap with active System RAM, writing an out-of-range address such as
-0x8000000000000000 to /sys/module/phram/parameters/phram causes
-__ioremap_caller() on x86 to fail phys_addr_valid(), log "ioremap: invalid
-physical address 8000000000000000", and trigger WARN_ON_ONCE(). Similarly,
-an in-bounds address overlapping active System RAM can trigger the RAM
-warning in __ioremap_caller().
+syzbot ci has tested the following series
 
-A related bug exists in the same parameter parsing path: parse_num64()
-shifts *num64 even when kstrtou64() fails and does not check for left-shift
-overflow when applying "ki", "Mi", or "Gi" suffixes.
+[v4] quota: fix dquot lookup and acquisition against freezing
+https://lore.kernel.org/all/20261223115636.275396-1-yebin@huaweicloud.com
+* [PATCH v4 01/12] quota: pass read-only flag to ->acquire_dquot()
+* [PATCH v4 02/12] shmem: support read-only dquot lookup
+* [PATCH v4 03/12] ext4: use read-only dquot lookup in ext4_statfs_project(=
+)
+* [PATCH v4 04/12] f2fs: use read-only dquot lookup in f2fs_statfs_project(=
+)
+* [PATCH v4 05/12] f2fs: protect dquot acquisition against freezing
+* [PATCH v4 06/12] quota: serialize dq_dqb initialization in qtree_read_dqu=
+ot()
+* [PATCH v4 07/12] ocfs2: support read-only dquot lookup in ->acquire_dquot=
+()
+* [PATCH v4 08/12] jfs: protect dquot acquisition against freezing
+* [PATCH v4 09/12] ext2: protect dquot acquisition against freezing
+* [PATCH v4 10/12] quota: use read-only dquot lookup for quota queries
+* [PATCH v4 11/12] quota: wait for thaw for Q_SYNC
+* [PATCH v4 12/12] ext4: protect ext4_acquire_dquot against freezing
 
-Validate the page-aligned physical address range in phram_setup() before
-calling register_device(): check start + len - 1 for 64-bit overflow with
-check_add_overflow(), round the range outward to PAGE_SIZE boundaries, and
-reject ranges where aligned_end exceeds iomem_resource.end (matching the
-upper bound checked by phys_addr_valid() on x86), where aligned_end -
-aligned_start is at least SIZE_MAX & PAGE_MASK (preventing size_t
-truncation and PAGE_ALIGN() wraparound), or where region_intersects()
-reports overlap with IORESOURCE_SYSTEM_RAM. In parse_num64(), return
-immediately on kstrtou64() failure and replace the unchecked shift with
-check_shl_overflow(), returning -ERANGE on overflow.
+and found the following issue:
+possible deadlock in jbd2_log_wait_commit
 
-Performing these checks in phram_setup() leaves device tree reserved-memory
-handling in phram_probe() unchanged.
+Full report is available here:
+https://ci.syzbot.org/series/326f28fa-0a33-4d4f-a4ff-646f89fb3fda
 
-Fixes: 2a46f8357038 ("mtd: phram: Make phram 64-bit compatible")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+41f8bfd767f824810adc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=41f8bfd767f824810adc
-Link: https://syzkaller.appspot.com/ai_job?id=0619fcf3-6926-489c-860e-4dca75f52cec
-To: "Joern Engel" <joern@lazybastard.org>
-To: <linux-mtd@lists.infradead.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-To: "Richard Weinberger" <richard@nod.at>
-To: "Vignesh Raghavendra" <vigneshr@ti.com>
-To: "Alexander Sverdlin" <alexander.sverdlin@nsn.com>
+***
+
+possible deadlock in jbd2_log_wait_commit
+
+tree:      mm-new
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/akpm/mm=
+.git
+base:      1d13ac1521613f14596217d28de93389b3cd2924
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/858c866c-95f8-4bdb-8439-9866d36ec28=
+a/config
+AI triage: https://ci.syzbot.org/findings/e001e07a-026f-4120-800d-c723ae77d=
+8f7/triage_trajectory
+
+loop5: detected capacity change from 0 to 4096
+EXT4-fs warning (device sda1): verify_group_input:180: Cannot read last blo=
+ck (266218)
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.5.3996/6913 is trying to acquire lock:
+ffff88810f858950 (jbd2_handle){++++}-{0:0}, at: jbd2_log_wait_commit+0x16c/=
+0x4d0
+
+but task is already holding lock:
+ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_lock_u=
+pdates+0x2cc/0x370
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #5 (&journal->j_barrier){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       jbd2_journal_lock_updates+0x2cc/0x370
+       __ocfs2_flush_truncate_log+0x2b3/0x1230
+       ocfs2_flush_truncate_log+0x4f/0x70
+       ocfs2_sync_fs+0x11c/0x340
+       sync_filesystem+0x21c/0x280
+       generic_shutdown_super+0x7a/0x2d0
+       kill_block_super+0x44/0xa0
+       deactivate_locked_super+0xbe/0x110
+       cleanup_mnt+0x204/0x2a0
+       task_work_run+0x1d9/0x260
+       exit_to_user_mode_loop+0x204/0x770
+       do_syscall_64+0x336/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #4 (&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE]){+.+.}-{4:4}:
+       down_write+0x91/0x200
+       ocfs2_xattr_set+0xc96/0x13f0
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       ovl_get_workdir+0xd29/0x1ac0
+       ovl_fill_super+0x1a89/0x4d60
+       get_tree_nodev+0xbe/0x150
+       vfs_get_tree+0x92/0x2a0
+       do_new_mount+0x319/0xc10
+       __se_sys_mount+0x31d/0x420
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #3 (&ocfs2_quota_ip_alloc_sem_key){++++}-{4:4}:
+       down_read+0x45/0x320
+       ocfs2_lock_global_qf+0x260/0x400
+       ocfs2_acquire_dquot+0x2ad/0xd80
+       __dqget+0x7a9/0xcd0
+       dquot_get_next_dqblk+0xb7/0x150
+       quota_getnextquota+0x2d7/0x4e0
+       __se_sys_quotactl+0x703/0x820
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&dquot->dq_lock){+.+.}-{4:4}:
+       __mutex_lock+0x197/0x15a0
+       __dqget+0x706/0xcd0
+       dquot_transfer+0x446/0x660
+       ext4_setattr+0x8be/0x1550
+       notify_change+0xd76/0x10a0
+       chown_common+0x45e/0x6e0
+       ksys_fchown+0xe9/0x160
+       __x64_sys_fchown+0x7a/0x90
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&ei->xattr_sem){++++}-{4:4}:
+       down_write+0x91/0x200
+       ext4_xattr_set_handle+0x198/0x15f0
+       ext4_xattr_set+0x257/0x340
+       __vfs_setxattr+0x507/0x560
+       __vfs_setxattr_noperm+0x12a/0x660
+       vfs_setxattr+0x151/0x370
+       file_setxattr+0x1d9/0x2b0
+       __se_sys_fsetxattr+0x331/0x370
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (jbd2_handle){++++}-{0:0}:
+       __lock_acquire+0x164c/0x2de0
+       lock_acquire+0x115/0x350
+       jbd2_log_wait_commit+0x182/0x4d0
+       jbd2_journal_flush+0x224/0xd40
+       ext4_ioctl_group_add+0x231/0x430
+       ext4_ioctl+0x2286/0x4ba0
+       __se_sys_ioctl+0xfc/0x170
+       do_syscall_64+0x171/0x540
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  jbd2_handle --> &ocfs2_sysfile_lock_key[TRUNCATE_LOG_SYSTEM_INODE] --> &j=
+ournal->j_barrier
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&journal->j_barrier);
+                               lock(&ocfs2_sysfile_lock_key[TRUNCATE_LOG_SY=
+STEM_INODE]);
+                               lock(&journal->j_barrier);
+  lock(jbd2_handle);
+
+ *** DEADLOCK ***
+
+locks held by syz.5.3996/6913: 2, on CPU#0:
+ #0: ffff88810f842478 (sb_writers#4){.+.+}-{0:0}, at: mnt_want_write_file+0=
+x60/0x250
+ #1: ffff88810f858168 (&journal->j_barrier){+.+.}-{4:4}, at: jbd2_journal_l=
+ock_updates+0x2cc/0x370
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6913 Comm: syz.5.3996 Not tainted syzkaller #0 PREEMPT(f=
+ull)=20
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16=
+.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ print_circular_bug+0x2e2/0x300
+ check_noncircular+0x12f/0x150
+ __lock_acquire+0x164c/0x2de0
+ lock_acquire+0x115/0x350
+ jbd2_log_wait_commit+0x182/0x4d0
+ jbd2_journal_flush+0x224/0xd40
+ ext4_ioctl_group_add+0x231/0x430
+ ext4_ioctl+0x2286/0x4ba0
+ __se_sys_ioctl+0xfc/0x170
+ do_syscall_64+0x171/0x540
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ff1af5a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 =
+48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff1b0464028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007ff1af835fa0 RCX: 00007ff1af5a9c99
+RDX: 0000200000000300 RSI: 0000000040286608 RDI: 0000000000000003
+RBP: 00007ff1af63b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff1af836038 R14: 00007ff1af835fa0 R15: 00007ffed5d56418
+ </TASK>
+kcov: kcov_task_exit: t =3D ffff88810e3d9e40, kcov->t =3D ffff88810e3d9e40
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
 ---
-v2:
-- Dropped parse_err() removal and replacement changes in phram_setup() (the
-name leak is already addressed by commit 017904bd36cf ("mtd: phram: fix
-name leak when phram_setup() fails")).
-- Updated commit description to remove claims about fixing the name leak
-and parse_err() return values.
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
 
-v1:
-https://lore.kernel.org/all/6da9a113-d64c-4ba0-b8db-f95711dd688a@mail.kernel.org/T/
----
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd7..3c107b6f8 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -19,11 +19,15 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
- #include <linux/io.h>
-+#include <linux/ioport.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
-+#include <linux/math.h>
-+#include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/moduleparam.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/mtd/mtd.h>
- #include <asm/div64.h>
-@@ -207,9 +211,13 @@ static int parse_num64(uint64_t *num64, char *token)
- 	}
- 
- 	ret = kstrtou64(token, 0, num64);
--	*num64 <<= shift;
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	if (check_shl_overflow(*num64, shift, num64))
-+		return -ERANGE;
-+
-+	return 0;
- }
- 
- static int parse_name(char **pname, const char *token)
-@@ -264,6 +272,8 @@ static int phram_setup(const char *val)
- 	char *name;
- 	uint64_t start;
- 	uint64_t len;
-+	uint64_t end, aligned_start, aligned_end;
-+	size_t aligned_len;
- 	uint64_t erasesize = PAGE_SIZE;
- 	uint32_t rem;
- 	int i, ret;
-@@ -321,6 +331,29 @@ static int phram_setup(const char *val)
- 		goto error;
- 	}
- 
-+	if (check_add_overflow(start, len - 1, &end)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	aligned_start = round_down(start, PAGE_SIZE);
-+	aligned_end = end | (PAGE_SIZE - 1);
-+	if (aligned_end > iomem_resource.end ||
-+	    aligned_end - aligned_start >= (SIZE_MAX & PAGE_MASK)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	aligned_len = aligned_end - aligned_start + 1;
-+	if (region_intersects(aligned_start, aligned_len, IORESOURCE_SYSTEM_RAM,
-+			      IORES_DESC_NONE) != REGION_DISJOINT) {
-+		pr_err("system RAM cannot be mapped\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
- 	ret = register_device(NULL, name, start, len, (uint32_t)erasesize);
- 	if (ret)
- 		goto error;
+The email will later be sent to:
+[adilger.kernel@dilger.ca akpm@linux-foundation.org baolin.wang@linux.aliba=
+ba.com chao@kernel.org david@kernel.org hch@infradead.org heming.zhao@suse.=
+com hughd@google.com jack@suse.cz jaegeuk@kernel.org jfs-discussion@lists.s=
+ourceforge.net jlbec@evilplan.org joseph.qi@linux.alibaba.com linux-ext4@vg=
+er.kernel.org linux-f2fs-devel@lists.sourceforge.net linux-fsdevel@vger.ker=
+nel.org linux-mm@kvack.org mark@fasheh.com ocfs2-devel@lists.linux.dev ojas=
+win@linux.ibm.com ritesh.list@gmail.com shaggy@kernel.org tytso@mit.edu vir=
+o@zeniv.linux.org.uk yebin@huaweicloud.com]
 
+If the report looks fine to you, reply with:
+#syz upstream
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+If the report is a false positive, reply with
+#syz invalid
 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
