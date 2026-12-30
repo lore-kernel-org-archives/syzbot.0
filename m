@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588428;
-	b=vgagnqPBqk/r71WcPtOzHcuxZn/u4f9oUQgicp7FI0SJHDJuv9QMUz0pjy5gJOcuo04o
-	 3kPIlfgsFHKwpJA+MaDyRGX3/1gDkDtwvnn4Ho7l2ccGfTSlb8bIu4lM8g/Zf1EsAha9v
-	 s+vWhKwOQTlVUb2wNo7wMZLYXvsVos3E5CsSioKyJELjxzBExBDBJOvAxSVeJF9eO/TyD
-	 2zhF3AHNJdNkJ2f4hqt95K+udGEnvaBAuBFW8/Q6Ejt5MqECOcpEPTajdPow8TDYB9Sbu
-	 auhhFaY4vAgpiDtFgUylvRZJo4FsRsZYL+tbXDJG7Iry7T8C1P5pq1WaSmdKEa7nRXQ==
+	t=1798588874;
+	b=yMWjhozILSt1aN3veJ8BTEKcpiCDERE2Agb/Y0sP142EdYDs41hu63NBUDK+E6Kv7iUO
+	 L3YFqgj1D26kxjBumcepw4b94GxVFe5LjeWLvkuduXDM0y15dsjAZhbtzD0a2itnCxwIN
+	 ZXfeMrmFWeRU1iH9Z7IJXaW8rafsiGv0UFGFt3KszCWkMbF7I8e0JQZEJ3uuzN/7+SgdK
+	 q0eVcBFPUsW89yaxzbsKcG6Aw3frAQAGyirPLbdDw6krnKxNh49DvvWRvtMoUm0yP12PB
+	 JL4AAyKM8giuVpSDlc4DqgeEpt+icEpvjdTcXoBESrhHUPpGjbZ2l7t2SvX9ruIeaSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588428;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
-	b=wZQuozTejt4G9aADMNc50zOr9op2CNa98bCbBm/yfRGC4gnv7fWxhNB7O7nqLcCpggCf
-	 XQ0o4n3f80xzvTJzKttKue7HgdBYthDCG0c+YwtHig5d+HUofNCtZwVkA2TtRUriMkA61
-	 128RuCEnW65lljkEqrbBTTh77mZBJ5UI1FeJ1/dUJxFX8ZkbTx8SjWt7kASG0xPg1SOeP
-	 DPrIH624/HJWovA1cAGLSaIKJjtZrei6m/eTYVz0rI8ku/fpN58lOBaI/TC7fr3EJw7/b
-	 cepM++nkHSiBTs590JONfOY4iMgsr4J4+z8wgrt69KjG9AF7p6LVOYZLTiKe8+0sIvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588874;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=8TiBSgii6xguECnXnT4kehN7bjf1DngZKoLoQ4dfmJ0=;
+	b=Ei39kXPDNvinIX1kouqBUQoNjGWcBIbz8N9fKH0AI7Zm1dGmeghSkDbRPVfN1ahxvWLc
+	 nWyG00vP7ZXIh85bv6FOnn+5f8bAgAY7a0fFDA5OGsE21c1oJXwKQo8FyM/AJ/WhhdN1H
+	 Xecyue7zsBZN+mdj74HoHe5FrOSABHuQwD2Bm6JHGkSlsLDGfKKCR4w5zOFA3IxnfEBBL
+	 mrZ2blC90P8OeXaXxW0bQL/LJMCmm6QP54BnN6SJP5mXnwgyUA+3OLiCIOdQuR1DQJ0Si
+	 qvFgB4j3F41dWXeITQ16vBHdmxLSX86TAR1wb5rbdaTvhevNK4UWx8+XGRmpG+YBfWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Aj/R3Ks+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA63C606A31F
-	for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 23:53:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA63C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8684f9157f6so2835672a34.3
-        for <syzbot@lists.linux.dev>; Tue, 29 Dec 2026 15:53:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798588427; x=1799193227;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PdtUa93kzFtXuV4ORHltE/f4Ni59anS/eLQcW9iF8Lk=;
-        b=nSaKuxX3W1VM5zxZp1CC6xqPV4j6dqGXXLAK80wv3zfY/1qRi/iZSRRyCsI5J1uyv3
-         cz2SMuTc57hapdxNIauNkmv2O7aiYSOSypC4H32WaYthjjKHywQoIba3Kky5Z/8PZ1io
-         jLJOD4P6LSoh+eK8MnmUaS4yvNn9K+G+ylUW8U8mOz7nsskWYMA01Ex/vDNUZATMhYp+
-         WM78ar/KpdFyzWPk3CdvW4q3k+eBE6vaQnC+cewjsLEpkvpuOPJCUARhB+i6bcwMlRrj
-         L40gmUEUxmCGsUdoY2cSX7Mycc+jcHpgF1V/J9uVvQTtjiYg3IgehHXMbz4M6tiuKbgK
-         icyA==
-X-Gm-Message-State: AB4q+uEPw/VG/DoGPLyqtbpVJGlHMv6XcpXgqKQDCttviazp1LxS+kGv
-	me7dkNh9ENj9QqMuhv/HOzaj1tWGQvHQGVzEbbbqw9bcZ6kaKsCp/PwX/4g1sLGsURzZx2tYmDZ
-	LwdhLTuZJV/4GELkoPP3LROzg+M1hymWoX5RFLaArbHtcqormUSiz2R6U9eI=
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 34EF5606A686
+	for <syzbot@lists.linux.dev>; Wed, 30 Dec 2026 00:01:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aj/R3Ks+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9B1B21F000D9;
+	Wed, 30 Dec 2026 00:01:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798588873;
+	bh=8TiBSgii6xguECnXnT4kehN7bjf1DngZKoLoQ4dfmJ0=;
+	h=From:To:Cc:Subject:Date;
+	b=Aj/R3Ks+tT1FG6AR1DOtHorFiC3zEzIh9h8fICrHwGARF1aPecPCJCcE/XUmYfjHV
+	 lPxoxZbbRwBIdQNnE09QZnG7D8wzRuI6dObBvHEcu5Y/npHkWWXWxjR9V3rSOgyvae
+	 hmo2XA55A9qDhf60MkCckCyLj/jW+4azaZH7125wv3lKnA5VDkPV1Am/h56rUSlptX
+	 kQTYyp1bpsyFXA+9ZeIIV5TlJHSZp6XORBf8zuSwqf4HDeCejPY+C9+5RenJK3rQsz
+	 3TIPo8rasNMp296+YpZbkG6+g5fFYU7Lwxnk5X5ztOr4Mxun0obmrClvDOFNorpb9W
+	 NHwXSoezNfdKA==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] nvme-tcp: reclassify socket before connecting
+Message-ID: <618a1743-5d6d-4a32-8dd2-9906ac2f2b12@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -57,106 +53,201 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c48:b0:4f4:f5b9:8c74 with SMTP id
- 5614622812f47-589971a7fb6mr19094683b6e.0.1798588426816; Tue, 29 Dec 2026
- 15:53:46 -0800 (PST)
-Date: Tue, 29 Dec 2026 15:53:46 -0800
-In-Reply-To: <20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b34480a.cb0b2b3a.6cf20.0081.GAE@google.com>
-Subject: [syzbot ci] Re: io_uring/net: pass on the wakeup when a polled accept fails
-From: syzbot ci <syzbot+ci88b9ba5a4ca115e6@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, io-uring@vger.kernel.org
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 00:01:13 +0000 (UTC)
 
-syzbot ci has tested the following series
+Commit 447a7a3026eda85ac2738cbe6ee5ab066a39dad0 ("nvme-tcp: delay
+nvme_tcp_reclassify_socket()") moved nvme_tcp_reclassify_socket() in
+nvme_tcp_alloc_queue() until after kernel_connect() and
+nvme_tcp_start_tls() to avoid a lockdep circular dependency involving tlshd
+on TLS queues. However, once kernel_connect() completes, the socket is
+hashed and exposed to concurrent softirq packet and timer processing, which
+can acquire sk->sk_lock.slock via bh_lock_sock*(). Calling
+nvme_tcp_reclassify_socket() at that point triggers
+WARN_ON_ONCE(!sock_allow_reclassification(sk)) when softirq holds slock,
+and even when the check passes, sock_lock_init_class_and_name() races with
+softirq by reinitializing the live socket lock state and lockdep metadata.
 
-[v1] io_uring/net: pass on the wakeup when a polled accept fails
-https://lore.kernel.org/all/20ebd96a-e82f-4643-a3fe-79bf3a64df1f@kernel.dk
-* [PATCH] io_uring/net: pass on the wakeup when a polled accept fails
+Move nvme_tcp_reclassify_socket() back to immediately after
+sk_net_refcnt_upgrade() in nvme_tcp_alloc_queue(), before kernel_bind() and
+kernel_connect(), while the socket is still unhashed and private so slock
+and sk_lock are initialized once. To keep the TLS lockdep cycle prevented
+without delaying slock initialization, introduce a separate
+nvme_tcp_tls_sk_key array and pass a tls flag into
+nvme_tcp_reclassify_socket() so TLS queues use nvme_tcp_tls_sk_key during
+the handshake while non-TLS queues use nvme_tcp_sk_key immediately. After
+nvme_tcp_start_tls() succeeds, call the new
+nvme_tcp_reclassify_tls_sk_lock() helper, which acquires lock_sock(sk) and
+spin_lock_bh(&sk->sk_lock.slock) and switches sk->sk_lock.dep_map to
+nvme_tcp_sk_key via lock_set_class(), preserving slock and updating the
+held lock class safely against BH activity. Add a small
+nvme_tcp_sk_class_idx() helper, shared name tables, and the matching
+CONFIG_DEBUG_LOCK_ALLOC=n stub.
 
-and found the following issue:
-general protection fault in sock_from_file
+The same nvme_tcp_sk_name string pointer is intentionally shared between
+nvme_tcp_tls_sk_key and nvme_tcp_sk_key. Process-context callers of
+lock_sock_nested() call mutex_acquire(&sk->sk_lock.dep_map, ...) before
+acquiring sk->sk_lock.slock, and lockdep_init_map_type() updates lock->name
+and lock->key with separate stores. Sharing the name pointer prevents a
+concurrent caller from observing a mismatched name and key pair and
+triggering the class name mismatch warning in look_up_lock_class().
 
-Full report is available here:
-https://ci.syzbot.org/series/0ed69de2-363f-4c2d-8f22-7a56c57aa8f9
-
-***
-
-general protection fault in sock_from_file
-
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      3ef2b935f9cb583f7d01718962dcb6e136f76335
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/061caca4-4fec-491f-af27-3032b12cae5c/config
-
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000b: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-CPU: 0 UID: 0 PID: 10156 Comm: syz.2.1102 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000110c39085b CR3: 000000010edb6000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- io_accept_fail+0xf2/0x210
- io_req_defer_failed+0x1fd/0x410
- tctx_task_work_run+0x853/0xd10
- tctx_task_work+0x3f/0x60
- task_work_run+0x1d9/0x260
- __io_run_task_work+0x368/0x4d0
- io_uring_try_cancel_requests+0x584/0x640
- io_uring_cancel_generic+0x769/0xd20
- do_exit+0x390/0x2430
- do_group_exit+0x22d/0x2f0
- get_signal+0x1214/0x12d0
- arch_do_signal_or_restart+0xbb/0x860
- exit_to_user_mode_loop+0x10e/0x770
- do_syscall_64+0x336/0x540
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f33ff5a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f340047d0e8 EFLAGS: 00000246 ORIG_RAX: 00000000000000ca
-RAX: 0000000000000001 RBX: 00007f33ff835fa8 RCX: 00007f33ff5a9c99
-RDX: 00000000000f4240 RSI: 0000000000000081 RDI: 00007f33ff835fac
-RBP: 00007f33ff835fa0 R08: 3fffffffffffffff R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f33ff836038 R14: 00007ffe795a7e20 R15: 00007ffe795a7f08
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:sock_from_file+0x26/0x70
-Code: 90 90 90 90 f3 0f 1e fa 41 57 41 56 53 48 89 fb 49 bf 00 00 00 00 00 fc ff df e8 25 04 e1 f7 48 8d 7b 58 48 89 f8 48 c1 e8 03 <42> 80 3c 38 00 74 05 e8 be 1a 6c f8 4c 8b 73 58 48 83 c3 48 48 89
-RSP: 0018:ffffc9000ffdf520 EFLAGS: 00010202
-RAX: 000000000000000b RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000004000 RDI: 0000000000000058
-RBP: ffffc9000ffdf5c8 R08: 0000000000000000 R09: 0000000000000001
-R10: 0000000000000000 R11: 0000000000000001 R12: 1ffff11020dbe580
-R13: 1ffff92001ffbea8 R14: ffff888106df2c00 R15: dffffc0000000000
-FS:  00007f340047d6c0(0000) GS:ffff88818bb36000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f26a23fe2f8 CR3: 000000010edb6000 CR4: 00000000000006f0
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
+Fixes: 447a7a3026ed ("nvme-tcp: delay nvme_tcp_reclassify_socket()")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+54be31318c91ba8d5cc3@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=54be31318c91ba8d5cc3
+Link: https://syzkaller.appspot.com/ai_job?id=c19bfb55-0e55-4a7e-af70-8b777347507d
+To: "Jens Axboe" <axboe@kernel.dk>
+To: "Christoph Hellwig" <hch@lst.de>
+To: "Keith Busch" <kbusch@kernel.org>
+To: <linux-nvme@lists.infradead.org>
+To: "Sagi Grimberg" <sagi@grimberg.me>
+To: "Eric Dumazet" <edumazet@google.com>
 
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
+index 8a5040b3c..9e3d50e7b 100644
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -223,34 +223,77 @@ static int nvme_tcp_try_send(struct nvme_tcp_queue *queue);
+  * user-space socket API use.
+  */
+ static struct lock_class_key nvme_tcp_sk_key[2];
++static struct lock_class_key nvme_tcp_tls_sk_key[2];
+ static struct lock_class_key nvme_tcp_slock_key[2];
+ 
+-static void nvme_tcp_reclassify_socket(struct socket *sock)
+-{
+-	struct sock *sk = sock->sk;
++static const char * const nvme_tcp_sk_name[2] = {
++	"sk_lock-AF_INET-NVME",
++	"sk_lock-AF_INET6-NVME",
++};
+ 
+-	if (WARN_ON_ONCE(!sock_allow_reclassification(sk)))
+-		return;
++static const char * const nvme_tcp_slock_name[2] = {
++	"slock-AF_INET-NVME",
++	"slock-AF_INET6-NVME",
++};
+ 
++static int nvme_tcp_sk_class_idx(struct sock *sk)
++{
+ 	switch (sk->sk_family) {
+ 	case AF_INET:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET-NVME",
+-					      &nvme_tcp_slock_key[0],
+-					      "sk_lock-AF_INET-NVME",
+-					      &nvme_tcp_sk_key[0]);
+-		break;
++		return 0;
+ 	case AF_INET6:
+-		sock_lock_init_class_and_name(sk, "slock-AF_INET6-NVME",
+-					      &nvme_tcp_slock_key[1],
+-					      "sk_lock-AF_INET6-NVME",
+-					      &nvme_tcp_sk_key[1]);
+-		break;
++		return 1;
+ 	default:
+ 		WARN_ON_ONCE(1);
++		return -1;
+ 	}
+ }
++
++static void nvme_tcp_reclassify_socket(struct socket *sock, bool tls)
++{
++	struct lock_class_key *sk_key;
++	struct sock *sk = sock->sk;
++	int idx;
++
++	if (WARN_ON_ONCE(!sock_allow_reclassification(sk)))
++		return;
++
++	idx = nvme_tcp_sk_class_idx(sk);
++	if (idx < 0)
++		return;
++
++	/*
++	 * TLS queues use a separate sk_lock key during the handshake so that
++	 * GFP_KERNEL allocations made by tlshd under lock_sock() cannot form a
++	 * lockdep cycle with fs_reclaim -> q_usage_counter -> nvme_tcp_sk_key.
++	 * The slock class is safe to assign here while the socket is unhashed.
++	 */
++	sk_key = tls ? nvme_tcp_tls_sk_key : nvme_tcp_sk_key;
++	sock_lock_init_class_and_name(sk, nvme_tcp_slock_name[idx],
++				      &nvme_tcp_slock_key[idx],
++				      nvme_tcp_sk_name[idx],
++				      &sk_key[idx]);
++}
++
++static void nvme_tcp_reclassify_tls_sk_lock(struct socket *sock)
++{
++	struct sock *sk = sock->sk;
++	int idx;
++
++	idx = nvme_tcp_sk_class_idx(sk);
++	if (idx < 0)
++		return;
++
++	lock_sock(sk);
++	spin_lock_bh(&sk->sk_lock.slock);
++	lock_set_class(&sk->sk_lock.dep_map, nvme_tcp_sk_name[idx],
++		       &nvme_tcp_sk_key[idx], 0, _THIS_IP_);
++	spin_unlock_bh(&sk->sk_lock.slock);
++	release_sock(sk);
++}
+ #else
+-static void nvme_tcp_reclassify_socket(struct socket *sock) { }
++static void nvme_tcp_reclassify_socket(struct socket *sock, bool tls) { }
++static void nvme_tcp_reclassify_tls_sk_lock(struct socket *sock) { }
+ #endif
+ 
+ static inline struct nvme_tcp_ctrl *to_tcp_ctrl(struct nvme_ctrl *ctrl)
+@@ -2137,6 +2180,7 @@ static int nvme_tcp_alloc_queue(struct nvme_ctrl *nctrl, int qid,
+ {
+ 	struct nvme_tcp_ctrl *ctrl = to_tcp_ctrl(nctrl);
+ 	struct nvme_tcp_queue *queue = &ctrl->queues[qid];
++	bool tls = nvme_tcp_tls_configured(nctrl) && pskid;
+ 	int ret, rcv_pdu_size;
+ 	struct file *sock_file;
+ 
+@@ -2163,6 +2207,7 @@ static int nvme_tcp_alloc_queue(struct nvme_ctrl *nctrl, int qid,
+ 		return PTR_ERR(sock_file);
+ 
+ 	sk_net_refcnt_upgrade(queue->sock->sk);
++	nvme_tcp_reclassify_socket(queue->sock, tls);
+ 
+ 	/* Single syn retry */
+ 	tcp_sock_set_syncnt(queue->sock->sk, 1);
+@@ -2242,14 +2287,13 @@ static int nvme_tcp_alloc_queue(struct nvme_ctrl *nctrl, int qid,
+ 	}
+ 
+ 	/* If PSKs are configured try to start TLS */
+-	if (nvme_tcp_tls_configured(nctrl) && pskid) {
++	if (tls) {
+ 		ret = nvme_tcp_start_tls(nctrl, queue, pskid);
+ 		if (ret)
+ 			goto err_init_connect;
++		nvme_tcp_reclassify_tls_sk_lock(queue->sock);
+ 	}
+ 
+-	nvme_tcp_reclassify_socket(queue->sock);
+-
+ 	ret = nvme_tcp_init_connection(queue);
+ 	if (ret)
+ 		goto err_init_connect;
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
