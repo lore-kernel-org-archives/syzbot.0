@@ -1,89 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713714;
-	b=4TiW3EVTfwPP87AaRJpXFHZeCOtAut2i3Yma18ueBgczLcVjOUO1yFip0x6ZhmrDahrJ
-	 +/2U/CJjLcFFD9eLrcE+YZn2mHuNDYpG0caSkcimiLOortsiYKqdqPkdSfKrDes2MDi4M
-	 yiCwpUioVXfHxz2ABo6UkAJeUGXOSDGyR9E0x3K57TKoEJU4pbc3bLbGaZfXSTuvFu31O
-	 euRL9oqwJ3XZK87C8owCJO241DMz1qTfBvNjDsgETaDxZU+cHUaK+hgKRbRKelPTGIz7E
-	 tCYuDHWaJVaPNnxt0uElgN7p08spU5Fax6K1j1iVHpeIypBB3cccdkJ1knV3GLCL30A==
+	t=1798714274;
+	b=e5PVdBRwWshZ6qXFiCtt+yv7gGb2zdpM7A1vigomoJqc3Ot2p9YoANCk2iO12LGRw+DU
+	 mIlaFcq4h1a42yokUYDE7ae9EG97yGa4Krmwg3fz3MFekt8S4TSnfNuPXNLaRRWhVg6xk
+	 IgYXIcPp1uBj0rLQ7eeohxRJJI/Hkczu3c7jC4+PuKlkcKq6mgiAe8x7E85bBo7cwfxx8
+	 bkeC64XahM5n4gPW5FhzJOnLtmXoJt5lFKs9TMDGfHwpL9PW6KYqskHesO4tpBB9SqMcY
+	 XK6J+zhhs+qmpYdNQnsyttKZGp1E6g9y5+7AtXeggli25vUzr1YfDIjzaRFmqGt2GMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ILPVy+ps7ohu1Y32w70r+gqBgvmAxSU10KoBXHd+hFg=;
-	b=4sh8VHnrvp13158ozKNEy8EPKuWhZ+svnvbIZjae77TXNwheosczkwogTUsquWtfyq+O
-	 0CxWl2DLwuFKQXURnMY5Wm0yO0I6KZnOqyFqPQewGORu9+gNpH+MvWc+UGUD5puqwEK8k
-	 em876ohlxGoFAm2eHdWqPEDjxBTfAyXzcqN+LTMqTS9F/wTl5IV42B2REvHg5unVwQ6TR
-	 0rA0SiKYFof3ym2NlGHZx9Ftt3C6F0DtqCp3vNIKyz7NMAvG9e0iJMD9LVbeAhC4QZUna
-	 3k8U8NMNdaWYAiylFsRQJaR8R9unTgAHWefZAGiFLiG+IXT0iQfdbHZ7mqZE39KJnIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714274;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=ErjpRxe34iRdLqa7QtR2wcAFTacoUQtWeaUCcQJrnUI=;
+	b=wwacFBZhXrrDxFhq/f6xI1mFvIqfPK3WZcEx6e4H/iywm5WRaPBt8uCaZ8FA7yseGYFT
+	 K4P5PvvVEVMSs/fZ8KCtPjUGZvOIApaG1jn/lRJhExyR3zuxNnQwTBdGTFbI0oXfm2jd1
+	 dILPwf6oGG3oyMHGkr0oKcqQj6lo+JEs2boKwPUmgMyC+RDbFlFG3+13BxC3BIfhtl1L7
+	 n5V5MElzLvWNMUHCTomUvC/m1GjMWsDM5AtqZZrCQH74Uqh1d8BN8oBh5VL8iFs9v2tnn
+	 N0Nr/pp8+6ROwvEXc+MuYOw+YtdezSKBfUUYr4jT+SbQVALuI8+lkfUiX/3H5BABtQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cIqCpQ3S;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cwY/cNhS";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E3E606A684
-	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 10:41:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E3E606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 16A50606A31F
+	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cIqCpQ3S
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5a7fbba3ecso275760666b.3
-        for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 02:41:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798713712; x=1799318512; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ILPVy+ps7ohu1Y32w70r+gqBgvmAxSU10KoBXHd+hFg=;
-        b=cIqCpQ3SvKNGhXqv/A6AlN7U0ZRSnMtKIMpmU+KHFNfnJLxk9xwCgqvbH29DcjThZt
-         tEEgFJlvNtiMQx0zM7A/OvCVtTSnd9rkBiWeOYu3RVrTZGBS8OYbXPx44QG8rs5GW3zY
-         8DnYlPsnvBr6nJL8M4P6S3FXSoVFl8JODZO7mOmo+EdpSHIArzEyX6Mu7BEIQvavBrk9
-         5ACiPLHwvYnXD2+ySMydH9SKEnU3YPn/sG/IiUqU9yL6P1YlEKd0hDMAuUN99e/0Abr7
-         3dUXJm0ibc4vmYkYayNSmBPbqyGYwCWbUnu7lOQ47Aonh+gILM4a4hEFdSrUo+bzBWMe
-         XxvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798713712; x=1799318512;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ILPVy+ps7ohu1Y32w70r+gqBgvmAxSU10KoBXHd+hFg=;
-        b=dQrcYBMWVKQjBbxMjtliJz7mGuYgudaUlRODeobqd2ve22YH0OsGHbiCnTwG7rrqIR
-         gMDRqUb2pS5SUEaJoWLNRLMReaYPbvEdgXqW4xTdbRi36MZrbekKa6j4H5AIhZFlxq4I
-         ENuzeaCwqwMH9SG0L1DfGnpDd/LcNabLIBzNxIgeXBTSLbwu1bYCHhcKRn27niIqfxjI
-         zCWqhOqL6cCbTvA9+16/Hp4eflXK/vb1Uvsh+O92SZXbtWkFiPUFq5NEe6RE71fMfY35
-         TrpkRAwYNye/jEl273WPpbjvD+xkaR2iBltmXIq4aQTp6QslwABAt7gtIwo2xaoA99Lg
-         6+Rw==
-X-Forwarded-Encrypted: i=1; AL+hErE5GFRJyAvMnw9BY4sE949U6HTzjgnsO3xAEl3L5OhH2S3ipIEmCZ7mbtdVRuw+CkLJRYlV5ws=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGDIgtog8U9wDLpF7JH414inLBRZJ4dgIPdh1dt3wOnmko6i3Ep
-	JmbFMjXUKei9GHpsi8tB0wVYgJQRtCOnKAj/7dZdiWKMsO6nbNjU4tPAxSRnzNXbvqE=
-X-Gm-Gg: AZFdTZcrTOBwa4vMJXJUHOALdgOORI2fzoVV9sw5Z/7tOOoGil/4l1qb1gDyexGmPiM
-	f3MC2hhCumJ93XuIEN59YT+r74w8Uozu6ZetRsiDExu5d63junXTCHM2qIU0RJxJnq8EgdvxIyJ
-	4NJTSXn7k4kasdcXRVroJ/JydXLl3VW20ISRmS/8Jo/POdPJ1TCCT2uisfCyDroV3NDUtKH56NN
-	PBAUwB/YbZWw2hWcvTAR9SaNxONjvwoReX8Gdv3bKTpqcjtTFe/0GUCFDHLhPfWSy8V4/AAZjKL
-	sqNg360KsDdpQnT+7DISMPKYUiYX7GOb22l2rznRsstK5wgl8PbXAcV94NqcO7y/FAx5OHEJ5oa
-	g0XIEqPgxcrF+NclXM9BMHfE+9T69pETDzX1BHoGZF65znSzP0ISeRfzWpgoTWZrjP9ON/pNJuY
-	8hwnTJYqnlbRXk8zvJQJmg1dy879lhIAXw8IF8qYt3yu4KWBf3OSJ1SHLQCz9HrXVz7Hp1Io4hL
-	hlOJnrD8t10eBAgcrnMz0rUIccKFdfqbFKRk/Pt+mbOkkF2BJXSgMQIWw3MFJVp2ZGjOkQ1asKQ
-	qOXgdk3EMZKKKIzGEUKiwg0gNr8aRyOFGzbNHMONzJAejN2QxQ/ZbonbtzNEUlOVh0rJQZajqF6
-	5VpQvd1/etTJwpKWPtguytjn9wZqZ1/rW25rcfYJ8QDu8P4Lsn+TDi+8akHqUAC8wKRJKSyVTmQ
-	SXP1Cm4hrQevQ38YjRxxTN8NHrZp7F8yVtiRbXARZtVTaFLO2a+eQ2TGYP9kO7/g4j5C/6yQMuN
-	OpZpyxpE+JK
-X-Received: by 2002:a17:907:86a5:b0:c56:c70a:7fcc with SMTP id a640c23a62f3a-c59ea801397mr1694863066b.15.1798713712281;
-        Thu, 31 Dec 2026 02:41:52 -0800 (PST)
-Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f332asm1076637466b.40.2026.12.31.02.41.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 02:41:52 -0800 (PST)
-Message-ID: <39e2f4ad-4a9d-4ef3-8c6d-38eca346c355@gmail.com>
-Date: Thu, 31 Dec 2026 11:41:50 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwY/cNhS
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7774A1F000DA;
+	Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798714273;
+	bh=ErjpRxe34iRdLqa7QtR2wcAFTacoUQtWeaUCcQJrnUI=;
+	h=From:To:Cc:Subject:Date;
+	b=cwY/cNhSJ36v08fYl87srTjdC5oZZg3ajAPrxOIYXRpZcnLoc7sCpoWX51QHnTfQY
+	 3ybbePm/+eYNojuC576ZpklFOVBlgardGzQsAxRO1kpexiNIexdLWzvL65hrC+FLLd
+	 RzfiCHmarhPDpLFuheya85yZi9o1Bd5mSdvUJ33DOmMTvkZzsDTMhHaSPxPAIAsdeX
+	 zcy/fkshMhKszMDQH0VbzUm0+VtmluK4Vpt+KSU3A/iF1O/yJ5bmTFDtQITuT9UFem
+	 AbJrg4u3IrrH3Cx6aaF5LIivG53wiQbqhHa79NB/g9/P1R4M1eFAW8bzRGIw8bFRRc
+	 nJMBOSeb6oGiA==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: nogikh@google.com, sst@poczta.fm, syzbot@lists.linux.dev
+Subject: [PATCH RFC v3] mtd: phram: Validate physical address range in phram_setup()
+Message-ID: <cb59b829-7e55-4c3d-8046-5610750d973e@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -93,37 +53,187 @@ List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH RFC v2] f2fs: initialize io_sleep_time in
- get_lock_elapsed_time()
-To: syzbot <syzbot@kernel.org>
-Cc: syzkaller-upstream-moderation@googlegroups.com, nogikh@google.com,
- syzbot@lists.linux.dev
-References: <03110963-64b7-4e54-b4ad-bdb9630a9461@mail.kernel.org>
-Content-Language: en-US
-In-Reply-To: <03110963-64b7-4e54-b4ad-bdb9630a9461@mail.kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
 
-On Mon, 28 Dec 2026 14:39:01 +0000, syzbot wrote:
-> Initialize ts->io_sleep_time to 0 in get_lock_elapsed_time() when
-> current->delays is NULL. Because get_lock_elapsed_time() is the sole writer
-> of struct f2fs_time_stat, this covers both samples without changing
-> callers, reporting 0 for io_sleep_time and matching kernels without
-> CONFIG_TASK_DELAY_ACCT.
+phram_setup() parses the user-supplied start address and length from the
+phram module parameter as 64-bit values via parse_num64() and passes them
+to register_device(), which always maps the region uncached via ioremap()
+in phram_map() because pdev is NULL. Because phram_setup() does not
+validate the start address, address wraparound, size_t truncation, or
+overlap with active System RAM, writing an out-of-range address such as
+0x8000000000000000 to /sys/module/phram/parameters/phram causes
+__ioremap_caller() on x86 to fail phys_addr_valid(), log "ioremap: invalid
+physical address 8000000000000000", and trigger WARN_ON_ONCE(). Similarly,
+an in-bounds address overlapping active System RAM can trigger the RAM
+warning in __ioremap_caller().
 
-Taiqi Ding's equivalent fix has already been applied by Jaegeuk Kim to
-the F2FS dev-test branch as commit
-1c5418507a7792b76a073ac8e6bc603ab3dd4fea:
+A related bug exists in the same parameter parsing path: parse_num64()
+shifts *num64 even when kstrtou64() fails and does not check for left-shift
+overflow when applying "ki", "Mi", or "Gi" suffixes.
 
-https://kernel.googlesource.com/pub/scm/linux/kernel/git/jaegeuk/f2fs/+/1c5418507a7792b76a073ac8e6bc603ab3dd4fea
+Validate the page-aligned physical address range in phram_setup() before
+calling register_device(): check start + len - 1 for 64-bit overflow with
+check_add_overflow(), round the range outward to PAGE_SIZE boundaries, and
+reject ranges where aligned_end exceeds iomem_resource.end (matching the
+upper bound checked by phys_addr_valid() on x86), where aligned_end -
+aligned_start is at least SIZE_MAX & PAGE_MASK (preventing size_t
+truncation and PAGE_ALIGN() wraparound), or where walk_iomem_res_desc()
+finds any valid non-reserved full page within an overlapping
+IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY resource via phram_check_ram(). In
+parse_num64(), return immediately on kstrtou64() failure and replace the
+unchecked shift with check_shl_overflow(), returning -ERANGE on overflow.
 
-That commit initializes the same field in get_lock_elapsed_time() when
-current->delays is NULL. This v2 is superseded by the applied fix.
-No code change or new revision is needed.
+Performing these checks in phram_setup() leaves device tree reserved-memory
+handling in phram_probe() unchanged.
 
-#syz reject
+Fixes: 2a46f8357038 ("mtd: phram: Make phram 64-bit compatible")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+41f8bfd767f824810adc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=41f8bfd767f824810adc
+Link: https://syzkaller.appspot.com/ai_job?id=f0ed3e62-54db-4d6e-b6d3-0a1199b68ce6
+To: "Joern Engel" <joern@lazybastard.org>
+To: <linux-mtd@lists.infradead.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+To: "Richard Weinberger" <richard@nod.at>
+To: "Vignesh Raghavendra" <vigneshr@ti.com>
+To: "Alexander Sverdlin" <alexander.sverdlin@nsn.com>
 
-Thanks,
-Krystian
+---
+v3:
+- Replaced the region_intersects() check in phram_setup() with
+walk_iomem_res_desc() over IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY using a
+new phram_check_ram() callback that checks full pages for pfn_valid() and
+!PageReserved(), guards pfn against ULONG_MAX, and returns -ENOENT when
+res->end == RESOURCE_SIZE_MAX.
+- Included <linux/limits.h> and removed the unused aligned_len variable in
+phram_setup().
+
+v2:
+- Dropped parse_err() removal and replacement changes in phram_setup() (the
+name leak is already addressed by commit 017904bd36cf ("mtd: phram: fix
+name leak when phram_setup() fails")).
+- Updated commit description to remove claims about fixing the name leak
+and parse_err() return values.
+https://lore.kernel.org/all/a98dac89-003a-419b-b782-524d4037da40@mail.kernel.org/T/
+
+v1:
+https://lore.kernel.org/all/6da9a113-d64c-4ba0-b8db-f95711dd688a@mail.kernel.org/T/
+---
+diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
+index b42cadcd7..136f2174b 100644
+--- a/drivers/mtd/devices/phram.c
++++ b/drivers/mtd/devices/phram.c
+@@ -19,11 +19,16 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/io.h>
++#include <linux/ioport.h>
+ #include <linux/init.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
+ #include <linux/list.h>
++#include <linux/math.h>
++#include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
++#include <linux/overflow.h>
+ #include <linux/slab.h>
+ #include <linux/mtd/mtd.h>
+ #include <asm/div64.h>
+@@ -207,9 +212,13 @@ static int parse_num64(uint64_t *num64, char *token)
+ 	}
+ 
+ 	ret = kstrtou64(token, 0, num64);
+-	*num64 <<= shift;
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	if (check_shl_overflow(*num64, shift, num64))
++		return -ERANGE;
++
++	return 0;
+ }
+ 
+ static int parse_name(char **pname, const char *token)
+@@ -257,6 +266,25 @@ static int phram_init_called;
+ static char phram_paramline[64 + 20 + 20 + 20];
+ #endif
+ 
++static int phram_check_ram(struct resource *res, void *arg)
++{
++	u64 start_pfn = (res->start >> PAGE_SHIFT) +
++			((res->start & (PAGE_SIZE - 1)) != 0);
++	u64 stop_pfn = (res->end >> PAGE_SHIFT) +
++		       ((res->end & (PAGE_SIZE - 1)) == (PAGE_SIZE - 1));
++	u64 pfn;
++
++	for (pfn = start_pfn; pfn < stop_pfn; pfn++) {
++		if (pfn > ULONG_MAX)
++			break;
++		if (pfn_valid((unsigned long)pfn) &&
++		    !PageReserved(pfn_to_page((unsigned long)pfn)))
++			return 1;
++	}
++
++	return res->end == RESOURCE_SIZE_MAX ? -ENOENT : 0;
++}
++
+ static int phram_setup(const char *val)
+ {
+ 	char buf[64 + 20 + 20 + 20], *str = buf;
+@@ -264,6 +292,7 @@ static int phram_setup(const char *val)
+ 	char *name;
+ 	uint64_t start;
+ 	uint64_t len;
++	uint64_t end, aligned_start, aligned_end;
+ 	uint64_t erasesize = PAGE_SIZE;
+ 	uint32_t rem;
+ 	int i, ret;
+@@ -321,6 +350,30 @@ static int phram_setup(const char *val)
+ 		goto error;
+ 	}
+ 
++	if (check_add_overflow(start, len - 1, &end)) {
++		pr_err("illegal start address or device length\n");
++		ret = -EINVAL;
++		goto error;
++	}
++
++	aligned_start = round_down(start, PAGE_SIZE);
++	aligned_end = end | (PAGE_SIZE - 1);
++	if (aligned_end > iomem_resource.end ||
++	    aligned_end - aligned_start >= (SIZE_MAX & PAGE_MASK)) {
++		pr_err("illegal start address or device length\n");
++		ret = -EINVAL;
++		goto error;
++	}
++
++	if (walk_iomem_res_desc(IORES_DESC_NONE,
++				IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY,
++				aligned_start, aligned_end, NULL,
++				phram_check_ram) > 0) {
++		pr_err("system RAM cannot be mapped\n");
++		ret = -EINVAL;
++		goto error;
++	}
++
+ 	ret = register_device(NULL, name, start, len, (uint32_t)erasesize);
+ 	if (ret)
+ 		goto error;
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
