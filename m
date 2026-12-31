@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798715105;
-	b=pzmFZejnWTRjY7IYdIc7SxFuY5SruMQ3rIbPM/eotsTArZOVgkXjZXFOLwQ6MEIRKlRN
-	 2hOAas55rsFLQyrLRSX3n/FhnaRmrf0vQUHgetYH0SmGfRkga6ZOurOoIBn47QzDEuJiw
-	 21A5YgklP23BVqQMybI+hcUGdQuY9ADVHFGQQwAMRNU4VL8VpMb9l/PK2P/6LuXQzjbib
-	 lPU2NxQqWgi7a3YaZELoIIh+CV1E3ej5ZXNAv8eoEtCCRcMtcK2aGo/ZpaGz9vZVJbPrO
-	 byM2vxl03i3Lfw79rgTkGzIH77RVKRuTLXBTMbfZDJYxtuas+X1KQOusxP+Lv2+pvhQ==
+	t=1798718660;
+	b=yj2vuHigZsk1V8htLWJB59gha8GJeBMd5dLN9zr99alD367XkCxvMoQf5HwxA3qnjgci
+	 Pm+EFaxQhsUa28PDe6qzdKKNgUPuQDodwyM5Dq5Zo9bq33267zrwPesm0DotS5WD47kKz
+	 OAeyWiZM+elkamtdcSrO83l4n/WVyVqZfc/PX1xA+vTe88kxYs/1KvG4GjMgLkCcTUkft
+	 /uLCYSMITN5Vgaa4paDSBlL22AGYJPQ1UBzxDbeAyU0mFQrEG6DWVYgb4EynNw4SxASQQ
+	 D2M7J45PvPUG6hC4zx72g6dDjTpCAl3kjFj7P/Nrq57t8YmUmoS1FsTfYAm4JYVnJQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798715105;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=Cou8KvnD9EY9MbnrUYN4EzGW22L12R3ftcj9N+XjYWE=;
-	b=qwktjjNhkGl3xQRykQM36FUjhHpXvj63mfgSF8NpYSenc0+ZtYw/NZDqNCZpdzMvbr+H
-	 MbcH41f42UyYy3k8lJ1HQ3tjrl+nsp9bzdI31H+e6RJ4Jxmtyv4598zT5IYf0g+3T9Apo
-	 HG13ceL38FHM+5emoWj63yvagPjnTplzAQCWwDk1sMoPNzVVF+QfLLapnTfFkF6OIwqEO
-	 3+DSHtKJ+QPtyxmWKVkqofez2sEutsFdpCr1ZKeNlCO2f+Z3lAIklzYPANopc25kf1B+p
-	 95HsYfI60vF1scaJWM3SQvB5OM0kNWY0vzUyEZkvBNlFKNC/yST4fptpIxdruS7qgHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718660;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hESr1DGD9gYLVKsWHLgmmwmjp0+tdaOiv9wrhQbqy/Y=;
+	b=SiUSOGGeuk+goNVyJwEr3O6fcSm8qMMIs0he4xBhz7O/drW+FdexSAR7B/GB7/MZpEK8
+	 m+SdcsCjzAm3N9yHOMj2czlpHCLBGzr/CUNRwyGZVkZxbh+lLOmkHsXMG7vVRa8NGwL35
+	 7agyczmAS+EsCbKCHYXfRblAW9ETA58jPubRPBm1YSwHhZe4SnjJrSy8zzkB/rUOjbNII
+	 ySpLKoGI+tRV2StL/lI7V+goa4yrLbAEJuyQGsL/DnrPGOCgmbb9zhXxpi5lrzuWqzKy5
+	 gNJeNJX7xeVW46dVziZISmoQNmCjPcVpPe17PkXbFbriSDhCXLLNB+APFEULFPi7OTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZaxsze;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRQ45SOJ;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A8E4606A31F
-	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D01606A684
+	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 12:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D01606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZaxsze
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 256EF1F000DA;
-	Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798715105;
-	bh=Cou8KvnD9EY9MbnrUYN4EzGW22L12R3ftcj9N+XjYWE=;
-	h=From:To:Cc:Subject:Date;
-	b=grZaxszekiyA810G8fNDs0CAd8BwSw47LR/B+z2JCJLdsUCJ6bT+RYA5ZpHA+fN/p
-	 0UxzJhDEmTHlZRbfug9yuniwy0Jw3V3OF2C5xMv4HOT126+y7cAIHLFkhMZpgedWuK
-	 t1czWQj0r4YN3g+EyAY4jvKXZpHObOir7hnY4QAsEZTuXcbIX+sO+LY7YEDco0HjQX
-	 JcEiZrzzxzsG7PczBWOdYIa1fKL3ktixAl/UYR3vvNYy1JwjFpefBiarZqTTZ8za0e
-	 jCwiE+29KHe+liQ02Rxg1kAFDPgyGlGFNko87faPx/sMlLX/Vst5TwLZD8JNu4rc5w
-	 g7ELhhng2766Q==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-upstream-moderation@googlegroups.com
-Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] media: vivid: align height to vdownsampling in remaining paths
-Message-ID: <fd25d0f0-8af9-4b07-9f79-1b692c43c5d4@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jRQ45SOJ
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so10437992a12.1
+        for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 04:04:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798718659; x=1799323459; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hESr1DGD9gYLVKsWHLgmmwmjp0+tdaOiv9wrhQbqy/Y=;
+        b=jRQ45SOJJsSSo4pSkyYZPFvSgU8845VTOxwISn01K13QcketWjr5ro0MW7TDbQNQcr
+         3TRhMm6pJBLI3nSaL5CCXybCT1vDvdbraUJJ+vZ8AY0gG7Ik4kjd8IAZU1lYY2ROde3D
+         Kc0EeKVFiXgJlhrX8Kkb74kJWsExBgEl+1kKRCXS2eSHpvUqFeeyNNdXfzqSpowwbiN7
+         0QpL6EvSY/BBrQmuCk3Q6SdrwSGZ42g7vl4HQwmbaAfo3TR/+NnieL0IbMghcgHn/xCW
+         //hmoOd3FZfSEUZ2LOVXf71m75HM+9q/PapzDdljiDS6i8c6EiC7KznyN0kHrn2JgckR
+         BTnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798718659; x=1799323459;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hESr1DGD9gYLVKsWHLgmmwmjp0+tdaOiv9wrhQbqy/Y=;
+        b=OI3pSovMIWcDar5Kh0FkJpjT6ZehnDRcUjFTPmEWAFXxSGiLv26uOuydQA07EgTXxn
+         BUkCCWR0KF3hnOejB+JUYNAyksC56pGcYNe21Z80hVNdt9FjOMd9bjh/tayw/F/bxkV+
+         1PhvIT596Vy+W+h/XEHiIRduAIK4GihVgZwEK/55iFZcOr5jfQ3i36TJKwTCjaeBKLp0
+         Fufxaw7Od3tMyxFVvELy+bMdgepQZ+CFM6+EWOIncAIA7KfH5LmIqpvP1wNxItt7Pp+f
+         f/XBbFPTKVLafoiZ7DB5OC3tYfdaERHA+mzQNXfl0Pv9jRRU30zuJGHbSo3qla78PW1B
+         xj3Q==
+X-Forwarded-Encrypted: i=1; AL+hErESXAWBGWN19LUem35V51Awl0wvFktwTTFKqPnbJg4ADv4LRsWDaRyBxOpmBMW+H5qvtz1CeTw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFvFVGK2xWWm5LpuU193s/OTdV0QCJEqhiV0ptkDJO5d3z49AMG
+	HdAjMkV755NgQYGQKWC1t6ScMmXpZEuZPkDB05/gox+zJFw+wHv+Ko6h
+X-Gm-Gg: AZFdTZdN197y+HNEz2Bia4oxzcib1oV+D/Uxg/A8Fy9nSG80CXIp7lc5R+6PZ9w4bXV
+	llC16OQc+ENAeCM9YDwHne7iuPDfpqmI/khfwtlxLfyIXahzWjqa29Hoi84FjArRo8+SeDtBbzx
+	JbvayCJdFCnlG9LjRaCReKd7S9bumTHqboHZL3tegxXkqC1OHX0eiy7WYAWcYq65WabAcO7xDn7
+	qO2PzMmcEDvBTn6Uct3YfGWU7t6mCPZn/e5hJjwUV4+Di6bzqSdCI8bhLUCRoxcOAQgoISRKzdJ
+	4eR0wzBtUyjWH82Owu/AGZfxWiPxRowihDQhg0KPQLu6yDCQkAR+IB2/6b3MAtbNblyJ5RHyS5D
+	FRUmrjuyrJLh12wQKUaD/tFOGQo/LwIUJaALX0xQXMBo3d7x0lJjnzVY/zh85AQHj9M/xru2O/U
+	lW80cojJnOtbTg0IxrUDoCexUUBq1YusCxYj4f0bKKBjoEJlbsv/m9M4+oMET19DW/n+uIH8G4w
+	k6bhvagkiEilSC2O/JzbTA8ONQ/Y7mwO5D+QlegAGOmKCarQUOhzBUsgcVlILpFVI5s0m5tpZm1
+	mFqA8E4p63d40e90fCRkC32L63QuCtFEVlWn3tGO667QMCUVgOd18i2cNrYzAdz77+EUaNsyK0g
+	t9oLCTWBGrONAQC06NllUVwKu2bgcxSgQeIR6nakms1IyHDLa++xWTV9OfNQBs/esKbpW4TanTA
+	tS8/K+fQNtvxJDSg8Tu9sguo3BSS0B6Ms9K5gjGS2ppNa9XAzTANSoKF6xv5sGtLHyVQ8Dnxk9d
+	sv1Q7U6rrqGFG4cZv0S5A==
+X-Received: by 2002:a05:6402:42cc:b0:6dc:894c:396a with SMTP id 4fb4d7f45d1cf-6dc895b7ea8mr6366501a12.0.1798718658713;
+        Thu, 31 Dec 2026 04:04:18 -0800 (PST)
+Received: from Ubuntu.tail0f733b.ts.net (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm8104358a12.22.2026.12.31.04.04.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 04:04:18 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: linux-media@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Andreas Oberritter <obi@linuxtv.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+	nogikh@google.com,
+	Rituparna Warwatkar <rwarwatkar@gmail.com>,
+	syzbot@kernel.org,
+	syzbot@lists.linux.dev,
+	syzkaller-bugs@googlegroups.com,
+	media-ci@linuxtv.org,
+	stable@vger.kernel.org,
+	syzbot+0529a977539b72cc00f1@syzkaller.appspotmail.com
+Subject: [PATCH v2] media: dvb-core: fix dangling feed->ts pointer on start failure
+Date: Thu, 31 Dec 2026 13:04:12 +0100
+Message-ID: <20261231-dvb-core-feed-ts-v2@krystianmkaniewski.gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ea90da6c-3b2d-41fe-b5f5-4716c4cec9c1@mail.kernel.org>
+References: <ea90da6c-3b2d-41fe-b5f5-4716c4cec9c1@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,290 +112,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
 
-vivid_try_fmt_vid_cap() already rounds the capture height down to a
-multiple of the format's maximum vertical subsampling factor because buffer
-sizing in vid_cap_queue_setup() and vid_cap_buf_prepare() truncates height
-/ vdownsampling[p] whereas tpg_fill_plane_buffer() writes
-DIV_ROUND_UP(compose.height, 2) chroma lines for vertically subsampled
-formats. However, vivid_vid_cap_s_selection() and vivid_update_format_cap()
-can still introduce odd heights while a 4:2:0 format is active. For
-example, setting V4L2_SEL_TGT_CROP with scaling enabled computes
-min_rect.height = s->r.height / MAX_ZOOM, which can be odd, and updates
-dev->fmt_cap_rect and tpg->buf_height without aligning to vdownsampling.
-Similarly, non-scaling selection updates and vivid_update_format_cap() on
-interlaced timings with height % 4 == 2 can halve the height to an odd
-value, and tpg_reset_source() sets tpg->buf_height and tpg->compose.height
-to that unaligned height. The resulting mismatch between the allocated
-buffer size and the lines written by the test pattern generator causes a
-vmalloc-out-of-bounds write:
+In dvb_dmxdev_start_feed(), allocate_ts_feed() writes the allocated TS feed
+directly into feed->ts before tsfeed->set() and tsfeed->start_filtering()
+are called. tsfeed->set() can fail not only for a PID above DMX_MAX_PID,
+but also for a valid PID when another feed already holds the decoder slot
+of the requested PES type. When set() or start_filtering() fails,
+release_ts_feed() marks the demux feed slot as DMX_STATE_FREE without
+clearing feed->ts, and dvb_dmxdev_filter_stop() returns immediately because
+filter->state is still DMXDEV_STATE_SET.
 
-BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_buffer
-Write of size 1280 by task vivid-000-vid-c/5995
- tpg_fill_plane_buffer
- vivid_fillbuff
- vivid_thread_vid_cap_tick
- vivid_thread_vid_cap
+As a result, a failed PES filter start leaves a dangling feed->ts pointer
+on the filter. The released feed slot is handed out again, for example as
+the section feed of another open file. A subsequent DMX_REMOVE_PID ioctl on
+the first filter sees filter->state >= DMXDEV_STATE_SET and feed->ts !=
+NULL, so dvb_dmxdev_remove_pid() stops and releases that active section
+feed. Closing the files later then runs into an empty filter list and
+triggers a NULL-pointer dereference (stack segment fault under KASAN) in
+dmx_section_feed_release_filter().
 
-Add a vivid_format_vdiv() helper in vivid-vid-common.h to compute the
-maximum vdownsampling factor across a format's planes, reuse it in
-vivid_try_fmt_vid_cap(), and enforce height alignment in the remaining
-capture and output paths. In vivid_update_format_cap(), round
-dev->compose_cap.height down to vivid_format_vdiv(dev->fmt_cap) after the
-field-height division and before assigning dev->fmt_cap_rect, then call
-tpg_s_buf_height() and tpg_s_crop_compose() to keep TPG's internal
-buf_height and compose height synchronized. In vivid_vid_cap_s_selection(),
-align heights to vdiv before vb2_is_busy() checks and state updates: for
-V4L2_SEL_TGT_CROP with has_scaler_cap, round min_rect.height up and
-max_rect.height down to vdiv so scaling limits such as MAX_ZOOM are
-preserved rather than dropping below the minimum height; in the other crop
-and compose branches, round s->r.height down to vdiv (or factor * vdiv
-before dividing back by factor). Apply the symmetric alignment in
-vivid_update_format_out(), vivid_try_fmt_vid_out(), and
-vivid_vid_out_s_selection(), since output buffer sizing in
-vid_out_queue_setup() and vid_out_buf_prepare() performs the same
-truncating division by vdownsampling.
+Stage the allocated TS feed in a local tsfeed variable in
+dvb_dmxdev_start_feed() and assign feed->ts only after allocate_ts_feed(),
+set(), and start_filtering() all succeed. Also update
+dvb_dmxdev_remove_pid() to delete and free the matching feed entry even
+when feed->ts is NULL, so DMX_REMOVE_PID now also removes a PID of a filter
+that is set up but not running.
 
-Formats without vertical subsampling have vivid_format_vdiv() equal to 1
-and are unaffected. Performing the rounding before the vb2_is_busy() checks
-ensures that busy queues still reject size changes after alignment.
-
-Fixes: b521c375519f ("[media] vivid: add the new planar and monochrome formats")
-Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+08f031b18bc914fa1990@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=08f031b18bc914fa1990
-Link: https://syzkaller.appspot.com/ai_job?id=d7979ac9-9c2a-4345-ad7b-24726bd909e4
-To: "Hans Verkuil" <hverkuil@kernel.org>
-To: <linux-media@vger.kernel.org>
-To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
-To: "Hans Verkuil" <hans.verkuil@cisco.com>
+Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+Cc: stable@vger.kernel.org
+Reported-by: syzbot+0529a977539b72cc00f1@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0529a977539b72cc00f1
+Link: https://syzkaller.appspot.com/ai_job?id=0d36254c-ea4d-454f-a4e3-0721940bb14e
+Signed-off-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
 
 ---
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-index 147af0f9b..edf81e56b 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-@@ -456,7 +456,11 @@ void vivid_update_format_cap(struct vivid_dev *dev, bool keep_controls)
- 	dev->compose_cap = dev->crop_cap;
- 	if (V4L2_FIELD_HAS_T_OR_B(dev->field_cap))
- 		dev->compose_cap.height /= 2;
-+	dev->compose_cap.height = rounddown(dev->compose_cap.height,
-+					    vivid_format_vdiv(dev->fmt_cap));
- 	dev->fmt_cap_rect = dev->compose_cap;
-+	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-+	tpg_s_crop_compose(&dev->tpg, &dev->crop_cap, &dev->compose_cap);
- 	tpg_s_video_aspect(&dev->tpg, vivid_get_video_aspect(dev));
- 	tpg_s_pixel_aspect(&dev->tpg, vivid_get_pixel_aspect(dev));
- 	tpg_update_mv_step(&dev->tpg);
-@@ -570,7 +574,6 @@ int vivid_try_fmt_vid_cap(struct file *file, void *priv,
- 	const struct vivid_fmt *fmt;
- 	unsigned bytesperline, max_bpl;
- 	unsigned factor = 1;
--	unsigned int vdiv = 1;
- 	unsigned w, h;
- 	unsigned p;
- 	bool user_set_csc = !!(mp->flags & V4L2_PIX_FMT_FLAG_SET_CSC);
-@@ -631,9 +634,7 @@ int vivid_try_fmt_vid_cap(struct file *file, void *priv,
- 	 * so the generator writes one line past the end of the buffer.
- 	 * Round the height down to keep both in sync.
- 	 */
--	for (p = 0; p < fmt->planes; p++)
--		vdiv = max(vdiv, fmt->vdownsampling[p]);
--	mp->height = rounddown(mp->height, vdiv);
-+	mp->height = rounddown(mp->height, vivid_format_vdiv(fmt));
+Changes in v2:
+- Add Cc: stable@vger.kernel.org.
+- Remove the Assisted-by trailer flagged by Media CI.
+- No code changes.
+
+v1:
+https://lore.kernel.org/all/ea90da6c-3b2d-41fe-b5f5-4716c4cec9c1@mail.kernel.org/
+Media CI report:
+https://lore.kernel.org/all/6b323799.a4980d0f.2954c9.f1ff@mx.google.com/
+
+ drivers/media/dvb-core/dmxdev.c |   14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
+index 6a825d9ba..768afc615 100644
+--- a/drivers/media/dvb-core/dmxdev.c
++++ b/drivers/media/dvb-core/dmxdev.c
+@@ -641,12 +641,11 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
+ 	else if (otype == DMX_OUT_TAP)
+ 		ts_type |= TS_PACKET | TS_DEMUX | TS_PAYLOAD_ONLY;
  
- 	/* This driver supports custom bytesperline values */
+-	ret = dmxdev->demux->allocate_ts_feed(dmxdev->demux, &feed->ts,
++	ret = dmxdev->demux->allocate_ts_feed(dmxdev->demux, &tsfeed,
+ 					      dvb_dmxdev_ts_callback);
+ 	if (ret < 0)
+ 		return ret;
  
-@@ -932,6 +933,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 	struct v4l2_rect *crop = &dev->crop_cap;
- 	struct v4l2_rect *compose = &dev->compose_cap;
- 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
-+	unsigned int vdiv = vivid_format_vdiv(dev->fmt_cap);
- 	int ret;
+-	tsfeed = feed->ts;
+ 	tsfeed->priv = filter;
  
- 	if (!dev->has_crop_cap && !dev->has_compose_cap)
-@@ -958,12 +960,12 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			struct v4l2_rect max_rect = {
- 				0, 0,
- 				s->r.width * MAX_ZOOM,
--				s->r.height * MAX_ZOOM
-+				rounddown(s->r.height * MAX_ZOOM, vdiv)
- 			};
- 			struct v4l2_rect min_rect = {
- 				0, 0,
- 				s->r.width / MAX_ZOOM,
--				s->r.height / MAX_ZOOM
-+				roundup(s->r.height / MAX_ZOOM, vdiv)
- 			};
- 
- 			v4l2_rect_set_min_size(&fmt, &min_rect);
-@@ -982,6 +984,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 		} else if (dev->has_compose_cap) {
- 			struct v4l2_rect fmt = dev->fmt_cap_rect;
- 
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			v4l2_rect_set_min_size(&fmt, &s->r);
- 			if (!v4l2_rect_same_size(&dev->fmt_cap_rect, &fmt) &&
- 			    vb2_is_busy(&dev->vb_vid_cap_q))
-@@ -991,6 +994,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			v4l2_rect_set_size_to(compose, &s->r);
- 			v4l2_rect_map_inside(compose, &dev->fmt_cap_rect);
- 		} else {
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			if (!v4l2_rect_same_size(&s->r, &dev->fmt_cap_rect) &&
- 			    vb2_is_busy(&dev->vb_vid_cap_q))
- 				return -EBUSY;
-@@ -1019,6 +1023,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			};
- 
- 			v4l2_rect_set_max_size(&s->r, &max_rect);
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			if (dev->has_crop_cap) {
- 				struct v4l2_rect min_rect = {
- 					0, 0,
-@@ -1039,6 +1044,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			s->r.top *= factor;
- 			s->r.height *= factor;
- 			v4l2_rect_set_max_size(&s->r, &dev->src_rect);
-+			s->r.height = rounddown(s->r.height, factor * vdiv);
- 			v4l2_rect_set_size_to(crop, &s->r);
- 			v4l2_rect_map_inside(crop, &dev->crop_bounds_cap);
- 			s->r.top /= factor;
-@@ -1046,6 +1052,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 		} else {
- 			v4l2_rect_set_size_to(&s->r, &dev->src_rect);
- 			s->r.height /= factor;
-+			s->r.height = rounddown(s->r.height, vdiv);
- 		}
- 		v4l2_rect_map_inside(&s->r, &dev->fmt_cap_rect);
- 		*compose = s->r;
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-common.h b/drivers/media/test-drivers/vivid/vivid-vid-common.h
-index fb5878174..3aa720449 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-common.h
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-common.h
-@@ -8,6 +8,8 @@
- #ifndef _VIVID_VID_COMMON_H_
- #define _VIVID_VID_COMMON_H_
- 
-+#include <linux/minmax.h>
-+
- typedef int (*fmtfunc)(struct file *file, void *priv, struct v4l2_format *f);
- 
- /*
-@@ -22,6 +24,16 @@ extern const struct v4l2_dv_timings_cap vivid_dv_timings_cap;
- 
- const struct vivid_fmt *vivid_get_format(struct vivid_dev *dev, u32 pixelformat);
- 
-+static inline unsigned int vivid_format_vdiv(const struct vivid_fmt *fmt)
-+{
-+	unsigned int vdiv = 1;
-+	unsigned int p;
-+
-+	for (p = 0; p < fmt->planes; p++)
-+		vdiv = max(vdiv, fmt->vdownsampling[p]);
-+	return vdiv;
-+}
-+
- struct vivid_dev *vivid_input_is_connected_to(struct vivid_dev *dev);
- struct vivid_dev *vivid_output_is_connected_to(struct vivid_dev *dev);
- bool vivid_vid_can_loop(struct vivid_dev *dev);
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-out.c b/drivers/media/test-drivers/vivid/vivid-vid-out.c
-index 23e1d5a18..17f501a2f 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-out.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-out.c
-@@ -272,6 +272,8 @@ void vivid_update_format_out(struct vivid_dev *dev)
- 	dev->crop_out = dev->compose_out;
- 	if (V4L2_FIELD_HAS_T_OR_B(dev->field_out))
- 		dev->crop_out.height /= 2;
-+	dev->crop_out.height = rounddown(dev->crop_out.height,
-+					 vivid_format_vdiv(dev->fmt_out));
- 	dev->fmt_out_rect = dev->crop_out;
- 	for (p = 0; p < dev->fmt_out->planes; p++)
- 		dev->bytesperline_out[p] =
-@@ -398,6 +400,8 @@ int vivid_try_fmt_vid_out(struct file *file, void *priv,
- 		mp->height = r.height / factor;
+ 	ret = tsfeed->set(tsfeed, feed->pid, ts_type, ts_pes, timeout);
+@@ -661,6 +660,7 @@ static int dvb_dmxdev_start_feed(struct dmxdev *dmxdev,
+ 		return ret;
  	}
  
-+	mp->height = rounddown(mp->height, vivid_format_vdiv(fmt));
-+
- 	/* This driver supports custom bytesperline values */
++	feed->ts = tsfeed;
+ 	return 0;
+ }
  
- 	mp->num_planes = fmt->buffers;
-@@ -684,6 +688,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 	struct v4l2_rect *crop = &dev->crop_out;
- 	struct v4l2_rect *compose = &dev->compose_out;
- 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_out) ? 2 : 1;
-+	unsigned int vdiv = vivid_format_vdiv(dev->fmt_out);
- 	int ret;
+@@ -924,10 +924,12 @@ static int dvb_dmxdev_remove_pid(struct dmxdev *dmxdev,
+ 		return -EINVAL;
  
- 	if (!dev->has_crop_out && !dev->has_compose_out)
-@@ -708,6 +713,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			};
- 
- 			v4l2_rect_set_max_size(&s->r, &max_rect);
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			if (dev->has_compose_out) {
- 				struct v4l2_rect min_rect = {
- 					0, 0,
-@@ -728,6 +734,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			s->r.top *= factor;
- 			s->r.height *= factor;
- 			v4l2_rect_set_max_size(&s->r, &dev->sink_rect);
-+			s->r.height = rounddown(s->r.height, factor * vdiv);
- 			v4l2_rect_set_size_to(compose, &s->r);
- 			v4l2_rect_map_inside(compose, &dev->compose_bounds_out);
- 			s->r.top /= factor;
-@@ -735,6 +742,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 		} else {
- 			v4l2_rect_set_size_to(&s->r, &dev->sink_rect);
- 			s->r.height /= factor;
-+			s->r.height = rounddown(s->r.height, vdiv);
+ 	list_for_each_entry_safe(feed, tmp, &filter->feed.ts, next) {
+-		if ((feed->pid == pid) && (feed->ts != NULL)) {
+-			feed->ts->stop_filtering(feed->ts);
+-			filter->dev->demux->release_ts_feed(filter->dev->demux,
+-							    feed->ts);
++		if (feed->pid == pid) {
++			if (feed->ts) {
++				feed->ts->stop_filtering(feed->ts);
++				filter->dev->demux->release_ts_feed(filter->dev->demux,
++								    feed->ts);
++			}
+ 			list_del(&feed->next);
+ 			kfree(feed);
  		}
- 		v4l2_rect_map_inside(&s->r, &dev->fmt_out_rect);
- 		*crop = s->r;
-@@ -755,12 +763,12 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			struct v4l2_rect max_rect = {
- 				0, 0,
- 				s->r.width * MAX_ZOOM,
--				s->r.height * MAX_ZOOM
-+				rounddown(s->r.height * MAX_ZOOM, vdiv)
- 			};
- 			struct v4l2_rect min_rect = {
- 				0, 0,
- 				s->r.width / MAX_ZOOM,
--				s->r.height / MAX_ZOOM
-+				roundup(s->r.height / MAX_ZOOM, vdiv)
- 			};
- 
- 			v4l2_rect_set_min_size(&fmt, &min_rect);
-@@ -777,6 +785,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 		} else if (dev->has_crop_out) {
- 			struct v4l2_rect fmt = dev->fmt_out_rect;
- 
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			v4l2_rect_set_min_size(&fmt, &s->r);
- 			if (!v4l2_rect_same_size(&dev->fmt_out_rect, &fmt) &&
- 			    vb2_is_busy(&dev->vb_vid_out_q))
-@@ -785,6 +794,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			v4l2_rect_set_size_to(crop, &s->r);
- 			v4l2_rect_map_inside(crop, &dev->fmt_out_rect);
- 		} else {
-+			s->r.height = rounddown(s->r.height, vdiv);
- 			if (!v4l2_rect_same_size(&s->r, &dev->fmt_out_rect) &&
- 			    vb2_is_busy(&dev->vb_vid_out_q))
- 				return -EBUSY;
 
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-This is an AI-generated patch subject to moderation.
-Reply with '#syz upstream' to Sign-off the patch as a human author
-and send it to the upstream kernel mailing lists.
-Reply with '#syz reject' to reject it ('#syz unreject' to undo).
-Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
-
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-You can comment on the patch as usual, syzbot will try to address
-the comments and send a new version of the patch if necessary.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
