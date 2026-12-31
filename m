@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714274;
-	b=e5PVdBRwWshZ6qXFiCtt+yv7gGb2zdpM7A1vigomoJqc3Ot2p9YoANCk2iO12LGRw+DU
-	 mIlaFcq4h1a42yokUYDE7ae9EG97yGa4Krmwg3fz3MFekt8S4TSnfNuPXNLaRRWhVg6xk
-	 IgYXIcPp1uBj0rLQ7eeohxRJJI/Hkczu3c7jC4+PuKlkcKq6mgiAe8x7E85bBo7cwfxx8
-	 bkeC64XahM5n4gPW5FhzJOnLtmXoJt5lFKs9TMDGfHwpL9PW6KYqskHesO4tpBB9SqMcY
-	 XK6J+zhhs+qmpYdNQnsyttKZGp1E6g9y5+7AtXeggli25vUzr1YfDIjzaRFmqGt2GMg==
+	t=1798715105;
+	b=pzmFZejnWTRjY7IYdIc7SxFuY5SruMQ3rIbPM/eotsTArZOVgkXjZXFOLwQ6MEIRKlRN
+	 2hOAas55rsFLQyrLRSX3n/FhnaRmrf0vQUHgetYH0SmGfRkga6ZOurOoIBn47QzDEuJiw
+	 21A5YgklP23BVqQMybI+hcUGdQuY9ADVHFGQQwAMRNU4VL8VpMb9l/PK2P/6LuXQzjbib
+	 lPU2NxQqWgi7a3YaZELoIIh+CV1E3ej5ZXNAv8eoEtCCRcMtcK2aGo/ZpaGz9vZVJbPrO
+	 byM2vxl03i3Lfw79rgTkGzIH77RVKRuTLXBTMbfZDJYxtuas+X1KQOusxP+Lv2+pvhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798715105;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=ErjpRxe34iRdLqa7QtR2wcAFTacoUQtWeaUCcQJrnUI=;
-	b=wwacFBZhXrrDxFhq/f6xI1mFvIqfPK3WZcEx6e4H/iywm5WRaPBt8uCaZ8FA7yseGYFT
-	 K4P5PvvVEVMSs/fZ8KCtPjUGZvOIApaG1jn/lRJhExyR3zuxNnQwTBdGTFbI0oXfm2jd1
-	 dILPwf6oGG3oyMHGkr0oKcqQj6lo+JEs2boKwPUmgMyC+RDbFlFG3+13BxC3BIfhtl1L7
-	 n5V5MElzLvWNMUHCTomUvC/m1GjMWsDM5AtqZZrCQH74Uqh1d8BN8oBh5VL8iFs9v2tnn
-	 N0Nr/pp8+6ROwvEXc+MuYOw+YtdezSKBfUUYr4jT+SbQVALuI8+lkfUiX/3H5BABtQg==
+	bh=Cou8KvnD9EY9MbnrUYN4EzGW22L12R3ftcj9N+XjYWE=;
+	b=qwktjjNhkGl3xQRykQM36FUjhHpXvj63mfgSF8NpYSenc0+ZtYw/NZDqNCZpdzMvbr+H
+	 MbcH41f42UyYy3k8lJ1HQ3tjrl+nsp9bzdI31H+e6RJ4Jxmtyv4598zT5IYf0g+3T9Apo
+	 HG13ceL38FHM+5emoWj63yvagPjnTplzAQCWwDk1sMoPNzVVF+QfLLapnTfFkF6OIwqEO
+	 3+DSHtKJ+QPtyxmWKVkqofez2sEutsFdpCr1ZKeNlCO2f+Z3lAIklzYPANopc25kf1B+p
+	 95HsYfI60vF1scaJWM3SQvB5OM0kNWY0vzUyEZkvBNlFKNC/yST4fptpIxdruS7qgHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cwY/cNhS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZaxsze;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 16A50606A31F
-	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9A8E4606A31F
+	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwY/cNhS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7774A1F000DA;
-	Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grZaxsze
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 256EF1F000DA;
+	Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798714273;
-	bh=ErjpRxe34iRdLqa7QtR2wcAFTacoUQtWeaUCcQJrnUI=;
+	s=k20260515; t=1798715105;
+	bh=Cou8KvnD9EY9MbnrUYN4EzGW22L12R3ftcj9N+XjYWE=;
 	h=From:To:Cc:Subject:Date;
-	b=cwY/cNhSJ36v08fYl87srTjdC5oZZg3ajAPrxOIYXRpZcnLoc7sCpoWX51QHnTfQY
-	 3ybbePm/+eYNojuC576ZpklFOVBlgardGzQsAxRO1kpexiNIexdLWzvL65hrC+FLLd
-	 RzfiCHmarhPDpLFuheya85yZi9o1Bd5mSdvUJ33DOmMTvkZzsDTMhHaSPxPAIAsdeX
-	 zcy/fkshMhKszMDQH0VbzUm0+VtmluK4Vpt+KSU3A/iF1O/yJ5bmTFDtQITuT9UFem
-	 AbJrg4u3IrrH3Cx6aaF5LIivG53wiQbqhHa79NB/g9/P1R4M1eFAW8bzRGIw8bFRRc
-	 nJMBOSeb6oGiA==
+	b=grZaxszekiyA810G8fNDs0CAd8BwSw47LR/B+z2JCJLdsUCJ6bT+RYA5ZpHA+fN/p
+	 0UxzJhDEmTHlZRbfug9yuniwy0Jw3V3OF2C5xMv4HOT126+y7cAIHLFkhMZpgedWuK
+	 t1czWQj0r4YN3g+EyAY4jvKXZpHObOir7hnY4QAsEZTuXcbIX+sO+LY7YEDco0HjQX
+	 JcEiZrzzxzsG7PczBWOdYIa1fKL3ktixAl/UYR3vvNYy1JwjFpefBiarZqTTZ8za0e
+	 jCwiE+29KHe+liQ02Rxg1kAFDPgyGlGFNko87faPx/sMlLX/Vst5TwLZD8JNu4rc5w
+	 g7ELhhng2766Q==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
-Cc: nogikh@google.com, sst@poczta.fm, syzbot@lists.linux.dev
-Subject: [PATCH RFC v3] mtd: phram: Validate physical address range in phram_setup()
-Message-ID: <cb59b829-7e55-4c3d-8046-5610750d973e@mail.kernel.org>
+Cc: syzbot@lists.linux.dev
+Subject: [PATCH RFC] media: vivid: align height to vdownsampling in remaining paths
+Message-ID: <fd25d0f0-8af9-4b07-9f79-1b692c43c5d4@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,174 +55,279 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu, 31 Dec 2026 10:51:13 +0000 (UTC)
+Date: Thu, 31 Dec 2026 11:05:05 +0000 (UTC)
 
-phram_setup() parses the user-supplied start address and length from the
-phram module parameter as 64-bit values via parse_num64() and passes them
-to register_device(), which always maps the region uncached via ioremap()
-in phram_map() because pdev is NULL. Because phram_setup() does not
-validate the start address, address wraparound, size_t truncation, or
-overlap with active System RAM, writing an out-of-range address such as
-0x8000000000000000 to /sys/module/phram/parameters/phram causes
-__ioremap_caller() on x86 to fail phys_addr_valid(), log "ioremap: invalid
-physical address 8000000000000000", and trigger WARN_ON_ONCE(). Similarly,
-an in-bounds address overlapping active System RAM can trigger the RAM
-warning in __ioremap_caller().
+vivid_try_fmt_vid_cap() already rounds the capture height down to a
+multiple of the format's maximum vertical subsampling factor because buffer
+sizing in vid_cap_queue_setup() and vid_cap_buf_prepare() truncates height
+/ vdownsampling[p] whereas tpg_fill_plane_buffer() writes
+DIV_ROUND_UP(compose.height, 2) chroma lines for vertically subsampled
+formats. However, vivid_vid_cap_s_selection() and vivid_update_format_cap()
+can still introduce odd heights while a 4:2:0 format is active. For
+example, setting V4L2_SEL_TGT_CROP with scaling enabled computes
+min_rect.height = s->r.height / MAX_ZOOM, which can be odd, and updates
+dev->fmt_cap_rect and tpg->buf_height without aligning to vdownsampling.
+Similarly, non-scaling selection updates and vivid_update_format_cap() on
+interlaced timings with height % 4 == 2 can halve the height to an odd
+value, and tpg_reset_source() sets tpg->buf_height and tpg->compose.height
+to that unaligned height. The resulting mismatch between the allocated
+buffer size and the lines written by the test pattern generator causes a
+vmalloc-out-of-bounds write:
 
-A related bug exists in the same parameter parsing path: parse_num64()
-shifts *num64 even when kstrtou64() fails and does not check for left-shift
-overflow when applying "ki", "Mi", or "Gi" suffixes.
+BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_buffer
+Write of size 1280 by task vivid-000-vid-c/5995
+ tpg_fill_plane_buffer
+ vivid_fillbuff
+ vivid_thread_vid_cap_tick
+ vivid_thread_vid_cap
 
-Validate the page-aligned physical address range in phram_setup() before
-calling register_device(): check start + len - 1 for 64-bit overflow with
-check_add_overflow(), round the range outward to PAGE_SIZE boundaries, and
-reject ranges where aligned_end exceeds iomem_resource.end (matching the
-upper bound checked by phys_addr_valid() on x86), where aligned_end -
-aligned_start is at least SIZE_MAX & PAGE_MASK (preventing size_t
-truncation and PAGE_ALIGN() wraparound), or where walk_iomem_res_desc()
-finds any valid non-reserved full page within an overlapping
-IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY resource via phram_check_ram(). In
-parse_num64(), return immediately on kstrtou64() failure and replace the
-unchecked shift with check_shl_overflow(), returning -ERANGE on overflow.
+Add a vivid_format_vdiv() helper in vivid-vid-common.h to compute the
+maximum vdownsampling factor across a format's planes, reuse it in
+vivid_try_fmt_vid_cap(), and enforce height alignment in the remaining
+capture and output paths. In vivid_update_format_cap(), round
+dev->compose_cap.height down to vivid_format_vdiv(dev->fmt_cap) after the
+field-height division and before assigning dev->fmt_cap_rect, then call
+tpg_s_buf_height() and tpg_s_crop_compose() to keep TPG's internal
+buf_height and compose height synchronized. In vivid_vid_cap_s_selection(),
+align heights to vdiv before vb2_is_busy() checks and state updates: for
+V4L2_SEL_TGT_CROP with has_scaler_cap, round min_rect.height up and
+max_rect.height down to vdiv so scaling limits such as MAX_ZOOM are
+preserved rather than dropping below the minimum height; in the other crop
+and compose branches, round s->r.height down to vdiv (or factor * vdiv
+before dividing back by factor). Apply the symmetric alignment in
+vivid_update_format_out(), vivid_try_fmt_vid_out(), and
+vivid_vid_out_s_selection(), since output buffer sizing in
+vid_out_queue_setup() and vid_out_buf_prepare() performs the same
+truncating division by vdownsampling.
 
-Performing these checks in phram_setup() leaves device tree reserved-memory
-handling in phram_probe() unchanged.
+Formats without vertical subsampling have vivid_format_vdiv() equal to 1
+and are unaffected. Performing the rounding before the vb2_is_busy() checks
+ensures that busy queues still reject size changes after alignment.
 
-Fixes: 2a46f8357038 ("mtd: phram: Make phram 64-bit compatible")
+Fixes: b521c375519f ("[media] vivid: add the new planar and monochrome formats")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+41f8bfd767f824810adc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=41f8bfd767f824810adc
-Link: https://syzkaller.appspot.com/ai_job?id=f0ed3e62-54db-4d6e-b6d3-0a1199b68ce6
-To: "Joern Engel" <joern@lazybastard.org>
-To: <linux-mtd@lists.infradead.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-To: "Richard Weinberger" <richard@nod.at>
-To: "Vignesh Raghavendra" <vigneshr@ti.com>
-To: "Alexander Sverdlin" <alexander.sverdlin@nsn.com>
+Reported-by: syzbot+08f031b18bc914fa1990@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=08f031b18bc914fa1990
+Link: https://syzkaller.appspot.com/ai_job?id=d7979ac9-9c2a-4345-ad7b-24726bd909e4
+To: "Hans Verkuil" <hverkuil@kernel.org>
+To: <linux-media@vger.kernel.org>
+To: "Mauro Carvalho Chehab" <mchehab@kernel.org>
+To: "Hans Verkuil" <hans.verkuil@cisco.com>
 
 ---
-v3:
-- Replaced the region_intersects() check in phram_setup() with
-walk_iomem_res_desc() over IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY using a
-new phram_check_ram() callback that checks full pages for pfn_valid() and
-!PageReserved(), guards pfn against ULONG_MAX, and returns -ENOENT when
-res->end == RESOURCE_SIZE_MAX.
-- Included <linux/limits.h> and removed the unused aligned_len variable in
-phram_setup().
-
-v2:
-- Dropped parse_err() removal and replacement changes in phram_setup() (the
-name leak is already addressed by commit 017904bd36cf ("mtd: phram: fix
-name leak when phram_setup() fails")).
-- Updated commit description to remove claims about fixing the name leak
-and parse_err() return values.
-https://lore.kernel.org/all/a98dac89-003a-419b-b782-524d4037da40@mail.kernel.org/T/
-
-v1:
-https://lore.kernel.org/all/6da9a113-d64c-4ba0-b8db-f95711dd688a@mail.kernel.org/T/
----
-diff --git a/drivers/mtd/devices/phram.c b/drivers/mtd/devices/phram.c
-index b42cadcd7..136f2174b 100644
---- a/drivers/mtd/devices/phram.c
-+++ b/drivers/mtd/devices/phram.c
-@@ -19,11 +19,16 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b..edf81e56b 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -456,7 +456,11 @@ void vivid_update_format_cap(struct vivid_dev *dev, bool keep_controls)
+ 	dev->compose_cap = dev->crop_cap;
+ 	if (V4L2_FIELD_HAS_T_OR_B(dev->field_cap))
+ 		dev->compose_cap.height /= 2;
++	dev->compose_cap.height = rounddown(dev->compose_cap.height,
++					    vivid_format_vdiv(dev->fmt_cap));
+ 	dev->fmt_cap_rect = dev->compose_cap;
++	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
++	tpg_s_crop_compose(&dev->tpg, &dev->crop_cap, &dev->compose_cap);
+ 	tpg_s_video_aspect(&dev->tpg, vivid_get_video_aspect(dev));
+ 	tpg_s_pixel_aspect(&dev->tpg, vivid_get_pixel_aspect(dev));
+ 	tpg_update_mv_step(&dev->tpg);
+@@ -570,7 +574,6 @@ int vivid_try_fmt_vid_cap(struct file *file, void *priv,
+ 	const struct vivid_fmt *fmt;
+ 	unsigned bytesperline, max_bpl;
+ 	unsigned factor = 1;
+-	unsigned int vdiv = 1;
+ 	unsigned w, h;
+ 	unsigned p;
+ 	bool user_set_csc = !!(mp->flags & V4L2_PIX_FMT_FLAG_SET_CSC);
+@@ -631,9 +634,7 @@ int vivid_try_fmt_vid_cap(struct file *file, void *priv,
+ 	 * so the generator writes one line past the end of the buffer.
+ 	 * Round the height down to keep both in sync.
+ 	 */
+-	for (p = 0; p < fmt->planes; p++)
+-		vdiv = max(vdiv, fmt->vdownsampling[p]);
+-	mp->height = rounddown(mp->height, vdiv);
++	mp->height = rounddown(mp->height, vivid_format_vdiv(fmt));
  
- #include <linux/io.h>
-+#include <linux/ioport.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
- #include <linux/list.h>
-+#include <linux/math.h>
-+#include <linux/mm.h>
- #include <linux/module.h>
- #include <linux/moduleparam.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/mtd/mtd.h>
- #include <asm/div64.h>
-@@ -207,9 +212,13 @@ static int parse_num64(uint64_t *num64, char *token)
- 	}
+ 	/* This driver supports custom bytesperline values */
  
- 	ret = kstrtou64(token, 0, num64);
--	*num64 <<= shift;
-+	if (ret)
-+		return ret;
+@@ -932,6 +933,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct v4l2_rect *crop = &dev->crop_cap;
+ 	struct v4l2_rect *compose = &dev->compose_cap;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
++	unsigned int vdiv = vivid_format_vdiv(dev->fmt_cap);
+ 	int ret;
  
--	return ret;
-+	if (check_shl_overflow(*num64, shift, num64))
-+		return -ERANGE;
+ 	if (!dev->has_crop_cap && !dev->has_compose_cap)
+@@ -958,12 +960,12 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			struct v4l2_rect max_rect = {
+ 				0, 0,
+ 				s->r.width * MAX_ZOOM,
+-				s->r.height * MAX_ZOOM
++				rounddown(s->r.height * MAX_ZOOM, vdiv)
+ 			};
+ 			struct v4l2_rect min_rect = {
+ 				0, 0,
+ 				s->r.width / MAX_ZOOM,
+-				s->r.height / MAX_ZOOM
++				roundup(s->r.height / MAX_ZOOM, vdiv)
+ 			};
+ 
+ 			v4l2_rect_set_min_size(&fmt, &min_rect);
+@@ -982,6 +984,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		} else if (dev->has_compose_cap) {
+ 			struct v4l2_rect fmt = dev->fmt_cap_rect;
+ 
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			v4l2_rect_set_min_size(&fmt, &s->r);
+ 			if (!v4l2_rect_same_size(&dev->fmt_cap_rect, &fmt) &&
+ 			    vb2_is_busy(&dev->vb_vid_cap_q))
+@@ -991,6 +994,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			v4l2_rect_set_size_to(compose, &s->r);
+ 			v4l2_rect_map_inside(compose, &dev->fmt_cap_rect);
+ 		} else {
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			if (!v4l2_rect_same_size(&s->r, &dev->fmt_cap_rect) &&
+ 			    vb2_is_busy(&dev->vb_vid_cap_q))
+ 				return -EBUSY;
+@@ -1019,6 +1023,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			};
+ 
+ 			v4l2_rect_set_max_size(&s->r, &max_rect);
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			if (dev->has_crop_cap) {
+ 				struct v4l2_rect min_rect = {
+ 					0, 0,
+@@ -1039,6 +1044,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			s->r.top *= factor;
+ 			s->r.height *= factor;
+ 			v4l2_rect_set_max_size(&s->r, &dev->src_rect);
++			s->r.height = rounddown(s->r.height, factor * vdiv);
+ 			v4l2_rect_set_size_to(crop, &s->r);
+ 			v4l2_rect_map_inside(crop, &dev->crop_bounds_cap);
+ 			s->r.top /= factor;
+@@ -1046,6 +1052,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		} else {
+ 			v4l2_rect_set_size_to(&s->r, &dev->src_rect);
+ 			s->r.height /= factor;
++			s->r.height = rounddown(s->r.height, vdiv);
+ 		}
+ 		v4l2_rect_map_inside(&s->r, &dev->fmt_cap_rect);
+ 		*compose = s->r;
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-common.h b/drivers/media/test-drivers/vivid/vivid-vid-common.h
+index fb5878174..3aa720449 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-common.h
++++ b/drivers/media/test-drivers/vivid/vivid-vid-common.h
+@@ -8,6 +8,8 @@
+ #ifndef _VIVID_VID_COMMON_H_
+ #define _VIVID_VID_COMMON_H_
+ 
++#include <linux/minmax.h>
 +
-+	return 0;
- }
+ typedef int (*fmtfunc)(struct file *file, void *priv, struct v4l2_format *f);
  
- static int parse_name(char **pname, const char *token)
-@@ -257,6 +266,25 @@ static int phram_init_called;
- static char phram_paramline[64 + 20 + 20 + 20];
- #endif
+ /*
+@@ -22,6 +24,16 @@ extern const struct v4l2_dv_timings_cap vivid_dv_timings_cap;
  
-+static int phram_check_ram(struct resource *res, void *arg)
+ const struct vivid_fmt *vivid_get_format(struct vivid_dev *dev, u32 pixelformat);
+ 
++static inline unsigned int vivid_format_vdiv(const struct vivid_fmt *fmt)
 +{
-+	u64 start_pfn = (res->start >> PAGE_SHIFT) +
-+			((res->start & (PAGE_SIZE - 1)) != 0);
-+	u64 stop_pfn = (res->end >> PAGE_SHIFT) +
-+		       ((res->end & (PAGE_SIZE - 1)) == (PAGE_SIZE - 1));
-+	u64 pfn;
++	unsigned int vdiv = 1;
++	unsigned int p;
 +
-+	for (pfn = start_pfn; pfn < stop_pfn; pfn++) {
-+		if (pfn > ULONG_MAX)
-+			break;
-+		if (pfn_valid((unsigned long)pfn) &&
-+		    !PageReserved(pfn_to_page((unsigned long)pfn)))
-+			return 1;
-+	}
-+
-+	return res->end == RESOURCE_SIZE_MAX ? -ENOENT : 0;
++	for (p = 0; p < fmt->planes; p++)
++		vdiv = max(vdiv, fmt->vdownsampling[p]);
++	return vdiv;
 +}
 +
- static int phram_setup(const char *val)
- {
- 	char buf[64 + 20 + 20 + 20], *str = buf;
-@@ -264,6 +292,7 @@ static int phram_setup(const char *val)
- 	char *name;
- 	uint64_t start;
- 	uint64_t len;
-+	uint64_t end, aligned_start, aligned_end;
- 	uint64_t erasesize = PAGE_SIZE;
- 	uint32_t rem;
- 	int i, ret;
-@@ -321,6 +350,30 @@ static int phram_setup(const char *val)
- 		goto error;
+ struct vivid_dev *vivid_input_is_connected_to(struct vivid_dev *dev);
+ struct vivid_dev *vivid_output_is_connected_to(struct vivid_dev *dev);
+ bool vivid_vid_can_loop(struct vivid_dev *dev);
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-out.c b/drivers/media/test-drivers/vivid/vivid-vid-out.c
+index 23e1d5a18..17f501a2f 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-out.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-out.c
+@@ -272,6 +272,8 @@ void vivid_update_format_out(struct vivid_dev *dev)
+ 	dev->crop_out = dev->compose_out;
+ 	if (V4L2_FIELD_HAS_T_OR_B(dev->field_out))
+ 		dev->crop_out.height /= 2;
++	dev->crop_out.height = rounddown(dev->crop_out.height,
++					 vivid_format_vdiv(dev->fmt_out));
+ 	dev->fmt_out_rect = dev->crop_out;
+ 	for (p = 0; p < dev->fmt_out->planes; p++)
+ 		dev->bytesperline_out[p] =
+@@ -398,6 +400,8 @@ int vivid_try_fmt_vid_out(struct file *file, void *priv,
+ 		mp->height = r.height / factor;
  	}
  
-+	if (check_add_overflow(start, len - 1, &end)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
++	mp->height = rounddown(mp->height, vivid_format_vdiv(fmt));
 +
-+	aligned_start = round_down(start, PAGE_SIZE);
-+	aligned_end = end | (PAGE_SIZE - 1);
-+	if (aligned_end > iomem_resource.end ||
-+	    aligned_end - aligned_start >= (SIZE_MAX & PAGE_MASK)) {
-+		pr_err("illegal start address or device length\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
-+	if (walk_iomem_res_desc(IORES_DESC_NONE,
-+				IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY,
-+				aligned_start, aligned_end, NULL,
-+				phram_check_ram) > 0) {
-+		pr_err("system RAM cannot be mapped\n");
-+		ret = -EINVAL;
-+		goto error;
-+	}
-+
- 	ret = register_device(NULL, name, start, len, (uint32_t)erasesize);
- 	if (ret)
- 		goto error;
+ 	/* This driver supports custom bytesperline values */
+ 
+ 	mp->num_planes = fmt->buffers;
+@@ -684,6 +688,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct v4l2_rect *crop = &dev->crop_out;
+ 	struct v4l2_rect *compose = &dev->compose_out;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_out) ? 2 : 1;
++	unsigned int vdiv = vivid_format_vdiv(dev->fmt_out);
+ 	int ret;
+ 
+ 	if (!dev->has_crop_out && !dev->has_compose_out)
+@@ -708,6 +713,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			};
+ 
+ 			v4l2_rect_set_max_size(&s->r, &max_rect);
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			if (dev->has_compose_out) {
+ 				struct v4l2_rect min_rect = {
+ 					0, 0,
+@@ -728,6 +734,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			s->r.top *= factor;
+ 			s->r.height *= factor;
+ 			v4l2_rect_set_max_size(&s->r, &dev->sink_rect);
++			s->r.height = rounddown(s->r.height, factor * vdiv);
+ 			v4l2_rect_set_size_to(compose, &s->r);
+ 			v4l2_rect_map_inside(compose, &dev->compose_bounds_out);
+ 			s->r.top /= factor;
+@@ -735,6 +742,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		} else {
+ 			v4l2_rect_set_size_to(&s->r, &dev->sink_rect);
+ 			s->r.height /= factor;
++			s->r.height = rounddown(s->r.height, vdiv);
+ 		}
+ 		v4l2_rect_map_inside(&s->r, &dev->fmt_out_rect);
+ 		*crop = s->r;
+@@ -755,12 +763,12 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			struct v4l2_rect max_rect = {
+ 				0, 0,
+ 				s->r.width * MAX_ZOOM,
+-				s->r.height * MAX_ZOOM
++				rounddown(s->r.height * MAX_ZOOM, vdiv)
+ 			};
+ 			struct v4l2_rect min_rect = {
+ 				0, 0,
+ 				s->r.width / MAX_ZOOM,
+-				s->r.height / MAX_ZOOM
++				roundup(s->r.height / MAX_ZOOM, vdiv)
+ 			};
+ 
+ 			v4l2_rect_set_min_size(&fmt, &min_rect);
+@@ -777,6 +785,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		} else if (dev->has_crop_out) {
+ 			struct v4l2_rect fmt = dev->fmt_out_rect;
+ 
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			v4l2_rect_set_min_size(&fmt, &s->r);
+ 			if (!v4l2_rect_same_size(&dev->fmt_out_rect, &fmt) &&
+ 			    vb2_is_busy(&dev->vb_vid_out_q))
+@@ -785,6 +794,7 @@ int vivid_vid_out_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 			v4l2_rect_set_size_to(crop, &s->r);
+ 			v4l2_rect_map_inside(crop, &dev->fmt_out_rect);
+ 		} else {
++			s->r.height = rounddown(s->r.height, vdiv);
+ 			if (!v4l2_rect_same_size(&s->r, &dev->fmt_out_rect) &&
+ 			    vb2_is_busy(&dev->vb_vid_out_q))
+ 				return -EBUSY;
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
