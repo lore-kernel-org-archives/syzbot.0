@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698464;
-	b=Vcn52axr13jI/0yXPsX3Bw5823I7rRm4RXVK0tYqOma9ETXUe3GX3OgAlVtNOK6+YAxa
-	 pEWUVah29mhOrS4zeE1lq5VmBDI+UBkMi8VVp0ZaLQQVL8p2joHJeSx0AZPrfnZSvm/jd
-	 Fai+ERLDhCFzXwKEaOdLFPPVE+5u32xGOiDEXR3KDLfcldPPgPVHoJYyFiBZHhnVHdKzm
-	 dOLU8U9gbpbLSlU4Rr/dbzbfMnVwbnrIKXm9vbKeZKD2pPZRY3UJyMN1ettydpUi/A3Xz
-	 R6xfgR01pYvaxVc/2glwrmXc4nnc/JMj5NKiH+c3XbSeat9FfovoqK4dxdGZmOcTjag==
+	t=1798706803;
+	b=ppdTYbDIkUXtZffk2XgKLYFJnwJusRAsd1hV0bplDco/evEv/z9nNLp+QcTTwagWDR2L
+	 owF+HNxQfiJn+E83w+qTE6hhy4rcFPnBGkCNdaAn7veVWhZ3eYt1fipVeogONAfm9Z8Ku
+	 qHmLUmN2Kk1m8tcIJ92t4ZGmTdByaP+MfpyTFg8aT8YEcUDhwSrLs+t19Xc1WYtM+T9PS
+	 TTg8t2GWZPg0w36MEWrpGebfI27KhtjjlgD//fH/k12TDI8rI2g2CLOBfTCtMdyQVYgcL
+	 ZiSIjSxuvSLQEcDWCmOTn8wTgdGeTWeDpXcL4sFfNvP/U/J1MNo6kVpY7jL5kpOx/QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706803;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=41wytquHgLkkV2vgJPO374o9yvNEjNdJmM/pN5GfsVs=;
-	b=vvnd15lc65p0o9jKHiLS1Xtj/9QgeOpiO8eiUvfk0rOEhifQW6MQjg/aBFo/DNpy5TT+
-	 UD8BwVIuBa03pt3/1J8M3U9w6/iJnoeZuV+wThGX+MJl/Im0+9gSWsqZarg1hkGBVrpTZ
-	 MuHKqomNo3xVGEdcH8+xXGwNzZy/TTR2YH4+uWWqKaNCOTbY3wTXuA2PArljfFVkRoXR0
-	 cCRl5mQcPuHHO77AaDkf5fSdKpgoprfg4+zPy7NxjMDONyD61p41Qn37fcVTYYX1qeYbG
-	 zblVSUUrs6z+lmKEtu+Z97Ww958EnTs449JTtNejx1FlqfG2TnczzVLSzgR56J6Dl4g==
+	bh=P3oun8rtkQXLzwAhhfGsQOhcKBk1wXexNSkGpM9VJPc=;
+	b=PAmbGU6YB8xzaxtej62uVn8G6bAgd/7QjfxukCzZ7UI+Pc+2D6KT8Htufio2buOoqoqs
+	 pgAbk8sp4WY4TK/CxgYUkmnaXbRWVPlVyp6GZ6we5sIP/UBnDNprB9LMVecqR4w9wPFGg
+	 7Ql5V6dq3hMzEVUBfD36uxWd77ZZPMFohXiZ/UACugh7usPWmIQ1D0OhE8COFkxN/UXJg
+	 tcLoJlv1ESCK+NuADVoa2+ytEn1hvOHJWCiukDs/ZYjFKIXvek9+BprcG8s9J47p0Eaqq
+	 OxXv69/DJBUZbaNCIZZjFrPJDPApGQZgbZBXj8Ov54oJyCNIl9PWF2CbcY15xYwRDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVi6E2qt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhLAdQ6a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1D702606A31F
-	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 06:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D9AA1606A31F
+	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 08:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fVi6E2qt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A11101F000DA;
-	Thu, 31 Dec 2026 06:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhLAdQ6a
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 734471F000DB;
+	Thu, 31 Dec 2026 08:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798698463;
-	bh=41wytquHgLkkV2vgJPO374o9yvNEjNdJmM/pN5GfsVs=;
+	s=k20260515; t=1798706803;
+	bh=P3oun8rtkQXLzwAhhfGsQOhcKBk1wXexNSkGpM9VJPc=;
 	h=From:To:Cc:Subject:Date;
-	b=fVi6E2qt8J/TU77YLoQGEcmmSOmyDaZkFQwVcliMpsIFIixEm4X00dVqI4GFQLr4/
-	 PNRzxEhB6V80F4uaWzenRKNArkLtL+PLwavcYDcwBXzcKNwVzN31wYSLSJupD3swsH
-	 CTA5Wwq9SSimh3M3BD+qhnxO+PUdRB5IPzN9TlApO/pIxGikZQpIk10XsXo2WctQO7
-	 xi63oP4MnpUG0fnxYl4nRWDlwR6XktVTe6/qoYCBp1CZV2MiDcvL3q6CZVzUSTERKC
-	 1IZ9UdCTMAuXDN+G8RO4WHPxJpkunEmTAr1qTsTHmBv3qU4oIIUycKsna75oPPERrP
-	 1Z2VAFcqt6gCg==
+	b=BhLAdQ6apGb1k3p9/aJYUhYtcFY4ShvrSYND9lfGkkVNObk9FOH0TL8E6EOLg84GK
+	 /brpHNhDzvVvk7A2SuCCvBjO4znzc+ruQYuFIElcE9q/ati/uwGjr9IogzZXSoSRx/
+	 NjrL8g1DLlP6WS0+I6APBdh81ltfq/XF1FMo5G7lBXXIiLzj32vDCqzCOmbYM/sa1R
+	 YvyLC7EZuwsBeL2bBNeZpgc/xZkQAkfRexwiakg4NXiamA+1lYjb9I+9qby7HHfrV4
+	 hJHJR699AHbc/U0nL9oSH1p3/jIrM5QOluVdeSl4iHr79xSxHLfqNYESbBDbJ045lx
+	 jpyEgFdsDzr2g==
 From: "syzbot" <syzbot@kernel.org>
 To: syzkaller-upstream-moderation@googlegroups.com
 Cc: syzbot@lists.linux.dev
-Subject: [PATCH RFC] ocfs2: prevent cluster 0 allocation and e_leaf_clusters overflow
-Message-ID: <da8cdc6a-37b8-409d-959f-6b1ef98c9d76@mail.kernel.org>
+Subject: [PATCH RFC] wifi: cfg80211: fix BSS expiration when all entries are pinned
+Message-ID: <8976ae41-fbce-4203-a4d7-1f23e34e0565@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -55,187 +55,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Thu, 31 Dec 2026 06:27:43 +0000 (UTC)
+Date: Thu, 31 Dec 2026 08:46:43 +0000 (UTC)
 
-In OCFS2, physical cluster 0 (block 0) is never a valid allocation target,
-and phys == 0 / e_blkno == 0 are reserved sentinels denoting unallocated
-holes. On a corrupted image, a write can trigger kernel BUG at
-fs/ocfs2/aops.c:1161 (BUG_ON(*phys == 0) in ocfs2_write_cluster()) when
-ocfs2_get_clusters() returns 0 with *phys == 0. First, neither group
-descriptor validation nor the cluster allocator enforces that bit 0 of
-bg_bitmap is always reserved (physical cluster 0 in
-first_cluster_group_blkno, and the group descriptor block/cluster itself in
-all other groups). If bit 0 is clear on disk or freed by a corrupted range
-starting at bit 0, __ocfs2_claim_clusters() can allocate cluster 0 via
-either the main bitmap or local alloc window; inserting that extent caches
-ei_phys == 0 in the in-memory extent map, bypassing the !rec->e_blkno
-corruption check in ocfs2_get_clusters_nocache(). On non-sparse
-filesystems, the same zero mapping can trigger BUG_ON(phys == 0) in
-ocfs2_populate_write_desc().
+When inserting a new BSS entry into a full cache (rdev->bss_entries >=
+bss_entries_limit), __cfg80211_bss_update() calls
+cfg80211_bss_expire_oldest(), which skips entries with a non-zero hold
+count and hidden-SSID beacon entries that still have probe-response entries
+linked on bss->hidden_list. If no expirable entry exists, oldest remains
+NULL and triggers WARN_ON(!oldest) in cfg80211_bss_expire_oldest(). Because
+bss_entries_limit was exposed as an unvalidated writable int module
+parameter, userspace could set it to zero or tiny values such as 1 (or
+negative values, which convert to large unsigned values when compared
+against u32 rdev->bss_entries). Even with a larger limit, having every
+cached BSS entry pinned is a legitimate runtime condition, for example when
+many BSS entries are held across interfaces or MLO links or after lowering
+the limit at runtime, and WARN_ON must not be used for conditions that can
+legitimately happen. In addition, checking the limit only after allocating
+new and calling cfg80211_combine_bsses() could leave existing
+probe-response entries linked to an uninserted hidden-SSID beacon entry if
+expiration failed.
 
-A second path reaches the same BUG_ON(*phys == 0) during unwritten extent
-conversion in ocfs2_write_cluster(): neither ocfs2_extent_rec_contig() nor
-ocfs2_figure_merge_contig_type() checks whether coalescing contiguous
-extent records overflows the 16-bit e_leaf_clusters field. On a corrupted
-image, merging can wrap e_leaf_clusters modulo 65536 and leave the target
-logical cluster uncovered on disk, causing the subsequent
-ocfs2_get_clusters() lookup to treat it as a hole and return *phys == 0.
+Change bss_entries_limit to unsigned int and register it via
+module_param_cb() with param_set_uint_minmax() enforcing a range of 64
+(BSS_ENTRIES_LIMIT_MIN) to U32_MAX, while keeping param_get_uint() and the
+uint parameter type metadata, so zero, negative, and overly small values
+are rejected. In cfg80211_bss_expire_oldest(), remove WARN_ON(!oldest) and
+instead report the condition with a rate-limited wiphy_err_ratelimited()
+message (as pr_err-style logging should be used rather than WARN_ON for
+reachable runtime conditions) before returning false, which callers already
+handle gracefully by not caching the new entry.
 
-Fix both issues and harden the write path against invalid zero mappings. In
-fs/ocfs2/suballoc.c, reject group descriptors in ocfs2_validate_gd_self()
-if bg_bits is zero or bit 0 of bg_bitmap is clear (using the existing
-do_error() helper), reject start_bit == 0 in _ocfs2_free_suballoc_bits(),
-and return ocfs2_error() in __ocfs2_claim_clusters() if *cluster_start == 0
-before updating ac->ac_bits_given. In fs/ocfs2/alloc.c, return CONTIG_NONE
-from ocfs2_extent_rec_contig() when the combined e_leaf_clusters exceeds
-U16_MAX, and track left_clusters in ocfs2_figure_merge_contig_type() so a
-merge is promoted to CONTIG_LEFTRIGHT only when all three records fit
-within U16_MAX (keeping CONTIG_RIGHT otherwise). In fs/ocfs2/aops.c,
-replace BUG_ON(*phys == 0) in ocfs2_write_cluster() and BUG_ON(phys == 0)
-in ocfs2_populate_write_desc() with ocfs2_error() and goto out to abort
-cleanly.
+Move the capacity check and cfg80211_bss_expire_oldest() call to the start
+of the new-entry branch in __cfg80211_bss_update(), reading
+bss_entries_limit with READ_ONCE() and jumping to free_ies on failure. This
+avoids unnecessary atomic allocation and hidden-SSID lookups, and prevents
+cfg80211_combine_bsses() from attaching existing probe-response entries to
+an uninserted beacon entry when expiration fails. Because expiration can
+now remove an entry even if a later allocation or combine step fails,
+increment rdev->bss_generation directly inside cfg80211_bss_expire_oldest()
+when __cfg80211_unlink_bss() succeeds.
 
-Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Fixes: 9853a55ef1bb ("cfg80211: limit scan results cache size")
 Assisted-by: Gemini:gemini-helium Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+28cd9b044c61a64ce419@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=28cd9b044c61a64ce419
-Link: https://syzkaller.appspot.com/ai_job?id=93e3cd45-814b-481f-815d-dfc23610339b
-To: "Joel Becker" <jlbec@evilplan.org>
-To: "Joseph Qi" <joseph.qi@linux.alibaba.com>
-To: "Mark Fasheh" <mark@fasheh.com>
-To: <ocfs2-devel@lists.linux.dev>
-To: "Mark Fasheh" <mark.fasheh@oracle.com>
-Cc: "Heming Zhao" <heming.zhao@suse.com>
+Reported-by: syzbot+1354b6a9faab5d653492@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=1354b6a9faab5d653492
+Link: https://syzkaller.appspot.com/ai_job?id=53cb3f09-80e1-444c-9ebc-9102ff1b0719
+To: "Johannes Berg" <johannes@sipsolutions.net>
+To: <linux-wireless@vger.kernel.org>
+To: "Johannes Berg" <johannes.berg@intel.com>
 
 ---
-diff --git a/fs/ocfs2/alloc.c b/fs/ocfs2/alloc.c
-index fc949e594..171f40ef6 100644
---- a/fs/ocfs2/alloc.c
-+++ b/fs/ocfs2/alloc.c
-@@ -830,6 +830,10 @@ static enum ocfs2_contig_type
- 	if (ext->e_flags != insert_rec->e_flags)
- 		return CONTIG_NONE;
- 
-+	if ((unsigned int)le16_to_cpu(ext->e_leaf_clusters) +
-+	    (unsigned int)le16_to_cpu(insert_rec->e_leaf_clusters) > U16_MAX)
-+		return CONTIG_NONE;
+diff --git a/net/wireless/scan.c b/net/wireless/scan.c
+index 09ed5d786..8a5d80946 100644
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -70,10 +70,25 @@
+  * the entries to a much smaller size (in order to generate more
+  * entries in total, so overhead is bigger.)
+  */
+-static int bss_entries_limit = 1000;
+-module_param(bss_entries_limit, int, 0644);
++#define BSS_ENTRIES_LIMIT_MIN	64
 +
- 	if (ocfs2_extents_adjacent(ext, insert_rec) &&
- 	    ocfs2_block_extent_contig(sb, ext, blkno))
- 			return CONTIG_RIGHT;
-@@ -4408,6 +4412,7 @@ static int ocfs2_figure_merge_contig_type(struct ocfs2_extent_tree *et,
- 	int status = 0;
- 	enum ocfs2_contig_type ret = CONTIG_NONE;
- 	u32 left_cpos, right_cpos;
-+	u16 left_clusters = 0;
- 	struct ocfs2_extent_rec *rec = NULL;
- 	struct ocfs2_extent_list *new_el;
- 	struct ocfs2_path *left_path = NULL, *right_path = NULL;
-@@ -4462,6 +4467,7 @@ static int ocfs2_figure_merge_contig_type(struct ocfs2_extent_tree *et,
- 			if (split_rec->e_cpos == el->l_recs[index].e_cpos)
- 				ret = CONTIG_RIGHT;
- 		} else {
-+			left_clusters = le16_to_cpu(rec->e_leaf_clusters);
- 			ret = ocfs2_et_extent_contig(et, rec, split_rec);
- 		}
- 	}
-@@ -4510,9 +4516,12 @@ static int ocfs2_figure_merge_contig_type(struct ocfs2_extent_tree *et,
++static unsigned int bss_entries_limit = 1000;
++
++static int bss_entries_limit_set(const char *val, const struct kernel_param *kp)
++{
++	return param_set_uint_minmax(val, kp, BSS_ENTRIES_LIMIT_MIN, U32_MAX);
++}
++
++static const struct kernel_param_ops bss_entries_limit_ops = {
++	.set = bss_entries_limit_set,
++	.get = param_get_uint,
++};
++
++module_param_cb(bss_entries_limit, &bss_entries_limit_ops,
++		&bss_entries_limit, 0644);
++__MODULE_PARM_TYPE(bss_entries_limit, "uint");
+ MODULE_PARM_DESC(bss_entries_limit,
+-                 "limit to number of scan BSS entries (per wiphy, default 1000)");
++		 "limit to number of scan BSS entries (per wiphy, default 1000)");
  
- 		contig_type = ocfs2_et_extent_contig(et, rec, split_rec);
+ #define IEEE80211_SCAN_RESULT_EXPIRE	(30 * HZ)
  
--		if (contig_type == CONTIG_LEFT && ret == CONTIG_RIGHT)
--			ret = CONTIG_LEFTRIGHT;
--		else if (ret == CONTIG_NONE)
-+		if (contig_type == CONTIG_LEFT && ret == CONTIG_RIGHT) {
-+			if ((unsigned int)left_clusters +
-+			    le16_to_cpu(split_rec->e_leaf_clusters) +
-+			    le16_to_cpu(rec->e_leaf_clusters) <= U16_MAX)
-+				ret = CONTIG_LEFTRIGHT;
-+		} else if (ret == CONTIG_NONE)
- 			ret = contig_type;
+@@ -510,17 +525,17 @@ static bool cfg80211_bss_expire_oldest(struct cfg80211_registered_device *rdev)
+ 		oldest = bss;
  	}
  
-diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
-index 4acdbb708..06e042053 100644
---- a/fs/ocfs2/aops.c
-+++ b/fs/ocfs2/aops.c
-@@ -1158,7 +1158,13 @@ static int ocfs2_write_cluster(struct address_space *mapping,
- 		goto out;
- 	}
- 
--	BUG_ON(*phys == 0);
-+	if (unlikely(*phys == 0)) {
-+		ret = ocfs2_error(inode->i_sb,
-+				  "Inode %llu has unallocated cluster at cpos %u\n",
-+				  (unsigned long long)OCFS2_I(inode)->ip_blkno,
-+				  cpos);
-+		goto out;
+-	if (WARN_ON(!oldest))
++	if (!oldest) {
++		wiphy_err_ratelimited(&rdev->wiphy,
++				      "cannot expire oldest scan BSS entry, all %u entries are pinned\n",
++				      rdev->bss_entries);
+ 		return false;
+-
+-	/*
+-	 * The callers make sure to increase rdev->bss_generation if anything
+-	 * gets removed (and a new entry added), so there's no need to also do
+-	 * it here.
+-	 */
 +	}
  
- 	p_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *phys);
- 	if (!should_zero)
-@@ -1416,7 +1422,13 @@ static int ocfs2_populate_write_desc(struct inode *inode,
- 		 * zero them.
- 		 */
- 		if (desc->c_cpos >= wc->w_first_new_cpos) {
--			BUG_ON(phys == 0);
-+			if (unlikely(phys == 0)) {
-+				ret = ocfs2_error(inode->i_sb,
-+						  "Non-sparse inode %llu has unallocated cluster at cpos %u\n",
-+						  (unsigned long long)OCFS2_I(inode)->ip_blkno,
-+						  desc->c_cpos);
-+				goto out;
-+			}
- 			desc->c_needs_zero = 1;
+ 	ret = __cfg80211_unlink_bss(rdev, oldest);
+-	WARN_ON(!ret);
++	if (!WARN_ON(!ret))
++		rdev->bss_generation++;
++
+ 	return ret;
+ }
+ 
+@@ -2060,6 +2075,10 @@ __cfg80211_bss_update(struct cfg80211_registered_device *rdev,
+ 		struct cfg80211_internal_bss *new;
+ 		struct cfg80211_internal_bss *hidden;
+ 
++		if (rdev->bss_entries >= READ_ONCE(bss_entries_limit) &&
++		    !cfg80211_bss_expire_oldest(rdev))
++			goto free_ies;
++
+ 		/*
+ 		 * create a copy -- the "res" variable that is passed in
+ 		 * is allocated on the stack since it's not needed in the
+@@ -2113,12 +2132,6 @@ __cfg80211_bss_update(struct cfg80211_registered_device *rdev,
+ 			}
  		}
  
-diff --git a/fs/ocfs2/suballoc.c b/fs/ocfs2/suballoc.c
-index 624152e4f..8f0fe0d74 100644
---- a/fs/ocfs2/suballoc.c
-+++ b/fs/ocfs2/suballoc.c
-@@ -197,6 +197,12 @@ static int ocfs2_validate_gd_self(struct super_block *sb,
- 			 8 * le16_to_cpu(gd->bg_size));
- 	}
- 
-+	if (!le16_to_cpu(gd->bg_bits) ||
-+	    !ocfs2_test_bit(0, (unsigned long *)gd->bg_bitmap)) {
-+		do_error("Group descriptor #%llu has zero bits or bit 0 clear\n",
-+			 (unsigned long long)bh->b_blocknr);
-+	}
-+
- 	/*
- 	 * For discontiguous block groups, validate the on-disk extent list
- 	 * against the maximum number of extent records that can physically
-@@ -2580,6 +2586,14 @@ int __ocfs2_claim_clusters(handle_t *handle,
- 		goto bail;
- 	}
- 
-+	if (unlikely(*cluster_start == 0)) {
-+		status = ocfs2_error(osb->sb,
-+				     "Claimed invalid physical cluster 0 from %s allocator\n",
-+				     ac->ac_which == OCFS2_AC_USE_LOCAL ?
-+				     "local" : "main");
-+		goto bail;
-+	}
-+
- 	ac->ac_bits_given += *num_clusters;
- 
- bail:
-@@ -3049,11 +3063,11 @@ static int _ocfs2_free_suballoc_bits(handle_t *handle,
- 	 * geometry.  A corrupted image can carry a suballoc bit beyond it,
- 	 * so error out instead of crashing.
- 	 */
--	if ((count + start_bit) > ocfs2_bits_per_group(cl)) {
-+	if (!start_bit || (count + start_bit) > ocfs2_bits_per_group(cl)) {
- 		return ocfs2_error(alloc_inode->i_sb,
--				   "Allocator #%llu: freeing bits %u+%u exceeds bits per group %u\n",
-+				   "Allocator #%llu: invalid freeing range start %u count %u (bits per group %u)\n",
- 				   (unsigned long long)le64_to_cpu(fe->i_blkno),
--				   count, start_bit,
-+				   start_bit, count,
- 				   ocfs2_bits_per_group(cl));
- 	}
- 
+-		if (rdev->bss_entries >= bss_entries_limit &&
+-		    !cfg80211_bss_expire_oldest(rdev)) {
+-			bss_ref_put(rdev, new);
+-			return NULL;
+-		}
+-
+ 		/* This must be before the call to bss_ref_get */
+ 		if (tmp->pub.transmitted_bss) {
+ 			new->pub.transmitted_bss = tmp->pub.transmitted_bss;
 
 
 base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
