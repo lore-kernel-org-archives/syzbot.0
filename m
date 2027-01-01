@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844201;
-	b=SjPZx42Uo0h5DJpnm5Gd7uI4fiMclVFM4tvwF40oMGCxof9C6j0JFLYffuz7IqbwA/pY
-	 gI77xOZBquRkTkcE9n8XhrN0X0ve1nZMwSqvcoMUolGj6qptCw7DZfSYZQwhXk+5HAU1h
-	 YYaN8uVAvsLSaK+tYLnqKNKlg9eKg2LzvXGyU8IiRmKWwQSkvwgt63kwQgE7TjIMLCawp
-	 gIoUpf5mkJC+FnmJcKxJhT5t4eDLchD2VSbGxTEAD3DqArJQzCQ1h2XsvtI+3/xXJk59e
-	 t0Ir7iLPDLl3oJW5SloQWI2lpYjh1Dm3cCWEoavyu4e7+seOZBklX14VXXSraLU1X3g==
+	t=1798846865;
+	b=TM+5cLsV1xI2MBiPDmxNVo1KHwkYlyVYf1DMThxONPeGsVQSYtDgw3IwEqhn62noO9h5
+	 eMTuWcjf9azAfgnOh6IEIfHvfoySubGDWJS9UfSa6TB+wMVST6IOdKE4ToTcoObwzRLKd
+	 eJSBdQoRZklL1CiTFXjXHU5DbohuKPvDnFy2tqRiTIbn7bMwr3TsPRRBFgvwQltxoNEqV
+	 dVtNBScmyPAx5nF5UqDO0ndXk7uWEaCaQar5txB+3DIbSx2CdkXK7sJiZ3nG+/BYzeSwQ
+	 ha6QeexQkpgoD/TaeW5Unx3hyPb6x0+CuWxk181AhzTP2VUTCKrVEkzkWjBPT3J9sSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type;
-	bh=/xeN0s7ZTYagPOv4qb/AKuwDiGrkXK7e1Z4TaDldnAs=;
-	b=dMgb2m/m2GOnn1p3lfp2v2+T0ohAlMjdY+iXKoFozH6WrgE9hp7ssnJXEWoMYwDirHCZ
-	 3EEnLQJiQRs/udK2SMDX65mVLafvC60UynS7PAvEzc5ptCJV02cZVZCWFPq3m5YOw2JGG
-	 Jg5PMRDX/VJOGHKZx5tEbpSzaXvVqw7UIFqOAbjjpXoTXJl/FJaBMrLGfK1Bixog3Yfiu
-	 I/vlVM/A181WwKlCP2sSdGRNbwCeHxv/hK23e2s8JcuOxq/YKi5cpIzZVI7wYx7R+//Wn
-	 /gdyBFkRC7Me5pA/4XCp7xEaNa7xkw6vv0AYTa7XB5OxUQt8p97i7y99D0qXLCc3+RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798846865;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=QcqV5zVtOIWENCLFnA29grzQXBwdHQu0sFeBDOpvq+o=;
+	b=19WCQ442Pk+ShWVy03En1DnhF05kvWjqdM7QBblUvBeo8qCNWqf1/R6Ik44QyQAEnYiT
+	 c2bnSGVfzIuCy/pJyZ0DTsb0ZiHypR2/p5UY3fesJRcp7gGVIyB06pDdLQ/D3n1EOQadK
+	 ksehDCMUijJvVjQS7MIIKYZUU/McTTNvSys+gQog2ZokJIGBYJXxjZDhjkh/iuIGB8a4p
+	 fpTTLUA12JdG6PJYPhn+8qx7jFJicW5G+CCnklhx87YWDCnkCTFCRleN+a7Nl9kJcfXON
+	 MID3GgxZNqnfSK4xf5azyu8tiWoWeHEOTz9q4EJfK+d9AexGozVrppz8kOt6xkkySQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7IQ5ky8;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUtPU7Qt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31477606A31F
-	for <syzbot@lists.linux.dev>; Fri,  1 Jan 2027 22:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31477606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 30DFD606A683
+	for <syzbot@lists.linux.dev>; Fri,  1 Jan 2027 23:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7IQ5ky8
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-93a40a9a01aso1214710385a.0
-        for <syzbot@lists.linux.dev>; Fri, 01 Jan 2027 14:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798844200; x=1799449000; darn=lists.linux.dev;
-        h=content-type:references:in-reply-to:subject:cc:to:from:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/xeN0s7ZTYagPOv4qb/AKuwDiGrkXK7e1Z4TaDldnAs=;
-        b=D7IQ5ky81VsAyGUJP+t/PktwOCLCRtet5hz2CrxrO+mKXXG1UGfyOW6BEhSnbDL2vl
-         L1pw/Ze5HYX0bOTBLh0oMfGqCuu0yc/hpvEWJ1mH59BUHoP5LfDFqtK2q+ODovX44s42
-         DlwU7xu2DhnShHDm+D/DLXLJzQ3BSPsSWCPUnNprDRcuwJ20k93QLr5qcKEpnIXoOAqM
-         AXB40R0seYQjt2qQJBJdsZPsg03IAjmEDSUX+3HwSyI2ezJFgzjLdqq4EDQjFjZsslxF
-         Rz7H2iXXQ8b0gQB01gAYcZI9biXLiTCanIWB4Clq/VEfOK8thN1GY8yuH2lN7ke1fjkL
-         EdBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844200; x=1799449000;
-        h=content-type:references:in-reply-to:subject:cc:to:from:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/xeN0s7ZTYagPOv4qb/AKuwDiGrkXK7e1Z4TaDldnAs=;
-        b=MQh94NL8wCIHbQI+aFarGqVxMVcZoW+kk7+aLLeDjQ/oIyzmmKswXeAnL3+DoJBYEQ
-         hM9ZP6i53L1gITGEsK3eODdxLzlk8CzBcGmUJMIri3tMmKnScG2qlewNJ+UmYOpshxJj
-         wlZKlmmAu63cWQJ9iAScrSreSfV9AKyrP8IbP59ijCSGh5XlbTA3wkPK+w/RoO1TJcdJ
-         5dxt/RtQvxqmLjhGHVSNRRcts7N2yVhRpLkv78g3nIojwuPdO/EINdq9tLOa/iMAY3BG
-         gRvY/ohxjTswQKwW0fwhGDixQo0Pjj97J5azE2ev3MHIpTF9lUvcYdsZui59oyFmUk9x
-         fq3A==
-X-Forwarded-Encrypted: i=1; AL+hErGVVDhMvfVHl1z3EHeUExvxNdkoLLxxfnyuSPuC3TLOwbxF3w4ZWWOOvnLReXcYJsBSqI0zIlI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFTa79uVGHhSvrBUGbkeQ1FnFtj5VxcrRKTT2+w16+wmVH1c4DJ
-	VQp4iwgFPS3rVJ1mjY3Do6c90XseozHn8WR9apXlHRFKPFQ5Ef0Nt/ZN
-X-Gm-Gg: AZFdTZezNHJNzGDgAQdXm4PCKIt28j9l9TIuPUC6PHFXPZr/G7UK3abMuk5PpeZtLBC
-	JHrJKozlxmwhnJzXMKA5SmIPrfliTVof00UEeaRaAzAXg1JOShpYDjPKUZFK4M4LT3Vs05dh8//
-	hz2ZlYLqMQ77kdfMxqWewRUZyJW5pcCVxTGLwXOhvNmYr/NLC2MeDg77zbpZA6UY6WZVraAPSUR
-	xV5HjovKi64yGqfT5p4UuAp1EqF/mMn6icBwg7hDm70NjHYotWUqJsnyoBV8/2ywTYl8UmJ62lz
-	Q6K7yWFf3bHNd4M8zUPgDyYIeHzxsiR3qHWGnUUiMB6Y87OMwS9J6Sul9v6t1fOTF2x1Q4eydmw
-	SYB8xr46ShykTP59qXO6aE0W4MMrESr/n1peIjhYdfIzyn0WuhixTy7H/XaX8cbmCrAm+ze/0YV
-	3sCVCHlvIDB5ahGdQje76FobVhlkJYecjO8A91qyxqH26kY9XG39IMppzRUNI9pti1c14+As1YQ
-	le+JCDay1Rky8W6GMQjANFeIsJZu9ibtd4rP7yCAK1xqxQxPy+IU/R4d5Ox7B5cPfYg+K1u7MxA
-	2o9UZIzkMeF5cuhjyj2yt/KBPFiJUhMEmK+DjtI5Me/D03O2cB3xPrRgXF84How=
-X-Received: by 2002:a05:620a:178f:b0:954:1230:ead4 with SMTP id af79cd13be357-9562b84314dmr5624062385a.17.1798844200032;
-        Fri, 01 Jan 2027 14:56:40 -0800 (PST)
-Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-953486285aesm2950246485a.28.2027.01.01.14.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:56:39 -0800 (PST)
-Message-ID: <6b382f27.f17c6248.4f852.9981@mx.google.com>
-Date: Fri, 01 Jan 2027 17:56:35 -0500
-From: Chase Fiore <chasefiore@gmail.com>
-To: syzbot@kernel.org
-Cc: syzkaller-upstream-moderation@googlegroups.com, syzbot@lists.linux.dev
-Subject: Re: [PATCH RFC] ALSA: pcm: Fix race between non-atomic ops and drain
-In-Reply-To: <ae3276cb-b46a-4127-8736-3397a36a55aa@mail.kernel.org>
-References: <ae3276cb-b46a-4127-8736-3397a36a55aa@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JUtPU7Qt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94F2E1F000C4;
+	Fri,  1 Jan 2027 23:41:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798846864;
+	bh=QcqV5zVtOIWENCLFnA29grzQXBwdHQu0sFeBDOpvq+o=;
+	h=From:To:Cc:Subject:Date;
+	b=JUtPU7QtZ9eDHRji3+8YZsG78euvV+KIRvUzQF2xh06EFEhSsnATFK2Cs2jd3Zobu
+	 MiFDZzpjCgXR/7qkpsnuX0Ir4vp/X9xQ6K0VYpPNqS681Vngml18cCmm6olXWUtReK
+	 2v8aktxBDxScHyhDsTVRm/cMfa118HfqJbILG8RT0K4aSeI1Ke19g7WobVib9+QGWk
+	 JBE7VvUXm6TZ6MWeB5ajS98zwho/7zBdWdSrzg7ISPXAdKCDosXm5lliYaLcN4Ouu5
+	 +y45FRaxFMrKDw5/j3R08UV+svl6F2W93w8qbf3YqNwlxk4BW/gmW0PSkSdPYlrmi6
+	 eNj9UY/64Yljw==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-upstream-moderation@googlegroups.com
+Cc: chasefiore@gmail.com, syzbot@lists.linux.dev
+Subject: [PATCH RFC v2] ALSA: pcm: Fix race between non-atomic ops and drain
+Message-ID: <322a64c5-d6d2-4363-bfcf-60dd6c2545fc@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -94,33 +52,112 @@ List-Subscribe: <mailto:syzbot+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Fri,  1 Jan 2027 23:41:04 +0000 (UTC)
 
-> Fixes: b9dada6bb7eb ("ALSA: dummy: Use the standard PCM sync_stop callback for hrtimer")
+Commit acac7b5e07349 ("ALSA: pcm: Fix race between non-atomic ops and
+trigger-start") prevented SNDRV_PCM_IOCTL_START from starting a stream
+during concurrent non-atomic operations (hw_params, hw_free, and prepare)
+by checking atomic_read(&runtime->buffer_accessing) < 0 in
+snd_pcm_pre_start(). However, SNDRV_PCM_IOCTL_DRAIN was overlooked: for a
+playback stream in SNDRV_PCM_STATE_PREPARED with queued data,
+snd_pcm_do_drain_init() calls snd_pcm_do_start() and snd_pcm_post_start()
+directly, bypassing snd_pcm_pre_start().
 
-I don't think this is the right commit. It removed the unconditional
-hrtimer_cancel() from the dummy driver's free callback, which made the
-problem visible, but the race itself is in the PCM core.
+When snd_pcm_drain() races with a concurrent snd_pcm_prepare(),
+snd_pcm_hw_params(), or snd_pcm_hw_free(), the drain path starts the stream
+and sets runtime->state to SNDRV_PCM_STATE_DRAINING while the non-atomic
+operation holds runtime->buffer_accessing < 0. Once the non-atomic
+operation completes, it overwrites runtime->state back to PREPARED, SETUP,
+or OPEN while the hardware timer remains active and runtime->stop_operating
+stays false. Because snd_pcm_running() is now false, period callbacks
+return early without completing the drain, and closing the stream skips
+both the stop trigger and snd_pcm_sync_stop(). On snd-dummy,
+dummy_hrtimer_free() then frees an active hrtimer, triggering an ODEBUG
+warning ("ODEBUG: free active" with hint dummy_hrtimer_callback).
 
-acac7b5e07349 ("ALSA: pcm: Fix race between non-atomic ops and
-trigger-start") closed it for START and missed DRAIN, as your description
-says. Please use that commit in the Fixes: tag instead, and add
-Cc: stable@vger.kernel.org, since that commit was also marked for stable.
+Add the atomic_read(&runtime->buffer_accessing) < 0 check returning -EBADFD
+to snd_pcm_pre_drain_init(), matching snd_pcm_pre_start(). Because
+non-atomic operations hold buffer_accessing < 0 across their state checks
+and final state updates, and snd_pcm_action(&snd_pcm_action_drain_init,
+...) validates and transitions the substream (and any linked substreams)
+under the stream lock, this prevents draining from starting a stream during
+concurrent non-atomic state transitions without blocking normal
+positive-count buffer accesses.
 
-I tested the code change on 7.4 (87b69755cfd3) under QEMU. The
-reproducer did not trigger the bug for me, so I widened the window with a
-test-only msleep(200) in snd-dummy's prepare, hw_params and hw_free, and
-issued DRAIN 60 ms into each call before closing the stream. 10 attempts
-per case:
+Also convert the initial pause-resume block in snd_pcm_drain() to
+scoped_guard(pcm_stream_lock_irq, substream) and perform the same
+buffer_accessing < 0 check there to avoid spuriously unpausing a paused
+stream (for example, during a concurrent snd_pcm_reset()) only to fail
+later in snd_pcm_pre_drain_init(). The check in snd_pcm_pre_drain_init()
+remains necessary because the stream lock is released across
+snd_pcm_update_linked_hw_ptr() and because it validates all substreams in a
+linked group before any do_action runs.
 
-- Without the patch, DRAIN started the stream in all 30 attempts and the
-  state was then overwritten with PREPARED, SETUP or OPEN. Each case gave
-  "ODEBUG: free active ... hint: dummy_hrtimer_callback" from
-  dummy_pcm_close(), as in the report.
-- With the patch, DRAIN returned -EBADFD in all 30 attempts, with no
-  ODEBUG reports.
-- Without a concurrent call, DRAIN behaved the same on both kernels.
+Fixes: acac7b5e0734 ("ALSA: pcm: Fix race between non-atomic ops and trigger-start")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+b7d14fce3b99beadd809@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b7d14fce3b99beadd809
+Link: https://syzkaller.appspot.com/ai_job?id=84bda566-0139-4c22-b961-48d6b24fe43e
+To: <linux-sound@vger.kernel.org>
+To: "Jaroslav Kysela" <perex@perex.cz>
+To: "Takashi Iwai" <tiwai@suse.com>
+To: "Takashi Iwai" <tiwai@suse.de>
+Cc: "Cen Zhang" <zzzccc427@gmail.com>
+Cc: <stable@vger.kernel.org>
 
-I did not test paused or linked streams, or real hardware.
+---
+v2:
+- Added Cc: <stable@vger.kernel.org> tag; no code changes.
 
-Please send a new version with the tags changed. The code can stay as it
-is.
+v1:
+https://lore.kernel.org/all/ae3276cb-b46a-4127-8736-3397a36a55aa@mail.kernel.org/T/
+---
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 50239b769..850d907d0 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2169,6 +2169,8 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
+ 	case SNDRV_PCM_STATE_SUSPENDED:
+ 		return -EBADFD;
+ 	}
++	if (atomic_read(&runtime->buffer_accessing) < 0)
++		return -EBADFD; /* during hw_params, hw_free or prepare */
+ 	runtime->trigger_master = substream;
+ 	return 0;
+ }
+@@ -2259,11 +2261,13 @@ static int snd_pcm_drain(struct snd_pcm_substream *substream,
+ 	} else if (substream->f_flags & O_NONBLOCK)
+ 		nonblock = 1;
+ 
+-	snd_pcm_stream_lock_irq(substream);
+-	/* resume pause */
+-	if (runtime->state == SNDRV_PCM_STATE_PAUSED)
+-		snd_pcm_pause(substream, false);
+-	snd_pcm_stream_unlock_irq(substream);
++	scoped_guard(pcm_stream_lock_irq, substream) {
++		if (atomic_read(&runtime->buffer_accessing) < 0)
++			return -EBADFD;
++		/* resume pause */
++		if (runtime->state == SNDRV_PCM_STATE_PAUSED)
++			snd_pcm_pause(substream, false);
++	}
+ 
+ 	result = snd_pcm_update_linked_hw_ptr(substream);
+ 	if (result < 0)
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+This is an AI-generated patch subject to moderation.
+Reply with '#syz upstream' to Sign-off the patch as a human author
+and send it to the upstream kernel mailing lists.
+Reply with '#syz reject' to reject it ('#syz unreject' to undo).
+Reply with '#syz hold' to stop reporting the bug further ('#syz unhold' to undo).
+
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+You can comment on the patch as usual, syzbot will try to address
+the comments and send a new version of the patch if necessary.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
