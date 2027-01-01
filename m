@@ -1,53 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733689;
-	b=r0Kk5USQSdZETe+E6lGpI+MS+ViXgibPY7lXcCnoGR0HX1qrWXHciRSD01Lg3Wqu9i+t
-	 CIoLb6QNgZMh+Ltj+1Yhkef1wINENCi/f0ZPAMfA1MVzyr4FlRYP4c8LX11Q2da8ofOut
-	 5F5QX/+KgxEBLo/qK1Vp3Z0bdSeEHpqceJ31ZGYjPuibiel0347Wge4cZ2P74wQQmyPYU
-	 EtdrMC224XrLunSpjeZaN7ixAQKYliMCub3alsjNaSntUAQoWuoRNHtTpxsEjRGBasBoa
-	 ajD+bB+xNFG+Gdxh9p9JAv7mrj7P3I71EIqoTq5QCSPbt21JvKSWhnpCLXFnAyZfEEg==
+	t=1798843626;
+	b=qI8CFjzDz0BQvzoXEvYxWVEtcYsyFP/O5eBq8I9+OZcfGZPD7Y5RfJq4cmSCtpKpjzeh
+	 rl+Gj9BZ6q4U+jxmG7G6bYSCe/vf5ZLsfA/u2oKnQtfjfm9Uns766IceoGaPqw7RpZ+uT
+	 XpF38USvnogZlNA+XdryCw882hzMK1MizK6SwOvSmuC3v3HLM1fKM+tTNtJX7HQaFpJDT
+	 cM14FWtgFkPt6kwwXv5nwjRuglqTrCFcQbxoPgFcsSfya+3sFEOBZvequuJoEI8iGOkux
+	 Iq0qX8UJ2jTDkW4gCnm49nCqMpcW2duouiLftDLjnXvrBTH6GtHHmCz8bZ+Wr2irY3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733689;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
 	 Content-Type;
-	bh=kQLemX1U9RZ96RKuP0ioIoo0Rg5CmE3tUdE0ghT/lUo=;
-	b=KZKGQMDZLhoqFK1B5K5uKjfjBUIHCBc3Um0NOCYPGYc+3yhQXKS3IJexy4jaxifjDLah
-	 NVaGpnJ1853dcP1l5gh6XZTifGa3zoFe3RmpfEDl09PRC7iNrNYA1s1vyrPYRHWi6QyNd
-	 ReV5oDPR1siW1pD3iCYjWzmDQYcRsS+Bm4gqGOPbIR8haxFG6UpGPLrXlf5exDrezUiR2
-	 5zE7rZUlyuWyj5K7qXlRQMb/I25xiP+9i6lJmzUzFQvufuHtWvq8Syw10o8DiU6QfU8PJ
-	 QwDBn9JBsFeqYLOK1u6R/rghWcuRI33e6dALPO7zMI2HPPTVsXRFyDJSGQlmSlKpvEw==
+	bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
+	b=T51QBux9J78FDPLjhh1r7JIGTySRzUGsvl1sAdcIYViBnM0GaAFV+aUSVxFPudmpEaCB
+	 N43LtdvrAgZWM1EqoWzZ0syuTKTOIsl383Bk+g6PNDdJ4Oz2P4i/YI5gH7Pu8X1ur3B7b
+	 NOWO69Ze2cSnS/ppdlDLInmhGRRywtoJBQ8YIL1MxvOgbaRT0B5NSLelVoCfx782dVgdd
+	 PHWBkiqT95SOoXgtn7xF7Q9cPBVa7VH2ukexZGsxOPtrUd24AiXP7dK435BzlXQXoN8Ts
+	 GrDxQk3i1LM9T6sgItDJdKWp4+0C8SXVMf2jwi9nKfR0jzyF2jDcw/CzAURl8UN0Fzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtbEv3hU;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED050606A31F
-	for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 16:14:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED050606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-458326d2d9aso6700244fac.2
-        for <syzbot@lists.linux.dev>; Thu, 31 Dec 2026 08:14:48 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0841606A31F
+	for <syzbot@lists.linux.dev>; Fri,  1 Jan 2027 22:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0841606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtbEv3hU
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9243e459b1aso116525516d6.1
+        for <syzbot@lists.linux.dev>; Fri, 01 Jan 2027 14:47:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798843625; x=1799448425; darn=lists.linux.dev;
+        h=content-type:references:in-reply-to:subject:cc:to:from:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
+        b=OtbEv3hUcgqpg962m2GRFZ8kdqt7Ohs6xcxwL/5mFSjP3IspGNqeiBIcD8R2WE7aJ6
+         kA/H3ooc/iT0JzwSECEWWwuiMaa7/CBDRSlXMuiOI4L4G5hWf3q8CGXz4lCyKY8DyUoq
+         hDXCacwQcy+goqBE+0tdlI4D9DvoR0PWoJRycu7XUKZa/3u+w4X/KxU11ZHbrfRmRYXX
+         J7qbf7quvlQDwPExAfKFRlThtjdndvKr7DV30A+J2HzLFLuziCiC4WfR0xbfuIQBY5W5
+         mhD0aYGZKAfAki2OKM73iUNslX3h/IlhTDSCdbqPNrXg+ynyVS3stBCqNvefrtH6fCpz
+         Efpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798733688; x=1799338488;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kQLemX1U9RZ96RKuP0ioIoo0Rg5CmE3tUdE0ghT/lUo=;
-        b=LzyuglwiG05xHAwe6LJlu3zvFrxYaoZr2wXgqQcOFMfHYRSUjH8cKY7Wgz90rh7gCp
-         RLMVcMz38gdfCv1ZJ8wTjxZNZFPGeax+LGBvaAw98u2brNxUrAg35CBhpefkg24K/4nC
-         FkR1HTv1wtbmPxFqSPHS9bcayZtRvsZJYllm9MWwMeIPDMQQdItleIwzWpqA3DhoUliZ
-         OCWmkinz9rdpdWbVyJ4XembkotmL08YqzRiM1nIleE4wb4KrzVui6AejXAwTogZEMYFV
-         6dZzmPFprBMUPvsObIyWjOjsNmXeGPTermXRdc3tTS9Vq+VMXxMwIpxJwFW/B6otJzTN
-         s9YQ==
-X-Gm-Message-State: AB4q+uEGChVkcV/Q8u0KHEWjvgB9m+PEbTEunWL+F0qOvEc5chYMf65Z
-	RLguWqltdmcm4p6bjET0JOX+8Aj7Jwn7oRVMz4k/PU63hAihrmi8Rjz0tTKdccSrvY8gU16AjY3
-	KmX6iGNIy2BSSih2B8l4x/9bvCKzZKU0oT3lsVLTHL1egOLwbF95ujhyq09Y=
+        d=1e100.net; s=20260707; t=1798843625; x=1799448425;
+        h=content-type:references:in-reply-to:subject:cc:to:from:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
+        b=yqPoCiZinqO4GRRBiC18ijKWAdee6kqjwD8K/cF8Mq8gAMNFy40npAsw1Z8sKIhklT
+         LCCvEtFRZ9OxLA6PAV3uzMcXO3Si/0+2pbYNP+wH9RGOM93Tca6iDszoxUBTpx2pfdjE
+         OK2NrFJr59oroyYt/92JO+nfGDHcyBaooiEF3tgiotnb2s5+JH+PLvrz7TQOrmMBTyo6
+         BZ+AgKWnlK6shKd0U8TtBz3DUjnlIWLwLI26vU82PzkUPw8ugilM/akidd5Zlx6pHD68
+         Q/HuyUVZ3X6749aCDxQYo4Rgt0L3WzZs8JSKCGVtshscdnCrNEJOCczRjDimws3q/Uaa
+         z0Aw==
+X-Forwarded-Encrypted: i=1; AL+hErFtuvs5wptVqhA1XzTSYkgHIQ9HfOr7s7kdXQLe5Lql8j6AIF2+FRgHxmblBAxcBA7eQRIX2BY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGPBO/om4mYaZtyn3uW3Mx9PFSzznyWs3H2dvzKKcQc1uOMDyHj
+	AgmsTC8Ox92Wx7QkYNan11LCi+9A8U+EYijNQnNPMNRY/q6h3a3W8YDJ
+X-Gm-Gg: AZFdTZfu2g8ICSak6oicqAkQZ1ZwNwPkPKsw8tfGDiGGMqg9dcEPqUArJB32o1KC4OC
+	oivtmNT90JOyN9/Ybib2WIY06+VoUulUgNxMu+9hGzrjnGD5yMoY0JFPkZGVH5WkfxVBq0plEAf
+	fE1LZWCxUvPlxV8DHq6SiCyFmdXE3MjvKRkb6PNKhhdxaKJblhoiD2b0iRvHCiiUoWqcj/aYvGt
+	wI7FjRIL30Zg0zu7ZVlLF6D5JotZeEJAsHHGtVZri0pnCS6bP4ShSLSemP81SRshfYvWCb95rLZ
+	7P1tXAnWG3/CJKxdCDS/DDwhzDA+mRX5hQWIt3L0pNaNKkX/8lJpVyr9D6oMCABrKvhD++JusAu
+	/EXXiorI/EPUbHJxsGU2L0ywuB84+ojG5GVnmdFAtmGKKtn2GBEKB1dFDt99WrzKeq0IC49I6IT
+	cSnSTj/YfWUsc7WgYD9KvtbsV7rulnMk85Ut900Sy802h4qH1nUcO03/uacfu7j6+CM6FJcpSA+
+	KsYs4WkVBdCv2BLsaYWTyGoqKX/S3qzEH5Xys25iyKx2D25UhYFr09ee+SiQ0Xy2urMA2hqqagF
+	Hqf/8sbholcwUWWVL2VkFzJASLaToiD5U6foxMdjIA==
+X-Received: by 2002:a05:6214:5092:b0:924:88d2:14f4 with SMTP id 6a1803df08f44-9249fe22d1emr529578236d6.22.1798843624693;
+        Fri, 01 Jan 2027 14:47:04 -0800 (PST)
+Received: from fedora ([74.72.148.79])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9268410125csm134888436d6.30.2027.01.01.14.47.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 14:47:04 -0800 (PST)
+Message-ID: <6b382ce8.71111084.173244.2408@mx.google.com>
+Date: Fri, 01 Jan 2027 17:46:57 -0500
+From: Chase Fiore <chasefiore@gmail.com>
+To: syzbot@kernel.org
+Cc: syzkaller-upstream-moderation@googlegroups.com, nogikh@google.com, syzbot@lists.linux.dev
+Subject: Re: [PATCH RFC v2] USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
+In-Reply-To: <c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org>
+References: <c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -56,39 +94,5 @@ List-Subscribe: <mailto:syzbot+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1308:b0:4f9:bc36:fc5d with SMTP id
- 5614622812f47-5899cdbd1bdmr26122108b6e.35.1798733688007; Thu, 31 Dec 2026
- 08:14:48 -0800 (PST)
-Date: Thu, 31 Dec 2026 08:14:47 -0800
-In-Reply-To: <20261231-dvb-core-feed-ts-v2@krystianmkaniewski.gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b367f77.be6d0952.1f44bd.0031.GAE@google.com>
-Subject: [syzbot ci] Re: media: dvb-core: fix dangling feed->ts pointer on
- start failure
-From: syzbot ci <syzbot+cic0e231264e5f747b@syzkaller.appspotmail.com>
-To: krystianmkaniewski@gmail.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot ci has tested the following series
-
-[v2] media: dvb-core: fix dangling feed->ts pointer on start failure
-https://lore.kernel.org/all/20261231-dvb-core-feed-ts-v2@krystianmkaniewski.gmail.com
-* [PATCH v2] media: dvb-core: fix dangling feed->ts pointer on start failure
-
-and found no issues.
-
-Full report is available here:
-https://ci.syzbot.org/series/799ee446-797e-41f2-9a2d-633173f6e636
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
----
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+#syz upstream
