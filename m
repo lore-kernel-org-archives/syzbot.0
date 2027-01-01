@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843626;
-	b=qI8CFjzDz0BQvzoXEvYxWVEtcYsyFP/O5eBq8I9+OZcfGZPD7Y5RfJq4cmSCtpKpjzeh
-	 rl+Gj9BZ6q4U+jxmG7G6bYSCe/vf5ZLsfA/u2oKnQtfjfm9Uns766IceoGaPqw7RpZ+uT
-	 XpF38USvnogZlNA+XdryCw882hzMK1MizK6SwOvSmuC3v3HLM1fKM+tTNtJX7HQaFpJDT
-	 cM14FWtgFkPt6kwwXv5nwjRuglqTrCFcQbxoPgFcsSfya+3sFEOBZvequuJoEI8iGOkux
-	 Iq0qX8UJ2jTDkW4gCnm49nCqMpcW2duouiLftDLjnXvrBTH6GtHHmCz8bZ+Wr2irY3g==
+	t=1798843746;
+	b=id3shw60GcypzM8gCqJdTxSjH7D39yXMgy586ALPNkfrjhA0lDTsW9OMixBGOzesfqhW
+	 ffupjbk+Rp4LBcShjRCBPCvzxhn8mmfuXeZT9N7h2WH88RWbGsiQMOVmmQbksF/4xLZmJ
+	 71Mt9ruel7Qw06KYyC+1PLOG+ujZctdjpr8uEN3Scip3ZEC2xv2W9nS7Upo8L9Hn5xOgc
+	 s02k1S93NPin1k1c9ZXFK4Lmy01YfzeyAvtu9loLSEzTfpvdjonr6QvPgzSLiQUY7J3eP
+	 8F9lKuBVsaiAWjIWUTgdA3r2JtflUPiNIoR8glZX+f3Nc5EpZieq1Y/0VM3fwrFTrtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843626;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type;
-	bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
-	b=T51QBux9J78FDPLjhh1r7JIGTySRzUGsvl1sAdcIYViBnM0GaAFV+aUSVxFPudmpEaCB
-	 N43LtdvrAgZWM1EqoWzZ0syuTKTOIsl383Bk+g6PNDdJ4Oz2P4i/YI5gH7Pu8X1ur3B7b
-	 NOWO69Ze2cSnS/ppdlDLInmhGRRywtoJBQ8YIL1MxvOgbaRT0B5NSLelVoCfx782dVgdd
-	 PHWBkiqT95SOoXgtn7xF7Q9cPBVa7VH2ukexZGsxOPtrUd24AiXP7dK435BzlXQXoN8Ts
-	 GrDxQk3i1LM9T6sgItDJdKWp4+0C8SXVMf2jwi9nKfR0jzyF2jDcw/CzAURl8UN0Fzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798843746;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Date;
+	bh=CP6x3wMLI9KFQe0b/aNkuz2h5SjwZuibdO65OJg8OWQ=;
+	b=IpndA/cH9thfNbNLsgjstoycWIvMvb9S5qbpSCgjn3mf8i+SrzN+ESG5AucJEM07TEUm
+	 aq3snlsGErrJTi9ZfuEQIVTxR1I8TOv9dlciro9U0wyQDZ+zXI9FOFI/Ki+sLoUlSuMPw
+	 mfz7oyUbFUlClN319jU3Z74qsukMmc0bousVfU2MSdiGZTqIkc/jNE1L/t4gdPYFEYlpH
+	 RPT1FahUDL0zSjfAmNpC9ddTNzOyHMNJT7b0WYJKPfjfkocpRlSZhMP/vxo5KX3UMUwMb
+	 jhQJRQjpcqJIm4s0zU0c2f9h6ll68f2kzSfqhbpVwuCRbc69KyRGr8o/3lZslj2TCzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtbEv3hU;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJuN7cno;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0841606A31F
-	for <syzbot@lists.linux.dev>; Fri,  1 Jan 2027 22:47:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0841606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0A3D4606A31F;
+	Fri,  1 Jan 2027 22:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtbEv3hU
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9243e459b1aso116525516d6.1
-        for <syzbot@lists.linux.dev>; Fri, 01 Jan 2027 14:47:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798843625; x=1799448425; darn=lists.linux.dev;
-        h=content-type:references:in-reply-to:subject:cc:to:from:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
-        b=OtbEv3hUcgqpg962m2GRFZ8kdqt7Ohs6xcxwL/5mFSjP3IspGNqeiBIcD8R2WE7aJ6
-         kA/H3ooc/iT0JzwSECEWWwuiMaa7/CBDRSlXMuiOI4L4G5hWf3q8CGXz4lCyKY8DyUoq
-         hDXCacwQcy+goqBE+0tdlI4D9DvoR0PWoJRycu7XUKZa/3u+w4X/KxU11ZHbrfRmRYXX
-         J7qbf7quvlQDwPExAfKFRlThtjdndvKr7DV30A+J2HzLFLuziCiC4WfR0xbfuIQBY5W5
-         mhD0aYGZKAfAki2OKM73iUNslX3h/IlhTDSCdbqPNrXg+ynyVS3stBCqNvefrtH6fCpz
-         Efpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798843625; x=1799448425;
-        h=content-type:references:in-reply-to:subject:cc:to:from:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OQJKeOfZLFHD04F/YZRA1CBnza1mHp8Fykqr7PvPMNI=;
-        b=yqPoCiZinqO4GRRBiC18ijKWAdee6kqjwD8K/cF8Mq8gAMNFy40npAsw1Z8sKIhklT
-         LCCvEtFRZ9OxLA6PAV3uzMcXO3Si/0+2pbYNP+wH9RGOM93Tca6iDszoxUBTpx2pfdjE
-         OK2NrFJr59oroyYt/92JO+nfGDHcyBaooiEF3tgiotnb2s5+JH+PLvrz7TQOrmMBTyo6
-         BZ+AgKWnlK6shKd0U8TtBz3DUjnlIWLwLI26vU82PzkUPw8ugilM/akidd5Zlx6pHD68
-         Q/HuyUVZ3X6749aCDxQYo4Rgt0L3WzZs8JSKCGVtshscdnCrNEJOCczRjDimws3q/Uaa
-         z0Aw==
-X-Forwarded-Encrypted: i=1; AL+hErFtuvs5wptVqhA1XzTSYkgHIQ9HfOr7s7kdXQLe5Lql8j6AIF2+FRgHxmblBAxcBA7eQRIX2BY=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGPBO/om4mYaZtyn3uW3Mx9PFSzznyWs3H2dvzKKcQc1uOMDyHj
-	AgmsTC8Ox92Wx7QkYNan11LCi+9A8U+EYijNQnNPMNRY/q6h3a3W8YDJ
-X-Gm-Gg: AZFdTZfu2g8ICSak6oicqAkQZ1ZwNwPkPKsw8tfGDiGGMqg9dcEPqUArJB32o1KC4OC
-	oivtmNT90JOyN9/Ybib2WIY06+VoUulUgNxMu+9hGzrjnGD5yMoY0JFPkZGVH5WkfxVBq0plEAf
-	fE1LZWCxUvPlxV8DHq6SiCyFmdXE3MjvKRkb6PNKhhdxaKJblhoiD2b0iRvHCiiUoWqcj/aYvGt
-	wI7FjRIL30Zg0zu7ZVlLF6D5JotZeEJAsHHGtVZri0pnCS6bP4ShSLSemP81SRshfYvWCb95rLZ
-	7P1tXAnWG3/CJKxdCDS/DDwhzDA+mRX5hQWIt3L0pNaNKkX/8lJpVyr9D6oMCABrKvhD++JusAu
-	/EXXiorI/EPUbHJxsGU2L0ywuB84+ojG5GVnmdFAtmGKKtn2GBEKB1dFDt99WrzKeq0IC49I6IT
-	cSnSTj/YfWUsc7WgYD9KvtbsV7rulnMk85Ut900Sy802h4qH1nUcO03/uacfu7j6+CM6FJcpSA+
-	KsYs4WkVBdCv2BLsaYWTyGoqKX/S3qzEH5Xys25iyKx2D25UhYFr09ee+SiQ0Xy2urMA2hqqagF
-	Hqf/8sbholcwUWWVL2VkFzJASLaToiD5U6foxMdjIA==
-X-Received: by 2002:a05:6214:5092:b0:924:88d2:14f4 with SMTP id 6a1803df08f44-9249fe22d1emr529578236d6.22.1798843624693;
-        Fri, 01 Jan 2027 14:47:04 -0800 (PST)
-Received: from fedora ([74.72.148.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9268410125csm134888436d6.30.2027.01.01.14.47.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:47:04 -0800 (PST)
-Message-ID: <6b382ce8.71111084.173244.2408@mx.google.com>
-Date: Fri, 01 Jan 2027 17:46:57 -0500
-From: Chase Fiore <chasefiore@gmail.com>
-To: syzbot@kernel.org
-Cc: syzkaller-upstream-moderation@googlegroups.com, nogikh@google.com, syzbot@lists.linux.dev
-Subject: Re: [PATCH RFC v2] USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
-In-Reply-To: <c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org>
-References: <c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJuN7cno
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4BE1C1F000C4;
+	Fri,  1 Jan 2027 22:49:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798843745;
+	bh=CP6x3wMLI9KFQe0b/aNkuz2h5SjwZuibdO65OJg8OWQ=;
+	h=From:To:Cc:Subject:Date;
+	b=SJuN7cno1e5vwEqzwt2caa0n5TOAQuWplohJSEfUnWR12uwUZRZSpqiFaNEumYeIV
+	 RXASI2G1LkV59BwIk4wVAnBhYYlTzwiAspUnSRF0d0O+7pN0U+kHqx9cBaIxtErJV3
+	 f/5lXaBKD3beSIZP9zZ9cVpCSpyNAiEJpDQicPDMO/DHJ2G2B5TAvOdBZBgwfstE8D
+	 vaybK1hLi9+PCM729Y3/oUTTt+kfeiA/Tnnni/7xi8vwm1xQrVbx1NWptPHPc5kSRg
+	 /jSY21GkQZyYpuhKJhUpXHsXGox3H2lQ0l2ONxPwkWBEfaKThAHtGHCPG27fhnCKnc
+	 UDnuxRmq1kweg==
+From: "syzbot" <syzbot@kernel.org>
+To: syzkaller-bugs@googlegroups.com, Chase Fiore <chasefiore@gmail.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Johan Hovold" <johan@kernel.org>, <linux-usb@vger.kernel.org>, "Linus Torvalds" <torvalds@ppc970.osdl.org>
+Cc: nogikh@google.com, syzbot@lists.linux.dev
+Subject: [PATCH] USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
+Message-ID: <7e36aea0-4ca4-4529-a326-be8e4e083d82@mail.kernel.org>
 X-Mailing-List: syzbot@lists.linux.dev
 List-Id: <syzbot.lists.linux.dev>
 List-Post: <mailto:syzbot@lists.linux.dev>
@@ -94,5 +52,53 @@ List-Subscribe: <mailto:syzbot+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:syzbot+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:syzbot+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Fri,  1 Jan 2027 22:49:05 +0000 (UTC)
 
-#syz upstream
+From: Chase Fiore <chasefiore@gmail.com>
+
+In ti_set_termios(), the 10-byte struct ti_uart_config buffer is allocated
+with kmalloc_obj(*config), which does not zero the allocated memory. The
+cXon (byte 7) and cXoff (byte 8) fields are only initialized when
+I_IXOFF(tty) || I_IXON(tty) is true. When user space updates termios with
+both IXON and IXOFF cleared, those two bytes remain uninitialized slab
+memory, are read by dev_dbg() when enabled, and are sent to the USB device
+via ti_port_cmd_out(port, TI_SET_CONFIG, 0, config, sizeof(*config)),
+leaking two bytes of kernel heap memory over USB. This triggers BUG: KMSAN:
+kernel-usb-infoleak in usb_submit_urb with bytes 7-8 of 10 uninitialized.
+
+Replace kmalloc_obj(*config) with kzalloc_obj(*config) in ti_set_termios()
+so the entire struct ti_uart_config buffer is zero-initialized on all paths
+before it is logged or submitted over USB.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Assisted-by: Gemini:gemini-helium Gemini:gemini-3.8-flash syzbot
+Reported-by: syzbot+5787ec80ee492e6a02cc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5787ec80ee492e6a02cc
+Link: https://syzkaller.appspot.com/ai_job?id=1033295a-6efd-4049-9ca4-39ddf69ed7f4
+Signed-off-by: Chase Fiore <chasefiore@gmail.com>
+
+---
+diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
+index b3f00e315..89dcc0946 100644
+--- a/drivers/usb/serial/ti_usb_3410_5052.c
++++ b/drivers/usb/serial/ti_usb_3410_5052.c
+@@ -895,7 +895,7 @@ static void ti_set_termios(struct tty_struct *tty,
+ 	u16 wbaudrate;
+ 	u16 wflags = 0;
+ 
+-	config = kmalloc_obj(*config);
++	config = kzalloc_obj(*config);
+ 	if (!config)
+ 		return;
+ 
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
+The person who has signed off on the patch is responsible for
+addressing comments.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
